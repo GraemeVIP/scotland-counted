@@ -134,11 +134,11 @@ export function PostView({ slug }: { slug: string }) {
               <div className="grid gap-2">
                 <p className="text-[15px] text-[var(--muted)]">
                   <span className="whitespace-nowrap">Scotland Counted</span>{" "}
-                  <span className="whitespace-nowrap">· Published {fmtDate(post.date)}</span>{" "}
+                  <span className="whitespace-nowrap">· Published <time dateTime={post.date}>{fmtDate(post.date)}</time></span>{" "}
                   <span className="whitespace-nowrap">· {post.readingMinutes} min read</span>
                 </p>
                 {/* Freshness, shown to readers and given to search engines as dateModified. */}
-                <p className="ui inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[14.5px] font-[560] text-[var(--ink-2)]">
+                <p className="ui inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-[560] text-[var(--ink-2)]">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--good-text)" strokeWidth="2.6" aria-hidden="true">
                     <path d="m5 12.5 4.5 4.5L19 7.5" />
                   </svg>

@@ -5,22 +5,18 @@ import NextStepStrip from "@/components/NextStepStrip";
 import { SCOTTISH_ASSESSORS, bandValueLabel } from "@/lib/data/councilTaxHelp";
 import { postPath } from "@/lib/routeMap";
 
-/*
- * Announced in the UK Budget on 28 October 2026. Council tax is devolved, so
- * Scotland gets its share of the money and decides how to pay it. Only the
- * band rule is settled for Scotland so far; the date and the method are not.
- * Update this page when the Scottish Government or councils publish details.
- */
-const ELIGIBLE = ["A", "B", "C", "D"] as const;
-const NOT_ELIGIBLE = ["E", "F", "G", "H"] as const;
+const BANDS_A_TO_D = ["A", "B", "C", "D"] as const;
+const BANDS_E_TO_H = ["E", "F", "G", "H"] as const;
+const COUNCIL_TAX_CHECKER = "/council-tax-bands-scotland#find-charges";
 
 export default function Post() {
   return (
     <Prose>
       <Lead>
-        The £100 energy payment announced in the UK Budget goes to homes in council tax bands A to
-        D. In Scotland, the Scottish Government has said it will pay it too, using the bands homes
-        already have. The date, and whether you need to apply, haven&apos;t been announced yet.
+        On 30 November 2026, First Minister John Swinney said Scotland will extend the £100 energy
+        payment to households in bands E to H that get Council Tax Reduction. Households in bands
+        A to D are still in line for the payment. As of 30 November, the Scottish Government
+        hasn&apos;t announced a payment date or said whether you need to apply.
       </Lead>
 
       <NextStepStrip
@@ -45,108 +41,102 @@ export default function Post() {
       />
 
       <H2 id="who">Who gets the £100 energy payment?</H2>
+      <UL>
+        <LI><strong>Bands A to D.</strong> The announced plan covers all households in these bands.</LI>
+        <LI><strong>Bands E to H.</strong> The extension covers households that get Council Tax Reduction.</LI>
+      </UL>
       <P>
-        Households in council tax bands A to D. That&apos;s the only rule announced so far. It
-        isn&apos;t means tested, so your income and your benefits don&apos;t come into it. Your
-        band does.
-      </P>
-      <P>
-        The Chancellor, John Healey, announced it in the Budget on Wednesday 28 October 2026. In
-        England it covers about 20 million households and costs £2.6 billion. It&apos;s a one off
-        payment for this winter, to help with energy bills in the coldest months.
+        <Link href={postPath("council-tax-reduction-scotland")}>Council Tax Reduction</Link> is
+        help with your council tax bill if you&apos;re on a low income. The 25% discount for living
+        alone is a separate scheme. If you&apos;re in band E, F, G or H, check your bill or ask
+        your council if you get Council Tax Reduction.
       </P>
 
       <H2 id="scotland">Is Scotland getting the £100?</H2>
       <P>
-        Yes, as things stand. Council tax is run by the Scottish Government and councils, not
-        Westminster, so the UK Government can&apos;t pay it here directly. Instead it gives
-        Scotland a share of the money, and Scotland decides what to do with it.
+        Yes. The UK Budget on 28 October 2026 announced a one off £100 payment for homes in
+        bands A to D in England. Scotland received funding to run its own scheme. The Scottish
+        Government said it would work with councils to get the payment to households here.
       </P>
       <P>
-        The day after the Budget, Deputy First Minister Jenny Gilruth said the Scottish
-        Government would copy the scheme, and would work with councils on how to pay it out. The
-        UK Treasury welcomed the Scottish Government&apos;s decision to give it to households in
-        the bottom four bands.
-      </P>
-      <P>
-        About 1.9 million Scottish homes are in bands A to D, so paying every one of them £100
-        costs at least £190 million.
+        Swinney announced the extension ahead of the draft Scottish Budget on 3 December. The
+        proposal still needs approval from the Scottish Parliament. Scottish Government figures
+        show that around 23,000 households in bands E to H received Council Tax Reduction in
+        March 2026. That gives an idea of how many more households the extension could reach.
       </P>
 
-      <H2 id="bands">Am I in band A to D?</H2>
+      <H2 id="bands">Which council tax bands are covered?</H2>
       <P>
-        Scotland&apos;s bands are based on what a home was worth on 1 April 1991, not what it&apos;s
-        worth today. Ms Gilruth has said there&apos;s no time to rebalance them before winter, so
-        the payment will use the band your home has now.
+        Check the band your home is in now. Scottish council tax bands are based on what a home
+        was worth on 1 April 1991.
       </P>
       <GuideTable
         kicker="Scotland"
-        title="Which bands get the £100"
-        columns={["Band", "Value in April 1991", "£100 payment"]}
-        align={["left", "left", "right"]}
+        title="Which bands are in the £100 plan"
+        columns={["Band", "Value in April 1991", "Who is covered"]}
         rows={[
-          ...ELIGIBLE.map((b) => [`Band ${b}`, bandValueLabel(b), "Yes"]),
-          ...NOT_ELIGIBLE.map((b) => [`Band ${b}`, bandValueLabel(b), "No"]),
+          ...BANDS_A_TO_D.map((b) => [`Band ${b}`, bandValueLabel(b), "All households"]),
+          ...BANDS_E_TO_H.map((b) => [`Band ${b}`, bandValueLabel(b), "If you get Council Tax Reduction"]),
         ]}
-        caption="Scottish band values from the Scottish Assessors. England's bands use different values, so a Band D home in England is not the same as a Band D home in Scotland."
+        caption="Scottish band values from the Scottish Assessors. The table shows the Scottish plan announced on 30 November 2026."
       />
+
+      <H2 id="check-your-property">How to check your exact property</H2>
+      <UL>
+        <LI><strong>Check your latest council tax bill.</strong> Look for the band next to your property address.</LI>
+        <LI>
+          <strong>Look up the same address on the official list.</strong> Open the{" "}
+          <a href={SCOTTISH_ASSESSORS.url}>Scottish Assessors website</a> and use the Council Tax Band
+          search. Enter your postcode, then choose your exact address, including the flat number
+          if you have one. The band is shown beside that address.
+        </LI>
+        <LI>
+          <strong>Compare the two.</strong> If the band on your bill and the official list differ,
+          ask your council to check. If your address is missing from the list, contact your local Assessor.
+        </LI>
+      </UL>
       <P>
-        Your band is printed on your council tax bill. You can also look it up free on the{" "}
-        <a href={SCOTTISH_ASSESSORS.url} target="_blank" rel="noopener noreferrer">
-          Scottish Assessors website
-        </a>{" "}
-        with your postcode. Our guide to{" "}
-        <Link href={postPath("check-council-tax-band")}>checking your council tax band</Link> walks
-        through it step by step, and the{" "}
-        <Link href="/council-tax-bands-scotland">council tax bands page</Link> shows what each band
-        costs in your council.
+        Once you know your band, use the{" "}
+        <Link href={COUNCIL_TAX_CHECKER}>Scotland Counted council tax checker</Link> to find your
+        council by postcode and see what it charges for your band.
       </P>
 
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>
-        For Scotland, neither has been announced. The Scottish Government has said only that it
-        will work it out with councils. The UK Government said the money should arrive this
-        winter, so expect it in the next few months rather than next year.
+        Scotland has yet to announce when the £100 will be paid, whether it will be automatic,
+        or what date councils will use to check who gets Council Tax Reduction. If you&apos;ve
+        applied for Council Tax Reduction and are waiting for a decision, the announcement
+        doesn&apos;t say how your claim will be treated.
       </P>
-      <H3>How England is doing it</H3>
       <P>
-        Early reports say councils in England will pay it from January 2027. People who pay
-        council tax by direct debit should get it straight into their bank account. Everyone else
-        will be asked by their council to claim it. Scotland may do it the same way, or it may
-        not. Nothing has been confirmed here yet.
+        More detail on how the Scottish payment will reach households is expected in the
+        Scottish Budget on 3 December. See the UK Government&apos;s{" "}
+        <a href="https://www.gov.uk/government/news/100-household-energy-payment-factsheet">
+          Household Energy Payment factsheet
+        </a>.
       </P>
-      <P>Things still unknown for Scotland include:</P>
-      <UL>
-        <LI>the payment date</LI>
-        <LI>whether it&apos;s automatic or you have to claim it</LI>
-        <LI>what happens if you don&apos;t pay by direct debit, or don&apos;t have a bank account</LI>
-        <LI>how it works if your bill is already cut to nothing by Council Tax Reduction</LI>
-      </UL>
-      <P>We&apos;ll update this page as soon as any of that is announced.</P>
+      <H3>England has announced a start date</H3>
+      <P>
+        The UK Government has asked councils in England to start paying from 4 January 2027.
+        Scotland will set its own timetable.
+      </P>
 
       <Aside title="Watch out for scams">
         <p>
-          Payments like this always bring fake texts and emails asking for your bank details to
-          &quot;claim your £100&quot;. Your council already has what it needs. Don&apos;t click
-          links in messages about the payment. If you&apos;re unsure, phone your council on the
-          number printed on your council tax bill.
+          If you get a text or email asking for bank details to claim the £100, check with your
+          council using the number on your council tax bill before following any link.
         </p>
       </Aside>
 
-      <H2 id="fair">Why bands and not income?</H2>
+      <H2 id="fair">Why does the payment use council tax bands?</H2>
       <P>
-        Because councils already know every home&apos;s band, so they can pay quickly without a
-        new application system. The UK Government says bands A to D take in 80% of households
-        struggling with fuel costs, and 88% of households in the poorest 30%.
-      </P>
-      <P>
-        The catch is that bands are very old. A home that was cheap in 1991 can be worth a lot now,
-        and some families on low incomes live in bigger, older homes in band E or above. Ms
-        Gilruth called it &quot;not a perfect solution&quot;.
+        Councils already know which band each home is in. But your band is based on the value of
+        your home in 1991. That leaves some households on low incomes in higher bands. The
+        Scottish plan uses Council Tax Reduction to reach more of those households.
       </P>
 
       <H2 id="other-help">Other help with energy bills this winter</H2>
-      <P>The £100 comes on top of anything else you get. In Scotland, check these too:</P>
+      <P>You can also check what other help is available in Scotland.</P>
       <UL>
         <LI>
           <Link href="/warm-home-discount-scotland">Warm Home Discount Scotland (£150)</Link>, taken
@@ -197,10 +187,10 @@ export default function Post() {
       </P>
 
       <PostCTA
-        title="Check your band now"
-        body="Type your postcode to see your band on the Scottish Assessors list. If it says A, B, C or D, you're in line for the £100."
-        href={SCOTTISH_ASSESSORS.url}
-        cta="Find my council tax band"
+        title="Check what your council charges"
+        body="Enter your postcode to find your council, then pick the band shown on your bill or the official list."
+        href={COUNCIL_TAX_CHECKER}
+        cta="Open the council tax checker"
       />
     </Prose>
   );

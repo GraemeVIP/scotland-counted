@@ -38,7 +38,7 @@ const BASE_FAQ = [
   },
   {
     q: "Which council tax bands get the £100 energy payment?",
-    a: "Bands A to D. The £100 was announced in the UK Budget on 28 October 2026, and the Scottish Government says it will pay it to Scottish homes in bands A to D, working with councils. No payment date has been set for Scotland yet.",
+    a: "The Scottish plan covers households in bands A to D and households in bands E to H that get Council Tax Reduction. More details on how it will be paid are due in the Scottish Budget on 3 December 2026.",
   },
   {
     q: "Does council tax include water charges in Scotland?",
@@ -157,7 +157,7 @@ export default function CouncilTaxPage() {
             {
               href: postPath("100-energy-payment-scotland"),
               label: "£100 energy payment",
-              blurb: "See who gets it in Bands A to D and when it pays.",
+              blurb: "Check who is in line for the payment and when more details are due.",
             },
             {
               href: "/mansion-tax-scotland",

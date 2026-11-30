@@ -855,6 +855,27 @@ export const sources: Source[] = [
     used: "Eligibility, the qualifying week, the amounts by age and household, the £35,000 income rule and when payments are made for winter 2026 to 2027.",
   },
   {
+    id: "energy-payment-extension-scotland",
+    title: "John Swinney to extend £100 winter energy support to include more Scots households",
+    publisher: "Daily Record",
+    url: "https://www.dailyrecord.co.uk/news/politics/john-swinney-extend-100-winter-37926857",
+    used: "John Swinney's announcement that the proposed Scottish scheme will also cover households in bands E to H that receive Council Tax Reduction.",
+  },
+  {
+    id: "scottish-government-energy-payment",
+    title: "UK Budget delivers real cut to Scotland’s funding",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/news/uk-budget-delivers-real-cut-to-scotlands-funding/",
+    used: "The 28 October commitment to deliver the £100 payment in Scotland and the date of the draft Scottish Budget.",
+  },
+  {
+    id: "uk-energy-payment-rollout",
+    title: "20 million households to receive £100 payment",
+    publisher: "GOV.UK",
+    url: "https://www.gov.uk/government/news/20-million-households-to-receive-100-payment",
+    used: "The 4 January 2027 start date for England and the funding provided to devolved governments.",
+  },
+  {
     id: "bbc-energy-payment-scotland",
     title: "Scottish ministers to work with councils on £100 energy payment rollout",
     publisher: "BBC Scotland, via Yahoo News",

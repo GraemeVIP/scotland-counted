@@ -23,19 +23,18 @@ export default function EnergyPaymentNote({
       {!band ? (
         <>
           <strong className="text-[var(--ink)]">In band A, B, C or D?</strong> You&apos;re in line
-          for the £100 energy payment announced in the UK Budget. Bands E to H don&apos;t get it.{" "}
+          for the £100 energy payment. The Scottish plan also covers homes in bands E to H that
+          get Council Tax Reduction.{" "}
         </>
       ) : "ABCD".includes(band) ? (
         <>
           <strong className="text-[var(--ink)]">Band {band} homes are in line for the £100 energy
-          payment</strong>{" "}
-          announced in the UK Budget.{" "}
+          payment.</strong>{" "}
         </>
       ) : (
         <>
-          <strong className="text-[var(--ink)]">Band {band} homes don&apos;t get the £100 energy
-          payment</strong>{" "}
-          announced in the UK Budget. It goes to bands A to D.{" "}
+          <strong className="text-[var(--ink)]">In band {band}?</strong> The Scottish plan includes
+          your household if you get Council Tax Reduction.{" "}
         </>
       )}
       <Link href={postPath("100-energy-payment-scotland")}>
