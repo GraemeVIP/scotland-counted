@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackShare } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 /** A copyable iframe snippet, offered under charts that have an embed route. */
@@ -11,6 +12,7 @@ export default function EmbedButton({ slug, title }: { slug: string; title: stri
   async function copy() {
     try {
       await navigator.clipboard.writeText(snippet);
+      trackShare("copy_embed", { contentType: "chart_embed", itemId: slug });
       setCopied(true);
       setTimeout(() => setCopied(false), 2600);
     } catch {

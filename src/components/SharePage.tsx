@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { trackShare } from "@/lib/analytics";
 import { site } from "@/lib/site";
 
 export default function SharePage({
@@ -32,9 +33,12 @@ export default function SharePage({
   const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
   const xHref = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
 
+  const sharePath = resolvedPath.startsWith("http") ? pathname : resolvedPath || "/";
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(shareUrl);
+      trackShare("copy_link", { contentType: "page", itemId: sharePath, pagePath: pathname });
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -57,6 +61,9 @@ export default function SharePage({
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer nofollow"
+        onClick={() =>
+          trackShare("whatsapp", { contentType: "page", itemId: sharePath, pagePath: pathname })
+        }
         className={pillCls}
         aria-label={`Share on WhatsApp: ${title}`}
       >
@@ -70,6 +77,9 @@ export default function SharePage({
         href={facebookHref}
         target="_blank"
         rel="noopener noreferrer nofollow"
+        onClick={() =>
+          trackShare("facebook", { contentType: "page", itemId: sharePath, pagePath: pathname })
+        }
         className={pillCls}
         aria-label={`Share on Facebook: ${title}`}
       >
@@ -83,6 +93,9 @@ export default function SharePage({
         href={xHref}
         target="_blank"
         rel="noopener noreferrer nofollow"
+        onClick={() =>
+          trackShare("x", { contentType: "page", itemId: sharePath, pagePath: pathname })
+        }
         className={pillCls}
         aria-label={`Share on X: ${title}`}
       >

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "@/components/IntentLink";
 import NextStepStrip from "@/components/NextStepStrip";
+import { trackShare } from "@/lib/analytics";
 import { biggestMpStory, statValue, storyHref } from "@/lib/expenseNudges";
 import {
   calculate,
@@ -190,6 +191,7 @@ export default function Calculator() {
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href);
+      trackShare("copy_link", { contentType: "calculator", itemId: "take-home-pay-calculator-scotland" });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {

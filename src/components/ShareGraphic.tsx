@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { trackShare } from "@/lib/analytics";
 import { infographic } from "@/lib/data/infographic";
 
 /**
@@ -27,6 +28,7 @@ export default function ShareGraphic({ className = "" }: { className?: string })
     if (navigator.share) {
       try {
         await navigator.share({ title: infographic.title, text: infographic.shareText, url });
+        trackShare("native_share", { contentType: "infographic", itemId: infographic.downloadName });
         return;
       } catch {
         /* Dismissed the sheet, fall through to copying. */
@@ -34,6 +36,7 @@ export default function ShareGraphic({ className = "" }: { className?: string })
     }
     try {
       await navigator.clipboard.writeText(url);
+      trackShare("copy_link", { contentType: "infographic", itemId: infographic.downloadName });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -85,6 +88,12 @@ export default function ShareGraphic({ className = "" }: { className?: string })
           <a
             href={infographic.src}
             download={infographic.downloadName}
+            onClick={() =>
+              trackShare("download_image", {
+                contentType: "infographic",
+                itemId: infographic.downloadName,
+              })
+            }
             className="btn border-[var(--rule-strong)] hover:border-[var(--brand)]"
           >
             Download the image

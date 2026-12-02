@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/IntentLink";
+import { trackShare } from "@/lib/analytics";
 
 type PotId = "perks-1yr" | "extras-1yr";
 
@@ -105,12 +106,17 @@ export default function ExpensesWhatItBuys() {
 
   const pot = POTS.find((p) => p.id === potId) ?? POTS[0];
 
-  function handleCopy() {
+  async function handleCopy() {
     if (typeof navigator === "undefined" || !navigator.clipboard) return;
     const url = "https://scotlandcounted.org.uk/blog/scottish-mp-msp-expenses-what-it-could-buy";
-    navigator.clipboard.writeText(`${pot.shareClaim}\n\nFull receipts: ${url}`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2600);
+    try {
+      await navigator.clipboard.writeText(`${pot.shareClaim}\n\nFull receipts: ${url}`);
+      trackShare("copy_claim", { contentType: "expenses_claim", itemId: pot.id });
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2600);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
