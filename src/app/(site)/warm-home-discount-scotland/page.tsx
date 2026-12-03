@@ -19,7 +19,7 @@ const HERO_IMAGE = {
 };
 
 const PUBLISHED_ISO = "2026-11-21";
-const MODIFIED_ISO = "2026-11-21";
+const MODIFIED_ISO = "2026-12-03";
 
 export const metadata = meta({
   title: "Warm Home Discount Scotland 2026/27: £150 & How to Apply",
@@ -151,10 +151,10 @@ const SUPPLIER_TABLE = SUPPLIER_LINKS.map((s) => [
 
 const WINTER_STACK_TABLE = [
   ["Warm Home Discount Scotland", "£150 off electricity bill", "Electricity supplier (GOV.UK / Ofgem scheme)", "Automatic for expanded Core Group; direct supplier application for Scotland Broader Group"],
-  ["£100 Energy Payment Scotland", "£100 one off winter help", "Scottish Government & local councils", "Council tax bands A to D (rollout details expected in the 3 December Scottish Budget)"],
-  ["Winter Heating Payment", "£59.75 cash payment", "Social Security Scotland", "Automatic if on qualifying low income benefits during the November qualifying week"],
-  ["Pension Age Winter Heating Payment", "£101.70 to £305.10", "Social Security Scotland", "Automatic for most eligible pensioners in Scotland (replaces Winter Fuel Payment)"],
-  ["Child Winter Heating Payment", "£251.50 cash payment", "Social Security Scotland", "Automatic for families of children on the highest care rate of Child Disability Payment"],
+  ["£100 Energy Payment Scotland", "One-off £100 council tax credit", "Scottish Government & local councils", "Bands A to D, and bands E to H if you get Council Tax Reduction"],
+  ["Winter Heating Payment", "£62 cash payment", "Social Security Scotland", "Automatic if on qualifying low income benefits during the November qualifying week"],
+  ["Pension Age Winter Heating Payment", "£105.55 to £316.70", "Social Security Scotland", "Automatic for most eligible pensioners in Scotland (replaces Winter Fuel Payment)"],
+  ["Child Winter Heating Payment", "£265.50 cash payment", "Social Security Scotland", "Automatic for families of children on the highest care rate of Child Disability Payment"],
 ];
 
 const FAQ = [
@@ -180,7 +180,7 @@ const FAQ = [
   },
   {
     q: "Can I get Warm Home Discount on top of the £100 Scottish energy payment and Winter Heating Payment?",
-    a: "Yes. The £150 Warm Home Discount does not affect your entitlement to Social Security Scotland's £59.75 Winter Heating Payment, Pension Age Winter Heating Payment, or the £100 energy payment for homes in council tax bands A to D.",
+    a: "Yes. The £150 Warm Home Discount does not affect your entitlement to Social Security Scotland's £62 Winter Heating Payment, Pension Age Winter Heating Payment, or the separate £100 council tax credit for bands A to D and for bands E to H if you get Council Tax Reduction.",
   },
 ];
 
@@ -225,7 +225,7 @@ export default function WarmHomeDiscountScotlandPage() {
 
       <Page>
         <PageHeader
-          eyebrow="Winter 2026/27 · Published 21 November 2026 · Last updated 21 November 2026"
+          eyebrow="Winter 2026/27 · Published 21 November 2026 · Last updated 3 December 2026"
           title="Warm Home Discount Scotland 2026/27: who gets £150 automatically and who must apply"
           lede="The Warm Home Discount takes £150 off your winter electricity bill by 31 March 2027. In Scotland, the scheme splits households into two groups: an expanded automatic Core Group (covering Pension Credit plus certain disability and child under 5 benefit elements) and a Broader Group where you still have to apply directly to your energy supplier before their funding runs out."
           stat={{ value: "£150", label: "off your winter electricity bill, paid by 31 March 2027." }}
@@ -259,7 +259,7 @@ export default function WarmHomeDiscountScotlandPage() {
                 url: "https://www.gov.uk/the-warm-home-discount-scheme/if-you-live-in-scotland",
               },
               nextStep: {
-                label: "Also check the £100 energy payment for bands A to D",
+                label: "Also check the £100 council tax credit",
                 href: "/100-energy-payment-scotland",
               },
             }}
@@ -499,9 +499,9 @@ export default function WarmHomeDiscountScotlandPage() {
           <div className="mt-6 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
             <p>
               Check the full guides for each payment here: the{" "}
-              <Link href="/100-energy-payment-scotland">£100 energy payment in Scotland</Link> for
-              homes in council tax bands A to D,{" "}
-              <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£59.75), and{" "}
+              <Link href="/100-energy-payment-scotland">£100 council tax credit</Link> for bands A to D
+              and for bands E to H if you get Council Tax Reduction,{" "}
+              <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£62), and{" "}
               <Link href="/winter-fuel-payment-scotland">Pension Age Winter Heating Payment</Link>.
               You can also check when holiday benefits arrive early on{" "}
               <Link href="/social-security-scotland-payment-dates">
@@ -603,10 +603,16 @@ export default function WarmHomeDiscountScotlandPage() {
                 rel="noopener noreferrer"
                 className="font-[580] text-[var(--ink)]"
               >
-                Winter Heating Payment, Pension Age Winter Heating Payment and Child Winter Heating Payment
+                Winter Heating Payment
               </a>
-              , mygov.scot (Social Security Scotland): 2026/27 Scottish winter heating payment
-              amounts (£59.75, £101.70 to £305.10, and £251.50).
+              , plus the mygov.scot guides to{" "}
+              <a href="https://www.mygov.scot/pension-age-winter-heating-payment/how-much-you-might-be-paid">
+                Pension Age Winter Heating Payment
+              </a>{" "}
+              and <a href="https://www.mygov.scot/child-winter-heating-payment">Child Winter Heating Payment</a>.
+            </li>
+            <li>
+              <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government: support with energy costs</a>, announcing the £100 council tax credit and eligibility.
             </li>
             <li>
               <a
@@ -636,8 +642,8 @@ export default function WarmHomeDiscountScotlandPage() {
       </Page>
 
       <CTA
-        title="In council tax band A to D? Check the £100 energy payment too"
-        body="Around 1.9 million Scottish homes in bands A to D are in line for a separate £100 winter energy payment. Check your band and see how the scheme works."
+        title="Check the separate £100 council tax credit"
+        body="The credit covers all households in bands A to D and households in bands E to H that get Council Tax Reduction."
         href="/100-energy-payment-scotland"
         cta="Check the £100 energy payment"
         secondaryHref="/energy-price-cap-scotland"

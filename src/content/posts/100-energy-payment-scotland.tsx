@@ -13,10 +13,10 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        On 30 November 2026, First Minister John Swinney said Scotland will extend the £100 energy
-        payment to households in bands E to H that get Council Tax Reduction. Households in bands
-        A to D are still in line for the payment. As of 30 November, the Scottish Government
-        hasn&apos;t announced a payment date or said whether you need to apply.
+        The Scottish Government says councils will add a one-off £100 credit to eligible
+        households&apos; council tax accounts. It covers all households in bands A to D and
+        households in bands E to H that get Council Tax Reduction. Scotland has not announced
+        a date for the credit or said whether anyone needs to apply.
       </Lead>
 
       <NextStepStrip
@@ -59,8 +59,9 @@ export default function Post() {
         Government said it would work with councils to get the payment to households here.
       </P>
       <P>
-        Swinney announced the extension ahead of the draft Scottish Budget on 3 December. The
-        proposal still needs approval from the Scottish Parliament. Scottish Government figures
+        The Scottish Government announced the extension on 30 November 2026. Its announcement
+        sets out how the credit will be delivered, but does not mean it has already been applied.
+        Scottish Government figures
         show that around 23,000 households in bands E to H received Council Tax Reduction in
         March 2026. That gives an idea of how many more households the extension could reach.
       </P>
@@ -103,17 +104,14 @@ export default function Post() {
 
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>
-        Scotland has yet to announce when the £100 will be paid, whether it will be automatic,
+        Scotland has yet to announce when the £100 credit will appear, whether it will be automatic,
         or what date councils will use to check who gets Council Tax Reduction. If you&apos;ve
         applied for Council Tax Reduction and are waiting for a decision, the announcement
         doesn&apos;t say how your claim will be treated.
       </P>
       <P>
-        More detail on how the Scottish payment will reach households is expected in the
-        Scottish Budget on 3 December. See the UK Government&apos;s{" "}
-        <a href="https://www.gov.uk/government/news/100-household-energy-payment-factsheet">
-          Household Energy Payment factsheet
-        </a>.
+        The <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government announcement</a>{" "}
+        says detailed guidance will follow after further discussions with councils.
       </P>
       <H3>England has announced a start date</H3>
       <P>

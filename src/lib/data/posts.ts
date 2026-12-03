@@ -2377,7 +2377,7 @@ export const posts: Post[] = [
       { q: "Is £2,166 the maximum energy bill?", a: "No. It is Ofgem's figure for a typical home using 2,500 kWh of electricity and 9,500 kWh of gas a year. The cap limits unit rates and daily standing charges, so a home that uses more energy pays more." },
       { q: "What is the price cap per kWh in North and South Scotland from January 2027?", a: "On Direct Debit from 1 January to 31 March 2027, electricity is capped at 32.40p a kWh in North Scotland and 32.57p in South Scotland, and gas at 10.86p in both. Electricity standing charges are 55.07p a day in North Scotland and 61.33p in South Scotland, plus about 29.85p a day for gas." },
       { q: "When is the next energy price cap announced?", a: "Ofgem will publish the cap for 1 April to 30 June 2027 by 23 February 2027." },
-      { q: "What help can Scottish households get with winter energy bills?", a: "Depending on your circumstances, you can combine the £150 Warm Home Discount (Scotland's Broader Group must apply to their supplier), the £100 energy payment, Winter Heating Payment (£59.75) and Pension Age Winter Heating Payment. If you cannot afford to heat your home today, apply for a Scottish Crisis Grant and tell your supplier, who must offer help." },
+      { q: "What help can Scottish households get with winter energy bills?", a: "Depending on your circumstances, you can combine the £150 Warm Home Discount (Scotland's Broader Group must apply to their supplier), the £100 energy payment, Winter Heating Payment (£62) and Pension Age Winter Heating Payment. If you cannot afford to heat your home today, apply for a Scottish Crisis Grant and tell your supplier, who must offer help." },
     ],
     sourceIds: ["ofgem-press-jan-2027", "ofgem-cap-jan-2027", "ofgem-regional-rates-jan-2027", "ofgem-cap-oct-2026", "ofgem-press-oct-2026", "ofgem-regional-rates-oct-2026", "ofgem-cap-2026"],
   },
@@ -2819,7 +2819,7 @@ export const posts: Post[] = [
       { id: "take-up", label: "The money going unclaimed" },
     ],
     faq: [
-      { q: "How much is Scottish Child Payment in 2026?", a: "From April 2026 it is £28.20 per child per week, paid as £112.80 per child every four weeks. It was £27.15 in 2025/26. The Scottish Government plans £40 a week for babies under one from 2027." },
+      { q: "How much is Scottish Child Payment in 2026?", a: "From April 2026 it is £28.20 per child per week, paid as £112.80 per child every four weeks. It was £27.15 in 2025/26. The Scottish Government plans a total of £40 a week for eligible children under one from October 2027." },
       { q: "Who qualifies for Scottish Child Payment?", a: "You must live in Scotland, be responsible for a child under 16 and get Universal Credit or Pension Credit. Only one person can get it for each child, and there is no limit on the number of children." },
       { q: "How do I apply for Scottish Child Payment?", a: "Apply to Social Security Scotland online through mygov.scot, by paper form, or by phone on 0800 182 2222. It is not paid automatically when you get Universal Credit." },
       { q: "Is Scottish Child Payment the same as Child Benefit?", a: "No. Child Benefit is paid across the UK by HMRC, £27.05 a week for the eldest child and £17.90 for others. Scottish Child Payment is extra, only in Scotland, and you can get both." },
@@ -3094,10 +3094,10 @@ export const posts: Post[] = [
     description:
       "Scotland's £100 energy payment plan covers bands A to D and households in bands E to H that get Council Tax Reduction. Check who qualifies and what we know about dates.",
     standfirst:
-      "Scotland plans to pay £100 to households in bands A to D and to those in bands E to H that get Council Tax Reduction. More details on how it will be paid are due in the Scottish Budget on 3 December.",
+      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. No Scottish date has been announced.",
     date: "2026-10-30",
-    updated: "2026-11-30",
-    checked: "2026-11-30",
+    updated: "2026-12-03",
+    checked: "2026-12-03",
     category: "money-and-bills",
     tags: ["£100 energy payment", "Council tax bands", "Energy bills", "UK Budget"],
     readingMinutes: 4,
@@ -3121,17 +3121,17 @@ export const posts: Post[] = [
       value: "£100",
       unit: "per household",
       detail:
-        "The Scottish plan covers all households in bands A to D. It now also includes households in bands E to H that get Council Tax Reduction.",
+        "A one-off credit to your council tax account, covering all households in bands A to D and households in bands E to H that get Council Tax Reduction.",
       rows: [
         { label: "Bands A to D", value: "All households" },
         { label: "Bands E to H", value: "If you get Council Tax Reduction" },
         { label: "Do I need to apply?", value: "Not announced yet" },
         { label: "When in Scotland?", value: "Date not announced" },
       ],
-      asOf: "Extension announced 30 November 2026",
+      asOf: "Checked 3 December 2026",
       source: {
-        publisher: "Daily Record",
-        url: "https://www.dailyrecord.co.uk/news/politics/john-swinney-extend-100-winter-37926857",
+        publisher: "Scottish Government",
+        url: "https://www.gov.scot/news/support-with-energy-costs-2/",
       },
       nextStep: { label: "Check your exact property band", href: "#check-your-property" },
     },
@@ -3151,7 +3151,7 @@ export const posts: Post[] = [
       },
       {
         q: "Is Scotland getting the £100 energy payment?",
-        a: "Yes. The Scottish Government plans to run the scheme with councils. John Swinney announced the extension on 30 November 2026 ahead of the draft Scottish Budget. The proposal still needs approval from the Scottish Parliament.",
+        a: "Yes. The Scottish Government says eligible households will receive a one-off £100 credit on their council tax account.",
       },
       {
         q: "Does the single person discount count for bands E to H?",
@@ -3159,7 +3159,7 @@ export const posts: Post[] = [
       },
       {
         q: "When will the £100 energy payment be paid in Scotland?",
-        a: "Scotland has yet to announce a payment date. More details on how it will be paid are due in the Scottish Budget on 3 December 2026. The 4 January 2027 start date applies to councils in England.",
+        a: "Scotland has not announced when the credit will appear on council tax accounts. The 4 January 2027 start date applies to councils in England.",
       },
       {
         q: "Do I need to apply for the £100 energy payment in Scotland?",
@@ -3356,7 +3356,7 @@ export const posts: Post[] = [
       unit: "once a winter",
       detail: `Paid automatically from ${WINTER_HEATING_PAYMENT.paidFrom} if you got a qualifying benefit in the week of ${WINTER_HEATING_PAYMENT.qualifyingWeek}. Replaces Cold Weather Payment in Scotland and shows as WHP on your statement.`,
       source: WINTER_HEATING_PAYMENT.source,
-      nextStep: { label: "See £100 energy payment (Bands A to D)", href: "/100-energy-payment-scotland" },
+      nextStep: { label: "See who gets the £100 council tax credit", href: "/100-energy-payment-scotland" },
     },
     toc: [
       { id: "who", label: "Who gets it" },

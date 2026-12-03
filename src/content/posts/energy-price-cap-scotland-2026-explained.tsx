@@ -325,15 +325,14 @@ export default function Post() {
           homes in Scotland&apos;s Broader Group must apply to their supplier before funds run out.
         </LI>
         <LI>
-          <strong>£100 towards your energy bill:</strong> Ofgem says around 20 million homes will
-          get £100 from January. Check the{" "}
-          <Link href="/100-energy-payment-scotland">£100 energy payment in Scotland</Link> for who
-          qualifies here, and watch the{" "}
-          <Link href="/scottish-budget-2027-28">Scottish Budget on 3 December 2026</Link>.
+          <strong>£100 off your council tax:</strong> Scotland has announced a one-off{" "}
+          <Link href="/100-energy-payment-scotland">£100 council tax credit</Link> for bands A to D
+          and for bands E to H if you get Council Tax Reduction. Scotland has not announced a date
+          for the credit. The January start date announced for England does not apply here.
         </LI>
         <LI>
           <strong>Scottish winter heating benefits:</strong> Check the{" "}
-          <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£59.75 paid
+          <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£62 paid
           automatically to people on qualifying low income benefits) and the{" "}
           <Link href="/winter-fuel-payment-scotland">Pension Age Winter Heating Payment</Link> for
           pensioners.

@@ -19,12 +19,12 @@ const HERO_IMAGE = {
 };
 
 const PUBLISHED_ISO = "2026-11-21";
-const MODIFIED_ISO = "2026-11-21";
+const MODIFIED_ISO = "2026-12-03";
 
 export const metadata = meta({
-  title: "Scottish Budget 2027/28: 3 December Date, Tax & Benefits",
+  title: "Scottish Budget 2027/28: Draft Tax, Tax & Benefits",
   description:
-    "The 2027/28 Scottish Budget is on Thursday 3 December 2026. See what Jenny Gilruth could change on Scottish income tax bands, council tax and winter help.",
+    "What the 3 December draft Scottish Budget proposes for income tax, benefits, council funding and property tax.",
   path: "/scottish-budget-2027-28",
   type: "article",
   published: PUBLISHED_ISO,
@@ -44,13 +44,13 @@ const CURRENT_TAX_TABLE = [
 const WATCHLIST_TABLE = [
   [
     "Scottish income tax bands (2027/28)",
-    "Whether the £43,663 Higher rate (42%) threshold stays frozen again or rises with inflation, and how much Starter and Basic thresholds move from 6 April 2027",
+    "The 42% rate would still start at £43,663. The starter band would extend to £16,676 and the basic band to £30,117.",
     "Every Scottish PAYE worker and pensioner with a tax code starting with S",
   ],
   [
     "£100 energy payment rollout",
-    "Exact payment dates and council delivery rules for the £190m+ winter energy payment for homes in council tax bands A to D",
-    "Around 1.9 million Scottish households in council tax bands A to D",
+    "Scotland separately announced a one-off £100 council tax credit. No Scotland-wide date or application arrangements have been announced.",
+    "Bands A to D, and bands E to H if you get Council Tax Reduction",
   ],
   [
     "Council funding & 2027/28 council tax",
@@ -59,46 +59,47 @@ const WATCHLIST_TABLE = [
   ],
   [
     "Scottish Child Payment & benefits uprating",
-    "Inflation uprating from April 2027 for Scottish Child Payment, Adult Disability Payment and Carer Support Payment, plus plans for families with babies under one",
+    "The draft plans a total £40 weekly Scottish Child Payment for eligible children under one from October 2027.",
     "Low income families, disabled people and unpaid carers",
   ],
   [
     "LBTT (Stamp Duty) thresholds",
-    "Whether the £145,000 residential nil rate threshold (£175,000 for first time buyers) or 8% Additional Dwelling Supplement changes",
+    "The draft keeps the £145,000 residential nil-rate threshold, £175,000 with first-time buyer relief, and the 8% Additional Dwelling Supplement.",
     "Homebuyers and landlords across Scotland",
   ],
 ];
 
 const TIMELINE_TABLE = [
-  ["Wednesday 28 October 2026", "UK Budget at Westminster sets Scotland's Barnett formula block grant adjustment and announces the £100 energy payment for Bands A to D"],
+  ["Wednesday 28 October 2026", "UK Budget at Westminster sets Scotland's Barnett formula block grant adjustment and announces the £100 energy payment for bands A to D in England"],
   ["Wednesday 18 November 2026", "Council Tax (High Value Dwellings etc.) (Scotland) Bill unveiled at Holyrood, proposing Band I (£1m to £2m) and Band J (£2m+) from April 2028"],
   ["Wednesday 25 November 2026", "Ofgem confirms the 1 January to 31 March 2027 energy price cap: up 26% to £2,166 a year for a typical Direct Debit home"],
   ["Thursday 3 December 2026", "Finance Secretary Jenny Gilruth presents the 2027/28 Scottish Budget statement to the Scottish Parliament alongside Scottish Fiscal Commission forecasts"],
   ["January to February 2027", "Holyrood committees scrutinise the Budget Bill and the Scottish Government negotiates cross party votes to pass the Bill"],
   ["February to March 2027", "All 32 Scottish councils meet to set their local 2027/28 council tax rises once their grant settlement is confirmed"],
-  ["6 April 2027", "New 2027/28 Scottish income tax thresholds and uprated Social Security Scotland benefit rates take effect"],
+  ["6 April 2027", "Proposed 2027/28 Scottish income tax thresholds would take effect if approved"],
+  ["October 2027", "Planned start of the £40 weekly Scottish Child Payment for eligible children under one"],
 ];
 
 const FAQ = [
   {
     q: "When is the Scottish Budget for 2027/28?",
-    a: "The 2027/28 Scottish Budget will be presented to the Scottish Parliament on Thursday 3 December 2026 by Deputy First Minister and Finance Secretary Jenny Gilruth. The Scottish Fiscal Commission publishes its independent economic and tax forecasts on the same afternoon.",
+    a: "The 2027/28 Scottish Budget was presented to the Scottish Parliament on Thursday 3 December 2026 by Deputy First Minister and Finance Secretary Jenny Gilruth. The Scottish Fiscal Commission published its independent forecasts on the same day.",
   },
   {
     q: "Will Scottish income tax rates or bands change in the 3 December 2026 Budget?",
-    a: "The Scottish Government has pledged not to introduce new income tax bands or raise headline income tax rates during this parliamentary term. The crucial decision on 3 December is what happens to the thresholds: in 2026/27 the Starter and Basic thresholds rose by 7.4%, while the 42% Higher rate threshold was kept frozen at £43,663, pulling more workers into the 42% band as wages rose.",
+    a: "The draft keeps the current rates on wages. The starter band would extend to £16,676 and the basic band to £30,117. The 42% higher rate would still start at £43,663. MSPs vote on Scottish income tax in a separate resolution.",
   },
   {
-    q: "Will the Scottish Budget confirm when the £100 energy payment is paid?",
-    a: "The 3 December Budget is the key moment for the Scottish Government to confirm the funding allocation and council rollout timetable for the £100 winter energy payment for the 1.9 million Scottish homes in council tax bands A to D.",
+    q: "When will Scotland apply the £100 energy credit?",
+    a: "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction, but no Scotland-wide date has been announced.",
   },
   {
     q: "Does the Scottish Budget set my council tax bill for 2027/28?",
-    a: "Not directly, unless the Scottish Government funds a nationwide council tax freeze. Instead, the 3 December Budget sets the central government grant given to Scotland's 32 councils. Each council then votes on its own 2027/28 Band D council tax increase in February or early March 2027.",
+    a: "No. The draft Budget proposes funding for Scotland's 32 councils. Each council decides its own 2027/28 council tax charges.",
   },
   {
     q: "When do changes announced in the Scottish Budget take effect?",
-    a: "Most tax and benefit changes announced on 3 December 2026 take effect at the start of the new financial year on 1 April 2027 (for council tax and LBTT) or 6 April 2027 (for Scottish income tax and Social Security Scotland benefit uprating).",
+    a: "The draft Scottish income tax bands are proposed from 6 April 2027 if approved. The higher Scottish Child Payment for eligible children under one is planned for October 2027.",
   },
 ];
 
@@ -124,7 +125,7 @@ export default function ScottishBudgetPage() {
         data={articleJsonLd({
           headline: "Scottish Budget 2027/28: 3 December 2026 Date, Income Tax, Council Tax & Benefits",
           description:
-            "Everything to watch in the 2027/28 Scottish Budget on Thursday 3 December 2026: Scottish income tax thresholds, £100 energy payment funding, council tax and Scottish Child Payment.",
+            "What the 3 December draft Scottish Budget proposes for income tax, benefits, council funding and property tax.",
           path: "/scottish-budget-2027-28",
           published: PUBLISHED_ISO,
           modified: MODIFIED_ISO,
@@ -143,16 +144,16 @@ export default function ScottishBudgetPage() {
 
       <Page>
         <PageHeader
-          eyebrow="Holyrood · Published 21 November 2026 · Last updated 21 November 2026"
-          title="Scottish Budget 2027/28: 3 December date and what it means for your money"
-          lede="Deputy First Minister and Finance Secretary Jenny Gilruth presents the 2027/28 Scottish Budget to Holyrood on Thursday 3 December 2026. That single statement sets next April's Scottish income tax thresholds, Social Security Scotland benefit rises, and the funding settlement that decides how much your council puts up council tax."
+          eyebrow="Holyrood · Published 21 November 2026 · Last updated 3 December 2026"
+          title="Scottish Budget 2027/28: what the draft means for your money"
+          lede="The Scottish Government published its draft Budget on 3 December 2026. The 42% income tax threshold would stay put, while the starter and basic bands would widen. Here is what the proposals mean for wages, benefits and bills."
           panel={
             <HeaderFacts
-              label="What is at stake on 3 December"
+              label="What the draft means for households"
               items={[
-                { value: "£43,663", label: "where Scotland's 42% Higher rate starts now, frozen for 2026/27" },
+                { value: "£43,663", label: "where Scotland’s 42% higher rate would still start in 2027/28" },
                 { value: "£50,271", label: "where England's 40% rate starts, for comparison" },
-                { value: "1.9 million", label: "homes in council tax bands A to D in line for the £100 energy payment" },
+                { value: "1.9 million+", label: "Scottish households in line for the separately announced £100 council tax credit" },
               ]}
             />
           }
@@ -173,14 +174,14 @@ export default function ScottishBudgetPage() {
               value: "3 Dec 2026",
               unit: "presented at the Scottish Parliament",
               detail:
-                "Finance Secretary Jenny Gilruth delivers the 2027/28 Scottish Budget on Thursday 3 December 2026. It sets Scottish income tax thresholds from 6 April 2027, Social Security Scotland benefit rates, council funding for 2027/28, and winter support delivery.",
+                "The draft keeps all six income tax rates on earnings unchanged and widens the starter and basic bands from April 2027, subject to parliamentary approval.",
               rows: [
                 { label: "Budget date", value: "Thursday 3 December 2026" },
                 { label: "Delivered by", value: "Jenny Gilruth (Finance Secretary)" },
                 { label: "Tax changes start", value: "6 April 2027 (2027/28 tax year)" },
-                { label: "Current Higher rate (42%)", value: "Starts at £43,663 in 2026/27" },
+                { label: "Draft higher rate (42%)", value: "Still starts at £43,663" },
               ],
-              asOf: "Checked 21 November 2026 · Scottish Government & Scottish Parliament",
+              asOf: "Checked 3 December 2026 · Scottish Government & Scottish Parliament",
               source: {
                 publisher: "Scottish Government Budget hub",
                 url: "https://www.gov.scot/budget/",
@@ -204,7 +205,7 @@ export default function ScottishBudgetPage() {
         <ContentFrame as="section" className="pt-14">
           <SectionHead
             eyebrow="Five things that hit your pocket"
-            title="What to watch on Thursday 3 December 2026"
+            title="What the draft Budget says"
           />
           <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
             A Westminster Budget and a Holyrood Budget pull completely different levers. Westminster
@@ -217,10 +218,10 @@ export default function ScottishBudgetPage() {
             <GuideTable
               kicker="Scottish Budget · 3 December 2026"
               title="The five household money decisions in the 2027/28 Scottish Budget"
-              columns={["Decision area", "What is on the table on 3 December", "Who it affects"]}
+              columns={["Decision area", "What was announced", "Who it affects"]}
               align={["left", "left", "left"]}
               rows={WATCHLIST_TABLE}
-              caption="We will update this page and our Scottish tax and benefit calculators on Thursday 3 December 2026 as soon as the Budget documents are laid before Parliament."
+              caption="The Budget is still a draft. The £100 council tax credit was announced separately on 30 November."
             />
           </div>
         </ContentFrame>
@@ -228,21 +229,19 @@ export default function ScottishBudgetPage() {
         <ContentFrame as="section" className="pt-16">
           <SectionHead
             eyebrow="1. Scottish income tax bands"
-            title="Will the £43,663 Higher rate threshold stay frozen?"
+            title="The 42% higher rate would still start at £43,663"
           />
           <div className="mt-5 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
             <p>
-              For the current {TAX_DATA.taxYear} tax year, the Scottish Government lifted the
-              Starter (19%) and Basic (20%) thresholds by 7.4%, meaning anyone earning under around
-              £30,000 pays slightly less income tax than someone on the exact same wage in England.
+              The <a href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2027-to-2028/">draft tax bands</a>{" "}
+              would extend the starter band from £16,537 to £16,676 and the basic band from
+              £29,526 to £30,117. The rates on wages would not change. Separate proposed rates
+              on property income are six percentage points higher in each band.
             </p>
             <p>
-              Above £30,000, the picture flips. Because Scotland&apos;s{" "}
-              <strong>42% Higher rate starts at £43,663</strong> (compared with £50,271 for
-              England&apos;s 40% rate) and has been repeatedly frozen while wages rise with
-              inflation, tens of thousands more Scottish teachers, nurses, police officers and
-              skilled tradespeople are pulled into the 42% bracket every April. Economists call that{" "}
-              <strong>fiscal drag</strong>.
+              At an unchanged £35,000 salary with the full £12,570 Personal Allowance, annual
+              Scottish income tax would go from £4,501.07 to £4,493.77, a saving of £7.30.
+              That is income tax only, excluding National Insurance, pensions and student loans.
             </p>
           </div>
           <div className="mt-6">
@@ -258,9 +257,7 @@ export default function ScottishBudgetPage() {
           <p className="mt-5 max-w-[66ch] text-[17px] leading-[1.6] text-[var(--ink-2)]">
             You can check what you currently pay on any wage from £15,000 to £150,000 using our{" "}
             <Link href="/take-home-pay-calculator-scotland">Scottish take home pay calculator</Link>{" "}
-            and <Link href="/tax-bands-scotland">Scottish tax bands guide</Link>. Once Jenny Gilruth
-            sits down on 3 December, you will be able to compare your current 2026/27 pay packet
-            with the new 2027/28 thresholds right here.
+            and <Link href="/tax-bands-scotland">Scottish tax bands guide</Link>. The calculator still uses {TAX_DATA.taxYear} rates.
           </p>
         </ContentFrame>
 
@@ -278,21 +275,17 @@ export default function ScottishBudgetPage() {
               <strong>£2,166</strong>.
             </p>
             <p>
-              Following the UK Budget at the end of October, the Scottish Government confirmed it
-              would mirror Westminster&apos;s{" "}
-              <Link href="/100-energy-payment-scotland">
-                £100 winter energy payment for homes in council tax bands A to D
-              </Link>
-              , covering around 1.9 million Scottish households at a cost of at least £190 million.
-              Households are looking to the 3 December Budget statement for the confirmed council
-              delivery mechanism and payment dates.
+              On 30 November the <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government</a>{" "}
+              announced a <Link href="/100-energy-payment-scotland">one-off £100 council tax credit</Link>{" "}
+              for all households in bands A to D and households in bands E to H that get Council Tax
+              Reduction. Scotland has not announced when credits will appear or whether anyone needs to apply.
             </p>
             <p>
-              If you are on a low income today, do not wait for the Budget to claim existing help:
+              If you are on a low income today, you can still claim existing help:
               check whether you need to apply directly to your electricity supplier for the{" "}
               <Link href="/warm-home-discount-scotland">£150 Warm Home Discount in Scotland</Link>,
               and check your entitlement to{" "}
-              <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£59.75) and{" "}
+              <Link href="/winter-heating-payment">Winter Heating Payment</Link> (£62) and{" "}
               <Link href="/winter-fuel-payment-scotland">Pension Age Winter Heating Payment</Link>.
             </p>
           </div>
@@ -335,14 +328,14 @@ export default function ScottishBudgetPage() {
           />
           <div className="mt-5 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
             <p>
-              By law, the Scottish Government must uprate devolved Social Security Scotland benefits
-              by inflation each April. On 3 December, the Budget sets out the exact 2027/28 weekly
-              rates for:
+              The <a href="https://www.gov.scot/news/scottish-budget-2027-28/">draft Budget announcement</a>{" "}
+              gives October 2027 as the start for a total of £40 a week in Scottish Child Payment
+              for each eligible child under one. This is not an extra £40 on top of the usual payment.
+              These guides explain the current payments and who can claim:
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <Link href="/scottish-child-payment">Scottish Child Payment</Link> (including
-                scrutiny over promised enhanced support for eligible families with babies under one)
+                <Link href="/scottish-child-payment">Scottish Child Payment</Link> (current rate and how to claim)
               </li>
               <li>
                 <Link href="/adult-disability-payment">Adult Disability Payment</Link> (Scotland&apos;s
@@ -385,12 +378,12 @@ export default function ScottishBudgetPage() {
           />
           <div className="mt-6">
             <GuideTable
-              kicker="Autumn 2026 to April 2027"
-              title="Every key date from the UK Budget to the new April 2027 tax year"
+              kicker="Autumn 2026 to autumn 2027"
+              title="Key dates from the UK Budget through October 2027"
               columns={["Date", "What happens"]}
               align={["left", "left"]}
               rows={TIMELINE_TABLE}
-              caption="Bookmark this page: we will update every table on Thursday 3 December 2026 as soon as the 2027/28 Scottish Budget is published."
+              caption="Tax proposals are subject to approval. Check the Scottish Parliament programme for confirmed vote dates."
             />
           </div>
         </ContentFrame>
@@ -421,7 +414,7 @@ export default function ScottishBudgetPage() {
             </li>
             <li>
               <a
-                href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/"
+                href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-[580] text-[var(--ink)]"
