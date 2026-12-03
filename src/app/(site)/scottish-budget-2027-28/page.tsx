@@ -22,7 +22,7 @@ const PUBLISHED_ISO = "2026-11-21";
 const MODIFIED_ISO = "2026-12-03";
 
 export const metadata = meta({
-  title: "Scottish Budget 2027/28: Draft Tax, Tax & Benefits",
+  title: "Scottish Budget 2027/28: Draft Tax Bands & Benefits",
   description:
     "What the 3 December draft Scottish Budget proposes for income tax, benefits, council funding and property tax.",
   path: "/scottish-budget-2027-28",
@@ -159,7 +159,7 @@ export default function ScottishBudgetPage() {
           }
         >
           <SharePage
-            title="Scottish Budget 2027/28: 3 December date, income tax & benefits"
+            title="Scottish Budget 2027/28: draft income tax and benefits"
             text="What the 3 December 2026 Scottish Budget means for your take home pay, council tax, the £100 energy payment and Scottish benefits."
             path="/scottish-budget-2027-28"
             label="Share Scottish Budget guide"
