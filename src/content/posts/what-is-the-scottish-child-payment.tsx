@@ -15,7 +15,7 @@ const SCP = {
   ageLimit: 16,
   /** The higher rate the Scottish Government plans for babies under one. */
   babyRate: 40,
-  babyFrom: "2027",
+  babyFrom: "October 2027",
 } as const;
 
 /** GOV.UK Child Benefit weekly rates, 2026/27. */
@@ -78,8 +78,8 @@ export default function Post() {
       <P>
         The payment rose from {pounds(SCP.previous, true)} to {pounds(SCP.weekly, true)} a week in{" "}
         {SCP.from}, in line with inflation. The Scottish Government also plans a higher rate of{" "}
-        {pounds(SCP.babyRate)} a week for babies under one from {SCP.babyFrom}. Rates normally
-        change each April, and you do not need to do anything to get the new rate.
+        {pounds(SCP.babyRate)} a week for eligible children under one from{" "}
+        <a href="https://www.gov.scot/news/scottish-budget-2027-28/">{SCP.babyFrom}</a>. This is the planned total weekly rate, not an extra payment.
       </P>
 
       <H2 id="who-can-get-it">Who qualifies for Scottish Child Payment</H2>

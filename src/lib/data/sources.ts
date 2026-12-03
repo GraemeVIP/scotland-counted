@@ -856,10 +856,10 @@ export const sources: Source[] = [
   },
   {
     id: "energy-payment-extension-scotland",
-    title: "John Swinney to extend £100 winter energy support to include more Scots households",
-    publisher: "Daily Record",
-    url: "https://www.dailyrecord.co.uk/news/politics/john-swinney-extend-100-winter-37926857",
-    used: "John Swinney's announcement that the proposed Scottish scheme will also cover households in bands E to H that receive Council Tax Reduction.",
+    title: "Support with energy costs",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/news/support-with-energy-costs-2/",
+    used: "The announced £100 council tax account credit for bands A to D and for Council Tax Reduction recipients in bands E to H.",
   },
   {
     id: "scottish-government-energy-payment",
