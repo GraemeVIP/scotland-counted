@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import { postPath } from "@/lib/routeMap";
 import { Aside, BigStat, H2, H3, Lead, LI, P, PostCTA, Prose, UL } from "@/components/Prose";
 import Figure, { DataTable } from "@/components/charts/Figure";
 import LineChart from "@/components/charts/LineChart";
@@ -340,7 +341,7 @@ export default function Post() {
 
       <H3>4. Tighter management and lower child poverty</H3>
       <P>
-        On our <Link href="/best-performing-councils-scotland">2026 Scottish council ranking</Link>, North Ayrshire came first out of 32 councils for how well it is run. It also came first as a council landlord. Child poverty after housing costs fell from 29.2% to 24.3% in the latest year.
+        On our <Link href={postPath("best-performing-councils-scotland")}>2026 Scottish council ranking</Link>, North Ayrshire came first out of 32 councils for how well it is run. It also came first as a council landlord. Child poverty after housing costs fell from 29.2% to 24.3% in the latest year.
       </P>
       <P>
         That does not prove money alone cut crime. It does show local life was not getting worse while crime fell.
@@ -370,7 +371,7 @@ export default function Post() {
       <P>
         You can also check our{" "}
         <Link href="/councils/north-ayrshire">North Ayrshire profile</Link> or our{" "}
-        <Link href="/shoplifting-scotland-record-high">Scottish shoplifting report</Link>.
+        <Link href={postPath("shoplifting-scotland-record-high")}>Scottish shoplifting report</Link>.
       </P>
 
       <PostCTA
