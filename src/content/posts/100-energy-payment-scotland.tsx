@@ -15,8 +15,8 @@ export default function Post() {
       <Lead>
         The Scottish Government says councils will add a one-off £100 credit to eligible
         households&apos; council tax accounts. It covers all households in bands A to D and
-        households in bands E to H that get Council Tax Reduction. Scotland has not announced
-        a date for the credit or said whether anyone needs to apply.
+        households in bands E to H that get Council Tax Reduction. The rollout starts from
+        January 2027, but the date it will appear on your bill is not yet confirmed.
       </Lead>
 
       <NextStepStrip
@@ -104,19 +104,20 @@ export default function Post() {
 
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>
-        Scotland has yet to announce when the £100 credit will appear, whether it will be automatic,
-        or what date councils will use to check who gets Council Tax Reduction. If you&apos;ve
-        applied for Council Tax Reduction and are waiting for a decision, the announcement
-        doesn&apos;t say how your claim will be treated.
+        The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Scottish Government’s Budget analysis</a>{" "}
+        says the £100 credit will start to be applied from January 2027. This does not mean it
+        will appear on every bill in January. Check your council&apos;s website for when it will
+        appear on your bill and whether you need to do anything.
       </P>
       <P>
-        The <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government announcement</a>{" "}
-        says detailed guidance will follow after further discussions with councils.
+        The Scottish Government has not publicly confirmed a Scotland-wide application process,
+        the date councils will use to check who gets Council Tax Reduction, or how pending
+        Council Tax Reduction claims will be treated.
       </P>
       <H3>England has announced a start date</H3>
       <P>
         The UK Government has asked councils in England to start paying from 4 January 2027.
-        Scotland will set its own timetable.
+        That date does not apply to Scotland.
       </P>
 
       <Aside title="Watch out for scams">
