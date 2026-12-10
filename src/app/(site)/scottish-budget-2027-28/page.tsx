@@ -278,7 +278,9 @@ export default function ScottishBudgetPage() {
               On 30 November the <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government</a>{" "}
               announced a <Link href="/100-energy-payment-scotland">one-off £100 council tax credit</Link>{" "}
               for all households in bands A to D and households in bands E to H that get Council Tax
-              Reduction. Scotland has not announced when credits will appear or whether anyone needs to apply.
+              Reduction. The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Budget analysis</a>{" "}
+              says the Scottish rollout starts from January 2027. Individual council dates and
+              whether anyone needs to apply are not yet confirmed.
             </p>
             <p>
               If you are on a low income today, you can still claim existing help:
