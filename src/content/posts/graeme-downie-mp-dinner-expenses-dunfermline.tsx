@@ -452,6 +452,24 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         ]}
       />
 
+      <Aside title="Update (10 December 2026): Graeme Downie's reply and press figures">
+        <p>
+          We first published these figures on 22 November 2026. On 7 December, Graeme Downie gave a
+          public reply to the Dunfermline Press.
+        </p>
+        <p>
+          He said all his claims followed IPSA rules. He said the £962.65 Fife College meal was an
+          event for over 20 Fife firms and the National Wealth Fund. College students cooked and
+          served the food. He also said he bought the £2,936 letter folder outright to save money.
+        </p>
+        <p>
+          Later press reports printed a higher 2025/26 total of £411,400.71. That missed a £1,200
+          refund on 21 May 2025 (claim 70008263-1). That refund was for a double Dunfermline Press
+          advert bill. Those reports also said the meal and folder sat in both years. In IPSA&apos;s
+          files, both sit only in 2024/25.
+        </p>
+      </Aside>
+
       <Aside title="See how Scotland's other London bills add up">
         <p>
           See how Scotland&apos;s MPs{" "}

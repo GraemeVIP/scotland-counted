@@ -785,8 +785,8 @@ export const posts: Post[] = [
     standfirst:
       "The typical MP food bill is £11.60. Dunfermline MP Graeme Downie put through a £963 business dinner in his name with no guest list, then ran up the single biggest MP expense bill in the UK in 2025/26.",
     date: "2026-11-22",
-    updated: "2026-11-22",
-    checked: "2026-11-22",
+    updated: "2026-12-10",
+    checked: "2026-12-10",
     category: "politics-explained",
     tags: ["MP expenses Scotland", "Graeme Downie", "Dunfermline", "Fife", "IPSA", "Scottish Labour"],
     readingMinutes: 5,
