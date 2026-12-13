@@ -16,8 +16,8 @@ export default function Post() {
       <Lead>
         Social Security Scotland pays most benefits every four weeks, on a date set by when your
         award started. When that date lands on a bank holiday, you&apos;re paid early. Over
-        Christmas 2026, anything due from 24 to 28 December comes on Wednesday 23 December, and
-        anything due on 1 or 4 January comes on Thursday 31 December.
+        Christmas 2026, payments due on 24, 25 or 28 December come on Wednesday 23 December.
+        Payments due on 1 or 4 January come on Thursday 31 December.
       </Lead>
 
       <H2 id="christmas">Christmas 2026 payment dates</H2>
@@ -29,9 +29,9 @@ export default function Post() {
         caption="Covers Adult Disability Payment, Carer Support Payment, Child Disability Payment, Pension Age Disability Payment, Scottish Child Payment and Scottish Adult DLA."
       />
       <P>
-        The early payment is the same money, not extra. That means a longer gap until the next one in
-        January, which catches a lot of people out. We&apos;d plan for the money landing on the 23rd
-        to last into the middle of January.
+        This is your usual payment, paid early. If you&apos;re paid every four weeks and your
+        regular 28 December payment arrives on 23 December, your next usual date would be
+        25 January 2027. Check your own payment schedule.
       </P>
 
       <H2 id="all">Every bank holiday change to 2028</H2>
@@ -52,8 +52,10 @@ export default function Post() {
           in arrears. Weekly in advance if you&apos;re terminally ill.
         </LI>
         <LI>
-          <Link href="/carer-support-payment">Carer Support Payment</Link>: every four weeks, at the
-          end of the four weeks, with the Scottish Carer Supplement included.
+          <Link href="/carer-support-payment">Carer Support Payment</Link>: usually every four weeks
+          (some people are paid weekly), with the Scottish Carer Supplement included if you get it.
+          See <Link href="/carer-support-payment#december-supplement">who still gets the separate
+          £304.65 December lump sum</Link>.
         </LI>
         <LI>
           <Link href="/scottish-child-payment">Scottish Child Payment</Link>: every four weeks.

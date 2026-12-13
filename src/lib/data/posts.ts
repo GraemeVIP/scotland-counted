@@ -2991,7 +2991,8 @@ export const posts: Post[] = [
     standfirst:
       "Scotland's replacement for Carer's Allowance, with a weekly supplement on top and extra for each additional person you care for.",
     date: "2026-10-29",
-    checked: "2026-10-29",
+    updated: "2026-12-13",
+    checked: "2026-12-13",
     category: "money-and-bills",
     tags: ["Carer Support Payment", "Carers", "Social Security Scotland", "Benefits"],
     readingMinutes: 6,
@@ -3011,6 +3012,7 @@ export const posts: Post[] = [
     },
     toc: [
       { id: "rates", label: "Rates for 2026/27" },
+      { id: "december-supplement", label: "December lump sum" },
       { id: "eligibility", label: "Who qualifies" },
       { id: "apply", label: "How to apply" },
       { id: "paid", label: "When you're paid" },
@@ -3018,7 +3020,11 @@ export const posts: Post[] = [
     faq: [
       {
         q: "Has Carer Support Payment replaced Carer's Allowance in Scotland?",
-        a: "Yes. Carer Support Payment replaced Carer's Allowance across Scotland from November 2024. The Scottish Carer Supplement replaced the old Carer's Allowance Supplement.",
+        a: "Yes. Carer Support Payment replaced Carer's Allowance across Scotland from November 2024. The new Scottish Carer Supplement is paid with regular Carer Support Payment. Some carers still qualify for the separate December 2026 lump sum.",
+      },
+      {
+        q: "Who still gets the £304.65 December 2026 lump sum?",
+        a: "You qualify if you were getting Carer Support Payment or Carer's Allowance on 12 October 2026 and do not get Scottish Carer Supplement. Social Security Scotland sends eligible carers a letter with their payment date and amount.",
       },
       {
         q: "Can I work and get Carer Support Payment?",
@@ -3029,7 +3035,7 @@ export const posts: Post[] = [
         a: "Yes. The DWP counts it as income for Universal Credit and other income related benefits. The Scottish Carer Supplement and the Carer Additional Person Payment don't affect other benefits.",
       },
     ],
-    sourceIds: ["sss-carer-support-payment"],
+    sourceIds: ["sss-carer-support-payment", "sss-carers-allowance-supplement", "sss-scottish-carer-supplement"],
   },
   {
     slug: "best-start-grant",
@@ -3391,11 +3397,12 @@ export const posts: Post[] = [
     title: "Social security Scotland payment dates for 2026",
     seoTitle: "Social Security Scotland Payment Dates 2026 & Christmas",
     description:
-      "Social Security Scotland payment dates over Christmas 2026: payments due 24 to 28 December come on 23 December. Every bank holiday change to 2028.",
+      "Social Security Scotland payment dates over Christmas 2026: payments due on 24, 25 or 28 December come on 23 December. Every bank holiday change to 2028.",
     standfirst:
       "When a payment date falls on a bank holiday you're paid early. That helps before Christmas and hurts in January.",
     date: "2026-10-29",
-    checked: "2026-10-29",
+    updated: "2026-12-13",
+    checked: "2026-12-13",
     category: "money-and-bills",
     tags: ["Payment dates", "Social Security Scotland", "Christmas", "Benefits"],
     readingMinutes: 3,
@@ -3419,7 +3426,11 @@ export const posts: Post[] = [
     faq: [
       {
         q: "Will my Social Security Scotland payment be early at Christmas?",
-        a: "Yes, if it's due on a bank holiday. Payments due from 24 to 28 December 2026 come on 23 December, and those due on 1 or 4 January 2027 come on 31 December.",
+        a: "Yes, if it's due on a bank holiday. Payments due on 24, 25 or 28 December 2026 come on 23 December, and those due on 1 or 4 January 2027 come on 31 December.",
+      },
+      {
+        q: "When is my next payment if I was paid early on 23 December?",
+        a: "On an unchanged four-week schedule, a payment originally due on 28 December 2026 would next be due on 25 January 2027. Use your usual due date, not the early date, and check your own schedule.",
       },
       {
         q: "Which benefits do the bank holiday dates cover?",
