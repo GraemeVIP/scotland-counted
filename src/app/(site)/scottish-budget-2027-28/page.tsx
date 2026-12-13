@@ -49,7 +49,7 @@ const WATCHLIST_TABLE = [
   ],
   [
     "£100 energy payment rollout",
-    "Scotland separately announced a one-off £100 council tax credit. No Scotland-wide date or application arrangements have been announced.",
+    "Scotland separately announced a one-off £100 council tax credit. Check your council for when it will appear and whether you need to apply.",
     "Bands A to D, and bands E to H if you get Council Tax Reduction",
   ],
   [
@@ -91,7 +91,7 @@ const FAQ = [
   },
   {
     q: "When will Scotland apply the £100 energy credit?",
-    a: "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction, but no Scotland-wide date has been announced.",
+    a: "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction, and North Ayrshire aims to add it in December 2026. Check your council for its timetable.",
   },
   {
     q: "Does the Scottish Budget set my council tax bill for 2027/28?",
@@ -278,7 +278,10 @@ export default function ScottishBudgetPage() {
               On 30 November the <a href="https://www.gov.scot/news/support-with-energy-costs-2/">Scottish Government</a>{" "}
               announced a <Link href="/100-energy-payment-scotland">one-off £100 council tax credit</Link>{" "}
               for all households in bands A to D and households in bands E to H that get Council Tax
-              Reduction. Scotland has not announced when credits will appear or whether anyone needs to apply.
+              Reduction. The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Budget analysis</a>{" "}
+              gave January 2027 as the start, but{" "}
+              <a href="https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs">North Ayrshire Council</a>{" "}
+              aims to add the credit in December 2026 without an application. Check your council for its timetable.
             </p>
             <p>
               If you are on a low income today, you can still claim existing help:
