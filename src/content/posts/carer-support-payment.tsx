@@ -25,12 +25,24 @@ export default function Post() {
           ["Scottish Carer Supplement", pounds(CSP.supplement, true), pounds(CSP.supplement * 52, true), "No"],
           ["Carer Additional Person Payment, each extra person", pounds(CSP.additionalPerson, true), pounds(CSP.additionalPerson * 52, true), "No"],
         ]}
-        caption="A year is the weekly rate times 52. All three come together in one payment every four weeks."
+        caption="Annual figures are weekly rates multiplied by 52. The payments you qualify for are paid together, usually every four weeks."
       />
       <P>
         Caring for one person, that&apos;s {pounds(total, true)} a week with the supplement, or about{" "}
-        {pounds(total * 52)} a year. The supplement replaced the old twice yearly Carer&apos;s
-        Allowance Supplement, so it now comes with every payment instead.
+        {pounds(total * 52)} a year. The Scottish Carer Supplement is paid with your regular
+        Carer Support Payment.
+      </P>
+
+      <H2 id="december-supplement">Who still gets the £304.65 December lump sum?</H2>
+      <P>
+        The old Carer&apos;s Allowance Supplement still has a £304.65 payment in December 2026.
+        You qualify if you were getting Carer Support Payment or Carer&apos;s Allowance on
+        12 October 2026 and do not get the new Scottish Carer Supplement.
+      </P>
+      <P>
+        If you qualify, Social Security Scotland will send you a letter with your payment date
+        and amount. See the <a href="https://www.mygov.scot/carers-allowance-supplement">official
+        Carer&apos;s Allowance Supplement guidance</a>.
       </P>
 
       <H2 id="eligibility">Carer support payment eligibility</H2>
@@ -92,9 +104,10 @@ export default function Post() {
 
       <H2 id="paid">When you&apos;re paid</H2>
       <P>
-        Every four weeks, at the end of the four weeks. Bank holidays move the date forward, and
-        the <Link href="/social-security-scotland-payment-dates">payment dates page</Link> lists the
-        Christmas ones. If you&apos;re aged 16 to 19 and care for fewer hours, the{" "}
+        Usually every four weeks, at the end of the four weeks. Some people can be paid weekly.
+        If your usual date falls on a bank holiday, check the{" "}
+        <Link href="/social-security-scotland-payment-dates">Christmas payment dates</Link>.
+        If you&apos;re aged 16 to 19 and care for fewer hours, the{" "}
         <Link href="/young-carers-allowance-scotland">Young Carer Grant</Link> might suit you better.
       </P>
 

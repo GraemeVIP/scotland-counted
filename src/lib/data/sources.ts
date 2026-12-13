@@ -841,6 +841,20 @@ export const sources: Source[] = [
     used: "Carer Support Payment, Scottish Carer Supplement and Carer Additional Person Payment rates, the 35 hour rule and the £204 a week earnings limit.",
   },
   {
+    id: "sss-carers-allowance-supplement",
+    title: "Carer's Allowance Supplement",
+    publisher: "mygov.scot",
+    url: "https://www.mygov.scot/carers-allowance-supplement",
+    used: "The £304.65 December 2026 payment, the 12 October qualifying date and how Social Security Scotland confirms individual payment dates.",
+  },
+  {
+    id: "sss-scottish-carer-supplement",
+    title: "Scottish Carer Supplement",
+    publisher: "mygov.scot",
+    url: "https://www.mygov.scot/scottish-carer-supplement",
+    used: "The £11.70 weekly supplement paid alongside regular Carer Support Payment, distinct from the old lump sum.",
+  },
+  {
     id: "sss-best-start",
     title: "Best Start Grant and Best Start Foods",
     publisher: "mygov.scot",
