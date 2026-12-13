@@ -859,7 +859,14 @@ export const sources: Source[] = [
     title: "Scottish Budget 2027 to 2028: distributional analysis (Part Two)",
     publisher: "Scottish Government",
     url: "https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/",
-    used: "The Scottish £100 Council Tax credit rollout starts from January 2027, distinct from England’s 4 January date.",
+    used: "The January 2027 start stated in the Scottish Budget analysis, distinct from England’s 4 January date.",
+  },
+  {
+    id: "north-ayrshire-energy-credit-2026",
+    title: "£100 payment to help with energy costs",
+    publisher: "North Ayrshire Council",
+    url: "https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs",
+    used: "North Ayrshire’s December 2026 credit target, automatic assessment and local eligibility details.",
   },
   {
     id: "energy-payment-extension-scotland",

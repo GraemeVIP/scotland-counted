@@ -3094,10 +3094,10 @@ export const posts: Post[] = [
     description:
       "Scotland's £100 energy payment plan covers bands A to D and households in bands E to H that get Council Tax Reduction. Check who qualifies and what we know about dates.",
     standfirst:
-      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. The rollout starts from January 2027, but individual council dates are not yet confirmed.",
+      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. Check your council for timing. North Ayrshire aims to add the credit in December 2026.",
     date: "2026-10-30",
-    updated: "2026-12-10",
-    checked: "2026-12-10",
+    updated: "2026-12-13",
+    checked: "2026-12-13",
     category: "money-and-bills",
     tags: ["£100 energy payment", "Council tax bands", "Energy bills", "UK Budget"],
     readingMinutes: 4,
@@ -3125,10 +3125,11 @@ export const posts: Post[] = [
       rows: [
         { label: "Bands A to D", value: "All households" },
         { label: "Bands E to H", value: "If you get Council Tax Reduction" },
-        { label: "Do I need to apply?", value: "Not announced yet" },
-        { label: "When in Scotland?", value: "From January 2027" },
+        { label: "Do I need to apply?", value: "Check your council" },
+        { label: "When in Scotland?", value: "Check your council" },
+        { label: "North Ayrshire", value: "December 2026 target" },
       ],
-      asOf: "Checked 10 December 2026",
+      asOf: "Checked 13 December 2026",
       source: {
         publisher: "Scottish Government",
         url: "https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/",
@@ -3159,18 +3160,18 @@ export const posts: Post[] = [
       },
       {
         q: "When will the £100 energy payment be paid in Scotland?",
-        a: "The Scottish Government says the £100 Council Tax credit will start to be applied from January 2027. Check your council’s website for when it will appear on your bill. The 4 January date applies to England only.",
+        a: "The Scottish Budget analysis gave January 2027 as the start, but North Ayrshire Council aims to add the credit in December 2026. Check your council for its timetable. The 4 January start date is for England only.",
       },
       {
         q: "Do I need to apply for the £100 energy payment in Scotland?",
-        a: "Scotland has yet to say whether the payment will be automatic or whether you'll need to apply. It also hasn't announced what date will be used to check who gets Council Tax Reduction.",
+        a: "North Ayrshire Council says eligible households do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
       },
       {
         q: "How do I find out my council tax band in Scotland?",
         a: "Check your council tax bill or search by postcode on the Scottish Assessors Association website. Select your exact address, including the flat number if you have one. The band is shown beside that address.",
       },
     ],
-    sourceIds: ["energy-payment-timing-scotland", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
+    sourceIds: ["energy-payment-timing-scotland", "north-ayrshire-energy-credit-2026", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
   },
   {
     slug: "buchanan-galleries-man-council-houses",
