@@ -1707,7 +1707,7 @@ export const posts: Post[] = [
     readingMinutes: 27,
     image: {
       src: "/images/editorial/refresh-snp-finances.webp",
-      alt: "Paper records and folder on a desk for the Operation Branchform timeline",
+      alt: "Edinburgh Old Town sandstone rooftops, spires and Arthur's Seat at twilight for the Operation Branchform timeline",
       caption:
         "The story began with questions about referendum donations. The court case ultimately proved a different, 12 year course of embezzlement from the SNP's main account.",
       objectPosition: "center 48%",
@@ -1784,7 +1784,7 @@ export const posts: Post[] = [
     image: {
       src: "/images/editorial/east-vs-west-dunbartonshire.webp",
       cardSrc: "/images/editorial/east-vs-west-dunbartonshire-card.webp",
-      alt: "Collage titled East Dunbartonshire vs West Dunbartonshire: green hills, a high street and old stone ruins on the east side; a castle on a rock, Loch Lomond, a shipyard crane and boats on a river on the west.",
+      alt: "Split photograph comparing East Dunbartonshire stone villas beneath the Campsie Fells on the left with Dumbarton Rock and Castle beside the River Clyde in West Dunbartonshire on the right.",
       caption:
         "A baby boy born in East Dunbartonshire can expect to live 80.3 years. In West Dunbartonshire, next door, it's 75.0.",
       aspect: "landscape",
@@ -2006,7 +2006,7 @@ export const posts: Post[] = [
     },
     image: {
       src: "/images/editorial/council-tax-scotland-guide.webp",
-      alt: "A Glasgow resident working through a council tax bill with a notebook and calculator at his kitchen table",
+      alt: "A sunlit Scottish sandstone tenement street with bay windows, iron railings and mature trees",
       caption:
         "The bill looks complicated because three different things are mixed together. Once they are separated, it becomes much easier to check.",
       objectPosition: "center 42%",
@@ -2076,7 +2076,7 @@ export const posts: Post[] = [
     },
     image: {
       src: "/images/editorial/council-tax-rises-scotland.webp",
-      alt: "Council tax bills and a calculator on a kitchen table overlooking a Scottish residential street",
+      alt: "Red sandstone Scottish tenements and terraced homes with lit windows along a quiet street at dusk",
       caption:
         "The rise belongs to the council tax part of the bill. Scottish Water sets its own separate charge, even though both arrive together.",
       objectPosition: "center 42%",
@@ -2131,7 +2131,7 @@ export const posts: Post[] = [
     readingMinutes: 6,
     image: {
       src: "/images/editorial/minimum-wage-take-home-scotland.webp",
-      alt: "A supermarket worker checking a payslip and phone calculator during her break",
+      alt: "A Scottish cafe worker wiping down a timber counter at closing time as dusk settles over a rainy sandstone street outside",
       caption:
         "Minimum wage is an hourly floor, not a guaranteed salary. Hours, unpaid time off, tax and National Insurance decide what reaches the bank.",
       objectPosition: "center 40%",
@@ -2188,7 +2188,7 @@ export const posts: Post[] = [
     readingMinutes: 5,
     image: {
       src: "/images/editorial/real-living-wage-scotland.webp",
-      alt: "Two café workers comparing their pay envelopes and rota before opening",
+      alt: "A barista making coffee behind a wooden counter with fresh loaves on shelves in a Scottish bakery and cafe",
       caption:
         "The legal minimum is set from the labour market. The real Living Wage starts with the cost of a decent basic life.",
       objectPosition: "center 38%",
@@ -2396,7 +2396,7 @@ export const posts: Post[] = [
     readingMinutes: 6,
     image: {
       src: "/images/editorial/food-prices-inflation.webp",
-      alt: "A shopper comparing basic groceries with a shopping list in a supermarket aisle",
+      alt: "Wooden crates of potatoes, carrots, leeks, apples and fresh bread loaves inside a Scottish neighbourhood grocer",
       caption:
         "Falling inflation changes the speed of price rises. It does not reverse the rises already built into bread, milk, vegetables and everything else.",
       objectPosition: "center 40%",
@@ -2528,7 +2528,7 @@ export const posts: Post[] = [
     },
     image: {
       src: "/images/editorial/discretionary-housing-payment.webp",
-      alt: "A tenant on the phone comparing a tenancy document and household budget beside moving boxes",
+      alt: "Stacked cardboard moving boxes beside a dark green panelled front door in a sunlit Scottish tenement hallway",
       caption:
         "The payment is discretionary, so it is not automatic. A clear explanation of the rent gap and what would happen without help matters.",
       objectPosition: "center 40%",
@@ -2802,7 +2802,7 @@ export const posts: Post[] = [
     },
     image: {
       src: "/images/editorial/scotland-secure-homes.webp",
-      alt: "Two children arriving home from school to a secure family home",
+      alt: "Modern low-rise Scottish terraced homes built in honey sandstone and timber with front gardens and a bicycle by the door",
       caption:
         "The payment is designed to give low income families more room for everyday essentials, for every eligible child.",
       objectPosition: "center 44%",
@@ -2840,7 +2840,7 @@ export const posts: Post[] = [
     readingMinutes: 4,
     image: {
       src: "/images/editorial/email-your-representative.webp",
-      alt: "A woman writing an email on a laptop at her Glasgow kitchen table",
+      alt: "An open laptop, notebook and pen on a wooden desk beside a tall sash window overlooking Scottish sandstone rooftops",
       caption:
         "You do not need political knowledge or perfect words. You live in their area, so you are entitled to ask for an answer.",
       objectPosition: "center 38%",
@@ -2932,8 +2932,8 @@ export const posts: Post[] = [
     guideImage: true,
     image: {
       src: "/images/editorial/guide-adult-disability-payment-phone-number.webp",
-      alt: "Telephone and notepad for calling the Adult Disability Payment Scotland helpline",
-      caption: "A telephone handset beside a blank notepad.",
+      alt: "A smartphone, mug of tea and open notebook on a wooden table beside a bright Scottish bay window",
+      caption: "Keep a pen and notebook ready before you call the helpline.",
     },
     title: "Adult disability payment phone number",
     seoTitle: "Adult Disability Payment Phone Number & Opening Times",
@@ -3901,8 +3901,8 @@ export const posts: Post[] = [
     guideImage: true,
     image: {
       src: "/images/editorial/guide-check-council-tax-band.webp",
-      alt: "Scottish terraced homes and letter for checking a council tax band in Scotland",
-      caption: "Scottish terraced houses with a plain letter and a magnifying glass.",
+      alt: "A Scottish residential street with sandstone tenements and stone terraced houses in clear morning light",
+      caption: "Council tax bands vary by street and property type across Scotland.",
     },
     title: "Check council tax band: find your band in Scotland",
     seoTitle: "Check Council Tax Band Scotland: Find Your Band Free",
@@ -4417,8 +4417,8 @@ export const posts: Post[] = [
     guideImage: true,
     image: {
       src: "/images/editorial/guide-higher-modern-studies-past-papers.webp",
-      alt: "Exam papers and pencils on a desk for Higher Modern Studies past papers",
-      caption: "Unmarked exam papers, pencils and a desk.",
+      alt: "Open study textbooks, handwritten revision notes and a highlighter on a sunlit Scottish school library desk",
+      caption: "Past papers, marking guides and revision notes for Higher Modern Studies.",
     },
     title: "Higher modern studies past papers and practice questions",
     seoTitle: "Higher Modern Studies Past Papers & Practice Questions",
