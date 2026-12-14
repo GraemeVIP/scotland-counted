@@ -4,6 +4,7 @@ import "./globals.css";
 import { site } from "@/lib/site";
 import Analytics from "@/components/Analytics";
 import Script from "next/script";
+import VercelAnalytics from "@/components/VercelAnalytics";
 
 /**
  * Root layout: document shell, fonts and theme only. Site chrome
@@ -105,6 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         {children}
         <Analytics />
+        <VercelAnalytics />
       </body>
     </html>
   );

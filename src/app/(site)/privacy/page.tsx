@@ -13,20 +13,19 @@ import { CookieSettingsButton } from "@/components/CookieBanner";
  *
  * Which is why the analytics wording is derived rather than typed. This page
  * and the scripts in src/components/Analytics.tsx read the same two config
- * values, so the page cannot end up claiming "no analytics" while a tag is
- * loading. Switch a tool on or off and the words follow it.
+ * values. Vercel Web Analytics is always enabled separately.
  */
 
 const GA4_ON = Boolean(site.analytics.ga4);
 const CLARITY_ON = Boolean(site.analytics.clarity);
-const ANALYTICS_ON = GA4_ON || CLARITY_ON;
+const ANALYTICS_ON = true;
 
-const TOOL_NAMES = [GA4_ON && "Google Analytics", CLARITY_ON && "Microsoft Clarity"].filter(
+const TOOL_NAMES = ["Vercel Web Analytics", GA4_ON && "Google Analytics", CLARITY_ON && "Microsoft Clarity"].filter(
   Boolean
 ) as string[];
 
 /** "A and B", or just "A". */
-const toolList = TOOL_NAMES.join(" and ");
+const toolList = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" }).format(TOOL_NAMES);
 
 export const metadata = meta({
   title: "Privacy",
@@ -59,7 +58,7 @@ export default function Privacy() {
           <p>
             <strong>
               {ANALYTICS_ON
-                ? `${toolList} only use cookies if you accept them. Google Analytics only starts after you click Agree and continue. Microsoft Clarity runs without cookies until then.`
+                ? `Vercel Web Analytics counts visits without cookies.${GA4_ON ? " Google Analytics only starts if you accept its cookies." : ""}${CLARITY_ON ? " Microsoft Clarity runs without cookies until you accept its cookies." : ""}`
                 : "No visit tools are running."}
             </strong>{" "}
             Your sums and drafts stay on your own device unless you send them.
@@ -116,12 +115,13 @@ export default function Privacy() {
             />
             <div className="mt-7 grid gap-4 max-w-[1000px]">
               <p className="text-[17px] leading-[1.65] text-[var(--ink-2)] max-w-[68ch]">
-                {toolList} show which pages help most. Google Analytics starts after you agree.
-                Microsoft Clarity runs without cookies until then. Change your pick anytime using{" "}
+                {toolList} show which pages help most. Vercel Web Analytics does not use cookies. {GA4_ON && "Google Analytics starts after you agree. "}
+                {CLARITY_ON && "Microsoft Clarity runs without cookies until then. "}
+                {(GA4_ON || CLARITY_ON) && <>Change your pick anytime using{" "}
                 <CookieSettingsButton className="cursor-pointer underline decoration-[var(--rule-strong)] underline-offset-4 text-[var(--ink)] hover:text-[var(--action-text)]">
                   Cookie settings
                 </CookieSettingsButton>
-                .
+                .</>}
               </p>
 
               <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-6 py-6">
@@ -154,9 +154,7 @@ export default function Privacy() {
                 <p className="ui text-[15px] font-[600] mb-3">How to turn it off</p>
                 <ul className="grid gap-2.5 text-[16.5px] leading-[1.6] text-[var(--ink-2)]">
                   <li>
-                    Switch on <strong className="text-[var(--ink)]">Do Not Track</strong> or
-                    tracking protection in your browser. Firefox, Brave and Safari block these
-                    tools by default.
+                    Use tracking protection in your browser or a content blocker to block visit tools.
                   </li>
                   {GA4_ON && (
                     <li>
@@ -180,7 +178,7 @@ export default function Privacy() {
               </div>
 
               <p className="text-[15.5px] leading-[1.55] text-[var(--muted)] max-w-[68ch]">
-                This counts visits only. We never track who you are. Nothing is sold or shared.
+                Vercel Web Analytics counts visits without identifying you. Nothing is sold.
               </p>
             </div>
           </ContentFrame>
@@ -240,7 +238,7 @@ export default function Privacy() {
               </thead>
               <tbody>
                 {[
-                  ["Vercel", "Hosts the site", "Standard server logs, which include IP addresses, for security and to keep the site running"],
+                  ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["Web3Forms", "Sends contact form messages to our editorial inbox", "Your name, email address, topic and the message fields you submit on the contact page"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
