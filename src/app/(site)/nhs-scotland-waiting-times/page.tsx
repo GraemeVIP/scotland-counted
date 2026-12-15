@@ -6,11 +6,14 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import {
   CANCER_62_BY_TYPE,
   NHS_PERIODS,
+  NHS_PAGES_UPDATED,
+  PLANNED_CARE_DEPRIVATION,
   NHS_SCOTLAND_SUMMARY as S,
   NHS_SOURCES,
   WORST_AE_HOSPITALS,
 } from "@/lib/data/nhsScotland";
-import { meta } from "@/lib/seo";
+import { JsonLd, meta } from "@/lib/seo";
+import { site } from "@/lib/site";
 import NhsBoardExplorer from "./NhsBoardExplorer";
 import { Icon } from "./icons";
 import s from "./nhs.module.css";
@@ -18,23 +21,27 @@ import s from "./nhs.module.css";
 export const metadata = meta({
   title: "NHS Scotland Waiting Times, Hospital Data & Buried Figures (2026)",
   description:
-    "Official Public Health Scotland CSV data for all 14 Health Boards: 91,717 over 12 hours in A&E, 96,339 past the 12-week legal guarantee, 585,953 removed without treatment, cancer waits and delayed discharges.",
+    "Official Public Health Scotland CSV data for all 14 Health Boards: 91,717 over 12 hours in A&E, 96,339 waits over 12 weeks for inpatient or day-case treatment, 585,953 removed without treatment, cancer waits and delayed discharges.",
   path: "/nhs-scotland-waiting-times",
+  type: "article",
+  modified: NHS_PAGES_UPDATED.iso,
 });
 
 const colorVar = (color: string) => ({ "--c": color }) as CSSProperties;
 const fmt = (n: number) => n.toLocaleString("en-GB");
 
 export default function NhsScotlandWaitingTimesPage() {
+  const previousTreatment = PLANNED_CARE_DEPRIVATION.treatmentPreviousYear;
+  const currentTreatment = PLANNED_CARE_DEPRIVATION.rows[1];
   const heroFacts = [
     {
       value: fmt(S.ae.over12h12m),
-      label: "people waited over 12 hours in A&E in 12 months.",
+      label: "A&E visits with waits over 12 hours in 12 months.",
       alert: true,
     },
     {
       value: fmt(S.waitingLists.inpatientOver12w),
-      label: "past the 12-week legal Treatment Time Guarantee.",
+      label: `inpatient or day-case waits over 12 weeks, as at ${NHS_PERIODS.sotLatest}.`,
       alert: false,
     },
     {
@@ -46,6 +53,13 @@ export default function NhsScotlandWaitingTimesPage() {
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "NHS Scotland Waiting Times, Hospital Data & Buried Figures (2026)",
+        url: `${site.url}/nhs-scotland-waiting-times`,
+        dateModified: NHS_PAGES_UPDATED.iso,
+      }} />
       <Breadcrumbs
         crumbs={[
           { name: "Home", path: "/" },
@@ -67,14 +81,17 @@ export default function NhsScotlandWaitingTimesPage() {
             <div className={`lede ${s.heroLede}`}>
               <ExplainText>
                 Health Boards publish raw CSV files each month. Few people ever open them. Here is
-                what Public Health Scotland data shows on A&amp;E waits, broken legal promises,
-                blocked beds and patients dropped from lists.
+                what Public Health Scotland data shows on A&amp;E waits, planned treatment delays,
+                blocked beds and waits removed from lists.
               </ExplainText>
             </div>
+            <p className="ui mt-4 text-sm text-[var(--muted)]">
+              Last updated <time dateTime={NHS_PAGES_UPDATED.iso}>{NHS_PAGES_UPDATED.label}</time>
+            </p>
           </div>
 
           <div className="min-w-0">
-            <p className={s.panelLabel}>Official 12-month record</p>
+            <p className={s.panelLabel}>Key waiting-time figures</p>
             <ul className={s.stats}>
               {heroFacts.map((f) => (
                 <li key={f.value} className={`${s.stat} ${f.alert ? s.statAlert : ""}`}>
@@ -199,26 +216,32 @@ export default function NhsScotlandWaitingTimesPage() {
             </div>
           </section>
 
-          {/* Section 2: Waiting list reality & broken legal guarantee */}
+          {/* Section 2: Waiting-list snapshot */}
           <section className="pb-14">
             <SectionHead
               eyebrow={`Snapshot as at ${NHS_PERIODS.sotLatest}`}
-              title="669,008 waits on hospital lists across Scotland"
+              title={`${fmt(S.waitingLists.totalOngoing)} waits on hospital lists across Scotland`}
             />
+            <p className="mb-5 text-[var(--ink-2)]">
+              Public Health Scotland estimates that {fmt(S.waitingLists.estimatedIndividuals)} people
+              were on at least one new outpatient, inpatient or day-case list. Someone on more than
+              one list can be counted more than once in the waits total.
+            </p>
             <div className={s.grid3}>
               <div className={s.card} style={colorVar("var(--bad-text)")}>
                 <span className={s.iconChip}>
                   <Icon name="clock" />
                 </span>
-                <p className={s.cardKicker}>12-week legal rule broken</p>
+                <p className={s.cardKicker}>Treatment waits over 12 weeks</p>
                 <p className={`${s.bigFig} ${s.bigFigBad}`}>
                   {S.waitingLists.inpatientOver12wPct}%
                 </p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Scots law sets a 12-week Treatment Time Guarantee for planned inpatient surgery.{" "}
                     {fmt(S.waitingLists.inpatientOver12w)} of{" "}
-                    {fmt(S.waitingLists.inpatientOngoing)} patients have already waited longer.
+                    {fmt(S.waitingLists.inpatientOngoing)} ongoing inpatient or day-case waits
+                    exceeded 12 weeks. This is a count of waits, not individually established
+                    breaches of the legal guarantee.
                   </ExplainText>
                 </p>
               </div>
@@ -231,9 +254,9 @@ export default function NhsScotlandWaitingTimesPage() {
                 <p className={s.bigFig}>{fmt(S.waitingLists.totalOver52w)}</p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    {fmt(S.waitingLists.inpatientOver52w)} people have waited over 52 weeks for
-                    surgery, and {fmt(S.waitingLists.outpatientOver52w)} for a first outpatient
-                    clinic visit.
+                    {fmt(S.waitingLists.inpatientOver52w)} waits for inpatient or day-case
+                    treatment and {fmt(S.waitingLists.outpatientOver52w)} waits for a first
+                    outpatient appointment exceeded 52 weeks.
                   </ExplainText>
                 </p>
               </div>
@@ -246,12 +269,61 @@ export default function NhsScotlandWaitingTimesPage() {
                 <p className={s.bigFig}>{fmt(S.waitingLists.totalOver104w)}</p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    {fmt(S.waitingLists.totalOver104w)} people have waited more than two years.{" "}
-                    {fmt(S.waitingLists.totalOver156w)} have waited over three full years for care.
+                    {fmt(S.waitingLists.totalOver104w)} waits exceeded two years, including{" "}
+                    {fmt(S.waitingLists.totalOver156w)} that exceeded three years.
                   </ExplainText>
                 </p>
               </div>
             </div>
+          </section>
+
+          <section className="pb-14" aria-labelledby="nhs-deprivation">
+            <SectionHead
+              eyebrow={`Separate PHS release · Snapshot at ${PLANNED_CARE_DEPRIVATION.snapshot}`}
+              title="Year-long waits by area deprivation"
+            />
+            <figure className={s.sourceBox}>
+              <table className="w-full table-fixed border-collapse text-sm sm:text-base tnum">
+                <caption id="nhs-deprivation" className="pb-3 text-left font-semibold">
+                  Ongoing waits over 52 weeks per 100,000 residents
+                </caption>
+                <thead>
+                  <tr className="border-b border-[var(--rule)]">
+                    <th scope="col" className="w-[44%] pb-2 pr-2 text-left">Type of care</th>
+                    <th scope="col" className="pb-2 pl-1 text-right">Most deprived fifth</th>
+                    <th scope="col" className="pb-2 pl-1 text-right">Least deprived fifth</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PLANNED_CARE_DEPRIVATION.rows.map(({ stage, most, least }) => (
+                    <tr key={stage} className="border-b border-[var(--rule)]">
+                      <th scope="row" className="py-3 pr-2 text-left font-medium">{stage}</th>
+                      <td className="py-3 text-right">{most}</td>
+                      <td className="py-3 text-right">{least}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <figcaption className="mt-4 text-sm text-[var(--ink-2)]">
+                <p>
+                  The most deprived fifth had fewer year-long waits per resident for a first
+                  outpatient appointment, but more for inpatient or day-case treatment. The
+                  treatment gap narrowed from {previousTreatment.most - previousTreatment.least} to{" "}
+                  {currentTreatment.most - currentTreatment.least} waits per 100,000 over the year
+                  as both rates fell.
+                </p>
+                <p className="mt-3">
+                  These figures count waits, not individual people. They use the whole resident
+                  population, not only people on a waiting list. They do not tell you your chance
+                  of waiting a year after referral or by themselves establish unfair access to care.
+                </p>
+                <p className="mt-3">
+                  Source: <a className="underline" href={PLANNED_CARE_DEPRIVATION.source}>
+                    Public Health Scotland, planned care waiting times and inequalities
+                  </a> (15 December 2026; official statistics in development).
+                </p>
+              </figcaption>
+            </figure>
           </section>
 
           {/* Section 3: Worst Type 1 A&E Hospitals */}
@@ -342,8 +414,8 @@ export default function NhsScotlandWaitingTimesPage() {
                 <p className={s.bigFig}>{fmt(S.diagnostics.imagingOver6w)}</p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Waiting over the 6-week limit out of {fmt(S.diagnostics.imagingTotal)} people on
-                    scan lists (as at {NHS_PERIODS.diagnosticsLatest}).
+                    Scan waits over six weeks out of {fmt(S.diagnostics.imagingTotal)} ongoing
+                    scan waits (as at {NHS_PERIODS.diagnosticsLatest}).
                   </ExplainText>
                 </p>
               </div>

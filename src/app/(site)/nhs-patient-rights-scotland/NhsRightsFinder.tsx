@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ExplainText } from "@/components/Glossary";
-import { HEALTH_BOARDS } from "@/lib/data/nhsScotland";
+import { HEALTH_BOARDS, NHS_PERIODS, NHS_SCOTLAND_SUMMARY } from "@/lib/data/nhsScotland";
 import { Icon, type IconName } from "../nhs-scotland-waiting-times/icons";
 import s from "../nhs-scotland-waiting-times/nhs.module.css";
 
@@ -24,18 +24,21 @@ type IssuePlan = {
   steps: string[];
 };
 
+const fmt = (n: number) => n.toLocaleString("en-GB");
+const waits = NHS_SCOTLAND_SUMMARY.waitingLists;
+
 const ISSUES: IssuePlan[] = [
   {
     id: "wait-12w",
     icon: "clock",
-    title: "Waiting over 12 weeks for planned surgery",
-    short: "Inpatient or day case operation past 12 weeks.",
+    title: "Waiting over 12 weeks for planned treatment",
+    short: "An inpatient or day-case treatment wait past 12 weeks.",
     lawPromise:
-      "Scots law sets a 12-week Treatment Time Guarantee for planned inpatient care. Your Health Board must try to meet it, or offer another hospital.",
+      "The legal guarantee generally gives eligible patients 12 weeks from agreeing to planned inpatient or day-case treatment. Exceptions and rules on how the wait is counted apply. If you go past the guarantee, your Health Board must explain what happened and take steps to arrange treatment.",
     officialRecord:
-      "At 31 October 2026, 96,339 people in Scotland (62%) had passed 12 weeks. 14,828 had waited over a year.",
+      `At ${NHS_PERIODS.sotLatest}, ${fmt(waits.inpatientOver12w)} of ${fmt(waits.inpatientOngoing)} ongoing inpatient or day-case waits (${waits.inpatientOver12wPct}%) exceeded 12 weeks. ${fmt(waits.inpatientOver52w)} exceeded a year. These count waits, not individual people or confirmed breaches of the legal guarantee.`,
     steps: [
-      "Ask the hospital waiting list team for your place and expected date in writing.",
+      "Ask the hospital waiting list team when your waiting-time clock started, how it was counted and when treatment is expected. Ask for this in writing.",
       "Tell your GP if your pain gets worse. Ask them to write to your specialist.",
       "Ask your Health Board if another Scottish hospital can take you sooner.",
       "Still stuck? Contact PASS for free help to send a formal complaint.",

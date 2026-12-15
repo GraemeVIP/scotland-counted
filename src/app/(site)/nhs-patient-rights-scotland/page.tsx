@@ -3,8 +3,9 @@ import Link from "@/components/IntentLink";
 import { Page, ContentFrame, SectionHead, CTA } from "@/components/Blocks";
 import { ExplainText } from "@/components/ExplainServer";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { NHS_SCOTLAND_SUMMARY as S, NHS_SOURCES } from "@/lib/data/nhsScotland";
-import { meta } from "@/lib/seo";
+import { NHS_PAGES_UPDATED, NHS_SOURCES } from "@/lib/data/nhsScotland";
+import { JsonLd, meta } from "@/lib/seo";
+import { site } from "@/lib/site";
 import { Icon, type IconName } from "../nhs-scotland-waiting-times/icons";
 import s from "../nhs-scotland-waiting-times/nhs.module.css";
 import NhsRightsFinder from "./NhsRightsFinder";
@@ -14,10 +15,11 @@ export const metadata = meta({
   description:
     "Plain-English guide to your rights under the Patient Rights (Scotland) Act 2011: the 12-week Treatment Time Guarantee, how to complain to your Health Board, free PASS support, medical records and the SPSO.",
   path: "/nhs-patient-rights-scotland",
+  type: "article",
+  modified: NHS_PAGES_UPDATED.iso,
 });
 
 const colorVar = (color: string) => ({ "--c": color }) as CSSProperties;
-const fmt = (n: number) => n.toLocaleString("en-GB");
 const tel = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, "")}`;
 
 const SIX_RIGHTS: {
@@ -30,7 +32,7 @@ const SIX_RIGHTS: {
   {
     kicker: "Planned surgery",
     title: "12-week Treatment Time Guarantee",
-    body: "Scots law sets a 12-week limit for planned inpatient care. Your Health Board should start treatment in time. If not, ask about another hospital.",
+    body: "The 12-week legal guarantee generally starts when you agree to eligible planned inpatient or day-case treatment. Rules on how the wait is counted and exceptions can apply. If you’re past the expected date, ask your Health Board to explain your wait and what it is doing to arrange treatment.",
     icon: "clock",
     color: "var(--bad-text)",
   },
@@ -118,7 +120,7 @@ export default function NhsPatientRightsScotlandPage() {
   const heroFacts = [
     {
       value: "12 weeks",
-      label: `legal surgery limit, broken ${fmt(S.waitingLists.inpatientOver12w)} times.`,
+      label: "legal guarantee for eligible planned inpatient or day-case treatment.",
       alert: true,
     },
     {
@@ -135,6 +137,13 @@ export default function NhsPatientRightsScotlandPage() {
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: "NHS Patient Rights in Scotland: Your Rights, Complaints & Free Help",
+        url: `${site.url}/nhs-patient-rights-scotland`,
+        dateModified: NHS_PAGES_UPDATED.iso,
+      }} />
       <Breadcrumbs
         crumbs={[
           { name: "Home", path: "/" },
@@ -156,9 +165,12 @@ export default function NhsPatientRightsScotlandPage() {
             <div className={`lede ${s.heroLede}`}>
               <ExplainText>
                 Patient rights are buried on old NHS websites. Here is what Scots law promises you,
-                how often boards break it, and free help you can use today.
+                how to check if it applies to you, and where to get free help.
               </ExplainText>
             </div>
+            <p className="ui mt-4 text-sm text-[var(--muted)]">
+              Last updated <time dateTime={NHS_PAGES_UPDATED.iso}>{NHS_PAGES_UPDATED.label}</time>
+            </p>
           </div>
 
           <div className="min-w-0">
@@ -187,7 +199,7 @@ export default function NhsPatientRightsScotlandPage() {
                 <p className={s.bannerKicker}>Official PHS data</p>
                 <h2 className={s.bannerTitle}>See how your local Health Board performs</h2>
                 <p className={s.bannerBody}>
-                  Check real A&amp;E 12-hour waits, broken 12-week surgery guarantees, cancer waits
+                  Check A&amp;E waits over 12 hours, treatment waits over 12 weeks, cancer waits
                   and cancelled operations for all 14 Scottish Health Boards.
                 </p>
               </div>
