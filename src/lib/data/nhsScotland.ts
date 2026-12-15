@@ -72,6 +72,19 @@ export const NHS_PERIODS = {
   diagnosticsLatest: "30 September 2026",
 } as const;
 
+export const NHS_PAGES_UPDATED = { iso: "2026-12-15", label: "15 December 2026" } as const;
+
+export const PLANNED_CARE_DEPRIVATION = {
+  snapshot: "30 September 2026",
+  source: "https://publichealthscotland.scot/publications/planned-care-in-scotland-waiting-times-and-inequalities/planned-care-in-scotland-waiting-times-and-inequalities-15-december-2026/",
+  // Ongoing waits over 52 weeks per 100,000 residents, not per 100,000 referrals.
+  rows: [
+    { stage: "First consultant-led outpatient appointment", most: 138, least: 264 },
+    { stage: "Inpatient or day-case treatment", most: 290, least: 248 },
+  ],
+  treatmentPreviousYear: { most: 667, least: 477 },
+} as const;
+
 export const NHS_SCOTLAND_SUMMARY = {
   ae: {
     attendances12m: 1_694_140,
@@ -87,6 +100,7 @@ export const NHS_SCOTLAND_SUMMARY = {
   },
   waitingLists: {
     totalOngoing: 669_008,
+    estimatedIndividuals: 592_106,
     outpatientOngoing: 513_693,
     outpatientOver12w: 266_916,
     outpatientOver52w: 11_779,
