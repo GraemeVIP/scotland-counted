@@ -1,3 +1,4 @@
+import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
@@ -178,6 +179,7 @@ export function PostView({ slug }: { slug: string }) {
             <ArticleToc items={post.toc} />
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
+              {post.category === "money-and-bills" && <WinterDigest />}
             </div>
           </div>
         </article>

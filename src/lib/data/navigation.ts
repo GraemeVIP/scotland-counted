@@ -148,7 +148,7 @@ export const HUBS: Hub[] = [
         items: [
           { href: "/scottish-child-payment", label: "Scottish Child Payment" },
           { href: "/best-start-grant", label: "Best Start Grant" },
-          { href: "/blog/free-school-meals-clothing-grant-scotland", label: "Free school meals and clothing" },
+          { href: "/blog/free-school-meals-clothing-grant-scotland", label: "School holiday payments and meals" },
           { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
           { href: "/winter-heating-payment", label: "Winter Heating Payment" },
           { href: "/warm-home-discount-scotland", label: "Warm Home Discount (£150)" },
@@ -201,7 +201,7 @@ export const HUBS: Hub[] = [
           { href: "/council-tax-bands-scotland", label: "Bands for every council", tag: "32" },
           { href: "/check-council-tax-band", label: "Check your council tax band" },
           { href: "/council-tax-band-d-scotland", label: "Band D across Scotland" },
-          { href: "/council-tax-increase-scotland", label: "This year’s rises" },
+          { href: "/council-tax-increase-scotland", label: "Council tax rises and 2027 plans" },
           { href: "/mansion-tax-scotland", label: "Mansion tax (Bands I and J)", tag: "New" },
         ],
       },
@@ -249,6 +249,7 @@ export const HUBS: Hub[] = [
           { href: "/compare-areas", label: "Compare two areas", tag: "New" },
           { href: "/areas", label: "All 32 council areas" },
           { href: "/best-place-to-live-in-scotland", label: "Best places to live", tag: "New" },
+          { href: "/where-can-i-afford-to-live-in-scotland", label: "Where can I afford to live?", tag: "Tool" },
           { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live" },
           { href: "/safest-place-to-live-in-scotland", label: "Safest places to live" },
           { href: "/glasgow-vs-edinburgh", label: "Glasgow vs Edinburgh" },
@@ -405,6 +406,7 @@ export const INVESTIGATIONS_HUB: Hub = {
       items: [
         { href: "/mp-expenses-scotland", label: "MP expenses and donations" },
         { href: "/mp-expenses-scotland/search", label: "Search every MP receipt", tag: "Tool" },
+        { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short", tag: "New" },
         { href: "/blog/worst-scottish-mp-expenses", label: "Standout MP expense claims" },
         { href: "/blog/scottish-mp-msp-expenses-what-it-could-buy", label: "What £6.64m could buy" },
       ],

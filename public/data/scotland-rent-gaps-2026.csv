@@ -1,0 +1,91 @@
+rental_area,property,records_2026,mean_rent_2025_gbp,mean_rent_2026_gbp,change_in_mean_gbp,lower_quartile_2026_gbp,uc_lha_monthly_2026_27_gbp,mean_minus_lha_gbp,lower_quartile_minus_lha_gbp,under_40_records_2026
+Aberdeen and Shire,Shared room,254,422.38,426.62,4.24,350.00,325.00,101.62,25.00,no
+Aberdeen and Shire,1 bedroom,1751,572.14,574.57,2.43,525.00,475.00,99.57,50.00,no
+Aberdeen and Shire,2 bedrooms,2816,787.95,785.73,-2.22,678.40,650.00,135.73,28.40,no
+Aberdeen and Shire,3 bedrooms,858,1108.69,1077.50,-31.19,895.00,860.00,217.50,35.00,no
+Aberdeen and Shire,4 bedrooms,396,1683.16,1566.27,-116.90,1273.00,1250.00,316.27,23.00,no
+Argyll and Bute,Shared room,26,480.49,486.88,6.38,440.00,350.00,136.88,90.00,yes
+Argyll and Bute,1 bedroom,167,568.03,549.66,-18.38,475.00,450.00,99.66,25.00,no
+Argyll and Bute,2 bedrooms,312,803.01,722.66,-80.36,596.20,600.00,122.66,-3.80,no
+Argyll and Bute,3 bedrooms,125,1025.95,876.18,-149.76,695.00,695.00,181.18,0.00,no
+Argyll and Bute,4 bedrooms,30,1603.33,1652.47,49.13,1200.00,1200.00,452.47,0.00,yes
+Ayrshires,Shared room,76,500.24,505.20,4.96,400.00,375.00,130.20,25.00,no
+Ayrshires,1 bedroom,975,470.53,484.52,13.99,400.00,375.00,109.52,25.00,no
+Ayrshires,2 bedrooms,1605,613.71,621.13,7.42,510.00,475.00,146.13,35.00,no
+Ayrshires,3 bedrooms,631,771.84,773.32,1.48,600.00,564.88,208.44,35.12,no
+Ayrshires,4 bedrooms,117,1247.16,1283.16,36.00,800.00,800.00,483.16,0.00,no
+Dumfries and Galloway,Shared room,94,486.66,452.61,-34.05,395.00,335.00,117.61,60.00,no
+Dumfries and Galloway,1 bedroom,216,504.32,467.91,-36.41,400.00,380.00,87.91,20.00,no
+Dumfries and Galloway,2 bedrooms,466,568.62,573.04,4.43,485.00,450.00,123.04,35.00,no
+Dumfries and Galloway,3 bedrooms,276,675.38,669.89,-5.49,504.02,500.00,169.89,4.02,no
+Dumfries and Galloway,4 bedrooms,44,977.89,1041.83,63.93,825.00,690.00,351.83,135.00,no
+Dundee and Angus,Shared room,531,431.32,439.78,8.46,400.00,375.00,64.78,25.00,no
+Dundee and Angus,1 bedroom,884,543.09,552.60,9.51,470.00,400.00,152.60,70.00,no
+Dundee and Angus,2 bedrooms,1821,770.18,796.04,25.86,650.00,615.00,181.04,35.00,no
+Dundee and Angus,3 bedrooms,637,1039.50,1022.28,-17.22,800.00,795.00,227.28,5.00,no
+Dundee and Angus,4 bedrooms,245,1505.64,1452.82,-52.81,1200.00,1100.00,352.82,100.00,no
+East Dunbartonshire,Shared room,17,530.48,555.88,25.41,525.00,425.00,130.88,100.00,yes
+East Dunbartonshire,1 bedroom,118,688.04,738.27,50.24,650.00,550.00,188.27,100.00,no
+East Dunbartonshire,2 bedrooms,270,940.86,971.97,31.11,800.00,750.00,221.97,50.00,no
+East Dunbartonshire,3 bedrooms,154,1320.81,1349.28,28.47,1150.00,1000.00,349.28,150.00,no
+East Dunbartonshire,4 bedrooms,74,2082.30,2191.66,109.35,1648.00,1400.00,791.66,248.00,no
+Fife,Shared room,294,518.80,562.68,43.88,450.00,375.00,187.68,75.00,no
+Fife,1 bedroom,657,577.51,638.71,61.20,487.00,450.00,188.71,37.00,no
+Fife,2 bedrooms,1845,754.16,885.65,131.49,650.00,590.00,295.65,60.00,no
+Fife,3 bedrooms,805,1022.78,1084.30,61.52,750.00,715.00,369.30,35.00,no
+Fife,4 bedrooms,175,1522.13,1925.50,403.37,1150.00,1250.00,675.50,-100.00,no
+Forth Valley,Shared room,163,542.46,543.65,1.19,450.00,415.00,128.65,35.00,no
+Forth Valley,1 bedroom,489,609.75,614.00,4.25,480.00,460.00,154.00,20.00,no
+Forth Valley,2 bedrooms,1482,833.14,817.87,-15.27,650.00,650.00,167.87,0.00,no
+Forth Valley,3 bedrooms,525,1089.73,1107.61,17.88,825.00,800.00,307.61,25.00,no
+Forth Valley,4 bedrooms,129,1588.40,1621.42,33.02,1195.00,1300.00,321.42,-105.00,no
+Greater Glasgow,Shared room,1223,580.66,601.18,20.52,525.00,450.00,151.18,75.00,no
+Greater Glasgow,1 bedroom,2883,865.48,863.38,-2.10,742.00,695.00,168.38,47.00,no
+Greater Glasgow,2 bedrooms,5613,1093.60,1118.77,25.16,900.00,850.00,268.77,50.00,no
+Greater Glasgow,3 bedrooms,1709,1402.54,1482.16,79.62,1050.00,970.00,512.16,80.00,no
+Greater Glasgow,4 bedrooms,430,2174.03,2325.72,151.68,1800.00,1800.00,525.72,0.00,no
+Highland and Islands,Shared room,143,503.05,532.99,29.94,460.00,380.00,152.99,80.00,no
+Highland and Islands,1 bedroom,397,585.83,590.40,4.57,500.00,475.00,115.40,25.00,no
+Highland and Islands,2 bedrooms,1080,727.41,729.81,2.40,600.00,595.00,134.81,5.00,no
+Highland and Islands,3 bedrooms,607,907.88,894.49,-13.39,700.00,695.00,199.49,5.00,no
+Highland and Islands,4 bedrooms,157,1161.47,1151.24,-10.24,850.00,850.00,301.24,0.00,no
+Lothian,Shared room,1016,645.01,670.60,25.59,580.00,475.00,195.60,105.00,no
+Lothian,1 bedroom,2981,1057.47,1044.46,-13.01,915.00,750.00,294.46,165.00,no
+Lothian,2 bedrooms,4783,1356.43,1337.76,-18.68,1150.00,970.00,367.76,180.00,no
+Lothian,3 bedrooms,1875,1801.96,1857.00,55.03,1484.00,1375.00,482.00,109.00,no
+Lothian,4 bedrooms,736,2565.07,2636.24,71.17,2174.00,2180.00,456.24,-6.00,no
+North Lanarkshire,Shared room,73,409.61,469.35,59.74,400.00,375.00,94.35,25.00,no
+North Lanarkshire,1 bedroom,331,553.11,536.68,-16.43,450.00,440.00,96.68,10.00,no
+North Lanarkshire,2 bedrooms,941,708.55,687.83,-20.72,595.00,550.00,137.83,45.00,no
+North Lanarkshire,3 bedrooms,442,858.70,832.35,-26.35,650.00,675.00,157.35,-25.00,no
+North Lanarkshire,4 bedrooms,84,1319.09,1245.79,-73.30,900.00,895.00,350.79,5.00,no
+Perth and Kinross,Shared room,66,493.50,493.55,0.05,400.00,359.17,134.38,40.83,no
+Perth and Kinross,1 bedroom,684,521.82,563.37,41.55,450.00,425.00,138.37,25.00,no
+Perth and Kinross,2 bedrooms,829,690.31,691.00,0.70,550.00,560.00,131.00,-10.00,no
+Perth and Kinross,3 bedrooms,283,963.95,962.36,-1.59,750.00,750.00,212.36,0.00,no
+Perth and Kinross,4 bedrooms,78,1493.95,1582.13,88.18,1246.57,1250.00,332.13,-3.43,no
+Renfrewshire and Inverclyde,Shared room,180,436.57,452.73,16.16,395.00,360.00,92.73,35.00,no
+Renfrewshire and Inverclyde,1 bedroom,776,545.53,539.19,-6.34,450.00,400.00,139.19,50.00,no
+Renfrewshire and Inverclyde,2 bedrooms,1318,726.72,707.83,-18.89,575.00,525.00,182.83,50.00,no
+Renfrewshire and Inverclyde,3 bedrooms,432,939.21,915.95,-23.25,721.00,600.00,315.95,121.00,no
+Renfrewshire and Inverclyde,4 bedrooms,69,1531.30,1431.26,-100.04,1050.00,1100.00,331.26,-50.00,no
+Scottish Borders,Shared room,45,450.35,481.65,31.30,400.00,325.00,156.65,75.00,no
+Scottish Borders,1 bedroom,166,461.13,522.42,61.28,425.00,375.00,147.42,50.00,no
+Scottish Borders,2 bedrooms,362,640.61,682.77,42.16,550.00,500.00,182.77,50.00,no
+Scottish Borders,3 bedrooms,274,849.08,850.84,1.76,658.57,615.00,235.84,43.57,no
+Scottish Borders,4 bedrooms,72,1391.34,1441.27,49.93,1175.00,985.00,456.27,190.00,no
+South Lanarkshire,Shared room,81,467.82,503.38,35.56,400.00,375.00,128.38,25.00,no
+South Lanarkshire,1 bedroom,393,566.00,591.19,25.19,525.00,450.00,141.19,75.00,no
+South Lanarkshire,2 bedrooms,941,748.03,754.36,6.33,650.00,575.00,179.36,75.00,no
+South Lanarkshire,3 bedrooms,482,994.36,994.95,0.58,800.00,715.84,279.11,84.16,no
+South Lanarkshire,4 bedrooms,99,1520.92,1549.32,28.40,1200.00,1107.00,442.32,93.00,no
+West Dunbartonshire,Shared room,30,493.90,504.14,10.25,450.00,350.00,154.14,100.00,yes
+West Dunbartonshire,1 bedroom,161,554.20,586.40,32.21,500.00,475.00,111.40,25.00,no
+West Dunbartonshire,2 bedrooms,392,757.03,743.55,-13.48,650.00,595.00,148.55,55.00,no
+West Dunbartonshire,3 bedrooms,128,1037.61,923.17,-114.45,750.00,675.00,248.17,75.00,no
+West Dunbartonshire,4 bedrooms,20,1377.86,1344.50,-33.36,1195.00,950.00,394.50,245.00,yes
+West Lothian,Shared room,81,520.79,496.83,-23.96,420.00,410.00,86.83,10.00,no
+West Lothian,1 bedroom,151,612.08,672.60,60.52,575.00,500.00,172.60,75.00,no
+West Lothian,2 bedrooms,558,777.40,836.47,59.06,725.00,625.00,211.47,100.00,no
+West Lothian,3 bedrooms,306,1044.17,1116.21,72.04,900.00,750.00,366.21,150.00,no
+West Lothian,4 bedrooms,77,1418.73,1558.87,140.13,1350.00,1112.50,446.37,237.50,no

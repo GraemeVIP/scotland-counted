@@ -1,41 +1,19 @@
 import Link from "@/components/IntentLink";
-import { CITY_ORDER, CITY_PAY, PRIVATE_RENTS } from "@/lib/data/money";
+import { CITY_ORDER, CITY_PAY } from "@/lib/data/money";
 import { Prose, Lead, P, H2, H3, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
 import { pounds } from "@/lib/data/quickAnswers";
 
-type LhaRow = { area: string; shared: number; one: number; two: number; three: number; four: number };
+import { RentGap } from "@/components/trackers/RentGap";
+import { rentAreas } from "@/lib/data/rentAreas";
+import { rentalArea } from "@/lib/housing";
 
-/**
- * Universal Credit Local Housing Allowance monthly rates for Scotland, 2026 to 2027,
- * as published by DWP on GOV.UK. Frozen at the rates determined on 31 January 2024.
- */
-const LHA_UC_MONTHLY_2026: LhaRow[] = [
-  { area: "Aberdeen and Shire", shared: 325, one: 475, two: 650, three: 860, four: 1250 },
-  { area: "Argyll and Bute", shared: 350, one: 450, two: 600, three: 695, four: 1200 },
-  { area: "Ayrshires", shared: 375, one: 375, two: 475, three: 564.88, four: 800 },
-  { area: "Dumfries and Galloway", shared: 335, one: 380, two: 450, three: 500, four: 690 },
-  { area: "Dundee and Angus", shared: 375, one: 400, two: 615, three: 795, four: 1100 },
-  { area: "East Dunbartonshire", shared: 425, one: 550, two: 750, three: 1000, four: 1400 },
-  { area: "Fife", shared: 375, one: 450, two: 590, three: 715, four: 1250 },
-  { area: "Forth Valley", shared: 415, one: 460, two: 650, three: 800, four: 1300 },
-  { area: "Greater Glasgow", shared: 450, one: 695, two: 850, three: 970, four: 1800 },
-  { area: "Highland and Islands", shared: 380, one: 475, two: 595, three: 695, four: 850 },
-  { area: "Lothian", shared: 475, one: 750, two: 970, three: 1375, four: 2180 },
-  { area: "North Lanarkshire", shared: 375, one: 440, two: 550, three: 675, four: 895 },
-  { area: "Perth and Kinross", shared: 359.17, one: 425, two: 560, three: 750, four: 1250 },
-  { area: "Renfrewshire and Inverclyde", shared: 360, one: 400, two: 525, three: 600, four: 1100 },
-  { area: "Scottish Borders", shared: 325, one: 375, two: 500, three: 615, four: 985 },
-  { area: "South Lanarkshire", shared: 375, one: 450, two: 575, three: 715.84, four: 1107 },
-  { area: "West Dunbartonshire", shared: 350, one: 475, two: 595, three: 675, four: 950 },
-  { area: "West Lothian", shared: 410, one: 500, two: 625, three: 750, four: 1112.5 },
-];
+const LHA_UC_MONTHLY_2026 = rentAreas.map(({area,cap: [shared,one,two,three,four]}) => ({area,shared,one,two,three,four}));
 
 /** Housing Benefit uses the weekly figure from the same determination. */
 const GLASGOW_ONE_BED_WEEKLY = 159.95;
 
-/** Scottish Government private rent statistics: average advertised one bedroom rent, Greater Glasgow, 2025. */
-const GLASGOW_ADVERTISED_ONE_BED_2025 = 865;
+const glasgowMean = rentalArea("Greater Glasgow").mean[1];
 
 const findLha = (area: string) => LHA_UC_MONTHLY_2026.find((row) => row.area === area);
 const lhaFor = (area: string) => {
@@ -45,14 +23,14 @@ const lhaFor = (area: string) => {
 };
 
 export default function Post() {
-  const glasgow = CITY_PAY["glasgow-city"];
   const glasgowLha = lhaFor("Greater Glasgow");
   const lothianLha = lhaFor("Lothian");
-  const advertisedGap = GLASGOW_ADVERTISED_ONE_BED_2025 - glasgowLha.one;
+  const advertisedGap = glasgowMean - glasgowLha.one;
   const cities = CITY_ORDER.map((slug) => {
     const city = CITY_PAY[slug];
     const lha = findLha(city.rentArea);
-    return lha ? { city, lha: lha.one, gap: city.rent.oneBed - lha.one } : null;
+    const rent = rentalArea(city.rentArea).mean[1];
+    return lha ? { city, lha: lha.one, rent, gap: rent - lha.one } : null;
   }).filter((row): row is NonNullable<typeof row> => row !== null);
 
   return (
@@ -62,13 +40,15 @@ export default function Post() {
         towards private rent, and in Scotland the 2026/27 rates are frozen at the levels set in
         January 2024. A one bedroom home in Greater Glasgow gets up to {pounds(glasgowLha.one)} a
         month through Universal Credit, while the average one bedroom private rent there is{" "}
-        {pounds(glasgow.rent.oneBed)}.
+        {pounds(glasgowMean)}.
       </Lead>
       <P>
         The tenancy agreement does not decide your maximum help. The area you live in and the
         number of bedrooms the benefit rules say you need do.
       </P>
 
+      <RentGap />
+      <P>We checked rents at the cheaper end of the market too. <Link href="/blog/scotland-rent-gap-investigation">See where even a cheaper two bedroom home costs more than the limit</Link>.</P>
       <H2 id="what-it-is">What Local Housing Allowance is</H2>
       <P>
         Scotland is divided into 18 Broad Rental Market Areas. Each area has caps for a shared room
@@ -113,16 +93,12 @@ export default function Post() {
       <H2 id="glasgow">LHA Glasgow 2026: the Greater Glasgow gap</H2>
       <BigStat
         value={`about ${pounds(advertisedGap)} a month`}
-        label="the gap between the one bedroom LHA cap and the 2025 Greater Glasgow advertised rent average"
-        exact={`LHA for Universal Credit: ${pounds(glasgowLha.one)} a month (${pounds(GLASGOW_ONE_BED_WEEKLY, true)} a week for Housing Benefit). Average advertised one bedroom rent in 2025: ${pounds(GLASGOW_ADVERTISED_ONE_BED_2025)} a month.`}
+        label="the gap between the one bedroom LHA cap and the average Greater Glasgow rent in the year to September 2026"
+        exact={`LHA for Universal Credit: ${pounds(glasgowLha.one)} a month (${pounds(GLASGOW_ONE_BED_WEEKLY, true)} a week for Housing Benefit). Average one bedroom rent in the year to September 2026: ${pounds(glasgowMean)} a month.`}
       />
       <P>
-        This is not a claim that every one bedroom tenant pays {pounds(GLASGOW_ADVERTISED_ONE_BED_2025)}.
-        The rent statistic mainly reflects homes advertised or newly let, while some existing tenants
-        pay less. The ONS average for one bedroom homes in {glasgow.rentArea}, a different measure,
-        was {pounds(glasgow.rent.oneBed)} in {PRIVATE_RENTS.month}, which is still well above the
-        allowance. It shows the problem facing someone trying to move now: the benefit cap is below
-        the current average.
+        This average is for the wider Greater Glasgow area. It includes advertised rents and
+        actual lettings. Your own rent may be lower or higher.
       </P>
       <P>
         A two bedroom home in Greater Glasgow is capped at {pounds(glasgowLha.two)} a month, and a
@@ -137,18 +113,18 @@ export default function Post() {
         area.
       </P>
       <GuideTable
-        kicker={`One bedroom, ${PRIVATE_RENTS.month}`}
+        kicker="One bedroom, year to September 2026"
         title="LHA against the average rent"
         columns={["City", "Rental area", "LHA a month", "Average rent", "Gap"]}
         align={["left", "left", "right", "right", "right"]}
-        rows={cities.map(({ city, lha, gap }) => [
+        rows={cities.map(({ city, rent, lha, gap }) => [
           <Link key="c" href={city.path}>{city.name}</Link>,
           city.rentArea,
           pounds(lha),
-          pounds(city.rent.oneBed),
+          pounds(rent),
           pounds(gap),
         ])}
-        caption="LHA is the Universal Credit monthly rate for 2026/27. Average rent is the ONS Price Index of Private Rents for one bedroom homes in the area, which in Scotland is mostly based on advertised new lets."
+        caption="LHA is the Universal Credit monthly rate for 2026/27. Average rents come from the Scottish Government’s 2026 private rent figures. Each figure is rounded separately."
       />
 
       <H2 id="frozen">Why the 2026/27 rates are frozen</H2>

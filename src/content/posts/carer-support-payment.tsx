@@ -105,8 +105,7 @@ export default function Post() {
       <H2 id="paid">When you&apos;re paid</H2>
       <P>
         Usually every four weeks, at the end of the four weeks. Some people can be paid weekly.
-        If your usual date falls on a bank holiday, check the{" "}
-        <Link href="/social-security-scotland-payment-dates">Christmas payment dates</Link>.
+        <Link href="/social-security-scotland-payment-dates#payment-check">Check your Carer Support Payment dates over Christmas</Link>. Choose how often you get paid to see your next two dates.
         If you&apos;re aged 16 to 19 and care for fewer hours, the{" "}
         <Link href="/young-carers-allowance-scotland">Young Carer Grant</Link> might suit you better.
       </P>

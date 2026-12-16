@@ -57,6 +57,14 @@ export const TAX_DATA = {
   },
 } as const;
 
+// Proposed Scottish earnings bands, 3 December Budget. Caps exclude the personal allowance.
+// https://www.gov.scot/news/income-tax-plans-for-2027-28/
+const proposedBands = TAX_DATA.regions.scotland.bands.map(band => {
+  if (band.name === "Starter rate") return { ...band, cap: 16676 - TAX_DATA.personalAllowance };
+  if (band.name === "Basic rate") return { ...band, cap: 30117 - TAX_DATA.personalAllowance };
+  return band;
+});
+
 /** Flat-rate tax codes map to different rates in Scotland. */
 export const FLAT_CODES: Record<Region, Record<string, number>> = {
   ruk: { BR: 0.2, D0: 0.4, D1: 0.45 },
@@ -117,7 +125,8 @@ export type TaxResult = {
 export function incomeTax(
   taxableGross: number,
   region: Region,
-  codeInfo: TaxCode = STANDARD_CODE
+  codeInfo: TaxCode = STANDARD_CODE,
+  draft2027 = false
 ): TaxResult {
   if ((codeInfo.code.startsWith("S") && region !== "scotland") ||
       (codeInfo.code.startsWith("C") && region !== "ruk")) {
@@ -155,7 +164,8 @@ export function incomeTax(
   const bands: BandRow[] = [];
   let total = 0;
   let floor = 0;
-  for (const band of TAX_DATA.regions[region].bands) {
+  const rates = draft2027 && region === "scotland" ? proposedBands : TAX_DATA.regions[region].bands;
+  for (const band of rates) {
     const amount = Math.max(0, Math.min(taxable, band.cap) - floor);
     if (amount > 0) {
       const tax = amount * band.rate;
@@ -204,6 +214,8 @@ export function studentLoan(base: number, plan?: StudentPlan, pgl?: boolean) {
 }
 
 export type CalcOptions = {
+  /** Compare earnings under the draft Scottish 2027/28 bands only. */
+  draft2027?: boolean;
   /** £ per year contributed. */
   pension?: number;
   /**
@@ -228,14 +240,14 @@ export function calculate(grossAnnual: number, region: Region, opts: CalcOptions
   const taxableGross = grossAnnual - pension;
   const niBase = pensionType === "sac" ? grossAnnual - pension : grossAnnual;
 
-  const tax = incomeTax(taxableGross, region, codeInfo);
+  const tax = incomeTax(taxableGross, region, codeInfo, opts.draft2027);
   const ni = nationalInsurance(niBase);
   const sl = studentLoan(niBase, opts.studentPlan, opts.pgl);
 
   const deductions = tax.total + ni.total + sl.total;
   const net = grossAnnual - pension - deductions;
 
-  const nextTax = incomeTax(taxableGross + 1, region, codeInfo).total;
+  const nextTax = incomeTax(taxableGross + 1, region, codeInfo, opts.draft2027).total;
   const nextNi = nationalInsurance(niBase + 1).total;
   const nextSl = studentLoan(niBase + 1, opts.studentPlan, opts.pgl).total;
 

@@ -251,6 +251,10 @@ export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
                 <dd className="m-0 font-[580] text-[var(--ink)]">{result.councilName}</dd>
               </div>
             </dl>
+            <p className="mt-4 text-[16px] leading-relaxed">
+              {result.simd.decile <= 2 ? "This area is in SIMD20 and SIMD40." : result.simd.decile <= 4 ? "This area is in SIMD40, outside SIMD20." : "Other routes into university may still apply."}{" "}
+              <Link href="/blog/simd-university-entry-scotland#choices">Check the rules for your university</Link>.
+            </p>
 
             <p className="mt-4 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
               {result.simd.explanation}

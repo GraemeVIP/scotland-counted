@@ -256,8 +256,8 @@ export default function CookieBanner() {
               <p>
                 <strong className="text-[var(--ink)]">4. Retention, transfers, and withdrawal.</strong>{" "}
                 Measurement providers process aggregated telemetry in accordance with UK adequacy and
-                standard contractual safeguards. Scotland Counted does not operate mailing lists,
-                user accounts, or behavioural advertising networks, and never sells or brokers
+                standard contractual safeguards. The weekly email is optional and separate from cookies. We have no user accounts
+                or advertising networks. We never sell or broker
                 visitor records. You may review or withdraw optional storage permissions at any
                 time via the Cookie settings control in the site footer or on the{" "}
                 <Link

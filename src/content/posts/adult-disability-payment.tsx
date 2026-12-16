@@ -101,9 +101,8 @@ export default function Post() {
       <P>
         You&apos;re paid every four weeks, in arrears. The first payment lands after the first four
         weeks have passed. If you&apos;re terminally ill you&apos;re paid weekly, in advance. When a
-        payment date falls on a bank holiday it comes early, and the{" "}
-        <Link href="/social-security-scotland-payment-dates">Social Security Scotland payment dates</Link>{" "}
-        page lists every one, Christmas included.
+        payment date falls on a bank holiday it comes early.{" "}
+        <Link href="/social-security-scotland-payment-dates#payment-check">Check your next two Adult Disability Payment dates</Link> over Christmas and New Year.
       </P>
 
       <H2 id="carers">If someone cares for you</H2>

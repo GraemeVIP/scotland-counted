@@ -57,6 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/who-decides`, changeFrequency: "monthly", priority: 0.9, lastModified: repositioning },
     { url: `${site.url}/compare-areas`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-10-29") },
     { url: `${site.url}/best-place-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
+    { url: `${site.url}/where-can-i-afford-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-16") },
     { url: `${site.url}/cheapest-place-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.8, lastModified: seoRefresh },
     { url: `${site.url}/safest-place-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.8, lastModified: new Date("2026-10-29") },
     { url: `${site.url}/glasgow-vs-edinburgh`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
@@ -100,14 +101,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/warm-home-discount-scotland`,
       changeFrequency: "monthly",
       priority: 0.95,
-      lastModified: spikeRelease,
+      lastModified: new Date("2026-12-16"),
       images: [`${site.url}/images/editorial/warm-home-discount-scotland-150.webp`],
     },
     {
       url: `${site.url}/mansion-tax-scotland`,
       changeFrequency: "monthly",
       priority: 0.9,
-      lastModified: spikeRelease,
+      lastModified: new Date("2026-12-16"),
       images: [`${site.url}/images/editorial/mansion-tax-scotland-council-tax-bands.webp`],
     },
     {
@@ -234,7 +235,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${site.url}${slug.startsWith("band-") ? councilTaxBandPath(slug.slice(5)) : councilTaxPath(slug)}`,
     changeFrequency: "yearly" as const,
     priority: 0.8,
-    lastModified: seoRefresh,
+    lastModified: slug.startsWith("band-") ? seoRefresh : new Date("2026-12-16"),
   }));
 
   /**

@@ -1,3 +1,4 @@
+import CreditTracker from "@/components/winter/CreditTracker";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -15,9 +16,10 @@ export default function Post() {
       <Lead>
         The Scottish Government says councils will add a one-off £100 credit to eligible
         households&apos; council tax accounts. It covers all households in bands A to D and
-        households in bands E to H that get Council Tax Reduction. Check your council for
-        when the credit will appear: North Ayrshire is aiming for December 2026.
+        households in bands E to H that get Council Tax Reduction. Fife and North Ayrshire both aim to add it in December. Your bill may change later.
       </Lead>
+
+      <CreditTracker />
 
       <NextStepStrip
         className="my-6"
@@ -105,15 +107,23 @@ export default function Post() {
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>
         The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Scottish Government’s Budget analysis</a>{" "}
-        gave January 2027 as the start. North Ayrshire has since announced an earlier target.
+        gave January 2027 as the start. Fife and North Ayrshire have since given earlier targets.
         Check your council&apos;s website for when the credit will appear on your bill and
         whether you need to do anything.
       </P>
+      <H3>Fife plans to add the credit in December</H3>
       <P>
-        The Scottish Government has not publicly confirmed a Scotland-wide application process,
-        the date councils will use to check who gets Council Tax Reduction, or how pending
-        Council Tax Reduction claims will be treated.
+        <a href="https://www.fife.gov.uk/housing/council-tax/100-energy-payment-council-tax-credit">Fife Council</a>{" "}
+        aims to add the £100 in the middle of December. You don&apos;t need to apply. Fife checks
+        who qualified on 30 November 2026. Its rules include Second Adult Rebate and some homes
+        that are exempt from council tax.
       </P>
+      <UL>
+        <LI><strong>Direct Debit.</strong> Fife will take £100 less in January. Leave your Direct Debit in place.</LI>
+        <LI><strong>Other ways to pay.</strong> Fife says to take £100 off your next instalment. If you owe less than that, the rest comes off the following one. Check your letter for the amounts.</LI>
+        <LI><strong>Already paid in full?</strong> Fife will take £100 off your bill for 2027/28.</LI>
+      </UL>
+      <P>These instructions only apply in Fife. Check the notice from your own council before changing a payment.</P>
       <H3>North Ayrshire: December target, no application</H3>
       <P>
         <a href="https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs">North Ayrshire Council</a>{" "}

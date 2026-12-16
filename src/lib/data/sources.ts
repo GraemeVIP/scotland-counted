@@ -21,6 +21,35 @@ export type Source = {
 
 export const sources: Source[] = [
   {
+    id: "sg-rent-open-2026",
+    title: "Private sector rents, 2010 to 2026, open data",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/private-sector-rent-statistics-scotland-2010-to-2026/documents/",
+    used: "Rents from a shared room to four bedrooms in 18 areas, including sample sizes.",
+    derivation: "For each size and area we took the monthly Universal Credit limit from the mean and the lower quartile. Rent changes use the original figures before rounding.",
+  },
+  {
+    id: "sg-rent-method-2026",
+    title: "How the 2026 rent sample changed",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/private-sector-rent-statistics-scotland-2010-to-2026/pages/data-and-methodology/",
+    used: "Change in the share of records from actual lettings and in the mix of places covered.",
+  },
+  {
+    id: "fife-energy-credit-2026",
+    title: "£100 Energy Payment and Council Tax credit",
+    publisher: "Fife Council",
+    url: "https://www.fife.gov.uk/housing/council-tax/100-energy-payment-council-tax-credit",
+    used: "Fife’s December target, January Direct Debits and how the credit carries forward if you’ve paid in full.",
+  },
+  {
+    id: "ucas-january-2027",
+    title: "January deadline for 2027 entry",
+    publisher: "UCAS",
+    url: "https://www.ucas.com/events/2027-entry-deadline-for-all-undergraduate-courses-except-those-with-a-15-october-deadline-475546",
+    used: "The deadline for most undergraduate applications. The October deadline and some other courses are separate.",
+  },
+  {
     id: "school-taxi-foi-reporting-2024-25",
     title: "Council taxi spending in 2024/25 reported from FOI returns",
     publisher: "Sunday Mail reporting, published by the Scottish Daily Express, 21 December 2025",
@@ -1658,7 +1687,7 @@ export const sources: Source[] = [
     publisher: "Department for Work and Pensions (GOV.UK)",
     url: "https://www.gov.uk/csv-preview/697a205fc23c8fa26650dec1/scotland-rates-2026-to-2027.csv",
     used: "The monthly Universal Credit LHA rates for the shared room rate and one to four bedrooms in all 18 Scottish Broad Rental Market Areas, including £695 for one bedroom in Greater Glasgow and £750 in Lothian.",
-    derivation: "The gap to average rent is the ONS September 2026 one bedroom average for each city's rental area minus the one bedroom monthly LHA rate.",
+    derivation: "We compare the monthly limits with rents for the same area and size of home.",
   },
   {
     id: "housing-benefit-eligibility",

@@ -90,14 +90,11 @@ export default function Post() {
         <Link href={councilTaxBandPath("D")}>council tax band D Scotland</Link> page compares it
         across all 32 councils.
       </P>
-      <Aside title="Bands A to D and the £100 energy payment">
+      <Aside title="Does your band qualify for the £100 credit?">
         <p>
-          The UK Budget on 28 October 2026 announced £100 for homes in bands A to D, and the
-          Scottish Government says it will pay it here too.{" "}
-          <Link href={postPath("100-energy-payment-scotland")}>
-            Who gets the £100 energy payment in Scotland, and when
-          </Link>
-          .
+          The Scottish scheme covers bands A to D. In bands E to H, check your bill for Council Tax Reduction.
+          The discount for living alone is separate.{" "}
+          <Link href={postPath("100-energy-payment-scotland") + "#council-check"}>Check your council’s £100 payment dates and rules</Link>.
         </p>
       </Aside>
       <Aside title="Two new bands are on the way">

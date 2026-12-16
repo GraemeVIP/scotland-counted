@@ -15,7 +15,7 @@ export const metadata = meta({
 });
 
 const PROMISES = [
-  { title: "No mailing list", body: "We only use your email to reply to you." },
+  { title: "No automatic sign up", body: "We only use your email to reply to you." },
   { title: "Open fixes", body: "Real errors are fixed and logged in public." },
   { title: "Free for good causes", body: "We never charge charities, schools or local groups." },
 ];
@@ -50,7 +50,7 @@ const FAQ = [
   },
   {
     q: "Why do you ask for my name and email?",
-    a: "So we can write back to you. We never put your email on a mailing list or share it with anyone.",
+    a: "So we can write back to you. This form does not sign you up for the weekly email.",
   },
   {
     q: "Can Scotland Counted help with a personal benefit or housing case?",

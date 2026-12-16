@@ -1,3 +1,4 @@
+import TaxTracker from "@/components/trackers/TaxTracker";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -67,15 +68,16 @@ export default function Post() {
 
   return (
     <Prose>
-      <Lead>
+      <Lead>Check what your council is planning for April 2027, when it expects to vote and how the change could affect your bill.</Lead>
+      <TaxTracker />
+      <H2 id="short-answer">How much did council tax rise in 2026/27?</H2>
+      <P>
         All {rows.length} Scottish councils increased council tax in 2026/27. The Band D rise
         ranges from {shown(smallest.councilTaxRisePct)}% in {listNames(bottomNames)} to{" "}
         {shown(largest.councilTaxRisePct)}% in {listNames(topNames)}, and half the councils raised
         Band D by more than {shown(middlePct)}%, about £{Math.round(middleCash)} a year. There is no
         single rate for the whole country because each council sets its own charge.
-      </Lead>
-
-      <H2 id="short-answer">Council tax increase Scotland 2026: the short answer</H2>
+      </P>
       <P>
         In {largest.name}, Band D council tax went from{" "}
         {exact.format(largest.previousCouncilTax)} to {exact.format(largest.councilTax)}. That is{" "}
@@ -186,12 +188,9 @@ export default function Post() {
 
       <H2 id="next-year">Council tax 2027/28: when the next rise is set</H2>
       <P>
-        Councils set their 2027/28 council tax at budget meetings in February and early March 2027,
-        once the{" "}
-        <Link href="/scottish-budget-2027-28">
-          2027/28 Scottish Budget on Thursday 3 December 2026
-        </Link>{" "}
-        has set their funding. Meanwhile, the Scottish Government has introduced its{" "}
+        The <Link href="/scottish-budget-2027-28">draft Scottish Budget</Link> was published on 3 December 2026.
+        Councils set their own rates in separate meetings. We show the dates we could verify above.
+        There is also a separate proposal in the{" "}
         <Link href="/mansion-tax-scotland">
           Council Tax (High Value Dwellings etc.) Bill (Bands I and J)
         </Link>{" "}

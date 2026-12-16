@@ -17,13 +17,13 @@ export const FULL_TIME = { hours: 37.5, weeks: 52 } as const;
 
 /**
  * Gross and take home pay for an hourly rate at FULL_TIME hours, with Scottish
- * income tax and employee National Insurance for 2026/27, from the same engine
+ * income tax and employee National Insurance, from the same engine
  * as the take home pay calculator.
  */
-export function fullTimePay(hourly: number) {
+export function fullTimePay(hourly: number, draft2027 = false) {
   const weekly = hourly * FULL_TIME.hours;
   const annual = weekly * FULL_TIME.weeks;
-  const result = calculate(annual, "scotland");
+  const result = calculate(annual, "scotland", { draft2027 });
   return {
     hourly,
     weekly,
@@ -39,7 +39,7 @@ export function fullTimePay(hourly: number) {
 
 /** Full time pay at the legal minimum for 21 and over, now and from April 2027. */
 export const minimumWageNow = fullTimePay(MINIMUM_WAGE.current.over21);
-export const minimumWageNext = fullTimePay(MINIMUM_WAGE.next.over21);
+export const minimumWageNext = fullTimePay(MINIMUM_WAGE.next.over21, true);
 
 /** The real Living Wage gap, per hour and over a full time year. */
 export function livingWageGap(legalRate: number) {

@@ -79,7 +79,7 @@ export default function Post() {
       <P>
         Take home pay is the same in Edinburgh as anywhere else in Scotland, because it comes down
         to Scottish income tax and National Insurance. From April 2027 it goes up to about{" "}
-        {pounds(minimumWageNext.netMonthly)} a month, on this year&apos;s tax rules.
+        {pounds(minimumWageNext.netMonthly)} a month, under the draft Scottish tax bands for 2027/28.
       </P>
       <MinimumWagePayTable />
 

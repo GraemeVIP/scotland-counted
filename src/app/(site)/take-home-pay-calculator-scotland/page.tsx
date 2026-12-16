@@ -1,3 +1,4 @@
+import PayChange from "@/components/winter/PayChange";
 import { Suspense } from "react";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, InShort, CTA, SectionHead } from "@/components/Blocks";
@@ -116,7 +117,7 @@ export default function TakeHomePayCalculator() {
             National Insurance is the same everywhere. It is income tax that differs, and the
             crossover is around £30,000 a year.
           </p>
-          <p>Nothing you type is sent anywhere. The sum happens in your browser.</p>
+          <p>Your pay stays in your browser. <a href="#compare-pay">Compare your pay with the draft April 2027 bands</a>.</p>
         </InShort>
 
         <ContentFrame className="pt-10">
@@ -128,6 +129,7 @@ export default function TakeHomePayCalculator() {
           >
             <Calculator />
           </Suspense>
+          <PayChange />
         </ContentFrame>
 
         {/* ---------- What the number means here ---------- */}

@@ -8,6 +8,7 @@ import {
   getContactReason,
   type ContactReasonId,
 } from "@/lib/contact";
+import { formKey } from "@/lib/webForm";
 import { trackEvent } from "@/lib/analytics";
 
 const inputCls =
@@ -108,15 +109,13 @@ export default function ContactForm() {
     }
   }, [sent]);
 
-  useEffect(() => {
-    const r = params.get("reason");
-    const p = params.get("page");
-    if (r) {
-      const matched = getContactReason(r).id;
-      setReasonId(matched);
-    }
-    if (p) setPageUrl(p);
-  }, [params]);
+  // Keep an in-progress message when a new topic or referring page is selected.
+  const [previousQuery, setPreviousQuery] = useState(params.toString());
+  if (previousQuery !== params.toString()) {
+    setPreviousQuery(params.toString());
+    if (params.get("reason")) setReasonId(initialReason);
+    if (initialPage) setPageUrl(initialPage);
+  }
 
   const activeReason = getContactReason(reasonId);
   const messageChars = message.trim().length;
@@ -172,7 +171,7 @@ export default function ContactForm() {
       }
 
       const formData = new FormData();
-      formData.append("access_key", "4bcc9b22-6c82-45cc-ab20-0882fc8144d5");
+      formData.append("access_key", formKey);
       formData.append("subject", `[${reference}] ${activeReason.shortLabel}${organisation.trim() ? `: ${organisation.trim()}` : ""}`);
       formData.append("from_name", "Scotland Counted Contact");
       formData.append("reference", reference);

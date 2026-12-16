@@ -154,10 +154,9 @@ export default function Post() {
       <P>
         On the same {FULL_TIME.hours} hour week, {pounds(next.over21, true)} an hour is{" "}
         {pounds(minimumWageNext.annual, true)} a year before tax,{" "}
-        {pounds(minimumWageNext.annual - minimumWageNow.annual)} more than at the 2026 rate. What
-        reaches the bank in 2027/28 also depends on the Scottish income tax bands, which the
-        Scottish Government sets in its Budget. The full detail is on the{" "}
-        <Link href="/minimum-wage-2027">minimum wage 2027</Link> page.
+        {pounds(minimumWageNext.annual - minimumWageNow.annual)} more than at the 2026 rate. See what
+        you could take home with the <Link href="/minimum-wage-2027#compare-pay">April pay
+        calculator</Link>. It uses the draft tax bands announced on 3 December.
       </P>
       <GuideTable
         kicker="Age 21 and over"

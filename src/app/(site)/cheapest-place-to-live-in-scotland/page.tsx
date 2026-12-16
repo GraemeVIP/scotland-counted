@@ -109,6 +109,7 @@ export default function CheapestPlacePage() {
             label: `average home price in ${areaName(cheapest.slug)}, the cheapest area in Scotland.`,
           }}
         >
+          <Link className="mt-5 inline-block text-[17px] font-semibold underline" href="/where-can-i-afford-to-live-in-scotland">Compare housing costs with your own pay using the October 2026 house prices</Link>
           <Freshness updated={UPDATED} checked={CHECKED} />
           <SharePage
             title="Cheapest place to live in Scotland: all 32 councils ranked"

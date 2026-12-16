@@ -1,3 +1,4 @@
+import WarmHome from "@/components/trackers/WarmHome";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, SectionHead, CTA, Callout } from "@/components/Blocks";
 import EditorialImage from "@/components/EditorialImage";
@@ -19,12 +20,12 @@ const HERO_IMAGE = {
 };
 
 const PUBLISHED_ISO = "2026-11-21";
-const MODIFIED_ISO = "2026-12-03";
+const MODIFIED_ISO = "2026-12-16";
 
 export const metadata = meta({
-  title: "Warm Home Discount Scotland 2026/27: £150 & How to Apply",
+  title: "Warm Home Discount Scotland | Check Your Supplier 2026/27",
   description:
-    "How to get the £150 Warm Home Discount in Scotland for winter 2026/27. Check who gets it automatically in the Core Group and who must apply to their supplier.",
+    "Check which suppliers are taking Scottish Warm Home Discount applications, who gets £150 automatically and who to contact if your payment is missing.",
   path: "/warm-home-discount-scotland",
   type: "article",
   published: PUBLISHED_ISO,
@@ -40,114 +41,9 @@ const GROUPS_TABLE = [
   [
     "Broader Group (Apply to supplier in Scotland)",
     "You get means tested benefits (such as standard Universal Credit without those automatic elements, Housing Benefit, Income Support or income based JSA) and meet your electricity supplier's extra criteria",
-    "Not automatic. You MUST apply directly to your electricity supplier every winter (first come, first served)",
+    "Apply to your electricity supplier each winter. Suppliers have different rules and limited places.",
   ],
 ];
-
-const SUPPLIER_LINKS = [
-  {
-    name: "ScottishPower",
-    url: "https://www.scottishpower.co.uk/support-centre/warm-home-discount",
-    cta: "ScottishPower Warm Home Discount page",
-    how: "Apply via your ScottishPower online account or app under Warm Home Discount (Broader Group).",
-  },
-  {
-    name: "British Gas (and Scottish Gas)",
-    url: "https://www.britishgas.co.uk/energy/help-with-bills/warm-home-discount.html",
-    cta: "British Gas Warm Home Discount page",
-    how: "Apply online through the British Gas and Scottish Gas Warm Home Discount Broader Group form.",
-  },
-  {
-    name: "Octopus Energy (and Co-op Energy)",
-    url: "https://octopus.energy/blog/warm-home-discount/",
-    cta: "Octopus Energy Warm Home Discount page",
-    how: "Apply through your Octopus Energy online account dashboard.",
-  },
-  {
-    name: "OVO Energy (and Boost / SSE)",
-    url: "https://www.ovoenergy.com/guides/energy-guides/warm-home-discount-scheme",
-    cta: "OVO Energy Warm Home Discount page",
-    how: "Apply via OVO's online Warm Home Discount Scotland portal.",
-  },
-  {
-    name: "EDF Energy",
-    url: "https://www.edfenergy.com/help-support/warm-home-discount",
-    cta: "EDF Warm Home Discount page",
-    how: "Apply through EDF's Warm Home Discount Scotland web form.",
-  },
-  {
-    name: "E.ON Next (and Sainsbury's Energy)",
-    url: "https://www.eonnext.com/warm-home-discount",
-    cta: "E.ON Next Warm Home Discount page",
-    how: "Apply online through E.ON Next's Scottish Broader Group application page.",
-  },
-  {
-    name: "Utilita",
-    url: "https://help.utilita.co.uk/scottish-whd",
-    cta: "Utilita Scotland WHD portal",
-    how: "Apply via the My Utilita app or Utilita's Scottish WHD page (smart prepay credit sent straight to your meter).",
-  },
-  {
-    name: "Utility Warehouse",
-    url: "https://uw.co.uk/legal/energy-information/warm-home-discount-scheme",
-    cta: "Utility Warehouse WHD page",
-    how: "Apply through your UW online account or check their official scheme criteria.",
-  },
-  {
-    name: "So Energy",
-    url: "https://www.so.energy/warm-home-discount",
-    cta: "So Energy Warm Home Discount page",
-    how: "Apply via your So Energy online account under Scotland Broader Group.",
-  },
-  {
-    name: "Outfox Energy",
-    url: "https://www.outfox.energy/warm-home-discount/",
-    cta: "Outfox Energy WHD page",
-    how: "Apply through the Outfox Energy Warm Home Discount portal.",
-  },
-  {
-    name: "Good Energy",
-    url: "https://www.goodenergy.co.uk/blog/warm-home-discount-explained/",
-    cta: "Good Energy WHD guide",
-    how: "Check Good Energy's Scotland Broader Group application form.",
-  },
-  {
-    name: "Ecotricity",
-    url: "https://www.ecotricity.co.uk/our-news/2024/your-guide-to-the-warm-home-discount-scheme",
-    cta: "Ecotricity WHD guide",
-    how: "Contact Ecotricity or apply online under their Scottish Broader Group rules.",
-  },
-  {
-    name: "100Green, E (Gas & Electricity), Fuse, Home Energy, London Power, Square 1, TruEnergy & Tulo",
-    url: "https://www.gov.uk/the-warm-home-discount-scheme/energy-suppliers",
-    cta: "Full GOV.UK participating supplier list",
-    how: "Check the official GOV.UK supplier directory and contact your provider directly to apply.",
-  },
-];
-
-const SUPPLIER_TABLE = SUPPLIER_LINKS.map((s) => [
-  <a
-    key={s.name}
-    href={s.url}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-[580] text-[var(--action-text)] underline decoration-[var(--rule-strong)] underline-offset-3 hover:decoration-[var(--brand)]"
-  >
-    {s.name}
-  </a>,
-  "Participating",
-  <span key={`${s.name}-how`}>
-    {s.how}{" "}
-    <a
-      href={s.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-[580] text-[var(--action-text)] whitespace-nowrap"
-    >
-      {s.cta} →
-    </a>
-  </span>,
-]);
 
 const WINTER_STACK_TABLE = [
   ["Warm Home Discount Scotland", "£150 off electricity bill", "Electricity supplier (GOV.UK / Ofgem scheme)", "Automatic for expanded Core Group; direct supplier application for Scotland Broader Group"],
@@ -164,7 +60,7 @@ const FAQ = [
   },
   {
     q: "Who still has to apply directly to their energy supplier in Scotland?",
-    a: "If you live in Scotland and receive means tested benefits such as standard Universal Credit (without the disability element or unemployed under 5 rule), Housing Benefit, Income Support or income based JSA, you do not get it automatically. You fall into Scotland's Broader Group and must apply directly to your electricity supplier every winter before their limited funding pot closes.",
+    a: "If you live in Scotland and receive means tested benefits such as standard Universal Credit (without the disability element or unemployed under 5 rule), Housing Benefit, Income Support or income based JSA, you do not get it automatically. Ask your supplier if you qualify for Scotland’s Broader Group. It has its own rules and limited places.",
   },
   {
     q: "Why does Scotland still have a Broader Group when England and Wales are fully automatic?",
@@ -225,7 +121,7 @@ export default function WarmHomeDiscountScotlandPage() {
 
       <Page>
         <PageHeader
-          eyebrow="Winter 2026/27 · Published 21 November 2026 · Last updated 3 December 2026"
+          eyebrow="Winter 2026/27 · Published 21 November 2026 · Last updated 16 December 2026"
           title="Warm Home Discount Scotland 2026/27: who gets £150 automatically and who must apply"
           lede="The Warm Home Discount takes £150 off your winter electricity bill by 31 March 2027. In Scotland, the scheme splits households into two groups: an expanded automatic Core Group (covering Pension Credit plus certain disability and child under 5 benefit elements) and a Broader Group where you still have to apply directly to your energy supplier before their funding runs out."
           stat={{ value: "£150", label: "off your winter electricity bill, paid by 31 March 2027." }}
@@ -246,24 +142,25 @@ export default function WarmHomeDiscountScotlandPage() {
               value: "£150",
               unit: "off your electricity bill (paid by 31 March 2027)",
               detail:
-                "You get the £150 automatically in Scotland if you were with a participating supplier on 23 August 2026 and receive Pension Credit, Universal Credit with a disability/health element, ESA disability/pensioner premiums, or have a child under 5 while unemployed on UC or income related ESA. Other low income households in Scotland fall into the Broader Group and must apply directly to their supplier.",
+                "You get the £150 automatically in Scotland if you were with a participating supplier on 23 August 2026 and receive Pension Credit, Universal Credit with a disability/health element, ESA disability/pensioner premiums, or have a child under 5 while unemployed on UC or income related ESA. Other households on low incomes may qualify by applying to their supplier.",
               rows: [
                 { label: "Discount amount", value: "£150 (credited to bill or meter)" },
                 { label: "Qualifying date", value: "23 August 2026" },
                 { label: "Core Group letters", value: "Late Oct 2026 to early Jan 2027" },
                 { label: "Helpline (if no letter)", value: "0800 030 9322 (by 26 Feb 2027)" },
               ],
-              asOf: "Checked 21 November 2026 against GOV.UK",
+              asOf: "Checked 16 December 2026 against GOV.UK",
               source: {
                 publisher: "GOV.UK Warm Home Discount (Scotland)",
                 url: "https://www.gov.uk/the-warm-home-discount-scheme/if-you-live-in-scotland",
               },
               nextStep: {
-                label: "Also check the £100 council tax credit",
-                href: "/100-energy-payment-scotland",
+                label: "Check your supplier’s application status",
+                href: "#supplier-check",
               },
             }}
           />
+          <WarmHome />
           <EditorialImage
             src={HERO_IMAGE.src}
             alt={HERO_IMAGE.alt}
@@ -276,6 +173,7 @@ export default function WarmHomeDiscountScotlandPage() {
 
         <ContentFrame as="section" className="pt-14">
           <SectionHead
+            id="who-qualifies"
             eyebrow="Automatic vs application"
             title="How Scotland's Core Group and Broader Group work in 2026/27"
           />
@@ -298,7 +196,7 @@ export default function WarmHomeDiscountScotlandPage() {
               Universal Credit, income related ESA or Support for Mortgage Interest.
             </p>
             <p>
-              If you receive means tested benefits outside that automatic list, you sit in
+              If you receive means tested benefits outside that automatic list, you may qualify for
               Scotland&apos;s <strong>Broader Group</strong>. You will not receive a letter from the
               government, and you have to apply directly to your electricity supplier every winter,
               even if you received the £150 last year.
@@ -410,29 +308,6 @@ export default function WarmHomeDiscountScotlandPage() {
           </Callout>
         </ContentFrame>
 
-        <ContentFrame as="section" className="pt-14">
-          <SectionHead
-            eyebrow="24 participating suppliers · 2026/27"
-            title="All energy suppliers in the 2026/27 Warm Home Discount scheme"
-          />
-          <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
-            These 24 electricity suppliers are officially part of the 2026/27 Warm Home Discount
-            scheme on GOV.UK. If you are in the automatic Core Group, your supplier applies the £150
-            after DWP data matching. If you are in the Broader Group, log into your supplier&apos;s
-            website or app to apply directly.
-          </p>
-          <div className="mt-6">
-            <GuideTable
-              kicker="GOV.UK & Ofgem · 2026 to 2027"
-              title="Participating electricity suppliers in Scotland"
-              columns={["Electricity supplier", "2026/27 status", "How Scottish Broader Group customers apply"]}
-              align={["left", "left", "left"]}
-              rows={SUPPLIER_TABLE}
-              caption="Source: GOV.UK participating energy suppliers list for 2026/27. If you applied directly to your supplier under the Broader Group, you will not get a letter from the DWP helpline: contact your supplier for updates."
-            />
-          </div>
-        </ContentFrame>
-
         <ContentFrame as="section" className="pt-16">
           <SectionHead
             eyebrow="Prepayment, credit & park homes"
@@ -493,7 +368,7 @@ export default function WarmHomeDiscountScotlandPage() {
               columns={["Scheme", "Amount", "Who runs it", "How to get it"]}
               align={["left", "left", "left", "left"]}
               rows={WINTER_STACK_TABLE}
-              caption="All five payments are tax free and do not count as income when working out your Universal Credit or Council Tax Reduction."
+              caption="Check each scheme separately. HMRC can recover the pension age payment if your own income exceeds £35,000."
             />
           </div>
           <div className="mt-6 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">

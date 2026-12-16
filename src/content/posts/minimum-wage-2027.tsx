@@ -1,3 +1,4 @@
+import PayChange from "@/components/winter/PayChange";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA, BigStat } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -71,11 +72,11 @@ export default function Post() {
 
       <H2 id="take-home">Take home pay in Scotland at {pounds(next.over21, true)}</H2>
       <P>
-        We&apos;ve run both rates through the same tax engine as the site&apos;s take home pay
-        calculator. One thing to know: the Scottish Government hasn&apos;t set its income tax bands
-        for 2027/28 yet. So this uses this year&apos;s rules. If the bands move, the answer moves a
-        little with them.
+        The Scottish Government set out its plans on 3 December. The first two tax bands
+        would cover a little more of your pay. We use those draft bands for April below.
+        Parliament still has to agree them.
       </P>
+      <PayChange startOnWage />
       <GuideTable
         kicker={`Full time, ${FULL_TIME.hours} hours a week`}
         title="What reaches the bank"
@@ -88,7 +89,7 @@ export default function Post() {
           ["Take home, a year", pounds(minimumWageNow.net, true), pounds(minimumWageNext.net, true)],
           ["Take home, a month", pounds(minimumWageNow.netMonthly, true), pounds(minimumWageNext.netMonthly, true)],
         ]}
-        caption="2026/27 Scottish income tax bands and employee National Insurance, standard 1257L tax code, no pension or student loan."
+        caption="Current and proposed Scottish bands, standard tax allowance and employee National Insurance. No pension or student loan."
       />
       <P>
         So of the {pounds(grossRise)} rise, about {pounds(netRise)} reaches the bank. You keep
@@ -155,7 +156,7 @@ export default function Post() {
 
       <PostCTA
         title="Work out your own pay for April"
-        body="Put in your hours, pension and tax code and see what the new rate means for your payslip, on the same Scottish tax rules as this page."
+        body="Use your own tax code and pension to check your pay under the current 2026/27 rules."
         href="/take-home-pay-calculator-scotland"
         cta="Open the calculator"
       />

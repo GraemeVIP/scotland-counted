@@ -43,7 +43,7 @@ export default function ElectricityPage() {
             </h1>
             <p>
               Which costs more: your lights, your wash or your kettle? Pick what you use and see
-              the cost in pounds and pence.
+              the cost in pounds and pence. Your results also compare December and January prices.
             </p>
             <a href="#calculator" className={s.start}>
               Work out my costs <Icon name="arrow" size={18} />
@@ -62,6 +62,10 @@ export default function ElectricityPage() {
         </header>
 
         <Calculator />
+        <p className="mt-5 text-[17px] leading-relaxed">
+          Just want to check your bill or one appliance?{" "}
+          <Link href="/energy-price-cap-scotland#january-cost">Compare the December and January prices</Link>.
+        </p>
 
         <section className={s.method}>
           <h2>About the figures</h2>

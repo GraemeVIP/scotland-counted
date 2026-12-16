@@ -1,0 +1,14 @@
+.outer { max-width: none; }
+.layout { display:grid; grid-template-columns: minmax(300px, .8fr) minmax(0,1.2fr); }
+.controls { display:grid; gap:12px; margin-top:16px; }
+.breakdown { scroll-margin-top:100px; margin-top:22px; }
+.breakdown > div { padding-block:12px; border-bottom:1px solid var(--rule); }
+.ranking { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 26px; list-style:none; margin:18px 0 0; padding:0; }
+.ranking li { padding:18px 8px; border-top:1px solid var(--rule-strong); }
+.ranking [data-base=true] { background:var(--brand-wash); }
+.ranking li strong { font-size:19px; }
+@container (max-width: 810px) {
+  .layout, .ranking {grid-template-columns:1fr;}
+  .controls { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); align-items:end; }
+  .controls p { grid-column:1/-1; }
+}

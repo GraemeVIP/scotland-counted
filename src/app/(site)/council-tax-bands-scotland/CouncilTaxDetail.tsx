@@ -1,3 +1,4 @@
+import CouncilPlan from "@/components/trackers/CouncilPlan";
 import Link from "@/components/IntentLink";
 import ComparePromo from "@/components/ComparePromo";
 import { notFound } from "next/navigation";
@@ -189,7 +190,8 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
               </p>
               <p>On a low income you may pay considerably less. See below.</p>
             </InShort>
-            <EnergyPaymentNote className="mt-4" />
+            <CouncilPlan name={placeName} slug={v.slug} />
+            <EnergyPaymentNote council={v.slug} className="mt-4" />
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={postPath("check-council-tax-band")} className="ui rounded-full border border-[var(--rule-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[14.5px] font-[580] text-[var(--ink)] no-underline hover:border-[var(--brand)]">
                 Check your {placeName} band →

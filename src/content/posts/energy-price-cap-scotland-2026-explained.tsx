@@ -1,3 +1,4 @@
+import PowerChange from "@/components/winter/PowerChange";
 import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
@@ -109,6 +110,8 @@ export default function Post() {
         <Link href="/electricity-cost-calculator-scotland">electricity cost calculator</Link> to
         price a wash, an evening with the lights on or a week of electric showers.
       </P>
+
+      <PowerChange />
 
       <H2 id="january-2027">Energy price cap January 2027: confirmed 26% rise</H2>
       <P>

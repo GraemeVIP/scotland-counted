@@ -178,6 +178,7 @@ test("only evidence-led investigations are filed under the investigations catego
    * and misfiling an explainer still fails.
    */
   const INVESTIGATIONS = [
+    "scotland-rent-gap-investigation",
     "north-ayrshire-crime-fell-scotland",
     "scottish-councils-school-taxi-spending",
     "scottish-mp-msp-expenses-what-it-could-buy",

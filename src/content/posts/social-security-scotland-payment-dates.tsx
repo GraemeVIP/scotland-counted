@@ -1,3 +1,5 @@
+import { paymentDate, paymentGap, winterDates } from "@/lib/paymentGap";
+import PaymentGap from "@/components/winter/PaymentGap";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -8,7 +10,11 @@ import {
   WINTER_HEATING_PAYMENT as WHP,
 } from "@/lib/data/benefits";
 
-const christmas = BANK_HOLIDAY_PAYMENT_DATES.filter(({ due }) => /December 2026|January 2027/.test(due));
+const christmas = winterDates.flatMap(due => {
+  const { paid, next, gap } = paymentGap(due, 4);
+  const shortDate = (time: number) => paymentDate(time).split(" ").slice(1, 3).join(" ");
+  return paid === due ? [] : [[shortDate(due), shortDate(paid), shortDate(next), gap + " days"]];
+});
 
 export default function Post() {
   return (
@@ -20,18 +26,20 @@ export default function Post() {
         Payments due on 1 or 4 January come on Thursday 31 December.
       </Lead>
 
+      <PaymentGap />
+
       <H2 id="christmas">Christmas 2026 payment dates</H2>
       <GuideTable
         kicker="Christmas and New Year"
-        title="Payments moved for the holidays"
-        columns={["Due on", "Paid on"]}
-        rows={christmas.map(({ due, paid }) => [due, paid])}
-        caption="Covers Adult Disability Payment, Carer Support Payment, Child Disability Payment, Pension Age Disability Payment, Scottish Child Payment and Scottish Adult DLA."
+        title="When is my next payment after Christmas or New Year?"
+        columns={["Usual date", "Paid early", "Next date", "Gap"]}
+        rows={christmas}
+        caption="Next dates assume you get paid every four weeks. For weekly payments, use the calculator. Covers Adult Disability Payment, Carer Support Payment, Child Disability Payment, Pension Age Disability Payment, Scottish Child Payment and Scottish Adult DLA."
       />
       <P>
         This is your usual payment, paid early. If you&apos;re paid every four weeks and your
         regular 28 December payment arrives on 23 December, your next usual date would be
-        25 January 2027. Check your own payment schedule.
+        25 January 2027. If you usually get paid on 4 January, the money comes on 31 December and your next date would be 1 February. Check your own payment schedule.
       </P>
 
       <H2 id="all">Every bank holiday change to 2028</H2>

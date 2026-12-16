@@ -115,8 +115,8 @@ export default function SimdPostcodeCheckerPage() {
                 url: "https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/",
               },
               nextStep: {
-                label: "Compare any two Scottish council areas",
-                href: "/compare-areas",
+                label: "What does my postcode mean for university?",
+                href: "/blog/simd-university-entry-scotland",
               },
             }}
           />

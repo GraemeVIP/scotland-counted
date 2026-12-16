@@ -65,7 +65,7 @@ const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: s
     value: "£150",
     unit: "off power bill",
     standfirst:
-      "Paid automatically for Pension Credit and some disability homes, or apply via your supplier.",
+      "Check automatic awards and see which suppliers are taking applications.",
   },
 };
 

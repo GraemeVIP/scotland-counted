@@ -142,6 +142,36 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "scotland-rent-gap-investigation",
+    title: "Even cheaper rents are above the benefit limit in 15 of Scotland’s 18 rental areas",
+    seoTitle: "Scotland’s rent gap | Two bedroom rents and benefits by area",
+    description: "Two bedroom rents at the cheaper end of the market exceed the Universal Credit limit in 15 of 18 Scottish areas. Check 90 comparisons and your own rent.",
+    standfirst: "We compared two bedroom rents with the most Universal Credit can pay towards them. Even a cheaper home leaves a £180 monthly gap in Lothian, £60 in Fife and £50 in Greater Glasgow.",
+    date: "2026-12-16",
+    checked: "2026-12-16",
+    category: "politics-explained",
+    tags: ["Rent", "Local Housing Allowance", "Universal Credit", "Fife", "Housing"],
+    readingMinutes: 5,
+    image: {
+      src: "/images/editorial/scotland-rent-gap-investigation.webp",
+      alt: "Two bedroom monthly allowance and lower quarter rent gap. Lothian £970 plus £180, Fife £590 plus £60 and Greater Glasgow £850 plus £50.",
+      caption: "The blue part shows the rent limit for Universal Credit. The green part shows what a tenant would still have to find each month at the lower quarter rent.",
+      aspect: "video",
+    },
+    toc: [
+      { id: "cheaper", label: "The cheaper end of the market" },
+      { id: "all-areas", label: "All 18 areas" },
+      { id: "fife", label: "Fife, Lothian and Glasgow" },
+      { id: "your-rent", label: "Check your own rent" },
+      { id: "method", label: "How we did the sums" },
+    ],
+    faq: [
+      { q: "How much is the two bedroom rent gap in Fife?", a: "The average rent in the year to September 2026 was £885.65 a month. The Universal Credit limit was £590. That leaves £295.65 a month at that rent." },
+      { q: "Does this mean every tenant has a shortfall?", a: "No. We compare local rent figures with the limits. Your own rent and the rate you qualify for can differ." },
+    ],
+    sourceIds: ["sg-rent-open-2026", "sg-rent-method-2026", "lha-uc-monthly-scotland-2026", "lha-2026"],
+  },
+  {
     slug: "christmas-suicide-myth-new-years-day-scotland",
     title: "The Christmas suicide myth: why risk drops on 25 December and jumps on New Year's Day",
     seoTitle: "Christmas Suicide Myth: Why Risk Spikes on New Year's Day in Scotland",
@@ -198,6 +228,33 @@ export const posts: Post[] = [
       "ncish-uk-suicide-safety",
       "nhs-tayside-suicide-review-2020-2024",
     ],
+  },
+  {
+    slug: "simd-university-entry-scotland",
+    title: "Could your postcode change the grades you need for university?",
+    seoTitle: "SIMD20 and SIMD40 University Offers in Scotland | 2027",
+    description: "Check what your SIMD postcode means for university entry. Compare 18 Scottish institutions, their entry rules and links to their own checks.",
+    standfirst: "You can put the same postcode on five UCAS choices and get five different answers. Here’s how to check which grades matter for your course.",
+    date: "2026-12-14",
+    category: "take-action",
+    tags: ["SIMD20", "SIMD40", "UCAS", "Scottish universities"],
+    readingMinutes: 5,
+    image: {
+      src: "/images/editorial/simd-university-entry-scotland.webp",
+      alt: "Ten groups of Scottish neighbourhoods. SIMD20 covers groups 1 and 2. SIMD40 covers groups 1 to 4.",
+      caption: "Each group is called a decile. A university can set different rules for the first two groups and the next two.",
+      aspect: "video",
+    },
+    toc: [
+      { id: "decile", label: "Check your postcode" },
+      { id: "choices", label: "Compare 18 institutions" },
+      { id: "apply", label: "What to check before you apply" },
+    ],
+    faq: [
+      { q: "Do I need to put my SIMD rank on UCAS?", a: "Use your correct home address. Follow each university’s instructions if it asks for evidence or a separate form." },
+      { q: "Can I still get help outside SIMD40?", a: "Yes. Your school, time in care, caring duties or a university access programme can also count. Each university has its own rules." },
+    ],
+    sourceIds: ["simd-2020", "ucas-january-2027"],
   },
   {
     slug: "north-ayrshire-crime-fell-scotland",
@@ -2094,44 +2151,15 @@ export const posts: Post[] = [
   },
   {
     slug: "council-tax-rises-scotland-2026-27",
-    title: "Council tax increase Scotland: every council's rise in 2026/27",
-    seoTitle: "Council Tax Increase Scotland 2026/27: All 32 Rises",
-    description: "Every Scottish council raised council tax in 2026/27. Band D rose by 4% in Edinburgh up to 10% in Aberdeenshire and Moray. See every council and every band.",
-    standfirst: "Every council raised its rate, but not by the same amount: from 4% to 10% at Band D. This compares last year's council tax with this year's, and keeps Scottish Water's separate charge out of the figures.",
+    title: "Council tax in Scotland from April 2027. What is your council planning?",
+    seoTitle: "Council Tax Increase Scotland 2027/28 | All 32 Councils",
+    description: "Check Scottish council tax plans, budget meetings and proposed rises for 2027/28. Try a percentage for your band and see how much more it would cost each month.",
+    standfirst: "A figure in a budget paper can change before councillors vote. Here’s what each council has said so far and what it means in pounds.",
     date: "2026-08-02",
-    updated: "2026-10-29",
+    updated: "2026-12-16",
     category: "money-and-bills",
     tags: ["Council tax rises", "Council tax 2026/27", "Council tax bands", "Scottish councils"],
     readingMinutes: 6,
-    quickAnswer: {
-      "label": "Council tax increase Scotland 2026/27, Band D",
-      "value": "4% to 10%",
-      "unit": "depending on the council",
-      "detail": "All 32 councils raised council tax. The smallest rise was in Edinburgh and the largest in Aberdeenshire and Moray. Half the councils raised Band D by more than 7.8%.",
-      "rows": [
-        {
-          "label": "Edinburgh",
-          "value": "+£62.54 a year (4%)"
-        },
-        {
-          "label": "Glasgow",
-          "value": "+£95.00 a year (5.9%)"
-        },
-        {
-          "label": "Aberdeenshire",
-          "value": "+£153.28 a year (10%)"
-        },
-        {
-          "label": "Moray",
-          "value": "+£157.38 a year (10%)"
-        }
-      ],
-      "asOf": "2025/26 to 2026/27, council tax only",
-      "source": {
-        "publisher": "Scottish Government",
-        "url": "https://www.gov.scot/publications/council-tax-datasets/"
-      }
-    },
     image: {
       src: "/images/editorial/council-tax-rises-scotland.webp",
       alt: "Red sandstone Scottish tenements and terraced homes with lit windows along a quiet street at dusk",
@@ -2140,7 +2168,8 @@ export const posts: Post[] = [
       objectPosition: "center 42%",
     },
     toc: [
-      { id: "short-answer", label: "The short answer" },
+      { id: "tax-plan", label: "Check 2027/28 plans" },
+      { id: "short-answer", label: "This year’s increases" },
       { id: "all-councils", label: "Every council compared" },
       { id: "by-band", label: "Rises by band" },
       { id: "what-it-means", label: "What the percentages mean" },
@@ -2168,7 +2197,7 @@ export const posts: Post[] = [
       "£12.71 an hour sounds clear. A payslip is not. We have done the tax and National Insurance working for a 37.5 hour week so you can see what reaches the bank.",
     date: "2026-08-01",
     checked: "2026-10-29",
-    updated: "2026-10-29",
+    updated: "2026-12-14",
     category: "money-and-bills",
     tags: ["Minimum wage", "Take home pay", "Scottish income tax", "Low pay"],
     quickAnswer: {
@@ -2314,11 +2343,11 @@ export const posts: Post[] = [
   {
     slug: "local-housing-allowance-rent-shortfall-scotland",
     title: "Local Housing Allowance Scotland 2026/27: rates for every area and the rent gap",
-    seoTitle: "Local Housing Allowance Scotland 2026/27: Rates by Area",
+    seoTitle: "Local Housing Allowance Scotland 2026/27 | Rent Calculator",
     description: "Local Housing Allowance in Scotland is frozen for 2026/27. Greater Glasgow pays up to £695 a month for one bedroom on Universal Credit. All 18 areas listed.",
     standfirst: "The benefit is meant to cover a cheaper local rent. In 2026/27 it still uses rates fixed in January 2024, and in each of the four cities the one bedroom rate sits below the average rent.",
     date: "2026-08-01",
-    updated: "2026-10-29",
+    updated: "2026-12-16",
     category: "money-and-bills",
     tags: ["Local Housing Allowance", "Rent", "Universal Credit", "Housing"],
     readingMinutes: 6,
@@ -2345,6 +2374,7 @@ export const posts: Post[] = [
           "value": "£400 a month"
         }
       ],
+      nextStep: {label: "Work out your rent gap", href: "#rent-check"},
       "asOf": "April 2026 to March 2027",
       "source": {
         "publisher": "DWP (GOV.UK)",
@@ -2359,6 +2389,7 @@ export const posts: Post[] = [
       objectPosition: "center 42%",
     },
     toc: [
+      { id: "rent-check", label: "Check your rent" },
       { id: "what-it-is", label: "What Local Housing Allowance is" },
       { id: "rates", label: "Rates for every area" },
       { id: "glasgow", label: "LHA Glasgow 2026" },
@@ -2370,12 +2401,12 @@ export const posts: Post[] = [
     ],
     faq: [
       { q: "Does Universal Credit pay all of your private rent?", a: "Not necessarily. The housing element is limited by Local Housing Allowance for your area and household size, or by your actual rent if that is lower." },
-      { q: "What is the one bedroom LHA rate in Greater Glasgow in 2026?", a: "It is £695 a month on Universal Credit, or £159.95 a week on Housing Benefit, from April 2026 to March 2027. The average advertised one bedroom rent in Greater Glasgow was £865 a month in 2025." },
+      { q: "What is the one bedroom LHA rate in Greater Glasgow in 2026?", a: "It is £695 a month on Universal Credit, or £159.95 a week on Housing Benefit, from April 2026 to March 2027. The average one bedroom rent in Greater Glasgow was about £863 a month in the year to September 2026." },
       { q: "What are the LHA rates in Scotland for 2026/27?", a: "They vary by area and bedroom size. For one bedroom on Universal Credit they run from £375 a month in the Ayrshires and the Scottish Borders up to £750 in Lothian. The full table for all 18 areas is on this page." },
       { q: "What is the Local Housing Allowance rate in Edinburgh?", a: "Edinburgh is in the Lothian area. On Universal Credit the 2026/27 rate is £475 a month for a shared room, £750 for one bedroom and £970 for two bedrooms." },
       { q: "Has Local Housing Allowance gone up in 2026?", a: "No. Scotland's 2026/27 rates are frozen at the cash levels set in January 2024, even though newer rent evidence is higher in most areas." },
     ],
-    sourceIds: ["lha-2026", "lha-uc-monthly-scotland-2026", "sg-private-rents-2025", "ons-pipr-2026-10", "housing-benefit-eligibility", "housing-benefit-spare-bedrooms", "discretionary-housing-payment"],
+    sourceIds: ["lha-2026", "lha-uc-monthly-scotland-2026", "sg-rent-open-2026", "housing-benefit-eligibility", "housing-benefit-spare-bedrooms", "discretionary-housing-payment"],
   },
   {
     slug: "energy-price-cap-scotland-2026-explained",
@@ -2385,7 +2416,7 @@ export const posts: Post[] = [
     standfirst: "Ofgem has confirmed the energy price cap rises 26% to £2,166 a year from 1 January 2027. In Scotland that is about £435 to £445 more a year for a typical home. Here are the exact North and South Scotland rates and the help you can claim.",
     date: "2026-08-01",
     checked: "2026-11-25",
-    updated: "2026-11-25",
+    updated: "2026-12-14",
     category: "money-and-bills",
     tags: ["Energy price cap", "Energy bills", "Standing charge", "Cost of living", "Ofgem"],
     readingMinutes: 7,
@@ -2407,8 +2438,8 @@ export const posts: Post[] = [
         url: "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
       },
       nextStep: {
-        label: "Check if you can claim the £150 Warm Home Discount",
-        href: "/warm-home-discount-scotland",
+        label: "Compare December with January",
+        href: "#january-cost",
       },
     },
     image: {
@@ -2419,6 +2450,7 @@ export const posts: Post[] = [
       objectPosition: "center 45%",
     },
     toc: [
+      { id: "january-cost", label: "Compare your electricity costs" },
       { id: "january-2027", label: "January 2027 rise (+26%)" },
       { id: "scotland-rates", label: "North and South Scotland rates" },
       { id: "not-a-bill-cap", label: "Why it is not a bill cap" },
@@ -2612,12 +2644,12 @@ export const posts: Post[] = [
   },
   {
     slug: "free-school-meals-clothing-grant-scotland",
-    title: "Free school meals and clothing grant in Scotland: who qualifies in 2026/27",
-    seoTitle: "Free School Meals and Clothing Grant Scotland 2026/27",
-    description: "All P1 to P5 pupils in Scotland get free school lunches. Older pupils qualify on Universal Credit earning up to £995 a month. Clothing grants start at £120.",
-    standfirst: "Some help is automatic, some has to be claimed, and the rules change with a child's school year. Here are the 2026/27 rules, the income limit and what councils pay.",
+    title: "Free school meals, holiday payments and clothing grants in Scotland",
+    seoTitle: "Free School Meal Holiday Payments Scotland | 2026/27 Dates",
+    description: "Check free school meal holiday payment dates and amounts for your council, work out your family total and find the school clothing grant form.",
+    standfirst: "A free school lunch does not always mean you get money in the holidays. Check what your council pays, when it’s due and whether you need to apply.",
     date: "2026-08-01",
-    updated: "2026-10-29",
+    updated: "2026-12-16",
     category: "money-and-bills",
     tags: ["Free school meals", "School clothing grant", "Families", "School costs"],
     readingMinutes: 5,
@@ -2625,7 +2657,7 @@ export const posts: Post[] = [
       "label": "Free school meals and clothing grant, Scotland",
       "value": "£995",
       "unit": "a month, the Universal Credit earnings limit",
-      "detail": "Every P1 to P5 pupil gets a free lunch. From P6, a child qualifies through a benefit such as Universal Credit with earnings of £995 a month or less, which also unlocks the clothing grant.",
+      "detail": "Every P1 to P5 pupil gets a free lunch. From P6, a child qualifies through a benefit such as Universal Credit with earnings of £995 a month or less, subject to your council’s checks. Holiday payments have separate rules.",
       "rows": [
         {
           "label": "P1 to P5",
@@ -2645,6 +2677,7 @@ export const posts: Post[] = [
         }
       ],
       "asOf": "From 1 April 2026",
+      nextStep: { label: "Find holiday dates and amounts", href: "#holiday-payments" },
       "source": {
         "publisher": "legislation.gov.uk",
         "url": "https://www.legislation.gov.uk/ssi/2026/19/made"
@@ -2658,6 +2691,7 @@ export const posts: Post[] = [
       objectPosition: "center 38%",
     },
     toc: [
+      { id: "holiday-payments", label: "Check holiday payments" },
       { id: "meals", label: "Who gets free school meals" },
       { id: "eligibility", label: "Eligibility after P5" },
       { id: "p6-p7", label: "P6 and P7" },
@@ -3153,15 +3187,15 @@ export const posts: Post[] = [
   },
   {
     slug: "100-energy-payment-scotland",
-    title: "£100 energy payment in Scotland: who gets it and when",
-    seoTitle: "£100 Energy Payment Scotland: Who Gets It and When",
+    title: "When will your council add the £100 energy credit?",
+    seoTitle: "£100 Energy Payment Scotland | Check All 32 Councils",
     description:
-      "Scotland's £100 energy payment plan covers bands A to D and households in bands E to H that get Council Tax Reduction. Check who qualifies and what we know about dates.",
+      "Enter your postcode to check the £100 council tax credit in Scotland. See who qualifies, which councils have given a date and what to do if you’ve paid in full.",
     standfirst:
-      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. Check your council for timing. North Ayrshire aims to add the credit in December 2026.",
+      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. Check your council for timing. Fife and North Ayrshire aim to add the credit in December 2026.",
     date: "2026-10-30",
-    updated: "2026-12-13",
-    checked: "2026-12-13",
+    updated: "2026-12-16",
+    checked: "2026-12-16",
     category: "money-and-bills",
     tags: ["£100 energy payment", "Council tax bands", "Energy bills", "UK Budget"],
     readingMinutes: 4,
@@ -3190,17 +3224,18 @@ export const posts: Post[] = [
         { label: "Bands A to D", value: "All households" },
         { label: "Bands E to H", value: "If you get Council Tax Reduction" },
         { label: "Do I need to apply?", value: "Check your council" },
-        { label: "When in Scotland?", value: "Check your council" },
+        { label: "Fife", value: "Mid December 2026 target" },
         { label: "North Ayrshire", value: "December 2026 target" },
       ],
-      asOf: "Checked 13 December 2026",
+      asOf: "Fife updated 16 December 2026",
       source: {
         publisher: "Scottish Government",
         url: "https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/",
       },
-      nextStep: { label: "Check your exact property band", href: "#check-your-property" },
+      nextStep: { label: "Check your council and band", href: "#council-check" },
     },
     toc: [
+      { id: "council-check", label: "Check your council and band" },
       { id: "who", label: "Who gets it" },
       { id: "scotland", label: "Is Scotland getting it?" },
       { id: "bands", label: "Which bands are covered?" },
@@ -3224,18 +3259,18 @@ export const posts: Post[] = [
       },
       {
         q: "When will the £100 energy payment be paid in Scotland?",
-        a: "The Scottish Budget analysis gave January 2027 as the start, but North Ayrshire Council aims to add the credit in December 2026. Check your council for its timetable. The 4 January start date is for England only.",
+        a: "The Scottish Budget analysis gave January 2027 as the start, but Fife and North Ayrshire aim to add the credit in December 2026. Check your council for its timetable. The 4 January start date is for England only.",
       },
       {
         q: "Do I need to apply for the £100 energy payment in Scotland?",
-        a: "North Ayrshire Council says eligible households do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
+        a: "Fife and North Ayrshire both say eligible households do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
       },
       {
         q: "How do I find out my council tax band in Scotland?",
         a: "Check your council tax bill or search by postcode on the Scottish Assessors Association website. Select your exact address, including the flat number if you have one. The band is shown beside that address.",
       },
     ],
-    sourceIds: ["energy-payment-timing-scotland", "north-ayrshire-energy-credit-2026", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
+    sourceIds: ["fife-energy-credit-2026", "energy-payment-timing-scotland", "north-ayrshire-energy-credit-2026", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
   },
   {
     slug: "buchanan-galleries-man-council-houses",
@@ -3354,6 +3389,7 @@ export const posts: Post[] = [
     standfirst:
       "Scotland pays its own version now. Most pensioners get it without applying, but anyone with income over £35,000 hands it back through tax.",
     date: "2026-10-29",
+    updated: "2026-12-14",
     checked: "2026-10-29",
     category: "money-and-bills",
     tags: ["Winter Fuel Payment", "Pension Age Winter Heating Payment", "Pensioners", "Energy bills"],
@@ -3375,6 +3411,7 @@ export const posts: Post[] = [
     toc: [
       { id: "who", label: "Who gets it" },
       { id: "all-pensioners", label: "Do all pensioners get it?" },
+      { id: "tax-return", label: "January tax return" },
       { id: "how-much", label: "How much it is" },
       { id: "when", label: "When it's paid" },
       { id: "pip", label: "Winter fuel payment and PIP" },
@@ -3453,15 +3490,15 @@ export const posts: Post[] = [
       alt: "Kitchen table calendar and coin for Social Security Scotland payment dates",
       caption: "A plain calendar and a coin on a kitchen table.",
     },
-    title: "Social security Scotland payment dates for 2026",
-    seoTitle: "Social Security Scotland Payment Dates 2026 & Christmas",
+    title: "Social Security Scotland payment dates for Christmas and New Year",
+    seoTitle: "Social Security Scotland Payment Dates | Christmas 2026",
     description:
-      "Social Security Scotland payment dates over Christmas 2026: payments due on 24, 25 or 28 December come on 23 December. Every bank holiday change to 2028.",
+      "Check when Scottish Child Payment, Adult Disability Payment and Carer Support Payment arrive over Christmas 2026 and when you’ll next get paid in January 2027.",
     standfirst:
-      "When a payment date falls on a bank holiday you're paid early. That helps before Christmas and hurts in January.",
+      "If you usually get paid on 28 December, you could have 33 days to wait for the next payment. Check both dates and how long your money needs to last.",
     date: "2026-10-29",
-    updated: "2026-12-13",
-    checked: "2026-12-13",
+    updated: "2026-12-14",
+    checked: "2026-12-14",
     category: "money-and-bills",
     tags: ["Payment dates", "Social Security Scotland", "Christmas", "Benefits"],
     readingMinutes: 3,
@@ -3476,8 +3513,10 @@ export const posts: Post[] = [
       ],
       asOf: "Christmas 2026",
       source: BANK_HOLIDAY_SOURCE,
+      nextStep: { label: "Work out your payment gap", href: "#payment-check" },
     },
     toc: [
+      { id: "payment-check", label: "Work out your next two dates" },
       { id: "christmas", label: "Christmas 2026" },
       { id: "all", label: "Every bank holiday change" },
       { id: "normal", label: "Your normal payment date" },
@@ -3604,6 +3643,7 @@ export const posts: Post[] = [
     description: `The minimum wage rises to ${pounds(MINIMUM_WAGE.next.over21, true)} an hour on 1 April 2027 for workers 21 and over. Every age rate, the yearly pay and take home pay in Scotland.`,
     standfirst: `A ${Math.round((MINIMUM_WAGE.next.over21 - MINIMUM_WAGE.current.over21) * 100)}p rise for anyone 21 or over, and every other rate up too. Here's what it adds up to over a year, and what actually reaches the bank in Scotland.`,
     date: "2026-10-29",
+    updated: "2026-12-14",
     checked: "2026-10-29",
     category: "money-and-bills",
     tags: ["Minimum wage", "National Living Wage", "Take home pay", "Scottish income tax"],
@@ -3612,7 +3652,7 @@ export const posts: Post[] = [
       label: "Minimum wage from 1 April 2027, 21 and over",
       value: pounds(MINIMUM_WAGE.next.over21, true),
       unit: "an hour",
-      detail: `Up from ${pounds(MINIMUM_WAGE.current.over21, true)}. At 37.5 hours a week that's ${pounds(minimumWageNext.annual, true)} a year before tax, about ${pounds(minimumWageNext.netMonthly)} a month take home in Scotland on this year's tax rules.`,
+      detail: `Up from ${pounds(MINIMUM_WAGE.current.over21, true)}. At 37.5 hours a week that's ${pounds(minimumWageNext.annual, true)} a year before tax, about ${pounds(minimumWageNext.netMonthly)} a month take home in Scotland under the draft 2027/28 bands.`,
       rows: [
         { label: "Age 21 and over", value: pounds(MINIMUM_WAGE.next.over21, true) },
         { label: "Age 18 to 20", value: pounds(MINIMUM_WAGE.next.age18to20, true) },
@@ -3621,6 +3661,7 @@ export const posts: Post[] = [
       ],
       asOf: "Rates from 1 April 2027",
       source: MINIMUM_WAGE.source,
+      nextStep: { label: "Compare your monthly pay", href: "#compare-pay" },
     },
     toc: [
       { id: "rates", label: "Every rate from 1 April 2027" },
@@ -3641,7 +3682,7 @@ export const posts: Post[] = [
       },
       {
         q: `How much is ${pounds(MINIMUM_WAGE.next.over21, true)} an hour a year?`,
-        a: `At 37.5 hours a week for 52 weeks it's ${pounds(minimumWageNext.annual, true)} before tax. On this year's Scottish tax rules that's about ${pounds(minimumWageNext.net)} a year take home, or ${pounds(minimumWageNext.netMonthly)} a month.`,
+        a: `At 37.5 hours a week for 52 weeks it's ${pounds(minimumWageNext.annual, true)} before tax. Under the draft Scottish bands for 2027/28 that's about ${pounds(minimumWageNext.net)} a year take home, or ${pounds(minimumWageNext.netMonthly)} a month.`,
       },
       {
         q: "Is the minimum wage different in Scotland?",
@@ -3787,6 +3828,7 @@ export const posts: Post[] = [
     description: `The minimum wage in Edinburgh is ${pounds(MINIMUM_WAGE.current.over21, true)} an hour, the same as the rest of the UK. With rents at ${pounds(CITY_PAY["city-of-edinburgh"].rent.oneBed)} a month, here's what it leaves you.`,
     standfirst: "Same legal rate as Dundee or London. Edinburgh's rents are what make it go less far, and we've done the sums to show by how much.",
     date: "2026-10-29",
+    updated: "2026-12-14",
     checked: "2026-10-29",
     category: "money-and-bills",
     tags: ["Minimum wage", "Edinburgh", "Pay", "Rent", "Council tax"],

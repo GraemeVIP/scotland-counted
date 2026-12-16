@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import { type Entry } from "@/lib/electricity/appliances";
-import { number, smallCost, type Tariff } from "@/lib/electricity/engine";
+import PowerChange from "@/components/winter/PowerChange";
+import { dailyKwh, number, smallCost, type Tariff } from "@/lib/electricity/engine";
 import { initialRate, RateStep, usePrice } from "./RateStep";
 import { Routines } from "./Appliances";
 import { RoomPicker } from "./RoomPicker";
@@ -85,5 +86,7 @@ export default function Calculator() {
           <button type="submit" className={s.primary} disabled={!allowed(step + 1)}>{["Choose my appliances", "Set my routine", "See my results"][step]}<Icon name="arrow" size={18}/></button></div>
       </form>}
     </div>{step === 0 && <Snapshot tariff={tariff}/>}</div>
+    {step === 3 && <PowerChange usage={entries.reduce((sum, entry) => sum + dailyKwh(entry), 0) * 31}
+      area={form.mode === "lookup" ? form.region : ""} method={form.mode === "lookup" ? form.payment : "debit"}/>}
   </section>;
 }

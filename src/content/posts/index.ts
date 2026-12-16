@@ -1,3 +1,5 @@
+import RentInvestigation from "./scotland-rent-gap-investigation";
+import UniversityEntry from "./simd-university-entry-scotland";
 import type { ComponentType } from "react";
 import DoPeopleInPovertyWork from "./do-people-in-poverty-work";
 import WhatDoesPovertyMean from "./what-does-poverty-mean";
@@ -86,7 +88,9 @@ import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-ne
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "scotland-rent-gap-investigation": RentInvestigation,
   "christmas-suicide-myth-new-years-day-scotland": ChristmasSuicideMythNewYearsDayScotland,
+  "simd-university-entry-scotland": UniversityEntry,
   "north-ayrshire-crime-fell-scotland": NorthAyrshireCrimeFellScotland,
   "scottish-councils-school-taxi-spending": ScottishCouncilsSchoolTaxiSpending,
   "scottish-mp-msp-expenses-what-it-could-buy": ScottishMpMspExpensesWhatItCouldBuy,

@@ -332,7 +332,9 @@ export default async function CouncilAccountabilityPage({
             <p className="mt-3 max-w-[68ch] text-[16.5px] leading-[1.6] text-[var(--ink-2)]">
               What it means on a bill: see{" "}
               <Link href={councilTaxPath(council.slug)}>{council.name} council tax bands</Link>, or
-              compare <Link href="/council-tax-bands-scotland">council tax bands across Scotland</Link>.
+              compare <Link href="/council-tax-bands-scotland">council tax bands across Scotland</Link>.{" "}
+              <Link href={`/100-energy-payment-scotland#credit-${council.slug}`}>Check the £100 energy credit in {council.name}</Link>.{" "}
+              <Link href={`/blog/free-school-meals-clothing-grant-scotland#holiday-payments-${council.slug}`}>Find {council.name} school holiday payments</Link>.
             </p>
             <div className={`mt-7 grid gap-5 ${budgetGridClass}`}>
               {record.budgetContext.length > 0 ? record.budgetContext.map((figure, index) => (

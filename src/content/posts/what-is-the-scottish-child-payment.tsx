@@ -151,9 +151,7 @@ export default function Post() {
         rows={christmas.map((row) => [row.due, row.paid])}
         caption={
           <>
-            Every change to 2028 is on the{" "}
-            <Link href="/social-security-scotland-payment-dates">Social Security Scotland payment dates</Link>{" "}
-            page.
+            <Link href="/social-security-scotland-payment-dates#payment-check">Check your next Scottish Child Payment in January</Link> and how many days you’ll have between payments.
           </>
         }
       />

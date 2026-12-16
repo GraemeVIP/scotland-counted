@@ -10,10 +10,12 @@ import { postPath } from "@/lib/routeMap";
  */
 export default function EnergyPaymentNote({
   band,
+  council,
   className = "mt-6",
 }: {
   /** A single band's page. Leave out where every band is on show. */
   band?: string;
+  council?: string;
   className?: string;
 }) {
   return (
@@ -37,8 +39,8 @@ export default function EnergyPaymentNote({
           your household if you get Council Tax Reduction.{" "}
         </>
       )}
-      <Link href={postPath("100-energy-payment-scotland")}>
-        Who gets the £100 in Scotland, and when it&apos;s paid
+      <Link href={postPath("100-energy-payment-scotland") + (council ? "#credit-" + council : "#council-check")}>
+        Check your council’s £100 payment update
       </Link>
       .
     </p>

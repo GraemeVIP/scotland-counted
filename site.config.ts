@@ -78,7 +78,7 @@ export const site = {
   },
 
   /**
-   * Email signup is intentionally disabled so the site collects no mailing list.
+   * The old council alert form stays disabled. Winter email requests use the contact form ID.
    */
   web3formsKey: "",
 

@@ -34,6 +34,19 @@ export default function Post() {
         £20,000 keeps it.
       </P>
 
+      <H2 id="tax-return">What goes on your January tax return?</H2>
+      <P>
+        If you already fill in a tax return, check the payment you got for winter 2025 to 2026.
+        The online return due by 31 January 2027 covers the tax year that ended on 5 April 2026.
+        Leave this winter&apos;s payment for the next tax year.
+      </P>
+      <P>
+        Look for Winter Fuel Payment on the form. In Scotland that includes Pension Age Winter
+        Heating Payment. Compare the amount with your letter. If it&apos;s missing, add it yourself.
+        If your own total income was over £35,000, you pay it back through your tax bill.
+        See <a href="https://www.gov.uk/government/news/self-assessment-deadline-incoming-100-days-to-go">HMRC&apos;s guidance for people who file a return</a>.
+      </P>
+
       <H2 id="how-much">How much is the winter fuel payment?</H2>
       <P>It depends on your age, who you live with and whether you get certain benefits.</P>
       <GuideTable
@@ -76,7 +89,7 @@ export default function Post() {
         also check the{" "}
         <Link href="/warm-home-discount-scotland">£150 Warm Home Discount in Scotland</Link>, the{" "}
         <Link href="/100-energy-payment-scotland">£100 energy payment in Scotland</Link> for council
-        tax bands A to D, and the{" "}
+        tax bands A to D and homes in bands E to H on Council Tax Reduction, and the{" "}
         <Link href="/energy-price-cap-scotland">Scottish energy price cap</Link>.
       </P>
 

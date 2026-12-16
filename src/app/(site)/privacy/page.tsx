@@ -68,8 +68,7 @@ export default function Privacy() {
             postcode only until the email tool reads it. Sum tools run inside your browser.
           </p>
           <p>
-            We have no login accounts and no mailing list. Contact notes only go to our team so we
-            can write back.
+            We have no login accounts. The weekly winter email is optional. Sending a question does not sign you up.
           </p>
         </InShort>
 
@@ -91,8 +90,8 @@ export default function Privacy() {
                 b: "Sums run on your own device. Pay and pension figures stay out of visit stats. Council tax lookups only send the postcode to find your council.",
               },
               {
-                t: "Accounts and mailing lists",
-                b: "Scotland Counted has no logins and no newsletter. We only see your email if you choose to send the contact form.",
+                t: "The weekly winter email",
+                b: "If you ask for the weekly email, Web3Forms sends your address and request to our inbox. We ask you to confirm by reply. We use your consent to send one email a week until 31 January 2027. You can stop at any time by replying with Stop. We keep the request and reply to record your choice. We keep a record of opt outs so we know who to leave out.",
               },
             ].map((row) => (
               <div
@@ -239,7 +238,7 @@ export default function Privacy() {
               <tbody>
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
-                  ["Web3Forms", "Sends contact form messages to our editorial inbox", "Your name, email address, topic and the message fields you submit on the contact page"],
+                  ["Web3Forms", "Sends contact notes and requests for the weekly email to our inbox", "For the weekly email, your address and request. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],
@@ -272,8 +271,7 @@ export default function Privacy() {
                 the <Link href="/contact">contact page</Link>.
               </p>
               <p>
-                Scotland Counted does not run a mailing list and collects no personal account
-                details.
+                You can also use the contact page to cancel the weekly email. We won’t add you again unless you ask.
               </p>
             </div>
             <div className="space-y-4 text-[17px] leading-[1.6] text-[var(--ink-2)]">

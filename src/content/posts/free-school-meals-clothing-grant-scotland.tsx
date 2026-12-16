@@ -1,3 +1,4 @@
+import SchoolPayments from "@/components/trackers/SchoolPayments";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -21,13 +22,6 @@ const COUNCIL_CLOTHING_GRANTS = [
   { council: "Moray", slug: "moray", primary: 120, secondary: 150, note: "One claim per child each year, April to March" },
 ];
 
-/** Moray Council's published holiday payments for 2026/27, per child. */
-const MORAY_HOLIDAY_PAYMENTS = [
-  { holiday: "October 2026", primary: 25.5, secondary: 29, paid: "Tuesday 13 October 2026" },
-  { holiday: "Christmas 2026", primary: 25.5, secondary: 29, paid: "Tuesday 22 December 2026" },
-  { holiday: "February 2027 mid term", primary: 5.1, secondary: 5.8, paid: "Tuesday 9 February 2027" },
-];
-
 const money = (value: number) => pounds(value, !Number.isInteger(value));
 
 export default function Post() {
@@ -45,6 +39,8 @@ export default function Post() {
         Some of this help is automatic and some has to be claimed. The rules also change with a
         child&apos;s school year, so a family can qualify for one thing and miss another.
       </P>
+
+      <SchoolPayments />
 
       <H2 id="meals">Who gets free school meals in Scotland</H2>
       <UL>
@@ -138,18 +134,16 @@ export default function Post() {
         the summer, Christmas, Easter and shorter holidays. Depending on the council, this may be a
         cash payment, food voucher or another local arrangement.
       </P>
-      <GuideTable
-        kicker="Example: Moray Council"
-        title="Holiday payments per child"
-        columns={["Holiday", "Primary", "Secondary", "Paid on"]}
-        align={["left", "right", "right", "left"]}
-        rows={MORAY_HOLIDAY_PAYMENTS.map((row) => [row.holiday, pounds(row.primary, true), pounds(row.secondary, true), row.paid])}
-        caption="Moray Council's published dates and amounts for 2026/27. Other councils set their own."
-      />
       <P>
-        Holiday help income rules are not always identical to the term time meal rules. Moray, for
-        example, uses a slightly lower Universal Credit earnings limit for holiday payments. Check
-        the local page instead of assuming one award automatically triggers the other.
+        For example, a family on Universal Credit with £930 in monthly earnings is below the
+        £995 school lunch limit. But the <a href="https://www.mygov.scot/primary-school-meals/school-holidays-help">holiday rules</a>{" "}
+        give an earnings limit of £885. Check the council’s own rules before counting on a payment.
+      </P>
+      <P>
+        In <a href="https://www.dumfriesandgalloway.gov.uk/news/2026/december-2026-holiday-food-payment">Dumfries and Galloway</a>,
+        the council needs your application by 18 December for the Christmas payment. In{" "}
+        <a href="https://www.falkirk.gov.uk/benefits/free-school-meals-and-school-clothing-grants">Falkirk</a>,
+        a family with two eligible pupils can expect £45 at Christmas, £10 in February and £50 at Easter.
       </P>
 
       <H2 id="apply">How to apply</H2>

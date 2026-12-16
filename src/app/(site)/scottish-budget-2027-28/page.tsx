@@ -187,8 +187,8 @@ export default function ScottishBudgetPage() {
                 url: "https://www.gov.scot/budget/",
               },
               nextStep: {
-                label: "Check your current 2026/27 take home pay",
-                href: "/take-home-pay-calculator-scotland",
+                label: "Compare your pay with the draft April bands",
+                href: "/take-home-pay-calculator-scotland#compare-pay",
               },
             }}
           />
