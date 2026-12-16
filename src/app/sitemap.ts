@@ -67,8 +67,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/faq`, changeFrequency: "monthly", priority: 0.85 },
     { url: `${site.url}/what-happens-when-you-email-your-mp`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
     { url: `${site.url}/council-tax-bands-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: seoRefresh },
-    { url: `${site.url}/electricity-cost-calculator-scotland`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: seoRefresh },
+    { url: `${site.url}/electricity-cost-calculator-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-14") },
+    { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: new Date("2026-12-14") },
     {
       url: `${site.url}/tax-bands-scotland`,
       changeFrequency: "yearly",
@@ -87,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/simd-postcode-checker`,
       changeFrequency: "yearly",
       priority: 0.9,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-12-14"),
       images: [`${site.url}/images/editorial/simd-postcode-checker-scotland.webp`],
     },
     {
@@ -108,7 +108,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/mansion-tax-scotland`,
       changeFrequency: "monthly",
       priority: 0.9,
-      lastModified: new Date("2026-12-16"),
+      lastModified: spikeRelease,
       images: [`${site.url}/images/editorial/mansion-tax-scotland-council-tax-bands.webp`],
     },
     {
