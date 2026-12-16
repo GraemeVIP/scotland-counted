@@ -159,6 +159,12 @@ export const posts: Post[] = [
       caption: "Large studies show risk dips on Christmas Day and rises on 1 January, once festive visits end.",
       aspect: "wide",
     },
+    shareImage: {
+      src: "/images/share/christmas-suicide-myth-new-years-day-scotland.jpg",
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+    },
     toc: [
       { id: "what-the-data-shows", label: "What the big data shows" },
       { id: "scotland-data-quirks", label: "What Scotland's own numbers show" },
