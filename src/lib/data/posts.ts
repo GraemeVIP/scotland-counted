@@ -142,6 +142,58 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "christmas-suicide-myth-new-years-day-scotland",
+    title: "The Christmas suicide myth: why risk drops on 25 December and jumps on New Year's Day",
+    seoTitle: "Christmas Suicide Myth: Why Risk Spikes on New Year's Day in Scotland",
+    description: "Big studies show suicide risk falls 17% on Christmas Day and jumps 33% on New Year's Day. See what Scottish data shows, why it happens, and how to get help.",
+    standfirst: "Most people think suicide peaks at Christmas. Big studies show the opposite. Risk drops 17% on Christmas Day, then jumps 33% on New Year's Day. Here is what the Scottish data shows and what helps.",
+    date: "2026-12-16",
+    updated: "2026-12-16",
+    checked: "2026-12-16",
+    category: "poverty-explained",
+    tags: ["Suicide Scotland", "Mental health Scotland", "Christmas", "New Year", "NRS data", "Support"],
+    readingMinutes: 5,
+    image: {
+      src: "/images/editorial/christmas-suicide-myth-new-years-day-scotland.webp",
+      alt: "Quiet Scottish stone street at pale winter dawn with soft amber morning light and warm light glowing in home windows",
+      caption: "Large studies show risk dips on Christmas Day and rises on 1 January, once festive visits end.",
+      aspect: "wide",
+    },
+    toc: [
+      { id: "what-the-data-shows", label: "What the big data shows" },
+      { id: "scotland-data-quirks", label: "What Scotland's own numbers show" },
+      { id: "why-new-year-hits-hard", label: "Why Christmas dips and New Year hits hard" },
+      { id: "step-off-the-calendar", label: "Step off the calendar" },
+      { id: "if-you-are-at-risk", label: "If you are struggling right now" },
+      { id: "worried-about-a-friend", label: "If you are worried about a friend" },
+    ],
+    faq: [
+      {
+        q: "Does suicide really peak on Christmas Day?",
+        a: "No. A 2025 review of 28 studies found risk was 17% lower on Christmas Day. Risk jumps 33% above normal on New Year's Day.",
+      },
+      {
+        q: "Why do Scottish January counts sometimes look higher?",
+        a: "Official monthly charts count when a death was logged, not when it took place. Offices shut over Christmas and Hogmanay. Late December deaths often roll into January counts.",
+      },
+      {
+        q: "Who can I call for free in Scotland tonight?",
+        a: "Call Samaritans free 24/7 on 116 123, or Breathing Space on 0800 83 85 87. You can also call NHS 24 on 111 or text SHOUT to 85258. In danger right now, call 999.",
+      },
+      {
+        q: "Does asking a friend about suicide put the idea in their head?",
+        a: "No. Studies show asking a calm, plain question does not plant the idea. It often brings relief and opens the door to help.",
+      },
+    ],
+    sourceIds: [
+      "frontiers-holiday-suicide-2025",
+      "bmj-weekday-holiday-suicide-2024",
+      "nrs-probable-suicides-2025",
+      "ncish-uk-suicide-safety",
+      "nhs-tayside-suicide-review-2020-2024",
+    ],
+  },
+  {
     slug: "north-ayrshire-crime-fell-scotland",
     title: "Only three Scottish councils cut crime last year. North Ayrshire led the country.",
     seoTitle: "North Ayrshire Crime Fell 4.1% While 29 Scottish Councils Rose",

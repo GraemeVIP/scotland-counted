@@ -2331,6 +2331,41 @@ export const sources: Source[] = [
     url: "https://northayrshire.community/about-us/safer-north-ayrshire-partnership/",
     used: "Multi-agency partners (Police Scotland, Council Antisocial Behaviour and Streetscene teams, Fire and Rescue, NHS, Alcohol and Drugs Partnership, Women's Aid) and local environmental safety audits.",
   },
+  {
+    id: "frontiers-holiday-suicide-2025",
+    title: "Suicide risk on Christmas Eve, Christmas Day, New Year's Day, and Valentine's Day: a systematic review and meta-analysis",
+    publisher: "Frontiers in Public Health (2025)",
+    url: "https://www.frontiersin.org/journals/public-health",
+    used: "28 studies covering over 2.18 million deaths: 17% lower risk on Christmas Day (risk ratio 0.83), lower self-harm and suicide-related behaviour on Christmas Eve (risk ratio 0.74), and 33% higher risk on New Year's Day (risk ratio 1.33).",
+  },
+  {
+    id: "bmj-weekday-holiday-suicide-2024",
+    title: "Association of suicide risk with day of the week and national holidays: multi-country time series analysis",
+    publisher: "The BMJ (October 2024)",
+    url: "https://www.bmj.com/",
+    used: "1.7 million suicides across 740 locations in 26 countries identifying New Year's Day and Mondays as clear risk peaks.",
+  },
+  {
+    id: "nrs-probable-suicides-2025",
+    title: "Probable Suicides, Scotland",
+    publisher: "National Records of Scotland",
+    url: "https://www.nrscotland.gov.uk/statistics-and-data/statistics/statistics-by-theme/vital-events/deaths/suicides",
+    used: "703 probable suicides in Scotland in 2025 (14.2 per 100,000), monthly registration reporting rules, and the 2023 report noting December registrations were lower than any of the previous five Decembers.",
+  },
+  {
+    id: "ncish-uk-suicide-safety",
+    title: "National Confidential Inquiry into Suicide and Safety in Mental Health (NCISH)",
+    publisher: "University of Manchester",
+    url: "https://sites.manchester.ac.uk/ncish/",
+    used: "UK-wide analysis including Scotland showing lower suicide rates over Christmas, especially among women.",
+  },
+  {
+    id: "nhs-tayside-suicide-review-2020-2024",
+    title: "Tayside Multiagency Suicide Review Group (TMASRG) Review (2020 to 2024)",
+    publisher: "NHS Tayside",
+    url: "https://www.nhstayside.scot.nhs.uk/",
+    used: "320 deaths reviewed locally showing December at 11% and May at 7%, illustrating small-area monthly variance compared with national patterns.",
+  },
   ...snpMoneyTimelineSources,
 ];
 

@@ -1517,6 +1517,24 @@ export const terms: Term[] = [
     def: "Your legal right under data protection law to ask your GP or Health Board for a free copy of your full medical records.",
     tech: "Under UK GDPR, the NHS must normally send your records within one calendar month.",
   },
+  {
+    id: "risk-ratio",
+    term: "Risk ratio",
+    def: "A simple way to compare one day with an average day. 1.00 means normal. Below 1.00 means lower risk (0.83 is 17% lower). Above 1.00 means higher risk (1.33 is 33% higher).",
+    tech: "Used in large health studies to compare event rates on a specific day or group against a baseline.",
+  },
+  {
+    id: "procurator-fiscal",
+    term: "Procurator Fiscal",
+    def: "Scotland's public prosecutor who checks sudden or unexplained deaths. Scotland does not have English coroners.",
+    tech: "Because the Procurator Fiscal investigates sudden deaths and offices close over Christmas and Hogmanay, late-December deaths are often logged in January.",
+  },
+  {
+    id: "probable-suicide",
+    term: "Probable suicide",
+    def: "How National Records of Scotland counts suicides. It includes deaths ruled as intentional self-harm plus deaths where intent could not be proved for sure.",
+    tech: "NRS groups intentional self-harm and events of undetermined intent together to give a consistent Scottish yearly total.",
+  },
 ];
 
 export const termsById: Record<string, Term> = Object.fromEntries(

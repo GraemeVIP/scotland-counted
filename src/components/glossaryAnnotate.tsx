@@ -265,6 +265,9 @@ const AUTO_GLOSSARY_IDS = [
   "inpatient",
   "endoscopy",
   "subject-access-request",
+  "risk-ratio",
+  "procurator-fiscal",
+  "probable-suicide",
 ] as const;
 
 const autoTerms = AUTO_GLOSSARY_IDS.flatMap((id) => {

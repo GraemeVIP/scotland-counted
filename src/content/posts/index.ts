@@ -78,6 +78,7 @@ import MeghanGallacherMspLowExpenses from "./meghan-gallacher-msp-low-expenses";
 import EnergyMinisterMichaelShanksFlightsRutherglen from "./energy-minister-michael-shanks-flights-rutherglen";
 import ScottishMpsFlightsClimateExpenses from "./scottish-mps-flights-climate-expenses";
 import ScottishMpMspExpensesWhatItCouldBuy from "./scottish-mp-msp-expenses-what-it-could-buy";
+import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-new-years-day-scotland";
 
 /**
  * Slug to post body. Statically imported so every post is prerendered and no
@@ -85,6 +86,7 @@ import ScottishMpMspExpensesWhatItCouldBuy from "./scottish-mp-msp-expenses-what
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "christmas-suicide-myth-new-years-day-scotland": ChristmasSuicideMythNewYearsDayScotland,
   "north-ayrshire-crime-fell-scotland": NorthAyrshireCrimeFellScotland,
   "scottish-councils-school-taxi-spending": ScottishCouncilsSchoolTaxiSpending,
   "scottish-mp-msp-expenses-what-it-could-buy": ScottishMpMspExpensesWhatItCouldBuy,
