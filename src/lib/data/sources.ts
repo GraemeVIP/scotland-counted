@@ -36,6 +36,27 @@ export const sources: Source[] = [
     used: "Change in the share of records from actual lettings and in the mix of places covered.",
   },
   {
+    id: "dundee-energy-credit-2026",
+    title: "£100 Payment to help with Energy Costs",
+    publisher: "Dundee City Council",
+    url: "https://www.dundeecity.gov.uk/news/article?article_ref=5184",
+    used: "Final Direct Debit instalment, bills paid in full and refunds for exempt homes.",
+  },
+  {
+    id: "clacks-energy-credit-2026",
+    title: "Scottish Energy Payment",
+    publisher: "Clackmannanshire Council",
+    url: "https://www.clacks.gov.uk/housing/scottishenergypayment/",
+    used: "December target and the main home check on 30 November.",
+  },
+  {
+    id: "renfrewshire-energy-credit-2026",
+    title: "Eligible Renfrewshire households to receive £100 Household Energy Payment",
+    publisher: "Renfrewshire Council",
+    url: "https://www.renfrewshire.gov.uk/news/2026/eligible-renfrewshire-households-receive-ps100-household-energy-payment",
+    used: "Letters to eligible households and how the credit affects the bill.",
+  },
+  {
     id: "fife-energy-credit-2026",
     title: "£100 Energy Payment and Council Tax credit",
     publisher: "Fife Council",

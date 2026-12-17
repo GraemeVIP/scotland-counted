@@ -3187,15 +3187,15 @@ export const posts: Post[] = [
   },
   {
     slug: "100-energy-payment-scotland",
-    title: "When will your council add the £100 energy credit?",
-    seoTitle: "£100 Energy Payment Scotland | Check All 32 Councils",
+    title: "When will you get the £100 energy payment in Scotland?",
+    seoTitle: "£100 Energy Payment Scotland | Check Your Council’s Date",
     description:
-      "Enter your postcode to check the £100 council tax credit in Scotland. See who qualifies, which councils have given a date and what to do if you’ve paid in full.",
+      "When will you get the £100 council tax credit? Check all 32 Scottish councils by postcode to see the latest dates and what happens if you’ve paid in full.",
     standfirst:
-      "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction. Check your council for timing. Clackmannanshire, Fife and North Ayrshire aim to add the credit in December 2026.",
+      "It depends on your council and how you pay. If you qualify and pay by Direct Debit, Fife will take £100 less in January. Dundee will take it off your final instalment. Check your postcode below.",
     date: "2026-10-30",
     updated: "2026-12-17",
-    checked: "2026-12-16",
+    checked: "2026-12-17",
     category: "money-and-bills",
     tags: ["£100 energy payment", "Council tax bands", "Energy bills", "UK Budget"],
     readingMinutes: 4,
@@ -3219,16 +3219,16 @@ export const posts: Post[] = [
       value: "£100",
       unit: "per household",
       detail:
-        "A one-off credit to your council tax account, covering all households in bands A to D and households in bands E to H that get Council Tax Reduction.",
+        "The £100 comes off your council tax bill. Your council may add the credit in December but take less from your bank in January or later.",
       rows: [
-        { label: "Bands A to D", value: "All households" },
+        { label: "Bands A to D", value: "Your main home" },
         { label: "Bands E to H", value: "If you get Council Tax Reduction" },
-        { label: "Do I need to apply?", value: "Check your council" },
-        { label: "Fife", value: "Mid December 2026 target" },
+        { label: "Dundee", value: "Final Direct Debit instalment" },
+        { label: "Fife", value: "January 2027 Direct Debit" },
         { label: "Clackmannanshire and North Ayrshire", value: "December 2026 target" },
         { label: "Renfrewshire", value: "Watch for a letter. No date yet." },
       ],
-      asOf: "Clackmannanshire and Renfrewshire updated 17 December 2026",
+      asOf: "All 32 councils checked on 17 December 2026",
       source: {
         publisher: "Scottish Government",
         url: "https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/",
@@ -3263,6 +3263,14 @@ export const posts: Post[] = [
         a: "The Scottish Budget analysis gave January 2027 as the start, but Clackmannanshire, Fife and North Ayrshire aim to add the credit in December 2026. Check your council for its timetable. The 4 January start date is for England only.",
       },
       {
+        q: "Will the £100 go into my bank account?",
+        a: "For most households the council puts the £100 on your council tax account. In Fife it cuts the January Direct Debit. In Dundee it cuts the final Direct Debit instalment. Keep your Direct Debit in place.",
+      },
+      {
+        q: "What if I have already paid my council tax in full?",
+        a: "Fife and Dundee say any credit left will reduce your 2027/28 bill. Other councils may handle it differently. Check your council’s notice before you change a payment.",
+      },
+      {
         q: "Do I need to apply for the £100 energy payment in Scotland?",
         a: "Clackmannanshire, Fife, North Ayrshire and Renfrewshire say eligible households do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
       },
@@ -3271,7 +3279,7 @@ export const posts: Post[] = [
         a: "Check your council tax bill or search by postcode on the Scottish Assessors Association website. Select your exact address, including the flat number if you have one. The band is shown beside that address.",
       },
     ],
-    sourceIds: ["fife-energy-credit-2026", "energy-payment-timing-scotland", "north-ayrshire-energy-credit-2026", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
+    sourceIds: ["dundee-energy-credit-2026", "clacks-energy-credit-2026", "renfrewshire-energy-credit-2026", "fife-energy-credit-2026", "energy-payment-timing-scotland", "north-ayrshire-energy-credit-2026", "energy-payment-extension-scotland", "scottish-government-energy-payment", "uk-energy-payment-rollout", "council-tax-reduction-2026", "lothian-vjb-council-tax", "moray-valuation-bands"],
   },
   {
     slug: "buchanan-galleries-man-council-houses",

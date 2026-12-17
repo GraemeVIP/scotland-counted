@@ -1,4 +1,4 @@
-export const creditChecked = "14 December 2026";
+export const creditChecked = "17 December 2026";
 export type LocalCredit = { url: string; update?: string; timing?: string; paidInFull?: string; checked?: string };
 export const creditByCouncil: Record<string, LocalCredit> = {
   "aberdeen-city": {"url": "https://www.aberdeencity.gov.uk/council-services/council-tax/"},
@@ -10,10 +10,14 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     url: "https://www.clacks.gov.uk/housing/scottishenergypayment/",
     timing: "December 2026 target",
     update: "You do not need to apply or contact the council. For bands A to D, the council checks whether this was your main home on 30 November 2026. Some homes exempt from council tax also qualify.",
-    checked: "17 December 2026",
   },
   "dumfries-and-galloway": {"url": "https://www.dumfriesandgalloway.gov.uk/news/2026/ps100-household-energy-payment", "update": "The council says you do not need to contact it just now. It will publish more details about how it will add the credit and whether you need to do anything."},
-  "dundee-city": {"url": "https://www.dundeecity.gov.uk/service-area/corporate-services/digital-and-customer-services/council-tax"},
+  "dundee-city": {
+    url: "https://www.dundeecity.gov.uk/news/article?article_ref=5184",
+    timing: "Final instalment for Direct Debit",
+    update: "If you qualify and pay by Direct Debit, Dundee will take £100 less from your last payment. Check your bill for the date. Some exempt homes qualify too. The council is working on a way for those households to ask for a refund and will give more details in the new year.",
+    paidInFull: "If you have paid your 2026/27 bill, Dundee will use any credit left to reduce your 2027/28 bill.",
+  },
   "east-ayrshire": {"url": "https://www.east-ayrshire.gov.uk/councilandgovernment/counciltax/bandsandcharges.aspx"},
   "east-dunbartonshire": {"url": "https://www.eastdunbarton.gov.uk/services/a-z-of-services/council-tax/council-tax-202627/"},
   "east-lothian": {"url": "https://www.eastlothian.gov.uk/council-tax/your-bills-bands-and-charges/council-tax-bands-and-charges/council-tax-charges-202627"},
@@ -24,14 +28,13 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     timing: "Mid December 2026 target",
     update: "No application needed. Fife checks your circumstances on 30 November. It includes Second Adult Rebate and some exempt homes. For Direct Debit, the £100 comes off January’s payment automatically. Leave your Direct Debit in place. If you pay another way, check the letter from Fife before changing what you pay.",
     paidInFull: "Fife says your £100 will come off the council tax bill for 2027/28. If your home is exempt and you qualify, the council will write to you separately.",
-    checked: "16 December 2026",
   },
   "glasgow-city": {"url": "https://my.glasgow.gov.uk/"},
   "highland": {"url": "https://www.highland.gov.uk/council-tax/council-tax-scottish-water-charges/2"},
   "inverclyde": {"url": "https://www.inverclyde.gov.uk/council-and-government/council-tax/about-paying-council-tax"},
   "midlothian": {"url": "https://www.midlothian.gov.uk/council-tax"},
   "moray": {"url": "https://www.moray.gov.uk/council-tax/reductions/"},
-  "na-h-eileanan-siar": {"url": "https://www.cne-siar.gov.uk/gd/node/2697", "update": "The Comhairle says it will publish details of how it will pay the credit. It warns against giving bank details in reply to unexpected messages."},
+  "na-h-eileanan-siar": {"url": "https://www.cne-siar.gov.uk/news/2026/scam-warning-ps100-energy-support-payment", "update": "The Comhairle says it will publish details of how it will pay the credit. It warns against giving bank details in reply to unexpected messages."},
   "north-ayrshire": {"url": "https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs", "timing": "December 2026 target", "update": "The council aims to add the credit in December. You do not need to apply. For bands A to D it checks your main home on 30 November. Its notice lists exceptions, including some homes where no council tax is due."},
   "north-lanarkshire": {"url": "https://www.northlanarkshire.gov.uk/pay-bill"},
   "orkney-islands": {"url": "https://www.orkney.gov.uk/benefits-council-tax-and-money/council-tax"},
@@ -39,7 +42,6 @@ export const creditByCouncil: Record<string, LocalCredit> = {
   "renfrewshire": {
     url: "https://www.renfrewshire.gov.uk/news/2026/eligible-renfrewshire-households-receive-ps100-household-energy-payment",
     update: "You do not need to apply. If you qualify, the council will write to tell you what to do next. For most households the £100 will come off this year’s bill, including water and sewerage charges.",
-    checked: "17 December 2026",
   },
   "scottish-borders": {"url": "https://www.scotborders.gov.uk/benefits-grants/cost-living-crisis-support/3", "update": "The council says you do not need to contact it just now. It will publish more details about how it will add the credit and whether you need to do anything."},
   "shetland-islands": {"url": "https://www.shetland.gov.uk/council-tax/council-tax-charges-bands"},

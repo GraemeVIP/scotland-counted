@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import { creditByCouncil, creditCheck, creditChecked } from "@/lib/data/energyCredit";
 import { councils } from "@/lib/data/councils";
+import { useWinterDigestOpen } from "./WinterDigest";
+import SharePage from "@/components/SharePage";
 import { trackEvent } from "@/lib/analytics";
 import s from "./tools.module.css";
 
 const areas = councils.map(({name, slug}) => ({name, slug, ...creditByCouncil[slug]}));
 export default function CreditTracker() {
+  const digestOpen = useWinterDigestOpen();
   const [postcode, setPostcode] = useState("");
   const [slug, setSlug] = useState("");
   const [band, setBand] = useState("");
@@ -30,7 +33,7 @@ export default function CreditTracker() {
   }, []);
   function choose(value: string) {
     setSlug(value); setPostcode(""); setError("");
-    if (value) trackEvent("energy_credit_lookup");
+    if (value) trackEvent("energy_credit_lookup", { council: value });
   }
   async function lookup(event: React.FormEvent) {
     event.preventDefault();
@@ -52,7 +55,7 @@ export default function CreditTracker() {
 
   return <section id="council-check" className={s.panel} aria-labelledby="credit-title">
     <h2 id="credit-title">When will my council add the £100?</h2>
-    <p>We checked all 32 councils on {creditChecked}. Choose your council to see when we last checked it. A target month can still change.</p>
+    <p>We checked all 32 councils on {creditChecked}. A target month can still change. You can share your council’s result without sharing your postcode.</p>
     <form onSubmit={lookup} className={s.grid} data-clarity-mask="true">
       <label>Scottish postcode<input autoComplete="postal-code" value={postcode} disabled={busy} required maxLength={10}
         onChange={e => {setPostcode(e.target.value); setSlug(""); setError("");}} placeholder="For example, G12 8QQ"/></label>
@@ -65,7 +68,12 @@ export default function CreditTracker() {
     <div aria-live="polite">{area && <div className={s.result}>
       <strong>{area.name} · {area.timing ?? "No date verified yet"}</strong>
       <p>{area.update ?? "We could not find a local payment date or instructions on applying. We’ll add them here when we can confirm them."}</p>
-      <p><a href={area.url}>{area.name} {area.update ? "payment notice" : "council website"}</a> · Checked {area.checked ?? creditChecked}</p>
+      {area.paidInFull && <p><b>Already paid in full?</b> {area.paidInFull}</p>}
+      <p><a onClick={() => trackEvent("energy_credit_source", { council: area.slug })} href={area.url}>{area.name} {area.update ? "payment notice" : "council website"}</a> · Checked {area.checked ?? creditChecked}</p>
+      <SharePage key={area.slug} title={`£100 energy payment in ${area.name}`}
+        text={`Here’s what we know about the £100 council tax credit in ${area.name}.`}
+        path={`/100-energy-payment-scotland#credit-${area.slug}`}
+        label="Share this council update" className="mt-4 [&_a]:text-[16px] [&_span]:text-[16px]" />
     </div>}</div>
     <div className={s.grid} data-clarity-mask="true">
       <label>Council tax band<select value={band} onChange={e => {setBand(e.target.value); setReduction("");}}>
@@ -80,14 +88,15 @@ export default function CreditTracker() {
     </div>
     <p aria-live="polite"><b>{creditCheck(band, reduction, home)}</b></p>
     {!band && <p>A postcode can cover several bands. <a href="https://www.saa.gov.uk/">Find your exact address on the Scottish Assessors’ site</a>.</p>}
-    <details><summary>What if I’ve already paid my bill?</summary>
-      <p>{area?.paidInFull ?? "The £100 goes on your council tax account. If you’ve paid in full, check your balance and the council’s refund rules. We have no confirmed date for a cash refund. Keep paying your usual instalments unless your council changes your bill."}</p>
-    </details>
+    {!area?.paidInFull && <details><summary>What if I’ve already paid my bill?</summary>
+      <p>The £100 goes on your council tax account. If you’ve paid in full, check your balance and the council’s refund rules. We have no confirmed date for a cash refund. Keep paying your usual instalments unless your council changes your bill.</p>
+    </details>}
     <details><summary>Compare all 32 councils</summary>
       <p>We link to each council’s notice where we found one. Elsewhere the link takes you to the council’s own site. A missing date does not mean you have missed out.</p>
       <ul className={s.list}>{areas.map(a => <li key={a.slug}><b>{a.name}</b> · {a.timing ?? "No date verified"}
-        {a.update && <p>{a.update}</p>}<div><a href={a.url}>{a.update ? "Read the council notice" : "Visit the council site"}</a></div>
+        {a.update && <p>{a.update}</p>}{a.paidInFull && <p>{a.paidInFull}</p>}<div><a href={a.url}>{a.update ? "Read the council notice" : "Visit the council site"}</a></div>
       </li>)}</ul>
     </details>
+    {digestOpen && <p><a href="#winter-email" onClick={() => trackEvent("energy_credit_digest_click")}>Get Scotland’s bills and payments update every Sunday</a> until 31 January 2027.</p>}
   </section>;
 }

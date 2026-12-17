@@ -130,6 +130,11 @@ export function PostView({ slug }: { slug: string }) {
               {post.title}
             </h1>
             <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
+            {post.slug === "100-energy-payment-scotland" && (
+              <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
+                Check my council’s £100 payment date
+              </a>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
               <div className="grid gap-2">

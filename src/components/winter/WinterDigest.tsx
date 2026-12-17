@@ -13,9 +13,13 @@ function watchDeadline(refresh: () => void) {
   return () => window.clearInterval(timer);
 }
 
+export function useWinterDigestOpen() {
+  return useSyncExternalStore(watchDeadline, accepting, () => false);
+}
+
 export default function WinterDigest() {
   const [state, setState] = useState<"idle" | "pending" | "sent" | "error" | "preview">("idle");
-  const open = useSyncExternalStore(watchDeadline, accepting, () => false);
+  const open = useWinterDigestOpen();
   if (!open) return null;
   async function request(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();

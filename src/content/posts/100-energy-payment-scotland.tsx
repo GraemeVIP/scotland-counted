@@ -1,6 +1,6 @@
 import CreditTracker from "@/components/winter/CreditTracker";
 import Link from "@/components/IntentLink";
-import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
+import { Prose, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
 import NextStepStrip from "@/components/NextStepStrip";
 import { SCOTTISH_ASSESSORS, bandValueLabel } from "@/lib/data/councilTaxHelp";
@@ -13,12 +13,6 @@ const COUNCIL_TAX_CHECKER = "/council-tax-bands-scotland#find-charges";
 export default function Post() {
   return (
     <Prose>
-      <Lead>
-        The Scottish Government says councils will add a one-off £100 credit to eligible
-        households&apos; council tax accounts. It covers all households in bands A to D and
-        households in bands E to H that get Council Tax Reduction. Clackmannanshire, Fife and North Ayrshire aim to add it in December. Your bill may change later.
-      </Lead>
-
       <CreditTracker />
 
       <NextStepStrip
@@ -44,7 +38,7 @@ export default function Post() {
 
       <H2 id="who">Who gets the £100 energy payment?</H2>
       <UL>
-        <LI><strong>Bands A to D.</strong> The announced plan covers all households in these bands.</LI>
+        <LI><strong>Bands A to D.</strong> The plan covers your main home. Check your council’s rules if the property is empty or exempt.</LI>
         <LI><strong>Bands E to H.</strong> The extension covers households that get Council Tax Reduction.</LI>
       </UL>
       <P>
@@ -118,6 +112,17 @@ export default function Post() {
       <P>
         <a href="https://www.renfrewshire.gov.uk/news/2026/eligible-renfrewshire-households-receive-ps100-household-energy-payment">Renfrewshire Council</a>{" "}
         has not given a date. You do not need to apply. If you qualify, look out for a letter explaining what to do next.
+      </P>
+      <H3>When will Dundee take £100 off my Direct Debit?</H3>
+      <P>
+        <a href="https://www.dundeecity.gov.uk/news/article?article_ref=5184">Dundee City Council</a>{" "}
+        says more than 60,000 households will benefit. If you qualify and pay by Direct Debit,
+        check the last payment date on your bill. That’s when the council will take £100 less.
+      </P>
+      <P>
+        If you’ve paid in full, any credit left will reduce next year’s bill. Some homes that
+        are exempt also qualify. Dundee says it will explain in the new year how those households
+        can ask for a refund.
       </P>
       <H3>Fife plans to add the credit in December</H3>
       <P>
