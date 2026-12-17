@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { H2, Lead, P, Prose } from "@/components/Prose";
-import { Face, Tiles } from "@/components/ExpenseKit";
+import { Face } from "@/components/ExpenseKit";
 import SharePage from "@/components/SharePage";
 
 // Calendar years 2024 and 2025. The last column is a subset of the two years.
@@ -38,6 +38,48 @@ const ministers: [string, number, number, number][] = [
   ["Elena Whitham", 8, 0, 1],
 ];
 
+const routes = [
+  { name: "Kate Forbes", trips: 90, route: "84 between Dingwall and Edinburgh" },
+  { name: "Gillian Martin", trips: 69, route: "63 between Aberdeen and Edinburgh" },
+  { name: "Siobhian Brown", trips: 56, route: "All 56 between Ayr and Edinburgh" },
+  { name: "Maree Todd", trips: 29, route: "19 between Ullapool and Edinburgh" },
+];
+
+function MinisterPortrait({ name }: { name: string }) {
+  return (
+    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[var(--surface-2)]">
+      <Image
+        src={`/images/representatives/msps/${name.toLowerCase().replaceAll(" ", "-")}.jpg`}
+        alt={name}
+        fill
+        sizes="(max-width: 540px) 90vw, 330px"
+        className="object-cover object-top"
+      />
+    </div>
+  );
+}
+
+function MostTrips({ name, period, total, detail }: {
+  name: string;
+  period: string;
+  total: number;
+  detail: string;
+}) {
+  return (
+    <figure className="grid items-center overflow-hidden rounded-[var(--r-m)] bg-[#04112f] text-white sm:grid-cols-2">
+      <MinisterPortrait name={name} />
+      <figcaption className="px-5 py-5 sm:py-3">
+        <p className="text-[16px] font-semibold text-[#ffcf58]">{period}</p>
+        <p className="mt-1 text-[24px] font-bold leading-tight">{name}</p>
+        <p className="my-2 flex items-baseline gap-2 text-[20px] font-semibold">
+          <strong className="text-[60px] leading-none tracking-tight text-[#ffcf58]">{total}</strong> trips
+        </p>
+        <p className="text-[16px] leading-snug">{detail}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function JourneyTable() {
   return (
     <div className="my-7 divide-y divide-[var(--rule)] rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-4">
@@ -71,12 +113,34 @@ export default function MinisterialCars() {
       <Lead>Of the 280 government car trips between private addresses in 2024 and 2025, <strong>four SNP ministers made 244</strong>. They were Kate Forbes, Gillian Martin, Siobhian Brown and Maree Todd.</Lead>
       <P>On <a className="underline" href="https://www.gov.scot/publications/ministerial-engagements-travel-and-gifts-9-to-31-may-2024/">Monday 20 May 2024</a>, a driver took Forbes from a private address in Dingwall to one in Edinburgh. On Thursday it was Edinburgh back to Dingwall. The following Monday it was Dingwall to Edinburgh again.</P>
       <P>We counted <strong>84 trips between Dingwall and Edinburgh</strong> for Forbes alone. Here’s how the four ministers’ journeys break down.</P>
-      <Tiles items={[
-        { value: "90", label: "Kate Forbes, including 84 between Dingwall and Edinburgh" },
-        { value: "69", label: "Gillian Martin, including 63 between Aberdeen and Edinburgh" },
-        { value: "56", label: "Siobhian Brown, all between Ayr and Edinburgh" },
-        { value: "29", label: "Maree Todd, including 19 between Ullapool and Edinburgh" },
-      ]} />
+      <div className="grid gap-4 min-[540px]:grid-cols-2">
+        {routes.map(({ name, trips, route }) => (
+          <figure key={name} className="overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]">
+            <MinisterPortrait name={name} />
+            <figcaption className="p-4">
+              <p className="text-[22px] font-bold leading-tight">{name}</p>
+              <p className="my-2 text-[18px] font-semibold text-[var(--action-text)]">
+                <strong className="text-[38px] leading-none">{trips}</strong> trips
+              </p>
+              <p className="text-[17px] leading-snug text-[var(--ink-2)]">{route}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className="text-[15px] text-[var(--ink-2)]">Trips between private addresses in 2024 and 2025. Photos © Scottish Parliament.</p>
+
+      <H2 id="constance">Angela Constance tops the 2026 car logs with 199 trips in eight months</H2>
+      <MostTrips
+        name="Angela Constance"
+        period="January to August 2026"
+        total={199}
+        detail="First for all car trips in the published logs"
+      />
+      <Lead>That’s nearly 25 trips a month for Constance. Tom Arthur came second with 187 and Jenny Gilruth third with 178.</Lead>
+      <P>We counted <strong>2,445 trips</strong> for ministers in those eight months. Of those, 47 ran between private addresses. <strong>None of Constance’s 199 trips had a private address at both ends.</strong></P>
+      <P>Constance was already second in the two years before that. She made <strong>693 trips</strong> in all, 362 in 2024 and 331 in 2025. Just one of the 693 was between private addresses.</P>
+      <P>Only Neil Gray had more trips in those two years. Maree Todd came 13th with 348. <a className="underline" href="#ranking">See all 31 ministers ranked</a>.</P>
+      <P>A trip out and back counts as two. The First Minister’s trips are left out on police advice. The logs don’t tell us the cost of each trip.</P>
 
       <H2 id="rules">When taxpayers should pay</H2>
       <P>Winning a seat as an MSP doesn’t come with a chauffeur. If an MSP becomes a minister, their staff can book a car from a fleet shared with other ministers and officials.</P>
@@ -173,13 +237,19 @@ export default function MinisterialCars() {
         <li>What did the £180,807 paid to private hire firms in 2024/25 cover? Which journeys between private addresses did those firms make and what did they charge?</li>
       </ol>
 
-      <H2 id="gray">Neil Gray had seven car trips in one day</H2>
-      <P>Neil Gray came top with <strong>830 journeys on 297 days</strong>. To see how quickly they mount up, look at Wednesday 15 May 2024.</P>
+      <H2 id="gray">Neil Gray led the list in 2024 and 2025</H2>
+      <MostTrips
+        name="Neil Gray"
+        period="January 2024 to December 2025"
+        total={830}
+        detail="First for all car trips across the two full years"
+      />
+      <P>Gray’s 830 trips took place on 297 days. On <strong>15 May 2024</strong> alone, the car log lists <strong>seven trips</strong>.</P>
       <P>His first stop was Pittodrie, home of Aberdeen FC. Next came St Machar Academy and Aberdeen Sports Village. He then went to Robert Gordon University and the Brig O’Don restaurant. From there it was back to Pittodrie for the game against Livingston. The last trip was to a personal address.</P>
       <P>The log counts each stop as the end of one journey. It doesn’t say how many cars or drivers were involved.</P>
       <P>Gray told Parliament he was a guest of Aberdeen Football Community Trust. He was in the city for Mental Health Awareness Week. He apologised for giving the impression he was there more as a fan than a minister. He said he should have gone to a wider range of games.</P>
 
-      <H2 id="ranking">All 31 ministers ranked by number of trips</H2>
+      <H2 id="ranking">All 31 ministers ranked by trips in 2024 and 2025</H2>
       <P>The 31 ministers with trips in these files were all SNP members. The party was in government. Opposition MSPs don’t get a ministerial car to take them to work. Some ministers were in the job for just part of the two years.</P>
       <P>On police advice, the logs leave out the First Minister’s trips. So we can’t rank John Swinney or Humza Yousaf.</P>
       <P>Choose a name to see the figures for each year. You’ll also see how many trips had a personal address at both ends. A trip out and back counts as two.</P>
@@ -188,8 +258,6 @@ export default function MinisterialCars() {
       <p className="text-[15px] leading-relaxed text-[var(--ink-2)]">
         Portraits © Scottish Parliament, except <a className="underline" href="https://www.flickr.com/photos/scottishgovernment/52781265451/">Christina McKelvie’s portrait</a> by the Scottish Government, resized under <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>.
       </p>
-      <P>Angela Constance came second with 693. Maree Todd came 13th with 348.</P>
-      <P>We found <strong>2,445 more trips</strong> from January to August 2026. Of those, 47 ran between private addresses. Constance came top in those files with 199. We’ve kept those months out of the chart so you can compare two full years.</P>
 
       <H2 id="check">Check the figures</H2>
       <P><a className="underline" href="/data/scotland-ministerial-car-totals.csv" download>Download every minister’s totals</a> or <a className="underline" href="https://www.gov.scot/collections/ministerial-engagements-travel-and-gifts/">open the government’s monthly files</a> and choose the Car Journeys tab.</P>
