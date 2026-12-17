@@ -86,6 +86,7 @@ export type Post = {
   title: string;
   /** Optional search/social title when the natural on-page H1 should read differently. */
   seoTitle?: string;
+  exclusiveAnalysis?: boolean;
   /** Meta description and card text. Written for a search result, not a headline. */
   description: string;
   /** The opening line on the post itself. */
@@ -141,6 +142,59 @@ export type Post = {
 };
 
 export const posts: Post[] = [
+  {
+    slug: "snp-ministerial-cars-scotland",
+    exclusiveAnalysis: true,
+    title: "280 government car trips between private addresses. Kate Forbes, Gillian Martin, Siobhian Brown and Maree Todd made 244 of them",
+    seoTitle: "280 trips between private addresses. Forbes, Martin, Brown and Todd made 244",
+    description: "Exclusive Scotland Counted analysis found four SNP ministers made 244 of the 280 government car trips between private addresses in 2024 and 2025.",
+    standfirst: "On 280 trips in 2024 and 2025, a government driver picked up a Scottish minister at one private address and drove them to another. Four SNP ministers made 244 of those trips. The logs don’t say why. Taxpayers paid £1,447,243 to run the whole car service in 2024/25.",
+    date: "2026-12-17",
+    checked: "2026-12-17",
+    category: "politics-explained",
+    tags: ["SNP", "Ministerial cars", "Scottish Government", "Kate Forbes", "Gillian Martin", "Siobhian Brown", "Maree Todd", "Neil Gray", "Angela Constance"],
+    readingMinutes: 6,
+    quickAnswer: {
+      label: "Who gets a government car and driver?",
+      detail: "An MSP doesn’t get a driver just for winning a seat. Ministers share a fleet of cars and drivers. Their staff book the trips. If no car is free, the government can hire a private firm. Who pays depends on what the trip was for.",
+      rows: [
+        { label: "Ministerial car journeys in 2024 and 2025", value: "9,968" },
+        { label: "Private addresses at both ends", value: "280" },
+        { label: "Of those 280, trips by Forbes, Martin, Brown and Todd", value: "244" },
+        { label: "Cost of the whole car service in 2024/25", value: "£1,447,243" },
+      ],
+    },
+    image: {
+      src: "/images/editorial/scottish-car-service-model-3.jpg",
+      alt: "A dark Tesla Model 3 parked at the kerb on a residential street",
+      aspect: "landscape",
+      caption: "The Scottish Government had nine Tesla Model 3s in October 2024. This photo shows the same model. We can’t link this particular car to the government fleet.",
+      creditLabel: "Calreyn88 via Wikimedia Commons, CC BY-SA 4.0.",
+    },
+    shareImage: {
+      src: "/images/share/snp-ministerial-cars-scotland.jpg",
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+    },
+    toc: [
+      { id: "addresses", label: "The four ministers behind 244 trips" },
+      { id: "rules", label: "When taxpayers should pay" },
+      { id: "alternatives", label: "The train alternative" },
+      { id: "oversight", label: "The government doesn’t routinely keep requests for ministerial cars" },
+      { id: "booking", label: "How Neil Gray’s office booked a week’s trips" },
+      { id: "bill", label: "The cost of the whole service" },
+      { id: "questions", label: "Four questions for the Scottish Government" },
+      { id: "gray", label: "Neil Gray had seven car trips in one day" },
+      { id: "ranking", label: "All 31 ministers ranked by number of trips" },
+      { id: "check", label: "Check the figures" },
+    ],
+    faq: [],
+    sourceIds: [
+      "sc-car-files", "sc-car-bookings", "sc-cars-2026", "sc-car-fleet-2024", "sc-car-photo", "sc-car-policy", "sc-car-rules", "sc-car-costs",
+      "sc-car-costs-earlier", "sc-gray-statement", "sc-cars-foi", "sc-member-parties",
+    ],
+  },
   {
     slug: "scotland-rent-gap-investigation",
     title: "Even cheaper rents are above the benefit limit in 15 of Scotland’s 18 rental areas",

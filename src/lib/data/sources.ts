@@ -21,6 +21,90 @@ export type Source = {
 
 export const sources: Source[] = [
   {
+    id: "sc-car-files",
+    title: "Ministerial journeys, travel and gifts",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/collections/ministerial-engagements-travel-and-gifts/",
+    used: "We counted each dated leg in the Car Journeys sheets for 2024 and 2025, including both parts of May 2024."
+  },
+  {
+    id: "sc-car-bookings",
+    title: "Ministerial car bookings and the records kept by the government",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202500451287/",
+    used: "Page 110 of the annex shows the request and reply on 24 January 2025. Page 177 explains why officials could not supply all the booking records requested for Neil Gray’s football trips.",
+  },
+  {
+    id: "sc-cars-2026",
+    title: "Ministerial travel through August 2026",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/ministerial-engagements-travel-and-gifts-august-2026/",
+    used: "August closes the seven files we checked for January to August 2026. The full collection above links to each file.",
+  },
+  {
+    id: "sc-car-fleet-2024",
+    title: "Cars in the Government Car Service on 9 October 2024",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202400435694/",
+    used: "The fleet included nine Tesla Model 3s. Two joined in March 2020, one in December 2020 and six in March 2021.",
+  },
+  {
+    id: "sc-car-photo",
+    title: "2021 Tesla Model 3 Long Range AWD 1",
+    publisher: "Calreyn88 via Wikimedia Commons",
+    url: "https://commons.wikimedia.org/wiki/File:2021_Tesla_Model_3_Long_Range_AWD_1.jpg",
+    used: "Photo of the model, shown at a smaller size under CC BY-SA 4.0. The photographer’s page links to the licence.",
+  },
+  {
+    id: "sc-car-policy",
+    title: "Who can use the Government Car Service?",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202400412114/",
+    used: "Rules on travel to work, private hire, repayments and meeting trains at stations.",
+  },
+  {
+    id: "sc-car-rules",
+    title: "Rules on travel by ministers in 2025",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/scottish-ministerial-code-2025-edition/pages/12/",
+    used: "Paragraph 11.26 covers official cars and travel to work."
+  },
+  {
+    id: "sc-car-costs",
+    title: "Government Car Service costs in 2024/25",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202500483301/",
+    used: "The cost of the whole service, including staff and private hire.",
+  },
+  {
+    id: "sc-car-costs-earlier",
+    title: "Government Car Service costs in 2022/23 and 2023/24",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202500482085/",
+    used: "The service cost £1,377,987 and £1,506,122 in the two years before 2024/25.",
+  },
+  {
+    id: "sc-gray-statement",
+    title: "Neil Gray’s statement to Parliament on 14 November 2024",
+    publisher: "Scottish Parliament",
+    url: "https://www.parliament.scot/chamber-and-committees/official-report/search-what-was-said-in-parliament/meeting-of-parliament-14-11-2024?iob=137475&meeting=16094",
+    used: "His account of the Pittodrie visit and his apology over the choice of games.",
+  },
+  {
+    id: "sc-cars-foi",
+    title: "Who travelled in government cars",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/foi-202500446579/",
+    used: "The figures for relatives are incomplete. Cars and drivers are shared."
+  },
+  {
+    id: "sc-member-parties",
+    title: "MSP party membership by date",
+    publisher: "Scottish Parliament",
+    url: "https://data.parliament.scot/api/memberparties/json",
+    used: "We matched the names in the car logs to Holyrood’s member records and checked their parties during 2024 and 2025.",
+  },
+  {
     id: "sg-rent-open-2026",
     title: "Private sector rents, 2010 to 2026, open data",
     publisher: "Scottish Government",

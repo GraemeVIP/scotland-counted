@@ -126,6 +126,11 @@ export function PostView({ slug }: { slug: string }) {
             <Link href={`/blog/category/${post.category}`} className="chip no-underline">
               {category?.name}
             </Link>
+            {post.exclusiveAnalysis && (
+              <p className="ui mt-5 border-l-4 border-[var(--action-text)] pl-3 text-[16px] font-bold uppercase tracking-wide text-[var(--action-text)]">
+                Scotland Counted exclusive analysis
+              </p>
+            )}
             <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
               {post.title}
             </h1>

@@ -9,6 +9,8 @@ export type ExpenseStory = {
   slug: string;
   /** The headline figure, shown big. */
   stat: string;
+  /** Caption below the figure when the headline already contains it. */
+  cardTitle?: string;
   /** One short line. Says who and what, in plain words. */
   hook: string;
   /** The politician the story is about, linked to their profile. */
@@ -24,6 +26,14 @@ const mp = (seat: string) => `/representatives/mps/${seat}`;
 const msp = (path: string) => `/representatives/msps/${path}`;
 
 export const EXPENSE_STORIES: ExpenseStory[] = [
+  {
+    slug: "snp-ministerial-cars-scotland",
+    stat: "280 trips",
+    cardTitle: "Between private addresses in 2024 and 2025. Four SNP ministers made 244 of them.",
+    hook: "Between private addresses in government cars. Four SNP ministers made 244 of them.",
+    group: "roundup",
+    boost: true,
+  },
   { slug: "worst-scottish-mp-expenses", stat: "£10,000", hook: "An unnamed consultant, and the rest of the standout Scottish MP expenses", group: "roundup" },
   { slug: "scottish-mp-msp-expenses-what-it-could-buy", stat: "£6.64m", hook: "A year of MP and MSP expenses. More than three cities spend on Crisis Grants", group: "roundup", boost: true },
   { slug: "scottish-mps-london-homes-152-sitting-days", stat: "£2.91m", hook: "To house and fly 55 Scottish MPs to London for 152 sitting days", group: "roundup" },

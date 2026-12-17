@@ -147,6 +147,7 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
 
   it("keeps our MP and MSP investigation articles within UK tabloid Reading Age 8 to 10 (<= 10.5)", () => {
     const articles = [
+      "src/content/posts/snp-ministerial-cars-scotland.tsx",
       "src/content/posts/scottish-mp-msp-expenses-what-it-could-buy.tsx",
       "src/content/posts/kilmarnock-mp-23437-electricity-bill.tsx",
       "src/content/posts/zubir-ahmed-mp-london-hotels-glasgow.tsx",

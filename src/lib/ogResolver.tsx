@@ -87,13 +87,14 @@ export function renderPostOg(slug: string) {
   if (expenseStory) {
     return ogInvestigationCard({
       eyebrow:
+        post.exclusiveAnalysis ? "Scotland Counted exclusive analysis" :
         expenseStory.group === "msp"
           ? "Holyrood Expenses Investigation"
           : expenseStory.group === "mp"
             ? "Scottish MP Expenses Investigation"
             : "Scotland Counted Investigation",
       eyebrowColor: "#ff7a5c",
-      title: post.title,
+      title: expenseStory.cardTitle ?? post.title,
       stat: expenseStory.stat,
       statTone: expenseStory.slug === "meghan-gallacher-msp-low-expenses" ? "good" : "bad",
       photoPath: post.shareImage?.src ?? null,
