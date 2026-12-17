@@ -91,7 +91,7 @@ export default function Privacy() {
               },
               {
                 t: "The weekly winter email",
-                b: "If you ask for the weekly email, Web3Forms sends your address and request to our inbox. We ask you to confirm by reply. We use your consent to send one email a week until 31 January 2027. You can stop at any time by replying with Stop. We keep the request and reply to record your choice. We keep a record of opt outs so we know who to leave out.",
+                b: "When you start a request, hCaptcha checks for automated submissions. Web3Forms sends us your email address, your request and the title and link of the article you used. We ask you to confirm by reply. We use your consent to send one email a week until 31 January 2027. You can stop at any time by replying with Stop. We keep the request and reply to record your choice. We keep a record of opt outs so we know who to leave out.",
               },
             ].map((row) => (
               <div
@@ -238,7 +238,8 @@ export default function Privacy() {
               <tbody>
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
-                  ["Web3Forms", "Sends contact notes and requests for the weekly email to our inbox", "For the weekly email, your address and request. For the contact form, your name, email address, topic and message"],
+                  ["hCaptcha", "Checks for automated weekly email requests", "IP address, browser and device information and how you interact with the check"],
+                  ["Web3Forms", "Sends contact notes and requests for the weekly email to our inbox", "For the weekly email, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],

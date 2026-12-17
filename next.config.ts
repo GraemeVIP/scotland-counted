@@ -58,9 +58,10 @@ const analyticsImg = [
 
 const join = (base: string[], extra: string[]) => [...base, ...extra].join(" ");
 
+const captchaHosts = ["https://hcaptcha.com", "https://*.hcaptcha.com"];
 const scriptSrc = join(
   ["'self'", "'unsafe-inline'", ...(isDev ? ["'unsafe-eval'"] : [])],
-  analyticsScript
+  [...analyticsScript, ...captchaHosts]
 );
 
 const securityHeaders = [
@@ -72,22 +73,15 @@ const securityHeaders = [
       "form-action 'self' https://api.web3forms.com",
       `connect-src ${join(
         ["'self'", "https://api.postcodes.io", "https://api.web3forms.com"],
-        analyticsConnect
+        [...analyticsConnect, ...captchaHosts]
       )}`,
       "font-src 'self' data:",
       `img-src ${join(["'self'", "data:", "blob:"], analyticsImg)}`,
       `script-src ${scriptSrc}`,
-      "style-src 'self' 'unsafe-inline'",
+      `style-src 'self' 'unsafe-inline' ${captchaHosts.join(" ")}`,
       "object-src 'none'",
-      /*
-       * youtube-nocookie.com is the only third-party frame allowed, and only
-       * because a video is embedded. It is YouTube's privacy-enhanced host, and
-       * src/components/VideoEmbed.tsx does not create the iframe at all until
-       * somebody presses play, so on a normal page view nothing is requested
-       * from it. The poster is served from this origin, which is why img-src
-       * stays locked to 'self'.
-       */
-      "frame-src 'self' https://www.youtube-nocookie.com",
+      // Both frames load only after the visitor interacts with the relevant control.
+      `frame-src 'self' https://www.youtube-nocookie.com ${captchaHosts.join(" ")}`,
       "manifest-src 'self'",
       "worker-src 'self' blob:",
     ].join("; "),

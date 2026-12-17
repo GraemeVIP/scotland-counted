@@ -184,7 +184,7 @@ export function PostView({ slug }: { slug: string }) {
             <ArticleToc items={post.toc} />
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
-              {post.category === "money-and-bills" && <WinterDigest />}
+              {post.category === "money-and-bills" && <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />}
             </div>
           </div>
         </article>
