@@ -101,6 +101,9 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  outputFileTracingIncludes: {
+    "/private/briefing/files/*": ["./src/app/private/briefing/_pack/**/*"],
+  },
   async redirects() {
     return [
       /* Old addresses to their exact match replacements. See src/lib/routeMap.ts. */

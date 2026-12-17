@@ -7,7 +7,7 @@ export default function VercelAnalytics() {
     <Analytics
       beforeSend={(event) => {
         const url = new URL(event.url);
-        if (url.pathname === "/classroom" || url.pathname.startsWith("/classroom/") || url.pathname.startsWith("/review-moderation/")) return null;
+        if (url.pathname.startsWith("/private/") || url.pathname === "/classroom" || url.pathname.startsWith("/classroom/") || url.pathname.startsWith("/review-moderation/")) return null;
         url.search = "";
         url.hash = "";
         return { ...event, url: url.toString() };

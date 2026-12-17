@@ -49,6 +49,15 @@ export function pageHeaderRules(canonicalHost: string) {
       headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }],
     },
     {
+      source: "/private/briefing/:path*",
+      headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet, noimageindex" },
+        { key: "Referrer-Policy", value: "no-referrer" },
+        { key: "Cache-Control", value: "private, no-store, max-age=0" },
+        { key: "X-Frame-Options", value: "DENY" },
+      ],
+    },
+    {
       // Last, so its noindex and referrer policy override everything above.
       source: "/review-moderation/:path*",
       headers: [
