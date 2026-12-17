@@ -135,6 +135,13 @@ export default function BenefitsPage() {
                   );
                 })}
               </div>
+              {group.heading === "Families and winter" && (
+                <p className="mt-4 text-[16.5px]">
+                  <Link href="/100-energy-payment-scotland#heating-oil-and-lpg">
+                    £300 heating oil and LPG help
+                  </Link>
+                </p>
+              )}
             </section>
           ))}
 

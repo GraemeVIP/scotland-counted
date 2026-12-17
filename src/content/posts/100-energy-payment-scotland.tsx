@@ -167,6 +167,18 @@ export default function Post() {
 
       <H2 id="other-help">Other help with energy bills this winter</H2>
       <P>You can also check what other help is available in Scotland.</P>
+      <div id="heating-oil-and-lpg">
+        <Aside title="Heat your home with oil or LPG?">
+          <P>
+            A separate Scottish scheme can pay £300 directly to your fuel supplier if you qualify.
+            It&apos;s for an unpaid or upcoming fuel order, not a refund for one you&apos;ve already paid.
+            Advice Direct Scotland expects the third round to start on 23 December 2026.
+            Applications close on 14 February 2027. Check at{" "}
+            <a href="https://homeheatingadvice.scot/">Home Heating Advice</a> or call{" "}
+            <a href="tel:08000487413">0800 048 7413</a>.
+          </P>
+        </Aside>
+      </div>
       <UL>
         <LI>
           <Link href="/warm-home-discount-scotland">Warm Home Discount Scotland (£150)</Link>, taken
