@@ -13,6 +13,7 @@ import { sourcesById, type Source } from "@/lib/data/sources";
 import { postBodies } from "@/content/posts";
 import Faq from "@/components/Faq";
 import QuickAnswer from "@/components/QuickAnswer";
+import { QuickTake } from "@/components/ExpenseKit";
 import { postPath } from "@/lib/routeMap";
 import ComparePromo from "@/components/ComparePromo";
 import ElectricityPromo from "@/components/ElectricityPromo";
@@ -139,6 +140,17 @@ export function PostView({ slug }: { slug: string }) {
               <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
                 Check my council’s £100 payment date
               </a>
+            )}
+            {post.quickTake && (
+              <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
+                <QuickTake
+                  items={post.quickTake.map(({ lead, detail, section }) => (
+                    <span key={section}>
+                      <a href={`#${section}`} className="font-bold underline underline-offset-4">{lead}</a>{" "}{detail}
+                    </span>
+                  ))}
+                />
+              </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">

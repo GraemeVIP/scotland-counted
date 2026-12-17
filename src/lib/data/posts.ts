@@ -106,6 +106,7 @@ export type Post = {
   readingMinutes: number;
   /** The answer box that opens the page. Money, council tax and benefit guides have one. */
   quickAnswer?: QuickAnswerData;
+  quickTake?: { lead: string; detail: string; section: string }[];
   /** Preserve guide placement when it has an editorial image. */
   guideImage?: boolean;
   /** Optional: a guide without a photograph gets the Saltire cover instead. */
@@ -148,22 +149,19 @@ export const posts: Post[] = [
     title: "280 government car trips between private addresses. Kate Forbes, Gillian Martin, Siobhian Brown and Maree Todd made 244 of them",
     seoTitle: "280 trips between private addresses. Forbes, Martin, Brown and Todd made 244",
     description: "Exclusive Scotland Counted analysis found four SNP ministers made 244 of the 280 government car trips between private addresses in 2024 and 2025.",
-    standfirst: "On 280 trips in 2024 and 2025, a government driver picked up a Scottish minister at one private address and drove them to another. Four SNP ministers made 244 of those trips. The logs don’t say why. Taxpayers paid £1,447,243 to run the whole car service in 2024/25.",
+    standfirst: "Scottish ministers can book a car and driver to get to work. Taxpayers foot the bill. Who checks the trips between private addresses?",
     date: "2026-12-17",
     checked: "2026-12-17",
     category: "politics-explained",
     tags: ["SNP", "Ministerial cars", "Scottish Government", "Kate Forbes", "Gillian Martin", "Siobhian Brown", "Maree Todd", "Neil Gray", "Angela Constance"],
     readingMinutes: 6,
-    quickAnswer: {
-      label: "Who gets a government car and driver?",
-      detail: "An MSP doesn’t get a driver just for winning a seat. Ministers share a fleet of cars and drivers. Their staff book the trips. If no car is free, the government can hire a private firm. Who pays depends on what the trip was for.",
-      rows: [
-        { label: "Ministerial car journeys in 2024 and 2025", value: "9,968" },
-        { label: "Private addresses at both ends", value: "280" },
-        { label: "Of those 280, trips by Forbes, Martin, Brown and Todd", value: "244" },
-        { label: "Cost of the whole car service in 2024/25", value: "£1,447,243" },
-      ],
-    },
+    quickTake: [
+      { lead: "9,968 trips", detail: "were logged for 31 ministers in 2024 and 2025.", section: "ranking" },
+      { lead: "280 trips", detail: "began and ended at private addresses.", section: "rules" },
+      { lead: "Forbes, Martin, Brown and Todd", detail: "made 244 of those trips (87%).", section: "addresses" },
+      { lead: "Booking requests", detail: "aren’t routinely kept, the government says.", section: "oversight" },
+      { lead: "£1,447,243", detail: "was the cost of the whole service in 2024/25.", section: "bill" },
+    ],
     image: {
       src: "/images/editorial/scottish-car-service-model-3.jpg",
       alt: "A dark Tesla Model 3 parked at the kerb on a residential street",

@@ -79,7 +79,8 @@ export default function MinisterialCars() {
       ]} />
 
       <H2 id="rules">When taxpayers should pay</H2>
-      <P>Say a minister needs to get from home to a meeting at Holyrood. Their office can book a driver and the public pays. If the main reason for the same journey is a party meeting, the rules say the public shouldn’t pay.</P>
+      <P>Winning a seat as an MSP doesn’t come with a chauffeur. If an MSP becomes a minister, their staff can book a car from a fleet shared with other ministers and officials.</P>
+      <P>Take a trip from home to Holyrood. If the minister has a government meeting, the public can pay. If the main reason for the trip is a party meeting, the rules say the public shouldn’t pay.</P>
       <P>The <a className="underline" href="https://www.gov.scot/publications/scottish-ministerial-code-2025-edition/pages/12/">Scottish Ministerial Code</a> lets ministers use a car for work. That includes trips from home to the office. It asks them to use public transport when they can.</P>
       <P>The <a className="underline" href="https://www.gov.scot/publications/foi-202400412114/">car service rules</a> say <strong>taxpayers shouldn’t pay for trips made mainly for private or party reasons.</strong> The same goes for trips mainly to help local people as their MSP.</P>
 
