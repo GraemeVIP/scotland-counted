@@ -16,7 +16,7 @@ export default function Post() {
       <Lead>
         The Scottish Government says councils will add a one-off £100 credit to eligible
         households&apos; council tax accounts. It covers all households in bands A to D and
-        households in bands E to H that get Council Tax Reduction. Fife and North Ayrshire both aim to add it in December. Your bill may change later.
+        households in bands E to H that get Council Tax Reduction. Clackmannanshire, Fife and North Ayrshire aim to add it in December. Your bill may change later.
       </Lead>
 
       <CreditTracker />
@@ -107,9 +107,17 @@ export default function Post() {
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>
         The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Scottish Government’s Budget analysis</a>{" "}
-        gave January 2027 as the start. Fife and North Ayrshire have since given earlier targets.
+        gave January 2027 as the start. Clackmannanshire, Fife and North Ayrshire have since given earlier targets.
         Check your council&apos;s website for when the credit will appear on your bill and
         whether you need to do anything.
+      </P>
+      <P>
+        <a href="https://www.clacks.gov.uk/housing/scottishenergypayment/">Clackmannanshire Council</a>{" "}
+        aims to add the £100 in December. You do not need to apply or contact the council.
+      </P>
+      <P>
+        <a href="https://www.renfrewshire.gov.uk/news/2026/eligible-renfrewshire-households-receive-ps100-household-energy-payment">Renfrewshire Council</a>{" "}
+        has not given a date. You do not need to apply. If you qualify, look out for a letter explaining what to do next.
       </P>
       <H3>Fife plans to add the credit in December</H3>
       <P>

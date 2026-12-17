@@ -52,7 +52,7 @@ export default function CreditTracker() {
 
   return <section id="council-check" className={s.panel} aria-labelledby="credit-title">
     <h2 id="credit-title">When will my council add the £100?</h2>
-    <p>We checked all 32 councils on {creditChecked} and added Fife’s update on 16 December. A target month can still change.</p>
+    <p>We checked all 32 councils on {creditChecked}. Choose your council to see when we last checked it. A target month can still change.</p>
     <form onSubmit={lookup} className={s.grid} data-clarity-mask="true">
       <label>Scottish postcode<input autoComplete="postal-code" value={postcode} disabled={busy} required maxLength={10}
         onChange={e => {setPostcode(e.target.value); setSlug(""); setError("");}} placeholder="For example, G12 8QQ"/></label>
