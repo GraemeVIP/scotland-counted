@@ -85,6 +85,11 @@ export default function Post() {
         and <Link href="/scotland-bank-holidays">Scotland bank holidays</Link>.
       </P>
 
+      <P>
+        If you can’t heat your home while you wait,{" "}
+        <Link href="/crisis-grant-scotland">check whether you can get a Crisis Grant from your council</Link>.
+      </P>
+
       <H2 id="pip">Winter fuel payment and PIP</H2>
       <P>
         Getting PIP or <Link href="/adult-disability-payment">Adult Disability Payment</Link>{" "}

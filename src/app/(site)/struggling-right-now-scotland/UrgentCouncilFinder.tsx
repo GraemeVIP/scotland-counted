@@ -243,7 +243,10 @@ export default function UrgentCouncilFinder() {
           <div className="min-w-0">
             <p className={s.directLabel}>Direct {selected.council} Crisis Grant form</p>
             <p className={s.directLead}>
-              Apply online first so you keep a written record and reference number.
+              <Link href="/crisis-grant-scotland#approval-check" className="font-semibold underline underline-offset-4">
+                Work out how much you’re short and write your Crisis Grant application.
+              </Link>{" "}
+              If the form won’t open, phone the council and ask for a reference number.
             </p>
             <p className={s.directPhone}>
               {councilLine?.phone ? (

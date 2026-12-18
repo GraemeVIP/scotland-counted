@@ -67,6 +67,11 @@ export default function ElectricityPage() {
           <Link href="/energy-price-cap-scotland#january-cost">Compare the December and January prices</Link>.
         </p>
 
+        <p className="mt-3 text-[17px] leading-relaxed">
+          Can’t afford to top up your meter today?{" "}
+          <Link href="/crisis-grant-scotland">See how to apply for a Crisis Grant for electricity or heating</Link>.
+        </p>
+
         <section className={s.method}>
           <h2>About the figures</h2>
           <ExplainText>

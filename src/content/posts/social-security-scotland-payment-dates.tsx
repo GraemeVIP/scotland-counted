@@ -28,6 +28,11 @@ export default function Post() {
 
       <PaymentGap />
 
+      <P>
+        If the gap between payments leaves you short of food or heat,{" "}
+        <Link href="/crisis-grant-scotland#approval-check">use the Crisis Grant calculator to work out what you need</Link>.
+      </P>
+
       <H2 id="christmas">Christmas 2026 payment dates</H2>
       <GuideTable
         kicker="Christmas and New Year"

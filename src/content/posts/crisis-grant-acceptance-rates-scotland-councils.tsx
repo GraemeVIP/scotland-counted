@@ -130,6 +130,11 @@ export default function Post() {
         not an adequate explanation.
       </P>
 
+      <P>
+        Applying for help now?{" "}
+        <Link href="/crisis-grant-scotland#approval-check">Check your council’s rules and draft your Crisis Grant application</Link>.
+      </P>
+
       <H2 id="short-answer">The story in three numbers</H2>
 
       <div className="not-prose my-8 grid gap-4 sm:grid-cols-3">

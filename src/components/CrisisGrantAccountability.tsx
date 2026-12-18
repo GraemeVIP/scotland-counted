@@ -47,6 +47,13 @@ export default function CrisisGrantAccountability({
         scheme produced council rates from 52% to 89%.
       </p>
 
+      <p className="mt-3 max-w-[68ch] text-base leading-relaxed">
+        Need help in {councilName}?{" "}
+        <Link className="font-semibold underline underline-offset-4" href="/crisis-grant-scotland#approval-check">
+          Use the Crisis Grant calculator and prepare your application
+        </Link>.
+      </p>
+
       <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <article className="rounded-[var(--r-m)] border border-[var(--rule)] border-t-4 border-t-[var(--action)] bg-[var(--surface)] p-5">
           <p className="ui text-[15px] font-[600] text-[var(--ink-2)]">Decisions resulting in an award</p>

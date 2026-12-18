@@ -14,6 +14,11 @@ export default function Post() {
         taken from each council&apos;s own crisis grant page.
       </Lead>
 
+      <P>
+        <Link href="/crisis-grant-scotland#approval-check">Find your council by postcode and get your answers ready</Link>.
+        You can use the notes when you phone.
+      </P>
+
       <H2 id="numbers">Crisis grant phone number for every council</H2>
       <GuideTable
         kicker={`${withPhone} of 32 councils publish a line`}

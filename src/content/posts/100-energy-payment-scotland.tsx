@@ -205,8 +205,9 @@ export default function Post() {
           if you live alone.
         </LI>
         <LI>
-          <Link href={postPath("crisis-grant-scotland-how-to-apply")}>A crisis grant</Link> from
-          your council if you can&apos;t afford to heat your home right now, or see all{" "}
+          Can’t afford to heat your home today?{" "}
+          <Link href={postPath("crisis-grant-scotland-how-to-apply")}>Check how to apply for a Crisis Grant</Link>{" "}
+          or see all{" "}
           <Link href={postPath("crisis-grant-phone-number")}>32 council crisis grant phone numbers</Link>.
         </LI>
       </UL>

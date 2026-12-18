@@ -104,6 +104,12 @@ export default function BenefitsPage() {
           }
         />
         <ContentFrame>
+          <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
+            Short of food or heating today?{" "}
+            <Link className="font-semibold underline underline-offset-4" href="/crisis-grant-scotland">
+              Check who can get a Crisis Grant and how to apply.
+            </Link>
+          </p>
           {hub.groups.map((group) => (
             <section key={group.heading} className="pb-12">
               <SectionHead eyebrow={hub.label} title={group.heading} />

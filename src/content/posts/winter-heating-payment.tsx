@@ -13,6 +13,11 @@ export default function Post() {
         qualifying benefit in the qualifying week, it arrives automatically.
       </Lead>
 
+      <P>
+        Need help with heating before your payment arrives?{" "}
+        <Link href="/crisis-grant-scotland">Read the Crisis Grant guide and find your council’s form</Link>.
+      </P>
+
       <H2 id="who">Who gets Winter Heating Payment in Scotland</H2>
       <P>
         The qualifying week this year is {WHP.qualifyingWeek}. If you got one of these at any point
