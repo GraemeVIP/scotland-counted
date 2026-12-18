@@ -43,6 +43,12 @@ export default function Post() {
         shows on your bank statement as {WHP.bankReference}.
       </P>
       <P>
+        <strong>17 December update:</strong> Social Security Scotland{" "}
+        <a href="https://www.parliament.scot/chamber-and-committees/committees/current-and-previous-committees/session-7/social-justice-housing-and-local-government-committee/correspondence/2026/dwp-cyber-incident-social-security-scotland">told the Scottish Parliament</a> that payments resumed
+        on 15 December after a temporary pause. It expects most payments to be made by the end of
+        January 2027, but some may come later.
+      </P>
+      <P>
         It doesn&apos;t affect any other benefit you get.
       </P>
 
