@@ -3452,7 +3452,7 @@ export const posts: Post[] = [
     standfirst:
       "Scotland pays its own version now. Most pensioners get it without applying, but anyone with income over £35,000 hands it back through tax.",
     date: "2026-10-29",
-    updated: "2026-12-14",
+    updated: "2026-12-18",
     checked: "2026-10-29",
     category: "money-and-bills",
     tags: ["Winter Fuel Payment", "Pension Age Winter Heating Payment", "Pensioners", "Energy bills"],
@@ -3490,10 +3490,10 @@ export const posts: Post[] = [
       },
       {
         q: "When is the winter fuel payment paid in Scotland?",
-        a: "From November 2026, through the winter. You get a letter first. Contact Social Security Scotland if you haven't been paid by the start of March 2027.",
+        a: "Payments resumed on 15 December after a pause. Social Security Scotland expects most by the end of January 2027, but some may come later. You'll get a letter first. Contact Social Security Scotland if you haven't been paid by the start of March 2027.",
       },
     ],
-    sourceIds: ["sss-pension-age-winter-heating"],
+    sourceIds: ["sss-pension-age-winter-heating", "sss-winter-payments-resumed-dec-2026"],
   },
   {
     slug: "winter-heating-payment",
@@ -3511,7 +3511,7 @@ export const posts: Post[] = [
       "Scotland's replacement for Cold Weather Payment: a guaranteed £62.00 every winter, whatever the weather, if you get a qualifying benefit.",
     date: "2026-10-29",
     checked: "2026-10-29",
-    updated: "2026-11-19",
+    updated: "2026-12-18",
     category: "money-and-bills",
     tags: ["Winter Heating Payment", "Cold Weather Payment Scotland", "Energy bills", "Social Security Scotland"],
     readingMinutes: 4,
@@ -3543,7 +3543,7 @@ export const posts: Post[] = [
         a: "No. Unlike the old Cold Weather Payment, it's a single payment every winter however cold it gets.",
       },
     ],
-    sourceIds: ["sss-winter-heating"],
+    sourceIds: ["sss-winter-heating", "sss-winter-payments-resumed-dec-2026"],
   },
   {
     slug: "social-security-scotland-payment-dates",

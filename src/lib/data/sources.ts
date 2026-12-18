@@ -1125,6 +1125,13 @@ export const sources: Source[] = [
     used: "The helpline number, 0808 800 4444, and its hours, Monday to Friday, 9am to 5pm.",
   },
   {
+    id: "sss-winter-payments-resumed-dec-2026",
+    title: "Social Security Scotland letter to the Scottish Parliament, 17 December 2026",
+    publisher: "Social Security Scotland, via the Scottish Parliament",
+    url: "https://www.parliament.scot/chamber-and-committees/committees/current-and-previous-committees/session-7/social-justice-housing-and-local-government-committee/correspondence/2026/dwp-cyber-incident-social-security-scotland",
+    used: "The two winter heating payments resumed on 15 December; most payments were still expected by the end of January 2027.",
+  },
+  {
     id: "sss-winter-heating",
     title: "Winter Heating Payment",
     publisher: "mygov.scot",
