@@ -401,8 +401,8 @@ export function Footer() {
               <Wordmark height={34} />
             </Link>
             <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
-              Independent public data for Scotland. What the numbers mean where you live, who decides,
-              and how to reach them. Every figure linked to where it came from.
+              Scotland Counted is run entirely on a non profit basis for the people of Scotland.
+              Advertising and sponsorship help keep our guides, tools and reporting free for everyone.
             </p>
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
@@ -439,7 +439,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 text-[14.5px] text-[var(--deep-muted)]">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 text-[15px] text-[var(--deep-muted)]">
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {ABOUT.map((item) => (
               <li key={item.href}>

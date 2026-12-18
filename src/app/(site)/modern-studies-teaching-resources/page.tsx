@@ -222,8 +222,8 @@ export default function TeachingResourcesPage() {
                 your council or parliament. <Link href="/about">Read more about us</Link>.
               </p>
               <p>
-                <strong className="text-[var(--ink)]">Balance.</strong> No party runs or funds this
-                site. There are no ads and no paywall. Facts sit separate from notes. We show who
+                <strong className="text-[var(--ink)]">Balance.</strong> We are politically independent.
+                Teachers and pupils can use these resources for free. We keep facts separate from notes and show who
                 has power to act. Check pages on hard topics like crime and drug deaths before class.
               </p>
               <p>

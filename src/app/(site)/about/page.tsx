@@ -30,7 +30,7 @@ const RULES = [
   },
   {
     title: "Same test for everyone",
-    body: "No party, campaign or government body pays for or steers this site. If the facts look bad for a party, we say so, whichever party it is.",
+    body: "We apply the same checks to every party, business and public body. That includes anyone who advertises here or sponsors Scotland Counted.",
   },
   {
     title: "Open about mistakes",
@@ -254,14 +254,31 @@ export default function AboutPage() {
             eyebrow="Governance and complaints"
             title="Funding, editorial rules and how to challenge us"
           />
+          <div className="mt-7 max-w-[70ch] space-y-4 text-[18px] leading-[1.65] text-[var(--ink-2)]">
+            <p>
+              We run Scotland Counted entirely on a non profit basis for the benefit of people in
+              Scotland. If you want to check your council tax, find out what help you can get or see
+              how your MP spends public money, you should be able to do that for free.
+            </p>
+            <p>
+              It costs money to keep the site online, check the figures and update the guides.
+              Advertising and sponsorship help pay those bills. Everything we earn goes back into
+              Scotland Counted.
+            </p>
+            <p>
+              Businesses can <Link href="/advertise">advertise on selected pages</Link> or{" "}
+              <Link href="/advertise#sponsor">sponsor Scotland Counted</Link>. Sponsorship includes
+              advertising and a public thank you here. We agree the pages and price in advance.
+            </p>
+          </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-6">
-              <h3 className="text-[19px] font-[620] text-[var(--ink)]">Who runs and funds it</h3>
+              <h3 className="text-[19px] font-[620] text-[var(--ink)]">Who decides what we publish?</h3>
               <p className="mt-2.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">
                 <ExplainText>
-                  No party pays for this site. There are no ads and no paywall. We run it openly
-                  while setting up a Scottish charity board. Any grant we get in future will be
-                  listed here. Grant funders will have no say in what we write.
+                  We do. We label adverts and name our sponsors. Advertisers, sponsors and grant
+                  funders cannot choose our stories, change our findings or stop us publishing.
+                  We’ll list any grants we receive here.
                 </ExplainText>
               </p>
             </div>

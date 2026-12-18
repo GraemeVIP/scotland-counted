@@ -69,10 +69,19 @@ function ReasonIcon({ id }: { id: ContactReasonId }) {
   }
 }
 
-export default function ContactForm() {
+export default function ContactForm({ advertising }: {
+  advertising?: {
+    title: string;
+    selection: string;
+    hint: string;
+    business: string;
+    setBusiness: (value: string) => void;
+    listed: boolean;
+  };
+} = {}) {
   const params = useSearchParams();
-  const initialReason = getContactReason(params.get("reason")).id;
-  const initialPage = params.get("page") ?? "";
+  const initialReason = advertising ? "general" : getContactReason(params.get("reason")).id;
+  const initialPage = advertising ? "" : params.get("page") ?? "";
 
   const [reasonId, setReasonId] = useState<ContactReasonId>(initialReason);
   const [name, setName] = useState("");
@@ -117,7 +126,15 @@ export default function ContactForm() {
     if (initialPage) setPageUrl(initialPage);
   }
 
-  const activeReason = getContactReason(reasonId);
+  const activeReason = advertising ? {
+    ...getContactReason("general"),
+    label: `${advertising.title} · ${advertising.selection}`,
+    shortLabel: advertising.title,
+    messageHint: advertising.hint,
+    showOrganisation: true,
+    organisationLabel: "Business name (optional)",
+  } : getContactReason(reasonId);
+  const company = (advertising?.business ?? organisation).trim();
   const messageChars = message.trim().length;
   const hasMessage = messageChars >= 15;
   const hasValidDetails = name.trim().length >= 2 && /^\S+@\S+\.\S+$/.test(email.trim());
@@ -172,14 +189,14 @@ export default function ContactForm() {
 
       const formData = new FormData();
       formData.append("access_key", formKey);
-      formData.append("subject", `[${reference}] ${activeReason.shortLabel}${organisation.trim() ? `: ${organisation.trim()}` : ""}`);
+      formData.append("subject", `[${reference}] ${activeReason.shortLabel}${company ? `: ${company}` : ""}`);
       formData.append("from_name", "Scotland Counted Contact");
       formData.append("reference", reference);
       formData.append("topic", activeReason.label);
       formData.append("name", trimmedName);
       formData.append("email", trimmedEmail);
       formData.append("replyto", trimmedEmail);
-      if (organisation.trim()) formData.append("organisation", organisation.trim());
+      if (company) formData.append("organisation", company);
       if (pageUrl.trim()) formData.append("page_url", pageUrl.trim());
       if (timeframe.trim()) formData.append("timeframe", timeframe.trim());
       formData.append("message", trimmedMsg);
@@ -291,6 +308,13 @@ export default function ContactForm() {
         className="sr-only"
       />
 
+      {advertising ? (
+        <div>
+          <h3>{advertising.title} enquiry</h3>
+          <p aria-live="polite" className="mt-2 font-semibold text-[var(--action-text)]">{advertising.selection}</p>
+          {advertising.listed && <a href="#placements" className="underline underline-offset-4">Change your selection</a>}
+        </div>
+      ) : <>
       <div className="mb-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="kicker text-[var(--action-text)]">Write to Scotland Counted</p>
@@ -371,9 +395,10 @@ export default function ContactForm() {
           })}
         </div>
       </fieldset>
+      </>}
 
       <div className="mt-8 border-t border-[var(--rule)] pt-7">
-        <p className="kicker text-[var(--action-text)]">2. Your details</p>
+        <p className="kicker text-[var(--action-text)]">{advertising ? "Your details" : "2. Your details"}</p>
         <p className="mt-1.5 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
           Add your name and email address so we can reply to you.
         </p>
@@ -431,10 +456,10 @@ export default function ContactForm() {
               <input
                 id={orgUid}
                 type="text"
-                value={organisation}
-                onChange={(e) => setOrganisation(e.target.value)}
-                maxLength={120}
-                placeholder="For example, Ayrshire food bank or local paper"
+                value={advertising?.business ?? organisation}
+                onChange={(e) => (advertising?.setBusiness ?? setOrganisation)(e.target.value)}
+                maxLength={advertising ? 100 : 120}
+                placeholder={advertising ? "Your business name" : "For example, Ayrshire food bank or local paper"}
                 className={inputCls}
               />
             </div>
@@ -443,7 +468,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-8 border-t border-[var(--rule)] pt-7">
-        <p className="kicker text-[var(--action-text)]">3. Write your note</p>
+        <p className="kicker text-[var(--action-text)]">{advertising ? "About your business" : "3. Write your note"}</p>
         <p className="mt-1.5 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
           {activeReason.messageHint}
         </p>
@@ -511,7 +536,7 @@ export default function ContactForm() {
             style={error?.field === "message" ? errorFieldStyle : undefined}
           />
           <p className="mt-2 text-[14px] leading-[1.45] text-[var(--muted)]">
-            Please leave out private bank or case details.
+            {advertising ? "Please use at least 15 characters. This is an enquiry only." : "Please leave out private bank or case details."}
           </p>
         </div>
       </div>
@@ -532,11 +557,11 @@ export default function ContactForm() {
           disabled={submitting}
           className="btn btn-primary justify-center px-7 disabled:opacity-60"
         >
-          {submitting ? "Sending message..." : "Send message"}
+          {submitting ? "Sending message..." : advertising ? "Send enquiry" : "Send message"}
         </button>
 
         <p className="ui text-[14px] text-[var(--muted)]">
-          Read by our editorial team only.
+          {advertising ? "We’ll reply by email." : "Read by our editorial team only."}
         </p>
       </div>
     </form>

@@ -167,9 +167,9 @@ export default function CookieBanner() {
               We value your privacy
             </p>
             <p className="mt-2.5 text-[14.5px] leading-[1.55] text-[var(--ink-2)]">
-              Scotland Counted is free, independent public data with no advertising. We use cookies
-              to count visits, see which guides help people most, and fix broken pages. Nothing is
-              ever sold.
+              Scotland Counted is free and independent. We use cookies
+              to count visits, see which guides help people most, and fix broken pages. We never
+              sell your details or share them with advertisers or sponsors.
             </p>
 
             <div className="mt-6">
@@ -230,7 +230,7 @@ export default function CookieBanner() {
             <div className="mt-5 space-y-3 text-[13.5px] leading-[1.6] text-[var(--ink-2)]">
               <p>
                 <strong className="text-[var(--ink)]">1. Purpose and legal basis.</strong>{" "}
-                Scotland Counted operates as an independent, non-commercial public data publication.
+                Scotland Counted operates as an independent public data publication.
                 Under the Privacy and Electronic Communications Regulations (PECR) and UK GDPR,
                 essential browser storage required to operate interactive calculators, postcode
                 lookups, display preferences, and consent records is active without optional
@@ -241,8 +241,8 @@ export default function CookieBanner() {
                 <strong className="text-[var(--ink)]">2. Audience measurement (Google Analytics).</strong>{" "}
                 When enabled, Google Analytics records page paths, referral origins, coarse device
                 and browser metadata, and aggregated engagement events. IP anonymisation and data
-                redaction apply, and no advertising signals, remarketing lists, or cross-site
-                profiling identifiers are enabled. Event retention is restricted to platform
+                redaction apply. We keep Google’s ad features, remarketing lists and tracking
+                across websites switched off. Event retention is restricted to platform
                 defaults for statistical reporting.
               </p>
               <p>
@@ -324,8 +324,8 @@ export default function CookieBanner() {
                         Visit counts (Google Analytics)
                       </summary>
                       <p className="mt-2 text-[13px] leading-[1.5] text-[var(--ink-2)]">
-                        Measures page popularity and search referrers without advertising or
-                        personal profiles.
+                        Counts visits and shows which search engines people use to find us.
+                        We keep ad personalisation switched off.
                       </p>
                     </details>
                     <PreferenceSwitch

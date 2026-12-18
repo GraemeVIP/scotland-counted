@@ -22,6 +22,11 @@ const PROMISES = [
 
 const QUICK_ROUTES = [
   {
+    href: "/advertise",
+    title: "Advertising and sponsorship",
+    body: "See prices, ask for a tailored quote or sponsor Scotland Counted.",
+  },
+  {
     href: "/email-your-mp-and-msp",
     title: "Contact your MP or MSP",
     body: "Need help with housing or bills? Put in your postcode to write to them.",
@@ -117,7 +122,7 @@ export default function ContactPage() {
                 <p className="kicker text-[var(--action-text)]">Faster routes</p>
                 <p className="mt-2 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
                   <ExplainText>
-                    Need help with a bill or local council? One of these tools may help faster.
+                    Choose a link below to go straight to the right page.
                   </ExplainText>
                 </p>
                 <ul className="mt-5 divide-y divide-[var(--rule)]">
@@ -129,7 +134,7 @@ export default function ContactPage() {
                       >
                         {item.title} →
                       </Link>
-                      <p className="mt-1 text-[14.5px] leading-[1.5] text-[var(--ink-2)]">
+                      <p className="mt-1 text-[15px] leading-[1.5] text-[var(--ink-2)]">
                         <ExplainText>{item.body}</ExplainText>
                       </p>
                     </li>

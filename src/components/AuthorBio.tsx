@@ -24,14 +24,14 @@ export default function AuthorBio({ className = "" }: { className?: string }) {
 
       <p className="text-[16.5px] leading-[1.6] text-[var(--ink-2)] mt-3 max-w-[60ch]">
         <ExplainText>
-          <strong className="text-[var(--ink)]">No party backing, no ads, no paywall.</strong> Nothing
-          here is paid for by a political party and nobody pays to appear. Confirmed errors are
-          corrected in public and logged on the corrections page.
+          <strong className="text-[var(--ink)]">How we stay independent.</strong> Advertising and
+          sponsorship help keep Scotland Counted free. We decide what to investigate and publish.
+          We correct mistakes in public and log each change.
         </ExplainText>
       </p>
 
       <div className="flex flex-wrap gap-x-5 gap-y-2 mt-4 pt-4 border-t border-[var(--rule)] text-[15px]">
-        <Link href="/about">About Scotland Counted</Link>
+        <Link href="/about#governance">How Scotland Counted is funded</Link>
         <Link href="/methods">How every figure was counted</Link>
         <Link href="/corrections">Corrections</Link>
         <Link href="/contact">Contact us</Link>

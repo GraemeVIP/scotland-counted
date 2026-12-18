@@ -76,8 +76,8 @@ const FAQ = [
     a: "It puts Scottish data in plain words. We cover pay, poverty, council tax, council spend and who decides what. Every figure links to its source.",
   },
   {
-    q: "Who runs it and who pays for it?",
-    a: "It is run cleanly with no party ties, no ads, and no paywall. Every figure links back to its source.",
+    q: "How does Scotland Counted stay free?",
+    a: "We run Scotland Counted entirely on a non profit basis for the people of Scotland. Advertising and sponsorship help pay for the site and keep it free to use. We decide what we investigate and publish.",
   },
   {
     q: "What happens to the postcode I enter?",
@@ -383,7 +383,7 @@ export default function Home() {
               ))}
               <p className="ui mt-2 border-t border-[var(--rule)] pt-4 text-[15px] leading-[1.55] text-[var(--ink-2)] sm:col-span-2">
                 Latest finding from {flagship.source.publisher}. Published by {site.author.name}.
-                No party ties, no advertising, no paywall.
+                Independent and free for everyone to use.
               </p>
             </div>
           </div>

@@ -31,7 +31,7 @@ export const metadata = meta({
   title: "Privacy",
   description: ANALYTICS_ON
     ? `How Scotland Counted uses ${toolList}, what it collects, and how to have data deleted. Postcode lookups and temporary browser storage explained.`
-    : "What this site collects, what it does not, and how to have it deleted. No tracking, no analytics, no advertising. Postcode lookups and temporary browser storage explained.",
+    : "What this site collects, what it does not, and how to have it deleted. How we protect your details. Postcode lookups and temporary browser storage explained.",
   path: "/privacy",
 });
 
@@ -49,8 +49,8 @@ export default function Privacy() {
           title="Privacy"
           lede={
             ANALYTICS_ON
-              ? `This site is built to need as little from you as possible. There is no advertising and nothing is ever sold. ${toolList} measure which pages get used, and this page says exactly what that means, what else is collected, and how to have it removed.`
-              : "This site is built to need as little from you as possible. There is no tracking, no analytics, no advertising and no profiling. This page says exactly what is collected, when, and how to have it removed."
+              ? `This site is built to need as little from you as possible. We never sell your details or share them with advertisers or sponsors. ${toolList} measure which pages get used, and this page says exactly what that means, what else is collected, and how to have it removed.`
+              : "This site is built to need as little from you as possible. We never sell your details or share them with advertisers or sponsors. This page says exactly what is collected, when, and how to have it removed."
           }
         />
 
@@ -78,8 +78,12 @@ export default function Privacy() {
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {[
               {
+                t: "Advertising and sponsorship",
+                b: "We choose adverts to suit the page you are reading. Businesses can view totals and averages for their own adverts. These include clicks, page views and, where available, broad areas and how readers found us. We never share your details, exact location or recordings of your visit with them.",
+              },
+              {
                 t: "Using the contact form",
-                b: "Your name, email, topic and note go through Web3Forms to our inbox. That lets us write back. Leave out private case notes. We never add you to a mailing list.",
+                b: "Your name, email, topic, note and any business or booking details you send go through Web3Forms to our inbox. That lets us write back. Leave out private case notes. We never add you to a mailing list.",
               },
               {
                 t: "Entering a postcode",
@@ -195,7 +199,7 @@ export default function Privacy() {
                     "No visit stats run. There is no Google Analytics, no pixel and no heatmap.",
                     "No tracking cookies. This browser only stores light or dark mode choice on your device.",
                   ]),
-              "No ads networks. Nothing about you is ever sold. Our tools are listed below.",
+              "We deal directly with businesses. We never sell your details or use them to target adverts.",
               "No profiling and no automated checks. We never try to guess who you are.",
               "No account, no password and no sign up needed on any page.",
               "Postcodes never go on a server list. Your tab only holds them briefly for the email tool.",
@@ -294,7 +298,7 @@ export default function Privacy() {
 
         <ContentFrame as="section" className="mt-16 border-t-2 border-[var(--ink)] pt-8">
           <p className="max-w-[70ch] text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
-            {site.name} is an independent non-profit public data organisation. Every figure links to
+            {site.name} is run independently on a non profit basis. Every figure links to
             its official source, and any updates are logged on the{" "}
             <Link href="/corrections">corrections page</Link>.
           </p>
