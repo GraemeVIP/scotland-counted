@@ -17,6 +17,9 @@ import { QuickTake } from "@/components/ExpenseKit";
 import { postPath } from "@/lib/routeMap";
 import ComparePromo from "@/components/ComparePromo";
 import ElectricityPromo from "@/components/ElectricityPromo";
+import CrisisGrantCheck from "@/components/CrisisGrantCheck";
+import CrisisGrantNav from "@/components/CrisisGrantNav";
+import grantStyles from "@/components/CrisisGrantCheck.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExpenseStoryRail } from "@/components/ExpenseStoryRail";
 import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
@@ -96,6 +99,47 @@ export function PostView({ slug }: { slug: string }) {
     .map((id) => sourcesById[id])
     .filter((source): source is Source => Boolean(source));
 
+  const grantGuide = slug === "crisis-grant-scotland-how-to-apply";
+  const publication = (
+    <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
+      <div className="grid gap-2">
+        <p className="text-[15px] text-[var(--muted)]">
+          <span className="whitespace-nowrap">Scotland Counted</span>{" "}
+          <span className="whitespace-nowrap">· Published <time dateTime={post.date}>{fmtDate(post.date)}</time></span>{" "}
+          <span className="whitespace-nowrap">· {post.readingMinutes} min read</span>
+        </p>
+        {/* Freshness, shown to readers and given to search engines as dateModified. */}
+        <p className="ui inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-[560] text-[var(--ink-2)]">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--good-text)" strokeWidth="2.6" aria-hidden="true">
+            <path d="m5 12.5 4.5 4.5L19 7.5" />
+          </svg>
+          <span>
+            Last updated <time dateTime={post.updated ?? post.date}>{fmtDate(post.updated ?? post.date)}</time>
+          </span>
+          {post.checked && (
+            <span className="whitespace-nowrap text-[var(--muted)] font-[500]">
+              · Figures checked <time dateTime={post.checked}>{fmtDate(post.checked)}</time>
+            </span>
+          )}
+        </p>
+      </div>
+      <SharePage title={post.title} text={post.description} label="Share this page" />
+    </div>
+  );
+  const photo = post.image && (
+    <EditorialImage
+      src={post.image.src}
+      alt={post.image.alt}
+      caption={post.image.caption}
+      aspect={grantGuide ? "landscape" : post.image.aspect ?? "wide"}
+      objectPosition={post.image.objectPosition}
+      creditLabel={post.image.creditLabel}
+      loading="eager"
+      className={grantGuide ? "min-w-0" : "mt-9 sm:mt-11 max-w-[1240px] mx-auto"}
+      sizes={grantGuide ? "(min-width: 1232px) 485px, (min-width: 900px) 42vw, 94vw" : "(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"}
+    />
+  );
+
   return (
     <>
       <Breadcrumbs crumbs={[
@@ -120,90 +164,119 @@ export function PostView({ slug }: { slug: string }) {
       {post.faq.length > 0 && <JsonLd data={faqJsonLd(post.faq)} />}
 
       <Page>
-        <article className="max-w-[1240px] mx-auto">
-          <div className="pt-2 sm:pt-4" />
-
-          <header className="mt-8 max-w-[1120px] mx-auto">
-            <Link href={`/blog/category/${post.category}`} className="chip no-underline">
-              {category?.name}
-            </Link>
-            {post.exclusiveAnalysis && (
-              <p className="ui mt-5 border-l-4 border-[var(--action-text)] pl-3 text-[16px] font-bold uppercase tracking-wide text-[var(--action-text)]">
-                Scotland Counted exclusive analysis
-              </p>
-            )}
-            <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
-              {post.title}
-            </h1>
-            <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
-            {post.slug === "100-energy-payment-scotland" && (
-              <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
-                Check my council’s £100 payment date
-              </a>
-            )}
-            {post.quickTake && (
-              <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
-                <QuickTake
-                  items={post.quickTake.map(({ lead, detail, section }) => (
-                    <span key={section}>
-                      <a href={`#${section}`} className="font-bold underline underline-offset-4">{lead}</a>{" "}{detail}
-                    </span>
-                  ))}
-                />
-              </div>
-            )}
-
-            <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
-              <div className="grid gap-2">
-                <p className="text-[15px] text-[var(--muted)]">
-                  <span className="whitespace-nowrap">Scotland Counted</span>{" "}
-                  <span className="whitespace-nowrap">· Published <time dateTime={post.date}>{fmtDate(post.date)}</time></span>{" "}
-                  <span className="whitespace-nowrap">· {post.readingMinutes} min read</span>
+        <article className={`max-w-[1240px] mx-auto ${grantGuide ? grantStyles.page : ""}`}>
+          {grantGuide ? (
+            <>
+              <header className="mt-6 grid items-center gap-6 sm:mt-9 min-[900px]:grid-cols-[1.2fr_1fr] min-[900px]:gap-10">
+                <div>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-semibold">
+                    <Link className="text-[var(--action-text)] underline-offset-4 hover:underline" href={`/blog/category/${post.category}`}>{category?.name}</Link>
+                    <span className="text-[var(--ink-2)]">· {post.readingMinutes} min read</span>
+                  </div>
+                  <h1 className="mt-3 text-[clamp(35px,4.5vw,60px)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance">{post.title}</h1>
+                  <p className="mt-4 text-[clamp(18px,1.6vw,21px)] leading-[1.5] text-[var(--ink-2)]">{post.standfirst}</p>
+                  <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-[var(--ink-2)]">
+                    <span>By <strong className="text-[var(--ink)]">Scotland Counted</strong></span>
+                    <span>Updated <time dateTime={post.updated ?? post.date}>{fmtDate(post.updated ?? post.date)}</time></span>
+                  </div>
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <a className="btn btn-primary justify-center text-center max-sm:w-full" href="#approval-check">
+                      Jump to the Crisis Grant calculator
+                      <span className="text-xl leading-none" aria-hidden="true">↓</span>
+                    </a>
+                    <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#what-it-is">Read the guide</a>
+                  </div>
+                </div>
+                {photo}
+              </header>
+              <div className="mt-7 grid gap-5 border-t border-[var(--rule)] pt-6 sm:mt-9 min-[900px]:grid-cols-[minmax(0,2fr)_minmax(220px,1fr)] min-[900px]:gap-10">
+                <p className="text-[19px] leading-relaxed text-[var(--ink)]">
+                  The average Crisis Grant in Scotland was <strong>{post.quickAnswer?.value}</strong> in 2025/26.
+                  There’s no set amount. What matters is what you need today, how much you can pay yourself
+                  and what will happen if you go without.
                 </p>
-                {/* Freshness, shown to readers and given to search engines as dateModified. */}
-                <p className="ui inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-[560] text-[var(--ink-2)]">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--good-text)" strokeWidth="2.6" aria-hidden="true">
-                    <path d="m5 12.5 4.5 4.5L19 7.5" />
-                  </svg>
-                  <span>
-                    Last updated <time dateTime={post.updated ?? post.date}>{fmtDate(post.updated ?? post.date)}</time>
-                  </span>
-                  {post.checked && (
-                    <span className="whitespace-nowrap text-[var(--muted)] font-[500]">
-                      · Figures checked <time dateTime={post.checked}>{fmtDate(post.checked)}</time>
-                    </span>
-                  )}
-                </p>
+                <nav aria-label="In this article" className="grid content-center gap-2 border-l-[3px] border-[var(--action)] pl-4 text-base font-semibold text-[var(--action-text)] underline-offset-4">
+                  <a className="hover:underline" href="#who">Who qualifies?</a>
+                  <a className="hover:underline" href="#refused">What if I’ve been refused?</a>
+                  <a className="hover:underline" href="/crisis-grant-phone-number" target="_blank" rel="noopener noreferrer">All council numbers ↗</a>
+                </nav>
               </div>
-              <SharePage title={post.title} text={post.description} label="Share this page" />
-            </div>
-          </header>
+              <CrisisGrantNav guide={post.toc.filter((item) => item.id !== "approval-check")} />
+            </>
+          ) : (
+            <>
+              <div className="pt-2 sm:pt-4" />
 
-          {post.quickAnswer && (
+              <header className="mt-8 max-w-[1120px] mx-auto">
+                <Link href={`/blog/category/${post.category}`} className="chip no-underline">
+                  {category?.name}
+                </Link>
+                {post.exclusiveAnalysis && (
+                  <p className="ui mt-5 border-l-4 border-[var(--action-text)] pl-3 text-[16px] font-bold uppercase tracking-wide text-[var(--action-text)]">
+                    Scotland Counted exclusive analysis
+                  </p>
+                )}
+                <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
+                  {post.title}
+                </h1>
+                <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
+                {post.slug === "100-energy-payment-scotland" && (
+                  <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
+                    Check my council’s £100 payment date
+                  </a>
+                )}
+                {post.quickTake && (
+                  <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
+                    <QuickTake
+                      items={post.quickTake.map(({ lead, detail, section }) => (
+                        <span key={section}>
+                          <a href={`#${section}`} className="font-bold underline underline-offset-4">{lead}</a>{" "}{detail}
+                        </span>
+                      ))}
+                    />
+                  </div>
+                )}
+
+                {publication}
+              </header>
+            </>
+          )}
+
+          {!grantGuide && post.quickAnswer && (
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
 
-          {post.image && (
-            <EditorialImage
-              src={post.image.src}
-              alt={post.image.alt}
-              caption={post.image.caption}
-              aspect={post.image.aspect ?? "wide"}
-              objectPosition={post.image.objectPosition}
-              creditLabel={post.image.creditLabel}
-              loading="eager"
-              className="mt-9 sm:mt-11 max-w-[1240px] mx-auto"
-              sizes="(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"
-            />
-          )}
+          {!grantGuide && photo}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
-            <ArticleToc items={post.toc} />
+            {grantGuide ? (
+              <aside className="hidden min-w-0 lg:col-start-2 lg:row-start-1 lg:block">
+                <div className="sticky top-[148px]">
+                  <div className="hidden rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-5 lg:block">
+                    <h2 className="text-xl font-semibold">Crisis Grant guide</h2>
+                    <nav aria-label="Guide contents" className="mt-3 grid gap-2 text-base text-[var(--action-text)]">
+                      {post.toc.map((item) => <a className="underline-offset-4 hover:underline" key={item.id} href={`#${item.id}`}>{item.label}</a>)}
+                    </nav>
+                  </div>
+                </div>
+              </aside>
+            ) : <ArticleToc items={post.toc} />}
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
-              {post.category === "money-and-bills" && <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />}
+              {!grantGuide && post.category === "money-and-bills" && <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />}
             </div>
           </div>
+          {grantGuide && (
+            <>
+              <div id="approval-check" tabIndex={-1} className="mt-8 scroll-mt-[70px] border-t border-[var(--rule)] pt-5 outline-none">
+                <h2 id="grant-check-heading" className="text-[clamp(26px,2.6vw,34px)] font-semibold leading-tight tracking-tight">Crisis Grant calculator</h2>
+                <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">Find your council, check your chances and write an editable letter as you answer.</p>
+              </div>
+              <CrisisGrantCheck guide />
+              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />
+              {publication}
+            </>
+          )}
         </article>
 
         {EXPENSE_STORY_SLUGS.has(post.slug) && (

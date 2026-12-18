@@ -1254,6 +1254,12 @@ export const terms: Term[] = [
     def: "An emergency payment from the Scottish Welfare Fund for people who cannot afford essentials like food or heating. It does not have to be paid back.",
   },
   {
+    id: "welfare-fund-income-threshold",
+    term: "Income threshold",
+    def: "A guide figure staff use to check if your earnings are low enough for the fund.",
+    tech: "The Scottish Government tables give figures by council area, who lives with you and whether you have housing costs.",
+  },
+  {
     id: "warm-home-discount",
     term: "Warm Home Discount",
     def: "A one-off £150 discount off the electricity bill in winter for some households on low incomes.",
