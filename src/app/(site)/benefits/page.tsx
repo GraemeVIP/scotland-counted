@@ -162,7 +162,7 @@ export default function BenefitsPage() {
               <p className="mt-3 text-[16.5px]">
                 <Link href="/social-security-scotland-payment-dates">Payment dates</Link>
                 {" · "}
-                <Link href="/crisis-grant-phone-number">Council Crisis Grant numbers</Link>
+                <Link href="/crisis-grant-scotland#numbers">Council Crisis Grant numbers</Link>
               </p>
             </div>
           </section>

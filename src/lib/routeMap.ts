@@ -81,7 +81,6 @@ export const POST_PATHS: Record<string, string> = {
   "100-energy-payment-scotland": "/100-energy-payment-scotland",
   "social-security-scotland-payment-dates": "/social-security-scotland-payment-dates",
   "young-carers-allowance-scotland": "/young-carers-allowance-scotland",
-  "crisis-grant-phone-number": "/crisis-grant-phone-number",
   "minimum-wage-2027": "/minimum-wage-2027",
   "average-salary-scotland": "/average-salary-scotland",
   "minimum-wage-in-glasgow-scotland": "/minimum-wage-in-glasgow-scotland",
@@ -129,6 +128,8 @@ export function salaryHubPath() {
 
 /** Whole pages that moved. */
 export const PAGE_PATHS: Record<string, string> = {
+  "/crisis-grant-phone-number": "/crisis-grant-scotland#numbers",
+  "/blog/crisis-grant-phone-number": "/crisis-grant-scotland#numbers",
   "/poverty": "/poverty-in-scotland",
   "/salary-after-tax-scotland": "/take-home-pay-calculator-scotland",
   "/mp-register-of-interests-scotland": "/mp-expenses-scotland",

@@ -349,7 +349,7 @@ export function Footer() {
       { href: "/winter-heating-payment", label: "Winter Heating Payment" },
       { href: "/adult-disability-payment", label: "Adult Disability Payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
-      { href: "/crisis-grant-phone-number", label: "Crisis grant phone numbers" },
+      { href: "/crisis-grant-scotland#numbers", label: "Crisis grant phone numbers" },
     ],
     tax: [
       { href: "/council-tax-bands-scotland", label: "Bands for every council" },

@@ -185,6 +185,7 @@ export function PostView({ slug }: { slug: string }) {
                       Jump to the Crisis Grant calculator
                       <span className="text-xl leading-none" aria-hidden="true">↓</span>
                     </a>
+                    <a className="btn btn-ghost justify-center max-sm:w-full" href="#numbers">Council phone numbers <span aria-hidden="true">↓</span></a>
                     <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#what-it-is">Read the guide</a>
                   </div>
                 </div>
@@ -199,7 +200,7 @@ export function PostView({ slug }: { slug: string }) {
                 <nav aria-label="In this article" className="grid content-center gap-2 border-l-[3px] border-[var(--action)] pl-4 text-base font-semibold text-[var(--action-text)] underline-offset-4">
                   <a className="hover:underline" href="#who">Who qualifies?</a>
                   <a className="hover:underline" href="#refused">What if I’ve been refused?</a>
-                  <a className="hover:underline" href="/crisis-grant-phone-number" target="_blank" rel="noopener noreferrer">All council numbers ↗</a>
+                  <a className="hover:underline" href="#how-much">How much could I get?</a>
                 </nav>
               </div>
               <CrisisGrantNav guide={post.toc.filter((item) => item.id !== "approval-check")} />

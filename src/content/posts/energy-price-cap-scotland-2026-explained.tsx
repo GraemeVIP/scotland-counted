@@ -319,7 +319,7 @@ export default function Post() {
           <Link href="/struggling-right-now-scotland">help if you are struggling right now</Link>{" "}
           page. You can also apply for a <Link href="/crisis-grant-scotland">Scottish Crisis Grant</Link>{" "}
           or phone your council on the{" "}
-          <Link href="/crisis-grant-phone-number">32 council Crisis Grant phone numbers</Link>.
+          <Link href="/crisis-grant-scotland#numbers">32 council Crisis Grant phone numbers</Link>.
         </LI>
         <LI>
           <strong>£150 off your electricity bill:</strong> Check the{" "}

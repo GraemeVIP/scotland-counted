@@ -331,7 +331,7 @@ export default function ChallengeWizardClient() {
                   {100 - selectedCouncil.acceptanceRate}% no rate
                 </strong>
                 ).{" "}
-                <Link href="/crisis-grant-phone-number" className="whitespace-nowrap font-[700]">
+                <Link href="/crisis-grant-scotland#numbers" className="whitespace-nowrap font-[700]">
                   Get council phone number →
                 </Link>
               </p>

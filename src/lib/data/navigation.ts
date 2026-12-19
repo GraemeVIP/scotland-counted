@@ -160,8 +160,7 @@ export const HUBS: Hub[] = [
         items: [
           { href: "/where-to-apply-scotland", label: "Where to apply: 24 direct links", tag: "New" },
           { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Turned down? Challenge it", tag: "New" },
-          { href: "/crisis-grant-scotland", label: "Crisis grant" },
-          { href: "/crisis-grant-phone-number", label: "Crisis grant phone numbers", tag: "32 councils" },
+          { href: "/crisis-grant-scotland", label: "Crisis Grants and council phone numbers", tag: "32 councils" },
           { href: "/blog/discretionary-housing-payment-scotland", label: "Discretionary Housing Payment" },
           { href: "/blog/universal-credit-when-you-work-more-hours", label: "Universal Credit and extra hours" },
           { href: "/blog/local-housing-allowance-rent-shortfall-scotland", label: "Housing benefit and rent gaps" },

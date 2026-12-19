@@ -267,7 +267,7 @@ export default function Post() {
         concrete terms. The <Link href="/crisis-grant-scotland">Crisis Grant application guide</Link> has
         a plain English checklist, and each <Link href="/councils">council accountability page</Link> now shows the local
         rate beside Scotland and the five year history. To reach your council&apos;s team, use the{" "}
-        <Link href="/crisis-grant-phone-number">Crisis Grant phone number</Link> list for every council.
+        <Link href="/crisis-grant-scotland#numbers">Crisis Grant phone number</Link> list for every council.
       </P>
 
       <H2 id="data">Download the data and check the method</H2>

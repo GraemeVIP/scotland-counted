@@ -38,7 +38,6 @@ import HundredPoundEnergyPaymentScotland from "./100-energy-payment-scotland";
 import BuchananGalleriesManCouncilHouses from "./buchanan-galleries-man-council-houses";
 import SocialSecurityScotlandPaymentDates from "./social-security-scotland-payment-dates";
 import YoungCarersAllowanceScotland from "./young-carers-allowance-scotland";
-import CrisisGrantPhoneNumber from "./crisis-grant-phone-number";
 import MinimumWage2027 from "./minimum-wage-2027";
 import AverageSalaryScotland from "./average-salary-scotland";
 import MinimumWageInGlasgowScotland from "./minimum-wage-in-glasgow-scotland";
@@ -151,7 +150,6 @@ export const postBodies: Record<string, ComponentType> = {
   "buchanan-galleries-man-council-houses": BuchananGalleriesManCouncilHouses,
   "social-security-scotland-payment-dates": SocialSecurityScotlandPaymentDates,
   "young-carers-allowance-scotland": YoungCarersAllowanceScotland,
-  "crisis-grant-phone-number": CrisisGrantPhoneNumber,
   "minimum-wage-2027": MinimumWage2027,
   "average-salary-scotland": AverageSalaryScotland,
   "minimum-wage-in-glasgow-scotland": MinimumWageInGlasgowScotland,

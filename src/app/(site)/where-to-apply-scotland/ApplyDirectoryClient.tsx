@@ -186,7 +186,7 @@ const ITEMS: ApplyItem[] = [
     applyUrl: "https://www.mygov.scot/scottish-welfare-fund/crisis-grants",
     applyLabel: "Find council form",
     secondaryLabel: "32 numbers",
-    secondaryHref: "/crisis-grant-phone-number",
+    secondaryHref: "/crisis-grant-scotland#numbers",
   },
   {
     id: "ctr",

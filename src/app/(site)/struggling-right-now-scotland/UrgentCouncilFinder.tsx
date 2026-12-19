@@ -114,7 +114,7 @@ export default function UrgentCouncilFinder() {
       action:
         "Apply online so you have a written copy and reference number. You do not need to be on benefits. Most councils decide by the next working day.",
       contactLabel: `Apply online at ${selected.council}`,
-      contactHref: councilLine?.url ?? "/crisis-grant-phone-number",
+      contactHref: councilLine?.url ?? "/crisis-grant-scotland#numbers",
       isExternal: Boolean(councilLine?.url),
       phoneNote: councilLine?.phone
         ? `Council phone: ${councilLine.phone} · Citizens Advice: 0800 028 1456`
@@ -184,7 +184,7 @@ export default function UrgentCouncilFinder() {
     const header = `My Urgent Money Plan (${selected.council})\n`;
     const councilLineTxt = councilLine?.phone
       ? `${selected.council} Crisis Grant phone: ${councilLine.phone}\nApply online: ${councilLine.url}\n`
-      : `${selected.council} Crisis Grant online: ${councilLine?.url ?? "https://scotlandcounted.org.uk/crisis-grant-phone-number"}\n`;
+      : `${selected.council} Crisis Grant online: ${councilLine?.url ?? "https://scotlandcounted.org.uk/crisis-grant-scotland#numbers"}\n`;
 
     const body = activeSteps
       .map(
@@ -344,7 +344,7 @@ export default function UrgentCouncilFinder() {
         )}
 
         <div className={s.linkRow}>
-          <Link href="/crisis-grant-phone-number" className={s.linkPill}>
+          <Link href="/crisis-grant-scotland#numbers" className={s.linkPill}>
             <Icon name="phone" size={16} />
             See all 32 council phone numbers →
           </Link>

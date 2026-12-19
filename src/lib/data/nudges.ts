@@ -194,7 +194,6 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
   "adult-disability-payment-phone-number": "benefits",
   "best-start-grant": "benefits",
   "carer-support-payment": "benefits",
-  "crisis-grant-phone-number": "benefits",
   "crisis-grant-scotland-how-to-apply": "benefits",
   "free-school-meals-clothing-grant-scotland": "benefits",
   "social-security-scotland-payment-dates": "benefits",

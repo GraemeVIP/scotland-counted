@@ -208,7 +208,7 @@ export default function Post() {
           Can’t afford to heat your home today?{" "}
           <Link href={postPath("crisis-grant-scotland-how-to-apply")}>Check how to apply for a Crisis Grant</Link>{" "}
           or see all{" "}
-          <Link href={postPath("crisis-grant-phone-number")}>32 council crisis grant phone numbers</Link>.
+          <Link href="/crisis-grant-scotland#numbers">32 council crisis grant phone numbers</Link>.
         </LI>
       </UL>
       <P>

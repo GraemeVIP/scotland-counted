@@ -100,7 +100,7 @@ export default function Post() {
       <PostCTA
         title="Short of money before payday?"
         body="If the gap after Christmas leaves you without food or heating, your council can give a crisis grant you don't pay back."
-        href="/crisis-grant-phone-number"
+        href="/crisis-grant-scotland#numbers"
         cta="Find your council's number"
       />
     </Prose>

@@ -2614,14 +2614,14 @@ export const posts: Post[] = [
   {
     slug: "crisis-grant-scotland-how-to-apply",
     title: "How to apply for a Crisis Grant in Scotland",
-    seoTitle: "Crisis Grant Scotland: How to Apply and How Much You Get",
-    description: "A crisis grant is emergency money from your council that you never pay back. The average award in Scotland was £130 in 2025/26. Apply online or by phone.",
+    seoTitle: "Crisis Grant Scotland: How to Apply and Council Phone Numbers",
+    description: "Find your council’s Crisis Grant phone number and application form in Scotland. Check who qualifies, work out what you need and write your application.",
     standfirst: "If your pay is late and you’ve only got enough food for tonight, what can your council do? We explain who can get a Crisis Grant, how much you could get and what to do if you’re turned down.",
     date: "2026-08-01",
-    updated: "2026-12-18",
+    updated: "2026-12-19",
     category: "money-and-bills",
-    tags: ["Crisis Grant", "Scottish Welfare Fund", "Emergency help", "Benefits"],
-    readingMinutes: 5,
+    tags: ["Crisis Grant", "Scottish Welfare Fund", "Emergency help", "Phone numbers", "Benefits"],
+    readingMinutes: 6,
     quickAnswer: {
       "label": "Average crisis grant in Scotland",
       "value": "£130",
@@ -2663,7 +2663,9 @@ export const posts: Post[] = [
       { id: "who", label: "Who qualifies" },
       { id: "covers", label: "What it covers" },
       { id: "how-much", label: "Grant amounts" },
+      { id: "numbers", label: "Phone numbers" },
       { id: "apply", label: "How to apply" },
+      { id: "before", label: "Before you call" },
       { id: "grant-example", label: "Example answer" },
       { id: "past-claims", label: "Past claims" },
       { id: "application", label: "Decision times" },
@@ -2673,6 +2675,7 @@ export const posts: Post[] = [
       { id: "approval-check", label: "Crisis Grant calculator" },
     ],
     faq: [
+      { q: "Is there one Crisis Grant phone number for Scotland?", a: "No. Each council runs its own Scottish Welfare Fund. Find your council in the directory above for its phone number or online form. Some lines give advice only, so ask if staff can take your application on the call." },
       { q: "How much is a crisis grant in Scotland?", a: "There is no fixed amount. The council pays for what you need to get through the emergency. In 2025/26 the average crisis grant in Scotland was £130." },
       { q: "How do I apply for a crisis grant?", a: "Apply to the council where you live, through its online Scottish Welfare Fund form or by phone. Have your income, bank balance, who lives with you and what you need today ready." },
       { q: "How long does a crisis grant take?", a: "The council should decide by the end of the next working day once it has all the information it needs. In January to March 2026, 98% of decisions in Scotland met that deadline." },
@@ -3695,55 +3698,6 @@ export const posts: Post[] = [
       },
     ],
     sourceIds: ["sss-young-carer-grant"],
-  },
-  {
-    slug: "crisis-grant-phone-number",
-    guideImage: true,
-    image: {
-      src: "/images/editorial/guide-crisis-grant-phone-number.webp",
-      alt: "Phone and map of Scotland for council Crisis Grant phone numbers",
-      caption: "A phone and simple map outline of Scotland.",
-    },
-    title: "Crisis grant phone number: every council in Scotland",
-    seoTitle: "Crisis Grant Phone Number for Every Scottish Council",
-    description:
-      "The crisis grant phone number for all 32 Scottish councils, with opening hours and option numbers, checked against each council's own Scottish Welfare Fund page.",
-    standfirst:
-      "There is no national number. You ring the council where you live, and here is every one of them.",
-    date: "2026-10-29",
-    checked: "2026-10-29",
-    category: "money-and-bills",
-    tags: ["Crisis Grant", "Scottish Welfare Fund", "Phone numbers", "Emergency help"],
-    readingMinutes: 4,
-    quickAnswer: {
-      label: "Crisis grant phone number",
-      value: "Your council",
-      detail: "Crisis grants come from your council's Scottish Welfare Fund, so the number depends on where you live. The table below has all 32.",
-      rows: [
-        { label: "Glasgow", value: "0141 276 1177, option 1" },
-        { label: "Edinburgh", value: "0131 529 5299" },
-        { label: "North Lanarkshire", value: "0300 555 0405" },
-        { label: "South Lanarkshire", value: "0800 952 0448" },
-      ],
-      asOf: "Checked 29 October 2026",
-      source: { publisher: "Council websites", url: "https://www.mygov.scot/scottish-welfare-fund/crisis-grants" },
-    },
-    toc: [
-      { id: "numbers", label: "Every council's number" },
-      { id: "before", label: "Before you call" },
-      { id: "what", label: "What a crisis grant is" },
-    ],
-    faq: [
-      {
-        q: "Is there one phone number for crisis grants in Scotland?",
-        a: "No. Each council runs its own Scottish Welfare Fund, so you call the council where you live. The Scottish Government doesn't take applications.",
-      },
-      {
-        q: "How quickly will I hear about a crisis grant?",
-        a: "Councils aim to decide a crisis grant by the end of the next working day.",
-      },
-    ],
-    sourceIds: ["scottish-welfare-fund"],
   },
   {
     slug: "minimum-wage-2027",

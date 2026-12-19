@@ -1,3 +1,4 @@
+import CrisisGrantDirectory from "@/components/CrisisGrantDirectory";
 import Link from "@/components/IntentLink";
 import { Prose, P, H2, H3, UL, LI, Aside } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -18,7 +19,7 @@ export default function Post() {
       <H2 id="what-it-is">What is a Crisis Grant?</H2>
       <P>
         It’s emergency money from your council’s Scottish Welfare Fund. <strong>You don’t pay it back.</strong>
-        {" "}If you’ve no food for tonight or your meter’s about to run out, <a href="#approval-check">find your council and call now</a>.
+        {" "}If you’ve no food for tonight or your meter’s about to run out, <a href="#numbers">find your council and call now</a>.
         You can apply without filling in our calculator.
       </P>
 
@@ -92,16 +93,26 @@ export default function Post() {
         </div>
       </details>
 
+      <H2 id="numbers">Crisis Grant phone numbers for all 32 councils</H2>
+      <P>
+        There’s no single number for Scotland. Find your council below and tap the number to call.
+        Some lines only give advice, so ask if staff can take your claim over the phone.
+      </P>
+      <CrisisGrantDirectory />
+      <P>
+        Unsure which council covers your home? <a href="#approval-check">Find it by postcode</a>.
+        You can also use the calculator to get your answers ready for the call.
+      </P>
+
       <H2 id="apply">How do I apply?</H2>
       <P>
-        <a href="#approval-check">Find your council by postcode</a> or see the{" "}
-        <Link href="/crisis-grant-phone-number">phone numbers and forms for all 32 councils</Link>.
-        Choose Crisis Grant on the council’s own page. Only apply by email if the council says it accepts claims that way.
+        Choose your council’s <a href="#numbers">grant page</a> and select Crisis Grant.
+        If you can’t get through by phone, try the online form. Only use email if the council accepts claims that way.
       </P>
       <Aside title="If the online form won’t open">
         <p>Phone the council and ask for the Scottish Welfare Fund team. Ask if they can take your claim on the call. If they can’t, ask how else you can apply today. Check they’ve logged your claim before you hang up.</p>
       </Aside>
-      <H3>What details will I need?</H3>
+      <H3 id="before">Before you call or fill in the form</H3>
       <UL>
         <LI>Your name, address, date of birth and National Insurance number if you have one.</LI>
         <LI>Who lives with you and any children or health needs.</LI>
@@ -109,9 +120,8 @@ export default function Post() {
         <LI>A short account of the emergency and what you need today.</LI>
       </UL>
       <P>
-        If forms are difficult, ask the council, a library, Citizens Advice or a local welfare
-        rights service to help. Do not wait to make the wording perfect while the emergency gets
-        worse.
+        If you’re out of credit, ask your local library or council office if you can use a phone or computer for free.
+        Citizens Advice or a welfare rights adviser can help you fill in the form. Don’t put off asking for urgent help.
       </P>
 
       <H3 id="grant-example">What should I write on the form?</H3>

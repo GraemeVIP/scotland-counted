@@ -140,8 +140,8 @@ export default function Post() {
         <LI>
           <strong>Crisis Grant:</strong> when there is no money for food or heating today, a{" "}
           <Link href="/crisis-grant-scotland">Crisis Grant</Link> from your council may be the
-          more urgent route. The <Link href="/crisis-grant-phone-number">Crisis Grant phone
-          numbers</Link> page lists every council.
+          more urgent route. The <Link href="/crisis-grant-scotland#numbers">Crisis Grant phone
+          numbers</Link> section lists every council.
         </LI>
       </UL>
       <P>

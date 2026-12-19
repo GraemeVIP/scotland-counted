@@ -49,7 +49,7 @@ const NAV_KEYWORDS: Record<string, string> = {
   "/electricity-cost-calculator-scotland": "electricity energy appliance kettle cost kwh running costs bill",
   "/minimum-wage-scotland": "national living wage hourly pay rate",
   "/adult-disability-payment": "adp pip disability benefit",
-  "/crisis-grant-scotland": "scottish welfare fund emergency money",
+  "/crisis-grant-scotland": "scottish welfare fund emergency money phone numbers helpline contact crisis grant calculator",
   "/who-is-my-msp": "msp holyrood find my representative postcode",
   "/who-is-my-local-councillor-by-postcode": "councillor council ward",
   "/winter-fuel-payment-scotland": "pension age winter payment heating",

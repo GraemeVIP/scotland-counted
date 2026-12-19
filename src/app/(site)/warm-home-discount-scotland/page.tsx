@@ -391,7 +391,7 @@ export default function WarmHomeDiscountScotlandPage() {
               discount, apply to your local council for an emergency{" "}
               <Link href="/crisis-grant-scotland">Scottish Crisis Grant</Link> or phone them directly
               using our list of{" "}
-              <Link href="/crisis-grant-phone-number">all 32 council Crisis Grant phone numbers</Link>.
+              <Link href="/crisis-grant-scotland#numbers">all 32 council Crisis Grant phone numbers</Link>.
             </p>
           </div>
         </ContentFrame>

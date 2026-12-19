@@ -111,7 +111,7 @@ export default function Post() {
       <PostCTA
         title="Struggling with energy bills now?"
         body="If you can't wait for winter payments, your council's crisis grant can help with heating in an emergency. Every council's number is on one page."
-        href="/crisis-grant-phone-number"
+        href="/crisis-grant-scotland#numbers"
         cta="Crisis grant phone numbers"
       />
     </Prose>

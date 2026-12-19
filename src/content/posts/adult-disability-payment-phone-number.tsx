@@ -66,7 +66,7 @@ export default function Post() {
           Need emergency money today?{" "}
           <Link href="/crisis-grant-scotland">Find out how to apply for a Crisis Grant</Link>{" "}
           through your council or see the{" "}
-          <Link href="/crisis-grant-phone-number">crisis grant phone number</Link> page.
+          <Link href="/crisis-grant-scotland#numbers">Crisis Grant phone number</Link> list.
         </LI>
         <LI>
           Still on PIP and not moved over yet? PIP is run by the DWP, so questions about it go to
