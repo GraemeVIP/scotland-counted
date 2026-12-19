@@ -72,7 +72,8 @@ export const site = {
    * Leave any of these blank and the link and its tags disappear.
    */
   social: {
-    x: "",
+    x: "ScotlandCounted",
+    facebook: "https://www.facebook.com/people/Scotland-Counted/61596689196491/",
     bluesky: "",
     linkedin: "",
   },

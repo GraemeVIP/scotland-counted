@@ -86,6 +86,7 @@ export type Post = {
   title: string;
   /** Optional search/social title when the natural on-page H1 should read differently. */
   seoTitle?: string;
+  newsArticle?: boolean;
   exclusiveAnalysis?: boolean;
   /** Meta description and card text. Written for a search result, not a headline. */
   description: string;
@@ -142,7 +143,55 @@ export type Post = {
   sourceIds: string[];
 };
 
+export const featuredInvestigation = "nhs-grampian-cancer-surgery";
+
 export const posts: Post[] = [
+  {
+    slug: "nhs-grampian-cancer-surgery",
+    title: "Why were so many patients dying after cancer surgery in Aberdeen?",
+    seoTitle: "NHS Grampian cancer surgery deaths in Aberdeen explained",
+    description: "NHS Grampian had 11.5% of Scotland’s cases but 38.9% of deaths within 90 days of surgery for cancer of the pancreas or nearby organs from 2016 to 2024.",
+    standfirst: "Between 2016 and 2024, 14 of 79 patients in Grampian died within 90 days of surgery for cancer of the pancreas or nearby organs. That was nearly five times the rate in the rest of Scotland.",
+    date: "2026-12-19",
+    checked: "2026-12-18",
+    category: "politics-explained",
+    tags: ["NHS Grampian", "Aberdeen Royal Infirmary", "Cancer surgery", "Patient safety", "Mohammed Habib", "NHS Tayside", "NHS Highland"],
+    readingMinutes: 12,
+    newsArticle: true,
+    image: {
+      src: "/images/editorial/aberdeen-royal-infirmary-cancer-surgery.jpg",
+      alt: "The main entrance of Aberdeen Royal Infirmary on a wet winter day.",
+      aspect: "wide",
+      objectPosition: "50% 64%",
+      caption: "Aberdeen Royal Infirmary in December 2025, a month before NHS Grampian stopped operations to remove parts of the liver or pancreas.",
+      creditLabel: "Éimívici, Wikimedia Commons. CC BY-SA 4.0.",
+    },
+    shareImage: {
+      src: "/images/editorial/aberdeen-royal-infirmary-cancer-surgery.jpg",
+      width: 2000,
+      height: 1506,
+      type: "image/jpeg",
+    },
+    toc: [
+      { id: "start", label: "The story in 60 seconds" },
+      { id: "why", label: "Why did patients die?" },
+      { id: "aberdeen", label: "Grampian and the rest of Scotland" },
+      { id: "north", label: "Was it just Aberdeen?" },
+      { id: "boards", label: "Compare the health boards" },
+      { id: "timeline", label: "Who knew what and when?" },
+      { id: "promise", label: "Scotland’s safety promise" },
+      { id: "letters", label: "What the emails reveal" },
+      { id: "answers", label: "What families still need to know" },
+      { id: "help", label: "Help for patients and families" },
+    ],
+    faq: [],
+    sourceIds: [
+      "grampian-report", "grampian-liver-study", "grampian-pancreas-study", "grampian-nov-review", "grampian-expert", "grampian-nine-years", "grampian-action", "grampian-progress",
+      "hpb-release", "hpb-first", "grampian-2024", "hpb-emails", "hpb-update", "grampian-wigmore", "grampian-later-deaths",
+      "grampian-hiscox", "hpb-hearing", "grampian-board", "grampian-release", "grampian-later", "grampian-public",
+      "grampian-statement", "hpb-letter", "hpb-debate", "hpb-his", "hpb-wider", "grampian-entrance", "grampian-anatomy",
+    ],
+  },
   {
     slug: "snp-ministerial-cars-scotland",
     exclusiveAnalysis: true,

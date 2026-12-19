@@ -3,7 +3,8 @@ import ElectricityPromo from "@/components/ElectricityPromo";
 import { FullBleed, Page } from "@/components/Blocks";
 import { JsonLd, articleJsonLd, faqJsonLd, meta } from "@/lib/seo";
 import BlogCarousel from "@/components/BlogCarousel";
-import { postsByDate, type Post } from "@/lib/data/posts";
+import InvestigationFeature from "@/components/InvestigationFeature";
+import { featuredInvestigation, postsByDate, type Post } from "@/lib/data/posts";
 import { current as flagship } from "@/lib/data/flagship";
 import Hero from "./Hero";
 import { buildLocalFacts, responsibilitySplit } from "@/lib/localFacts";
@@ -33,7 +34,7 @@ const range = bandDRange();
 
 // The carousel is for the photographed explainers and investigations. The
 // quick answer guides have no photograph and are listed on /blog instead.
-const homeReads = postsByDate().filter((post): post is Post => Boolean(post?.image && !post.guideImage));
+const homeReads = postsByDate().filter((post): post is Post => Boolean(post?.image && !post.guideImage && post.slug !== featuredInvestigation));
 
 export const metadata = meta({
   title: "Scotland Counted | Independent Public Data for Scotland",
@@ -108,6 +109,8 @@ export default function Home() {
       <Hero facts={buildLocalFacts()} split={responsibilitySplit()} />
 
       <Page>
+        <InvestigationFeature />
+
         {/* ---------- The answers people look for most ---------- */}
         <section className="pt-12 sm:pt-16" aria-labelledby="answers">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">

@@ -14,7 +14,7 @@
  * story's figure changes, change it here too. The expenses stories themselves
  * are not given a topic: they have their own "Read the next one" strip.
  */
-import { getPost, postsByDate, type Post } from "@/lib/data/posts";
+import { featuredInvestigation, getPost, postsByDate, type Post } from "@/lib/data/posts";
 import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
 import { postPath } from "@/lib/routeMap";
 
@@ -282,6 +282,12 @@ export function nudgesFor(slug: string, avoid: string[] = []): PostNudges {
 export function readNextFor(slug: string, limit = 5): Post[] {
   const current = getPost(slug);
   if (!current) return [];
+  if (slug === "nhs-grampian-cancer-surgery") {
+    return ["how-to-contact-your-mp-or-msp", "life-expectancy-glasgow", "drug-deaths-scotland-deprivation"]
+      .map(getPost)
+      .filter((post): post is Post => Boolean(post))
+      .slice(0, limit);
+  }
   const isStory = EXPENSE_STORY_SLUGS.has(slug);
   const topic = topicFor(slug);
   const tags = new Set(current.tags);
@@ -292,7 +298,11 @@ export function readNextFor(slug: string, limit = 5): Post[] {
     for (const ch of slug + other) h = (h * 31 + ch.charCodeAt(0)) | 0;
     return h;
   };
+  // Keep the lead investigation visible on the investigations and health pages.
+  const showFeature = current.category === "politics-explained" ||
+    ["life-expectancy-glasgow", "drug-deaths-scotland-deprivation"].includes(slug);
   const score = (p: Post) =>
+    (showFeature && p.slug === featuredInvestigation ? 200 : 0) +
     (topic && topicFor(p.slug) === topic ? 100 : 0) + (p.category === current.category ? 10 : 0) + shared(p);
   return postsByDate()
     .filter((p) => p.slug !== slug && (isStory || !EXPENSE_STORY_SLUGS.has(p.slug)))

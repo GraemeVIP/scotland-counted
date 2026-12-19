@@ -1,3 +1,4 @@
+import GrampianCancerSurgery from "./nhs-grampian-cancer-surgery";
 import MinisterialCars from "./snp-ministerial-cars-scotland";
 import RentInvestigation from "./scotland-rent-gap-investigation";
 import UniversityEntry from "./simd-university-entry-scotland";
@@ -89,6 +90,7 @@ import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-ne
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "nhs-grampian-cancer-surgery": GrampianCancerSurgery,
   "snp-ministerial-cars-scotland": MinisterialCars,
   "scotland-rent-gap-investigation": RentInvestigation,
   "christmas-suicide-myth-new-years-day-scotland": ChristmasSuicideMythNewYearsDayScotland,

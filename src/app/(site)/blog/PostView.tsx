@@ -123,7 +123,7 @@ export function PostView({ slug }: { slug: string }) {
           )}
         </p>
       </div>
-      <SharePage title={post.title} text={post.description} label="Share this page" />
+      <SharePage title={post.title} text={post.description} />
     </div>
   );
   const photo = post.image && (
@@ -158,7 +158,7 @@ export function PostView({ slug }: { slug: string }) {
           image: post.image?.src,
           section: category?.name,
           keywords: post.tags,
-          schemaType: "BlogPosting",
+          schemaType: post.newsArticle ? "NewsArticle" : "BlogPosting",
         })}
       />
       {post.faq.length > 0 && <JsonLd data={faqJsonLd(post.faq)} />}

@@ -1092,7 +1092,7 @@ select:not([multiple]):not([size]) {
   --announce-h: 0px;
 }
 .announce-top {
-  background: linear-gradient(90deg, #074f48 0%, #0b6b63 50%, #074f48 100%);
+  background: var(--deep);
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 }
 [data-bar-closed] .announce-top {

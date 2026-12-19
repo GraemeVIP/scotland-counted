@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { facebookPath, xPath } from "./socialIcons";
 import { usePathname } from "next/navigation";
 import { trackShare } from "@/lib/analytics";
 import { site } from "@/lib/site";
@@ -46,72 +47,72 @@ export default function SharePage({
     }
   }
 
-  const pillCls =
-    "ui inline-flex items-center gap-1.5 rounded-full border border-[var(--rule-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-[14px] font-[580] text-[var(--ink)] no-underline transition-colors hover:border-[var(--brand)] hover:text-[var(--brand)]";
+  const iconClass =
+    "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-white no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--action-text)]";
 
   return (
     <div
-      className={`no-print flex flex-wrap items-center gap-2 ${className}`}
+      className={`ui no-print flex flex-wrap items-center gap-x-3 gap-y-2 ${className}`}
       role="group"
       aria-label={label}
     >
-      <span className="ui mr-1 text-[13.5px] font-[600] text-[var(--muted)]">{label}:</span>
-
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-        onClick={() =>
-          trackShare("whatsapp", { contentType: "page", itemId: sharePath, pagePath: pathname })
-        }
-        className={pillCls}
-        aria-label={`Share on WhatsApp: ${title}`}
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-        </svg>
-        WhatsApp
-      </a>
-
-      <a
-        href={facebookHref}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-        onClick={() =>
-          trackShare("facebook", { contentType: "page", itemId: sharePath, pagePath: pathname })
-        }
-        className={pillCls}
-        aria-label={`Share on Facebook: ${title}`}
-      >
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-        </svg>
-        Facebook
-      </a>
-
-      <a
-        href={xHref}
-        target="_blank"
-        rel="noopener noreferrer nofollow"
-        onClick={() =>
-          trackShare("x", { contentType: "page", itemId: sharePath, pagePath: pathname })
-        }
-        className={pillCls}
-        aria-label={`Share on X: ${title}`}
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-        </svg>
-        X
-      </a>
-
-      <button type="button" onClick={copyLink} className={pillCls} aria-live="polite">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
-          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
-        </svg>
-        {copied ? "Copied" : "Copy link"}
-      </button>
+      <span className="text-[15px] font-semibold text-[var(--ink-2)]">{label}</span>
+      <div className="flex items-center gap-2">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          onClick={() => trackShare("whatsapp", { contentType: "page", itemId: sharePath, pagePath: pathname })}
+          className={`${iconClass} bg-[#087f49] hover:bg-[#056238]`}
+          aria-label={`Share on WhatsApp: ${title}`}
+          title="Share on WhatsApp"
+        >
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fillRule="evenodd" d="M12.05 1a10.96 10.96 0 0 0-9.5 16.42L1 23.15l5.85-1.53A10.96 10.96 0 1 0 12.05 1Zm0 1.98a8.98 8.98 0 1 1-4.61 16.69l-.35-.21-3.28.86.88-3.2-.23-.37a8.98 8.98 0 0 1 7.59-13.77Z" />
+            <path d="M8.1 6.65c-.29 0-.61.11-.88.41-.38.42-1.09 1.13-1.09 2.46 0 1.34.97 2.79 1.12 2.99.15.2 1.98 3.19 4.97 4.35 2.45.96 3.01.78 3.57.72.62-.07 1.93-.8 2.2-1.57.27-.77.27-1.44.19-1.58-.08-.14-.29-.21-.61-.37l-2.24-1.06c-.3-.12-.51-.16-.72.16l-1.02 1.24c-.19.21-.38.23-.69.08a8.06 8.06 0 0 1-3.94-3.47c-.15-.27 0-.42.13-.56.47-.51.74-.87.89-1.2.1-.22.04-.42-.04-.58l-.85-2.04c-.17-.4-.36-.39-.63-.39Z" />
+          </svg>
+        </a>
+        <a
+          href={facebookHref}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          onClick={() => trackShare("facebook", { contentType: "page", itemId: sharePath, pagePath: pathname })}
+          className={`${iconClass} bg-[#0860cf] hover:bg-[#064ba5]`}
+          aria-label={`Share on Facebook: ${title}`}
+          title="Share on Facebook"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={facebookPath} />
+          </svg>
+        </a>
+        <a
+          href={xHref}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+          onClick={() => trackShare("x", { contentType: "page", itemId: sharePath, pagePath: pathname })}
+          className={`${iconClass} border border-white/30 bg-black hover:bg-[#292929]`}
+          aria-label={`Share on X: ${title}`}
+          title="Share on X"
+        >
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={xPath} />
+          </svg>
+        </a>
+        <button
+          type="button"
+          onClick={copyLink}
+          className={`${iconClass} bg-[#32435f] hover:bg-[#1d2c46]`}
+          title={copied ? "Link copied" : "Copy link"}
+          aria-label="Copy link"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            {copied ? <path d="m5 12 4 4L19 6" /> : (
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            )}
+          </svg>
+        </button>
+        <span role="status" className="sr-only">{copied ? "Link copied" : ""}</span>
+      </div>
     </div>
   );
 }

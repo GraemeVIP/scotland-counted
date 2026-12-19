@@ -1,5 +1,6 @@
 "use client";
 
+import { FollowLinks } from "@/components/SocialFollow";
 import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -128,7 +129,7 @@ export default function AnnouncementBar() {
       data-skip={skip.join(" ")}
       className="announce-top no-print relative z-[60] text-white"
     >
-      <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-5">
+      <div className="mx-auto flex max-w-[1320px] items-center gap-2 px-3 py-2 sm:gap-3 sm:px-5 xl:py-0.5">
         {VARIANTS.filter((v) => !skip.includes(v.id)).map((v) => (
           <Link
             key={v.id}
@@ -137,10 +138,10 @@ export default function AnnouncementBar() {
             onClick={() => click(v.id)}
             className="announce-variant group min-w-0 flex-1 items-center justify-center gap-2.5 text-white no-underline sm:gap-3"
           >
-            <span className="hidden shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[11.5px] font-[800] uppercase tracking-[0.07em] text-[#074f48] sm:inline">
+            <span className="hidden shrink-0 rounded-full bg-white px-2.5 py-0.5 text-[15px] font-[800] uppercase tracking-[0.07em] text-[var(--deep)] sm:inline">
               Free
             </span>
-            <span className="ui min-w-0 text-[14px] font-[600] leading-[1.3] sm:text-[15.5px]">
+            <span className="ui min-w-0 text-[15px] font-[600] leading-[1.3] sm:text-[15.5px]">
               <span className="sm:hidden">
                 {v.short} <span className="font-[800]">{v.shortCta}</span>
               </span>
@@ -150,19 +151,24 @@ export default function AnnouncementBar() {
             </span>
             <span
               aria-hidden="true"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-[800] text-[#074f48] transition-transform group-hover:translate-x-0.5"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[15px] font-[800] text-[var(--deep)] transition-transform group-hover:translate-x-0.5"
             >
               →
             </span>
           </Link>
         ))}
+        <div className="hidden shrink-0 items-center gap-3 xl:flex">
+          <FollowLinks placement="banner" />
+          <span aria-hidden="true" className="h-5 w-px bg-white/35" />
+        </div>
         <button
           type="button"
           onClick={close}
           aria-label="Close this message"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/85 transition-colors hover:bg-white/15 hover:text-white"
+          className="ui inline-flex size-8 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 hover:text-white xl:h-11 xl:w-auto xl:rounded-lg xl:px-2 xl:text-[15px] xl:font-semibold"
         >
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+          <span className="hidden xl:inline">Close</span>
+          <svg className="xl:hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>

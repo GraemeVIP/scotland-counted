@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "@/components/IntentLink";
+import InvestigationFeature from "@/components/InvestigationFeature";
 import { Page, ContentFrame, SectionHead, CTA } from "@/components/Blocks";
 import { ExplainText } from "@/components/ExplainServer";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -278,6 +279,8 @@ export default function NhsPatientRightsScotlandPage() {
               ))}
             </div>
           </section>
+
+          <div className="pb-12"><InvestigationFeature compact /></div>
 
           {/* Official Sources */}
           <section className="pb-14">
