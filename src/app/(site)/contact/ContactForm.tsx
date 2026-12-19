@@ -10,6 +10,7 @@ import {
 } from "@/lib/contact";
 import { formKey } from "@/lib/webForm";
 import { trackEvent } from "@/lib/analytics";
+import { measureAdvertEnquiry, type AdvertEnquiry } from "@/lib/advertisingAnalytics";
 
 const inputCls =
   "ui w-full min-h-12 rounded-[var(--r-s)] bg-[var(--paper)] border border-[var(--rule-strong)] px-4 py-3 text-[16px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:border-[var(--action)] focus:outline-none transition-colors";
@@ -77,9 +78,12 @@ export default function ContactForm({ advertising }: {
     business: string;
     setBusiness: (value: string) => void;
     listed: boolean;
+    kind: AdvertEnquiry;
+    months: 6 | 12;
   };
 } = {}) {
   const params = useSearchParams();
+  const startedAdvert = useRef(false);
   const initialReason = advertising ? "general" : getContactReason(params.get("reason")).id;
   const initialPage = advertising ? "" : params.get("page") ?? "";
 
@@ -217,7 +221,8 @@ export default function ContactForm({ advertising }: {
         return;
       }
 
-      trackEvent("contact_submitted", { reason: reasonId, wants_reply: "yes" });
+      trackEvent("contact_submitted", { reason: advertising ? "advertising" : reasonId, wants_reply: "yes" });
+      if (advertising) measureAdvertEnquiry("lead", advertising.kind, advertising.months);
       setSent({
         reference,
         reasonLabel: activeReason.label,
@@ -293,6 +298,11 @@ export default function ContactForm({ advertising }: {
   return (
     <form
       onSubmit={handleSubmit}
+      onChangeCapture={advertising ? () => {
+        if (!startedAdvert.current) {
+          startedAdvert.current = measureAdvertEnquiry("start", advertising.kind, advertising.months);
+        }
+      } : undefined}
       noValidate
       className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-6 sm:p-8"
       style={{ boxShadow: "var(--shadow-2)" }}

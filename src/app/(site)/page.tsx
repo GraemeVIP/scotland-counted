@@ -3,6 +3,7 @@ import ElectricityPromo from "@/components/ElectricityPromo";
 import { FullBleed, Page } from "@/components/Blocks";
 import { JsonLd, articleJsonLd, faqJsonLd, meta } from "@/lib/seo";
 import BlogCarousel from "@/components/BlogCarousel";
+import AdvertisePrompt from "@/components/AdvertisePrompt";
 import InvestigationFeature from "@/components/InvestigationFeature";
 import { featuredInvestigation, postsByDate, type Post } from "@/lib/data/posts";
 import { current as flagship } from "@/lib/data/flagship";
@@ -110,6 +111,7 @@ export default function Home() {
 
       <Page>
         <InvestigationFeature />
+        <AdvertisePrompt placement="home" />
 
         {/* ---------- The answers people look for most ---------- */}
         <section className="pt-12 sm:pt-16" aria-labelledby="answers">

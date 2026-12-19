@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { GA4_READY } from "@/lib/advertisingAnalytics";
 import { site } from "@/lib/site";
 import { ANALYTICS_BOT_PATTERN } from "@/lib/analyticsBot";
 import { COOKIE_CONSENT_EVENT, COOKIE_STORAGE_KEY } from "@/lib/consent";
@@ -106,6 +107,7 @@ function startGa4(){
   });
   window.gtag('js',new Date());
   window.gtag('config',ga4);
+  window.dispatchEvent(new Event(${JSON.stringify(GA4_READY)}));
   addScript('https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(ga4));
 }
 

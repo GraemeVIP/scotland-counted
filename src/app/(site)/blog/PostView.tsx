@@ -6,6 +6,7 @@ import ArticleToc from "@/components/ArticleToc";
 import AuthorBio from "@/components/AuthorBio";
 import { Page } from "@/components/Blocks";
 import EditorialImage from "@/components/EditorialImage";
+import AdvertisePrompt from "@/components/AdvertisePrompt";
 import SharePage from "@/components/SharePage";
 import { JsonLd, articleJsonLd, faqJsonLd, meta } from "@/lib/seo";
 import { getPost, getPostCategory } from "@/lib/data/posts";
@@ -290,6 +291,8 @@ export function PostView({ slug }: { slug: string }) {
             <KeepReading posts={keepReading} tool={tool} bridge={bridge} />
           </div>
         )}
+
+        <AdvertisePrompt placement="article" />
 
         {ELECTRICITY_POSTS.has(post.slug) && (
           <div className="pt-12 max-w-[1120px] mx-auto">

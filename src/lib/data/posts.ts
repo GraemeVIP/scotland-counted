@@ -73,7 +73,7 @@ export const postCategories = [
      */
     slug: "politics-explained",
     name: "Investigations",
-    description: "The facts, dates and primary records behind Scottish political stories, with allegations, investigations and court findings kept clearly separate.",
+    description: "What the records reveal about Scotland’s NHS, housing, councils and politicians.",
     color: "var(--warn-text)",
     colorOnDark: "#f5b53d",
   },

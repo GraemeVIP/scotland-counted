@@ -292,7 +292,7 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
           className="ui ml-auto inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--r-pill)] px-4 text-[14.5px] font-[620] no-underline transition-colors"
           style={{ color: `color-mix(in srgb, ${color} 80%, var(--ink))`, background: `color-mix(in srgb, ${color} 11%, var(--surface))` }}
         >
-          All of {hub.label} <span aria-hidden="true">→</span>
+          {hub.id === "investigations" ? "All investigations" : `All of ${hub.label}`} <span aria-hidden="true">→</span>
         </Link>
       </div>
 
@@ -311,7 +311,7 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
                 {group.heading}
               </p>
               <ul>
-                {group.items.map((item) => (
+                {group.items.filter((item) => hub.id !== "investigations" || item.href !== hub.feature.href).map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
@@ -347,7 +347,7 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
       <div className="flex flex-wrap items-center gap-2.5 border-t border-[var(--rule)] bg-[var(--surface-2)] px-7 py-3">
         <p className="ui inline-flex items-center gap-1.5 text-[14px] font-[600] text-[var(--ink-2)]">
           <SectionIcon name="search" size={14} />
-          Most searched
+          {hub.id === "investigations" ? "Quick links" : "Most searched"}
         </p>
         {hub.top.map((item) => (
           <Link
@@ -469,6 +469,15 @@ export function MobileMenu({
             <span className="ui rounded-[var(--r-pill)] bg-[var(--brand-wash)] px-3 py-1.5 text-[13.5px] font-[620] text-[var(--action-text)]">Search</span>
           </button>
 
+          <Link
+            href="/advertise"
+            onClick={onNavigate}
+            data-advertise="menu"
+            className="ui flex min-h-12 items-center justify-between gap-3 rounded-[var(--r-m)] bg-[var(--action-tint)] px-4 py-3 text-base font-semibold text-[var(--action-text)] no-underline"
+          >
+            Advertise on Scotland Counted <span aria-hidden="true">→</span>
+          </Link>
+
           <div className="space-y-2">
             {[...HUBS, INVESTIGATIONS_HUB].map((hub) => {
               const isOpen = open === hub.id;
@@ -553,7 +562,7 @@ export function MobileMenu({
                         className="ui mt-3 flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--r-pill)] text-[15.5px] font-[620] no-underline"
                         style={{ color: `color-mix(in srgb, ${color} 80%, var(--ink))`, background: `color-mix(in srgb, ${color} 11%, var(--surface))` }}
                       >
-                        All of {hub.label} <span aria-hidden="true">→</span>
+                        {hub.id === "investigations" ? "All investigations" : `All of ${hub.label}`} <span aria-hidden="true">→</span>
                       </Link>
                     </div>
                   )}

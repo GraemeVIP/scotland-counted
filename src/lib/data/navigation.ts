@@ -384,58 +384,58 @@ export const INVESTIGATIONS: NavItem = { href: "/blog/category/politics-explaine
 
 /**
  * The red Investigations menu in the header. It opens a panel like the six
- * sections, led by the MP and MSP expenses series. Kept out of HUBS so the
+ * sections, with a featured investigation. Kept out of HUBS so the
  * six sections (and the footer columns built from them) stay as they are.
  */
 export const INVESTIGATIONS_HUB: Hub = {
   id: "investigations",
   label: "Investigations",
   href: INVESTIGATIONS.href,
-  intro: "What MPs and MSPs billed you for, from the official expense files.",
+  intro: "What the records reveal about Scotland’s NHS, housing, councils and politicians.",
   feature: {
     kind: "link",
-    kicker: "MP and MSP expenses",
-    title: "21 stories, every receipt",
-    text: "Hotels, energy bills, flights and Edinburgh flats. Check what your own MP claimed by postcode.",
-    cta: "See all 21 stories",
-    href: "/mp-expenses-scotland#all-stories",
+    kicker: "NHS Grampian",
+    title: "Cancer surgery in Aberdeen",
+    text: "Why did so many patients die after surgery? We checked the figures and traced who knew what, and when.",
+    cta: "Read the investigation",
+    href: "/blog/nhs-grampian-cancer-surgery",
   },
   groups: [
     {
-      heading: "Start here",
+      heading: "Health, housing and councils",
+      items: [
+        { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths", tag: "New" },
+        { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short" },
+        { href: "/blog/scottish-councils-school-taxi-spending", label: "£94 million on school taxis" },
+        { href: "/blog/crisis-grant-acceptance-rates-scotland-councils", label: "Who gets a Crisis Grant?" },
+        { href: "/blog/north-ayrshire-crime-fell-scotland", label: "Where did crime fall?" },
+      ],
+    },
+    {
+      heading: "MP expenses",
       items: [
         { href: "/mp-expenses-scotland", label: "MP expenses and donations" },
         { href: "/mp-expenses-scotland/search", label: "Search every MP receipt", tag: "Tool" },
-        { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short", tag: "New" },
-        { href: "/blog/worst-scottish-mp-expenses", label: "Standout MP expense claims" },
-        { href: "/blog/scottish-mp-msp-expenses-what-it-could-buy", label: "What £6.64m could buy" },
-      ],
-    },
-    {
-      heading: "Biggest bills",
-      items: [
         { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "£67,519 on London hotels" },
         { href: "/blog/kilmarnock-mp-23437-electricity-bill", label: "£23,437 energy bill" },
-        { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights", tag: "New" },
-        { href: "/blog/energy-minister-michael-shanks-flights-rutherglen", label: "The Energy Minister's flights", tag: "New" },
-        { href: "/blog/scottish-mps-london-homes-152-sitting-days", label: "£2.91m on London homes" },
+        { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights" },
       ],
     },
     {
-      heading: "Holyrood and more",
+      heading: "Scottish politics",
       items: [
-        { href: "/blog/msp-edinburgh-flats-commuter-belt", label: "£623,696 on MSPs' Edinburgh flats", tag: "New" },
-        { href: "/blog/meghan-gallacher-msp-low-expenses", label: "The MSP who claims least", tag: "New" },
-        { href: "/blog/msp-expenses-scotland-investigation", label: "MSP expenses party tally" },
-        { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
+        { href: "/blog/snp-ministerial-cars-scotland", label: "Scottish ministers’ car journeys" },
         { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
+        { href: "/blog/msp-edinburgh-flats-commuter-belt", label: "£623,696 on MSPs’ Edinburgh flats" },
+        { href: "/blog/msp-expenses-scotland-investigation", label: "MSP expenses by party" },
+        { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
       ],
     },
   ],
   top: [
-    { href: "/mp-expenses-scotland", label: "MP expenses hub" },
+    { href: "/blog/nhs-grampian-cancer-surgery#timeline", label: "NHS Grampian timeline" },
     { href: "/mp-expenses-scotland/search", label: "Receipt Finder" },
-    { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "£67,519 London hotels" },
+    { href: "/mp-expenses-scotland#all-stories", label: "All expenses stories" },
   ],
 };
 

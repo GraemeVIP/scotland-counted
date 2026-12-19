@@ -35,10 +35,10 @@ const CATEGORY_SEO = {
       "Plain English guides and free tools for finding your MP and MSP, writing a focused email and understanding what happens after you press send.",
   },
   "politics-explained": {
-    title: "Investigations: Scottish MP & MSP Expenses, Branchform & More",
+    title: "Scottish investigations | NHS, housing and public spending",
     h1: "Scotland Counted investigations",
     description:
-      "We read the receipts, records and votes so you don't have to. MP and MSP expenses, Operation Branchform and more, with every figure linked to its original source.",
+      "We check the records behind NHS care, housing, council spending and politicians’ expenses in Scotland. Read our findings and see the evidence for yourself.",
   },
 } as const;
 

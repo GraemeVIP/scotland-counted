@@ -154,7 +154,7 @@ export function Header() {
           <Wordmark height={28} priority />
         </Link>
 
-        <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5 min-[1440px]:gap-1 mx-auto min-w-0">
+        <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5 mx-auto min-w-0">
           {HUBS.map((hub) => {
             const expanded = openHub === hub.id;
             const here = currentHub === hub.id;
@@ -165,7 +165,7 @@ export function Header() {
                 onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
                 aria-expanded={expanded}
                 aria-controls="hub-panel"
-                className={`group ui inline-flex items-center gap-1 min-[1400px]:gap-1.5 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[520] h-9 px-1.5 min-[1360px]:px-2 min-[1440px]:px-2.5 rounded-[var(--r-pill)] transition-colors ${
+                className={`group ui inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[520] h-9 px-1 min-[1360px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
                   expanded
                     ? "bg-white/16 text-white"
                     : here
@@ -200,7 +200,7 @@ export function Header() {
                 onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
                 aria-expanded={expanded}
                 aria-controls="hub-panel"
-                className={`group ui inline-flex items-center gap-1 min-[1400px]:gap-1.5 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[620] h-9 px-2 min-[1360px]:px-2.5 min-[1440px]:px-3 rounded-[var(--r-pill)] border transition-colors ${
+                className={`group ui inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[620] h-9 px-2 min-[1360px]:px-2.5 min-[1440px]:px-3 rounded-[var(--r-pill)] border transition-colors ${
                   expanded
                     ? "bg-[#ff5757]/24 border-[#ff5757]/45 text-white"
                     : here
@@ -231,7 +231,7 @@ export function Header() {
           <Link
             href="/about"
             aria-current={pathname === "/about" ? "page" : undefined}
-            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-2 min-[1440px]:px-3 rounded-[var(--r-pill)] transition-colors ${
+            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-1 min-[1440px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
               pathname === "/about" ? "bg-white/14 text-white" : "text-white/75 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -240,7 +240,7 @@ export function Header() {
           <Link
             href="/contact"
             aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-2 min-[1440px]:px-3 rounded-[var(--r-pill)] transition-colors ${
+            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-1 min-[1440px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
               pathname === "/contact" ? "bg-white/14 text-white" : "text-white/75 hover:text-white hover:bg-white/10"
             }`}
           >
@@ -249,6 +249,14 @@ export function Header() {
         </nav>
 
         <div className="ml-auto xl:ml-0 shrink-0 flex items-center gap-1.5 min-[1440px]:gap-2">
+          <Link
+            href="/advertise"
+            data-advertise="header"
+            aria-current={pathname === "/advertise" ? "page" : undefined}
+            className="ui hidden min-[390px]:inline-flex min-h-10 items-center px-1 text-[15px] font-semibold text-[#b7daff] no-underline hover:text-white hover:underline focus-visible:underline sm:px-2"
+          >
+            Advertise
+          </Link>
           <SearchButton />
           <ThemeToggle />
           <Link

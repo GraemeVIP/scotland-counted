@@ -231,7 +231,7 @@ export default function Placement({ areas, initialArea, initialTopic, example }:
           </label>
           <BookingTerm {...term} label="Enquiry booking period" />
           <Suspense fallback={<p>Loading enquiry form…</p>}>
-            <ContactForm advertising={{ ...request, business, setBusiness, listed: enquiry === "advert" }} />
+            <ContactForm advertising={{ ...request, business, setBusiness, kind: enquiry, months, listed: enquiry === "advert" }} />
           </Suspense>
         </div>
       </section>
