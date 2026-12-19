@@ -12,7 +12,7 @@ const channels = [
   {
     name: "X",
     size: 21,
-    href: `https://x.com/intent/follow?screen_name=${site.social.x}`,
+    href: `https://x.com/${site.social.x}`,
     colour: "bg-black hover:bg-[#252525]",
     icon: xPath,
   },
