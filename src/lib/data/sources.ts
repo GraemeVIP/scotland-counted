@@ -2832,6 +2832,14 @@ export const sources: Source[] = [
     used: "The recorded Aye and No votes of all 57 Scottish MPs on removing the two child benefit limit on Universal Credit in February 2026.",
   },
   {
+    id: "ipsa-jones-annual-totals",
+    title: "Lillian Jones and the 57 Scottish seats, 2024/25 and 2025/26",
+    publisher: "Independent Parliamentary Standards Authority (IPSA)",
+    url: "https://www.theipsa.org.uk/api/download?type=totalSpend&year=25_26",
+    used: "Annual office, staffing, travel, home and other costs. We matched the MPs who held Scotland's 57 seats after the July 2024 election to their 2025/26 totals using their Parliament IDs.",
+    derivation: "We ranked office spend separately. For the wider check we added office, home, travel and other costs, leaving out staffing. We checked the other costs column against the individual claim files.",
+  },
+  {
     id: "ipsa-claims-2022-2027",
     title: "Individual Business Costs: 2022/23 to 2026/27 claim files",
     publisher: "Independent Parliamentary Standards Authority (IPSA)",

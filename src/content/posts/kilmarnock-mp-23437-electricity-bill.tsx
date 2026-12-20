@@ -1,13 +1,15 @@
 import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
-import { Prose, P, Aside, PostCTA } from "@/components/Prose";
+import { GuideTable } from "@/components/GuideTable";
+import { Prose, P, H3, Aside, PostCTA } from "@/components/Prose";
 
 /*
  * Written in Graeme's voice (graeme-writing skill). Every expense figure comes
- * directly from IPSA's published individualBusinessCosts CSV files for 2022/23
- * to 2026/27 (checked 23 November 2026 across every MP who claimed since 2022,
- * over 350,000 rows). Quoted descriptions are IPSA's exact wording.
- * Voting record: House of Commons Divisions 14 and 15, 10 September 2024.
+ * directly from IPSA's published individualBusinessCosts and annual totalSpend
+ * CSV files for 2022/23 to 2026/27 (checked 20 December 2026 across 354,520
+ * claim rows for every UK MP since April 2022). Quoted descriptions are IPSA's
+ * exact wording. Voting record: House of Commons Divisions 14 and 15,
+ * 10 September 2024.
  */
 
 import {
@@ -46,7 +48,7 @@ const MURRAY = {
   place: "Edinburgh East and Musselburgh",
 };
 
-const FINDINGS = 4;
+const FINDINGS = 5;
 
 function Finding({ n, id, children }: { n: number; id: string; children: ReactNode }) {
   return (
@@ -56,21 +58,20 @@ function Finding({ n, id, children }: { n: number; id: string; children: ReactNo
   );
 }
 
-/** Other MPs with their own local story page, linked near the end. */
 /* ------------------------------------------------------------------ */
 /* Data                                                                */
 /* ------------------------------------------------------------------ */
 
 /** One day's payout against her own normal bills and rent, on one scale. */
 const SCALE: { what: string; value: number; label: string; hot?: boolean }[] = [
-  { what: "Her London flat electricity bill (typical month)", value: 85, label: "£21 to £85" },
+  { what: "Her London flat power bill (single entries)", value: 85, label: "£21 to £85" },
   {
     what: "Labour MP Chris Murray's office bill from the same firm, Yu Energy (June 2026)",
     value: 178.79,
     label: "£179",
   },
   {
-    what: "Her Kilmarnock office electricity for 5 winter months (Nov 2024 to Mar 2025)",
+    what: "Her Kilmarnock office power for 5 winter months (Nov 2024 to Mar 2025)",
     value: 1074.15,
     label: "£1,074",
   },
@@ -105,7 +106,7 @@ const UK_TOP_ELECTRICITY: {
     seat: "Kilmarnock & Loudoun",
     href: mp("kilmarnock-and-loudoun"),
     date: "19 May 2026",
-    detail: "Plus £3,052 to the same firm in a claim dated the same day",
+    detail: "Plus £3,052 to the same firm on the same date",
     value: 20384.74,
   },
   {
@@ -181,32 +182,44 @@ export default function KilmarnockMp23437ElectricityBill() {
       <QuickTake
         items={[
           <>
-            Public funds paid a <strong>£23,437</strong> energy bill for Kilmarnock MP{" "}
-            <Link href={JONES.href}>Lillian Jones</Link>, in two claims dated the same day. It is
-            the <strong>biggest energy bill of any UK MP</strong> since 2022.
+            Public cash paid <strong>£23,437</strong> to Yu Energy for Kilmarnock MP{" "}
+            <Link href={JONES.href}>Lillian Jones</Link>, in two claims dated the same day. The
+            larger line is the <strong>biggest single power or gas claim by any UK MP</strong> since
+            April 2022.
           </>,
           <>
-            It cost <strong>£6,587 more</strong> than a full year&apos;s rent on her Kilmarnock
-            office.
+            At her office&apos;s earlier rate of £215 a month, £23,437 buys{" "}
+            <strong>more than nine years of power</strong>. It cost <strong>£6,587 more</strong>{" "}
+            than a full year&apos;s rent on her office.
           </>,
           <>
-            Labour MP <Link href={MURRAY.href}>Chris Murray</Link> uses the same firm (Yu Energy).
-            His June 2026 office bill was <strong>£178.79</strong>.
+            Her normal office pot had only <strong>£4,260</strong> left. Instead of bursting her
+            cap, IPSA paid £20,385 from an uncapped side pot where she took{" "}
+            <a href="#how-ipsa-paid-it">
+              <strong>84% of every £1 spent by all 57 Scottish MPs</strong>
+            </a>
+            .
           </>,
           <>
             That equals <strong>156 Warm Home Discounts</strong>, after she voted to cut the Winter
-            Fuel Payment. <strong>£0</strong> paid back.
+            Fuel Payment. IPSA shows <strong>£0</strong> paid back.
+          </>,
+          <>
+            On 20 December 2026, Scotland Counted sent IPSA an FOI request for the full bills, meter
+            readings, and the emails behind the sign off.
           </>,
         ]}
       />
 
       <CaseCard kicker="Two claims, one date" figure="£23,437" people={[JONES]}>
         <p>
-          Her last office power bill worked out at about <strong>£215 a month</strong>.
+          Her earlier office power bill averaged <strong>£215 a month</strong>. At that rate,
+          £23,437 pays for <strong>more than nine years of power</strong>.
         </p>
         <p>
-          Then came two claims to Yu Energy, both dated <strong>19 May 2026</strong>:{" "}
-          <strong>£20,385</strong> (2025/26) and <strong>£3,052</strong> (2026/27).
+          Both Yu Energy payouts carry the same date, <strong>19 May 2026</strong>:{" "}
+          <strong>£20,385</strong> (booked to 2025/26) and <strong>£3,052</strong> (booked to
+          2026/27).
         </p>
       </CaseCard>
 
@@ -217,7 +230,10 @@ export default function KilmarnockMp23437ElectricityBill() {
         <div className="flex items-center gap-3 border-b border-[var(--rule)] px-6 py-4 sm:px-8">
           <Face name={JONES.name} href={JONES.href} size={44} />
           <p className="ui text-[15px] font-[620] leading-[1.35]">
-            <Link href={JONES.href} className="text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4">
+            <Link
+              href={JONES.href}
+              className="text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4"
+            >
               Lillian Jones
             </Link>
             <span className="text-[var(--muted)]"> · Labour MP for Kilmarnock and Loudoun</span>
@@ -228,8 +244,12 @@ export default function KilmarnockMp23437ElectricityBill() {
             <p className="ui text-[13px] font-[660] uppercase tracking-[0.07em] text-[var(--muted)]">
               19 May 2026 · Her energy bill
             </p>
-            <p className="figure-num tnum mt-2 text-[54px] leading-none text-[var(--bad-text)] sm:text-[62px]">£23,437</p>
-            <p className="mt-3 text-[19px] font-[600] leading-[1.4]">Paid by taxpayers. Two claims, one date.</p>
+            <p className="figure-num tnum mt-2 text-[54px] leading-none text-[var(--bad-text)] sm:text-[62px]">
+              £23,437
+            </p>
+            <p className="mt-3 text-[19px] font-[600] leading-[1.4]">
+              Paid by taxpayers. Over nine years of power at her old rate.
+            </p>
           </div>
           <div className="px-6 py-7 sm:px-8 sm:py-9">
             <p className="ui text-[13px] font-[660] uppercase tracking-[0.07em] text-[var(--muted)]">
@@ -247,24 +267,33 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       {/* ------------------------------------------------------------ 1 */}
       <Finding n={1} id="the-receipts">
-        What the public records show
+        Nine years of power on one date
       </Finding>
       <P>
         <Link href={JONES.href}>Lillian Jones</Link> won Kilmarnock and Loudoun for Labour in July
-        2024. Her local office sits on Portland Street in Kilmarnock.
+        2024. Her local office is at 19 Portland Street in Kilmarnock.
       </P>
       <P>
-        Her office paid £1,074 for five winter months of power, about £215 a month. Her London
-        flat power bills ran from £21 to £85.
+        Her first office power bill looked normal. Clear Business charged £1,074 for five winter
+        months, from November 2024 to March 2025. That works out at £215 a month.
       </P>
       <P>
-        Then came <strong>19 May 2026</strong>. IPSA logged two big energy claims to Yu Energy,
-        both dated that day, on the same account.
+        Her London flat power bills were smaller still, at £21 to £85 each. Across all of 2025/26,
+        her normal office pot shows just <strong>£36.44</strong> for power.
+      </P>
+      <P>
+        Then came <strong>19 May 2026</strong>. IPSA logged two huge payouts to Yu Energy on the
+        exact same day and account: <strong>£20,384.74</strong> for 2025/26 and{" "}
+        <strong>£3,052.21</strong> for 2026/27.
+      </P>
+      <P>
+        Put together, that is <strong>£23,436.95</strong>. At £215 a month, that pays for more than
+        nine years of power. It is £6,587 more than her £16,850 yearly office rent.
       </P>
 
       <ChartFrame
         kicker="Putting £23,437 in perspective"
-        title="Two energy claims on one date vs her own normal bills and rent"
+        title="How the two claims compare with her earlier bills and rent"
         caption="Source: IPSA files (2024/25 to 2026/27) for Lillian Jones MP."
       >
         <div className="space-y-4">
@@ -303,24 +332,25 @@ export default function KilmarnockMp23437ElectricityBill() {
             },
           ]}
           total={{ label: "Both dated 19 May 2026 · £0 repaid", amount: "£23,436.95" }}
-          footer="Wording as printed by IPSA. 2000294348 is the Yu Energy account. IPSA file codes: 200013554-0-C (2025/26) and 200013554-0 (2026/27)."
+          footer="Wording as printed by IPSA. 2000294348 is the Yu Energy account. IPSA claim codes: 200013554-0-C (2025/26) and 200013554-0 (2026/27)."
         />
         <p className="text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
-          Her normal office power bill came from Clear Business (£1,074.15 for Nov 2024 to Mar
-          2025). Her London flat power bills ran from £21.57 to £85.01. The Octopus Energy ones
-          were £52.43 to £85.01. Her office rent for 2025/26 was £16,850.04.
+          Her earlier office power bill came from Clear Business (£1,074.15 for Nov 2024 to Mar
+          2025). Her London flat power bills ran from £21.57 to £85.01. Her office rent for 2025/26
+          was £16,850.04.
         </p>
       </Expand>
 
       <CaseCard kicker="Same energy firm, another Labour MP" figure="£178.79" people={[MURRAY]}>
         <p>
-          Chris Murray&apos;s Edinburgh office also buys its power from <strong>Yu Energy</strong>.
-          His bills in IPSA&apos;s files: <strong>£75.84</strong> for March 2026 and{" "}
-          <strong>£178.79</strong> for June 2026. That is <strong>£254.63</strong> in all.
+          Chris Murray&apos;s Edinburgh office also uses <strong>Yu Energy</strong>. His bills in
+          IPSA&apos;s files: <strong>£75.84</strong> for March 2026 and <strong>£178.79</strong> for
+          June 2026. That is <strong>£254.63</strong> in total.
         </p>
         <p>
-          Lillian Jones&apos;s two claims to the same firm, dated the same day, came to{" "}
-          <strong>£23,437</strong>. That is about <strong>131 times</strong> his June bill.
+          Lillian Jones&apos;s two claims to the same firm came to <strong>£23,437</strong>. That is
+          about <strong>131 times</strong> his June bill. We know his bill covered a month. IPSA
+          does not say how long hers covered.
         </p>
       </CaseCard>
 
@@ -338,22 +368,164 @@ export default function KilmarnockMp23437ElectricityBill() {
       </Expand>
 
       {/* ------------------------------------------------------------ 2 */}
-      <Finding n={2} id="uk-number-one">
+      <Finding n={2} id="how-ipsa-paid-it">
+        How one bill took 84% of Scotland&apos;s uncapped pot
+      </Finding>
+      <P>
+        That £23,437 bill was strange enough on its own. Then we checked how IPSA paid it, and the
+        story got far bigger.
+      </P>
+      <P>
+        MPs get set yearly pots of public cash. Staff has one pot. Their London home has another.
+        Their local office has its own cap.
+      </P>
+      <P>
+        In 2025/26, most Scottish MPs got an office cap of £35,930. Lillian Jones got{" "}
+        <strong>£40,209.63</strong>.
+      </P>
+      <P>
+        She spent £35,949.28 of it. Only two Scottish MPs spent more on their office. That left her
+        with just <strong>£4,260.35</strong> in her office pot.
+      </P>
+
+      <GuideTable
+        kicker="Lillian Jones · Kilmarnock and Loudoun"
+        title="What happened to her 2025/26 office pot"
+        columns={["Office pot", "Amount"]}
+        align={["left", "right"]}
+        rows={[
+          ["Office cap", "£40,209.63"],
+          ["Office spend", "£35,949.28"],
+          ["Cash left in pot", <strong key="left">£4,260.35</strong>],
+          ["Bigger Yu Energy bill", "£20,384.74"],
+          ["Over her cap if booked to office", <strong key="over">£16,124.39</strong>],
+        ]}
+        caption="The last line shows what would have happened if IPSA had booked the £20,385 bill to her office pot. On paper, her office spend stayed within her cap."
+      />
+
+      <P>
+        Putting a £20,385 power bill in her office pot would have burst her cap by{" "}
+        <strong>£16,124.39</strong>.
+      </P>
+      <P>
+        Instead, IPSA logged it in a separate side pot called{" "}
+        <strong>&ldquo;Other costs (uncapped)&rdquo;</strong>. Her normal office cap never took the
+        hit. Inside her normal office pot for that whole year, power sits at just £36.44.
+      </P>
+
+      <H3>One MP took 84p of every £1 across Scotland</H3>
+      <P>
+        We pulled that same uncapped column for every one of Scotland&apos;s 57 MPs in 2025/26.
+      </P>
+      <P>
+        Forty nine Scottish MPs spent <strong>£0.00</strong>. Seven other MPs spent £3,922.95
+        between them, on removals, rent, and boiler repairs.
+      </P>
+      <P>
+        Lillian Jones alone spent <strong>£20,384.74</strong>. Every penny of it went to Yu Energy.
+      </P>
+
+      <GuideTable
+        kicker="IPSA · 2025/26"
+        title="Other costs (uncapped) for all 57 Scottish MPs"
+        columns={["MP", "Other costs"]}
+        align={["left", "right"]}
+        rows={[
+          [<strong key="jones">Lillian Jones</strong>, <strong key="yu">£20,384.74</strong>],
+          ["Alison Taylor", "£1,465.99"],
+          ["Alan Gemmell", "£780.00"],
+          ["Scott Arthur", "£744.82"],
+          ["Tracy Gilbert", "£442.20"],
+          ["John Cooper", "£278.10"],
+          ["Elaine Stewart", "£173.10"],
+          ["Blair McDougall", "£38.74"],
+          ["Remaining 49 Scottish MPs", "£0.00"],
+          [<strong key="total">Total across all 57 MPs</strong>, <strong key="sum">£24,307.69</strong>],
+        ]}
+        caption="Matched across all 57 Scottish seats using IPSA's 2025/26 annual accounts."
+      />
+
+      <P>
+        <strong>£20,384.74 ÷ £24,307.69 = 83.86%.</strong>
+      </P>
+      <P>
+        One power bill made up <strong>84p of every £1</strong> paid through that side pot across
+        all 57 Scottish MPs. That does not even count the extra £3,052.21 booked to the same side pot
+        the next budget year.
+      </P>
+
+      <ChartFrame
+        kicker="IPSA · 2025/26 · Other costs (uncapped)"
+        title="One power bill was over five times the other 56 Scottish MPs combined"
+        caption="The other 56 MPs' £3,922.95 covered removals, rent and boiler repairs. The 84% is her share of this uncapped pot, not of all MP expenses."
+      >
+        <div className="space-y-5 text-[16px]">
+          {[
+            { label: "Lillian Jones (83.9%)", amount: 20384.74, colour: "var(--bad)" },
+            { label: "The other 56 Scottish MPs combined (16.1%)", amount: 3922.95, colour: "var(--ink-2)" },
+          ].map((row) => (
+            <div key={row.label}>
+              <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
+                <span>{row.label}</span>
+                <strong className="tnum">{gbp(row.amount, true)}</strong>
+              </div>
+              <div aria-hidden="true" className="h-4 overflow-hidden rounded-full bg-[var(--surface-2)]">
+                <div
+                  className="h-full rounded-full"
+                  style={{ width: `${(100 * row.amount) / 20384.74}%`, background: row.colour }}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </ChartFrame>
+
+      <H3>What IPSA&apos;s own rules say</H3>
+      <P>
+        <a href="https://www.ipsaonline.org.uk/guidance/exceptional-funding">IPSA&apos;s rules</a>{" "}
+        allow extra cash when an office hits rare, surprise costs. The guidance is blunt: MPs cannot
+        use it just to top up a pot without proof, or for normal bills they could plan for.
+      </P>
+      <P>
+        That is why the paper trail matters. The public files do not say if Jones asked for extra
+        cash, who signed it off, or why. They do not show that she broke any rule.
+      </P>
+      <P>
+        Both Yu Energy lines share claim code 200013554, with an extra &ldquo;C&rdquo; on the first
+        one. From the public file alone, no one can even tell how many bills Yu Energy sent.
+      </P>
+      <P>
+        <a href="/data/scottish-mps-ipsa-2025-26.csv" download>
+          Download the 2025/26 figures for all 57 Scottish MPs (CSV)
+        </a>
+      </P>
+
+      <Aside title="20 December 2026 · We sent IPSA an FOI for the bills">
+        <p>
+          Scotland Counted has sent IPSA a formal FOI request for the full Yu Energy bills, meter
+          readings, and the exact dates they covered. We also asked for every email and note showing
+          who agreed to pay these costs outside her office cap and why.
+        </p>
+        <p>We will update this page and publish the findings as soon as IPSA replies.</p>
+      </Aside>
+
+      {/* ------------------------------------------------------------ 3 */}
+      <Finding n={3} id="uk-number-one">
         Number one of every UK MP since 2022
       </Finding>
       <P>
-        We checked over 350,000 claim lines from every MP since 2022. We looked at every power and
-        gas claim.
+        We checked 354,520 claim lines from every UK MP since April 2022. We pulled out every power
+        and gas claim.
       </P>
       <P>
-        Nothing else comes close. Her bigger claim on its own is more than{" "}
-        <strong>three times</strong> the next biggest single gas or electricity claim by any MP.
-        That was £6,483 for Conservative Bim Afolami&apos;s London home in 2024.
+        Nothing else comes close. Her bigger claim alone is more than <strong>three times</strong>{" "}
+        the next biggest single gas or power claim by any UK MP. That was £6,483 for Conservative
+        Bim Afolami&apos;s London home in 2024.
       </P>
 
       <ChartFrame
         kicker="Every UK MP · 2022/23 to 2026/27"
-        title="Biggest single gas and electricity claims by any UK MP"
+        title="Biggest single gas and power claims by any UK MP"
         caption="Source: Five years of IPSA files (2022/23 to 2026/27) for every MP who claimed. Each MP's biggest single claim is shown once."
       >
         <RankList
@@ -381,15 +553,14 @@ export default function KilmarnockMp23437ElectricityBill() {
         />
       </ChartFrame>
 
-      {/* ------------------------------------------------------------ 3 */}
-      <Finding n={3} id="warm-home-contrast">
+      {/* ------------------------------------------------------------ 4 */}
+      <Finding n={4} id="warm-home-contrast">
         156 Warm Home Discounts, and her Winter Fuel vote
       </Finding>
       <P>
-        In East Ayrshire and across Scotland, low paid homes have to apply for the{" "}
+        In East Ayrshire and across Scotland, low income homes have to apply for the{" "}
         <Link href="/warm-home-discount-scotland">£150 Warm Home Discount</Link> to keep the heat
-        on. At £150 a home, the £23,437 in those two claims equals{" "}
-        <strong>156 Warm Home Discounts</strong>.
+        on. At £150 a home, £23,437 equals <strong>156 Warm Home Discounts</strong>.
       </P>
 
       <Tiles
@@ -400,62 +571,60 @@ export default function KilmarnockMp23437ElectricityBill() {
       />
 
       <P>
-        Now look at how she voted in Westminster. On <strong>10 September 2024</strong>,{" "}
-        <Link href={JONES.href}>Lillian Jones</Link> backed Labour&apos;s cut to the Winter Fuel
-        Payment. That cut took up to £300 of winter heat help from millions of pensioners.
+        Now look at her vote in Westminster. On <strong>10 September 2024</strong>,{" "}
+        <Link href={JONES.href}>Lillian Jones</Link> voted for Labour&apos;s cut to the Winter Fuel
+        Payment. That cut took up to £300 of heat help from millions of pensioners.
       </P>
 
-      {/* ------------------------------------------------------------ 4 */}
-      <Finding n={4} id="how-ipsa-paid-it">
-        How £23,437 went through without touching her office cap
+      {/* ------------------------------------------------------------ 5 */}
+      <Finding n={5} id="office-costs">
+        What filled up her office pot
       </Finding>
       <P>
-        Normally, an MP&apos;s energy bill comes out of their office pot. A £23,437 hit would have
-        blown straight through it.
+        Why did a £40,210 office pot only have £4,260 left? We read all <strong>233 IPSA lines</strong>{" "}
+        under her name since July 2024.
       </P>
       <P>
-        So the Yu Energy claims went through a side pot of public cash. Her normal office pot never
-        took the hit.
-      </P>
-      <P>
-        Business energy bills can spike with no fixed deal, an old debt, or heaters left on all winter.
-        The files never say which of those took place, or why the claim was so large.
-      </P>
-      <P>
-        Kilmarnock people still have no answers to four plain questions:
+        Six office setup bills came to <strong>£16,886.14</strong>. That is £36 more than a whole
+        year&apos;s rent on the office.
       </P>
 
-      <PointList
-        items={[
-          {
-            key: "building",
-            title: "Which building and which dates did £23,437 cover?",
-            children: <>IPSA only prints one Yu Energy account number.</>,
-          },
-          {
-            key: "how",
-            title: "How did a £215 a month office end up owing £23,437?",
-            children: <>Was it out of deal rates, a faulty meter, or an old tenant&apos;s debt?</>,
-          },
-          {
-            key: "challenge",
-            title: "Did IPSA fight the bill before paying more than a year's rent?",
-            children: (
-              <>
-                Why did taxpayers pay instead of the energy firm or landlord sorting it out?
-              </>
-            ),
-          },
-          {
-            key: "repaid",
-            title: "Will a penny of the £23,437 ever come back?",
-            children: <>In the latest public files, £0 has been repaid.</>,
-          },
-        ]}
-      />
+      <ChartFrame
+        kicker="Kilmarnock and Loudoun · November 2024 to April 2025"
+        title="Six office setup bills came to more than a year's rent"
+        caption="These six lines span two budget years. They are one off costs for setting up a new office, not yearly bills."
+      >
+        <dl className="divide-y divide-[var(--rule)]">
+          {[
+            ["Survey of the new office", "12 Nov 2024 · 60266464-1", "£1,500.00"],
+            ["Layout changes and partitions", "12 Jan 2025 · 60276287-1", "£8,481.65"],
+            ["Owen Kerr Signs", "12 Mar 2025 · 60294615-13", "£1,410.00"],
+            ["Office furniture", "31 Mar 2025 · 60297682-1", "£3,202.42"],
+            ["Office furniture", "31 Mar 2025 · 60297682-2", "£882.07"],
+            ["Balance for office signs", "29 Apr 2025 · 60300265-1", "£1,410.00"],
+            ["Total", "Six entries", "£16,886.14"],
+          ].map(([item, detail, amount]) => (
+            <div key={detail} className="flex items-baseline justify-between gap-3 py-3 text-[17px] last:font-bold">
+              <dt>
+                {item}
+                <span className="mt-1 block text-[15px] font-normal text-[var(--ink-2)]">{detail}</span>
+              </dt>
+              <dd className="tnum shrink-0 font-semibold">{amount}</dd>
+            </div>
+          ))}
+        </dl>
+      </ChartFrame>
 
       <P>
-        The energy bill sits alongside her other local promo claims:
+        The two furniture claims total £4,084.49. IPSA prints no list of what was bought or how many
+        desks that paid for.
+      </P>
+      <P>
+        Her file also shows £828 for power safety checks, £269 for extra sockets, and £131 to check
+        aircon units. None of those lines explains a £23,437 power bill.
+      </P>
+      <P>
+        Her local promo and office bills sit right beside them:
       </P>
 
       <Spotlight
@@ -475,9 +644,80 @@ export default function KilmarnockMp23437ElectricityBill() {
       </Spotlight>
 
       <P>
-        She also billed <strong>£2,820 for office signs</strong> from Owen Kerr Signs in two £1,410
-        payments (March and April 2025).
+        She also billed £840 marked only &ldquo;EAST AYRSHIRE&rdquo;, £295 for a front cover advert,
+        £174.50 for an office TV licence, and £90 for a printed giant cheque.
       </P>
+
+      <Aside title="IPSA did claw back a £84 duplicate banner">
+        <p>
+          Two £84 claims for a pop up banner carry the same date, 14 August 2024. IPSA flagged one
+          as a duplicate and took back £168 in two refunds. That shows IPSA can catch and claw back
+          bad claims. Neither refund was for power.
+        </p>
+      </Aside>
+
+      <P>
+        In 2025/26, her full IPSA total was <strong>£341,200</strong>, not counting her MP pay.
+        Take out her staff budget (£232,765) and she spent <strong>£108,435</strong>. That puts her
+        15th of Scotland&apos;s 57 MPs, and 3rd for office spend.
+      </P>
+
+      <Expand summary="Check and download all 233 entries since July 2024">
+        <p>
+          <a href="/data/lillian-jones-ipsa-claims.csv" download>
+            Download all 233 entries for Lillian Jones (CSV)
+          </a>
+          . Some lines group a full year of travel or pay. We kept credits and refunds in the file.
+        </p>
+        <p>
+          Yearly totals come from{" "}
+          <a href="https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications">
+            IPSA&apos;s annual accounts
+          </a>
+          : £167,330.85 in her first part year (2024/25) and £341,200.31 in 2025/26 (including
+          £29,774.66 for her London flat and £22,326.18 for travel). The 27 lines so far for
+          2026/27 total £9,948.80, covering claims up to July.{" "}
+          <a href="https://www.theipsa.org.uk/mp-staffing-business-costs/your-mp/lillian-jones/5043">
+            See Jones&apos;s IPSA page
+          </a>
+          .
+        </p>
+      </Expand>
+
+      <P>
+        Until IPSA answers our FOI, Kilmarnock voters still have no answers to four plain questions:
+      </P>
+
+      <PointList
+        items={[
+          {
+            key: "building",
+            title: "Which building and which dates did £23,437 cover?",
+            children: <>IPSA only prints one Yu Energy account number.</>,
+          },
+          {
+            key: "how",
+            title: "How did a £215 a month office rack up nine years of power bills?",
+            children: (
+              <>Was it out of deal rates, a meter error, or an old debt from before she moved in?</>
+            ),
+          },
+          {
+            key: "challenge",
+            title: "Who let £20,385 skip her office cap, and what checks did IPSA run?",
+            children: (
+              <>
+                Did anyone fight the bill with Yu Energy or the landlord before taxpayers paid it?
+              </>
+            ),
+          },
+          {
+            key: "repaid",
+            title: "Will a penny of the £23,437 ever come back?",
+            children: <>In the latest public files, £0 has been paid back.</>,
+          },
+        ]}
+      />
 
       <Aside title="Not just Kilmarnock">
         <p>
@@ -485,10 +725,15 @@ export default function KilmarnockMp23437ElectricityBill() {
           <Link href="/blog/scottish-mps-tv-licence-expenses">
             29 MPs claiming £10,754 for TV licences
           </Link>
-          , <Link href="/blog/chris-law-mp-3090-broadband-expenses-dundee">£3,090 to set up 5G broadband</Link>,{" "}
-          <strong>£24,515 on one MP&apos;s mobile bills</strong> and{" "}
+          ,{" "}
+          <Link href="/blog/chris-law-mp-3090-broadband-expenses-dundee">
+            £3,090 to set up 5G broadband
+          </Link>
+          , <strong>£24,515 on one MP&apos;s mobile bills</strong> and{" "}
           <strong>£37,359 on London hotels for</strong>{" "}
-          <Link href="/representatives/mps/glasgow-south-west#donations-and-interests">Dr Zubir Ahmed</Link>{" "}
+          <Link href="/representatives/mps/glasgow-south-west#donations-and-interests">
+            Dr Zubir Ahmed
+          </Link>{" "}
           in one year. See{" "}
           <Link href="/blog/worst-scottish-mp-expenses">standout MP expense claims</Link> or compare{" "}
           <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.

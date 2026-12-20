@@ -1481,19 +1481,19 @@ export const posts: Post[] = [
   {
     slug: "kilmarnock-mp-23437-electricity-bill",
     title:
-      "Kilmarnock MP Lillian Jones claimed £23,437 for energy in two claims on one day: the largest MP energy claim since 2022",
+      "Kilmarnock MP Lillian Jones’s £23,437 power bill took 84% of Scotland’s uncapped MP pot",
     seoTitle:
-      "Kilmarnock MP Lillian Jones £23,437 Yu Energy Bill (UK #1 in IPSA)",
+      "Kilmarnock MP Lillian Jones £23,437 Yu Energy Bill (84% of Scottish Pot)",
     description:
-      "Taxpayers paid a £23,437 energy bill for Kilmarnock MP Lillian Jones, in two claims dated the same day in May 2026. It is more than a year's rent on her office and the biggest energy bill of any UK MP since 2022.",
+      "Public cash paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones, equal to over nine years of her office power bills. Putting it outside her office cap took 84% of Scotland's uncapped MP pot.",
     standfirst:
-      "Taxpayers paid a £23,437 energy bill for Kilmarnock's Labour MP, Lillian Jones. It came in two claims to her energy company, Yu Energy, both dated 19 May 2026. That is more than a whole year's rent on her office. No UK MP has claimed a bigger energy bill since 2022. Meanwhile, families in Kilmarnock have to apply for £150 off their winter bills.",
+      "Taxpayers paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones in two claims dated 19 May 2026. That is more than nine years of power at her office's earlier rate, and the biggest single MP power claim in the UK since 2022. Her office pot only had £4,260 left, so IPSA put £20,385 into an uncapped side pot. That one bill took 84p of every £1 spent from that pot by all 57 Scottish MPs.",
     date: "2026-11-22",
-    updated: "2026-11-22",
-    checked: "2026-11-22",
+    updated: "2026-12-20",
+    checked: "2026-12-20",
     category: "politics-explained",
     tags: ["MP expenses Scotland", "Lillian Jones", "Kilmarnock", "Energy bills", "IPSA", "Scottish Labour"],
-    readingMinutes: 5,
+    readingMinutes: 6,
     image: {
       src: "/images/editorial/kilmarnock-mp-23437-electricity-bill.webp",
       alt: "Commercial grey metal electricity meter cabinet and heavy power cables mounted on a red sandstone Scottish high street building in winter rain",
@@ -1509,26 +1509,27 @@ export const posts: Post[] = [
       type: "image/jpeg",
     },
     toc: [
-      { id: "the-receipts", label: "What the official expense records show" },
+      { id: "the-receipts", label: "Nine years of power on one date" },
+      { id: "how-ipsa-paid-it", label: "How one bill took 84% of Scotland's uncapped pot" },
       { id: "uk-number-one", label: "Number one of every UK MP since 2022" },
-      { id: "warm-home-contrast", label: "156 Warm Home Discounts & Winter Fuel vote" },
-      { id: "how-ipsa-paid-it", label: "How it went through outside her normal office limit" },
+      { id: "warm-home-contrast", label: "156 Warm Home Discounts and her Winter Fuel vote" },
+      { id: "office-costs", label: "What filled up her office pot (and all 233 entries)" },
     ],
     faq: [
       {
         q: "How much went to Yu Energy for Lillian Jones?",
-        a: "Two claims dated 19 May 2026 came to £23,436.95. Both used account 2000294348. One was £20,384.74 for 2025/26, and the next was £3,052.21 for 2026/27. Both are marked Paid. £0 has been paid back.",
+        a: "Two claims dated 19 May 2026 came to £23,436.95 on Yu Energy account 2000294348. One was £20,384.74 for 2025/26, and the next was £3,052.21 for 2026/27. Both are marked Paid, with £0 paid back.",
       },
       {
-        q: "Is £23,436.95 really the biggest MP energy bill in the UK?",
-        a: "Yes. We checked over 350,000 IPSA claim lines for every MP since 2022. Her £20,385 claim alone is number one in the UK, more than three times the next biggest single gas or electricity claim by any MP (£6,483, for Bim Afolami's London home in September 2024).",
+        q: "Why did £20,385 take 84% of Scotland's uncapped pot?",
+        a: "Across all 57 Scottish MPs in 2025/26, total spending under Other costs (uncapped) was £24,307.69. Forty nine Scottish MPs spent £0.00. Lillian Jones alone spent £20,384.74, which is 83.86% of the whole Scottish pot.",
       },
       {
         q: "Why did it not come out of her office budget?",
-        a: "The Yu Energy claims were paid from extra public cash using code 200013554. That kept the bill out of her normal office limit. The files do not say which months or room the bill covered.",
+        a: "Her office cap for 2025/26 was £40,209.63 and she had already spent £35,949.28, leaving £4,260.35. Booking £20,384.74 there would have burst her cap by £16,124.39. IPSA placed both Yu Energy entries outside her office pot. The public files do not explain why, so Scotland Counted has filed an FOI request.",
       },
     ],
-    sourceIds: ["ipsa-claims-2022-2027"],
+    sourceIds: ["ipsa-claims-2022-2027", "ipsa-jones-annual-totals"],
   },
   {
     slug: "scottish-mps-tv-licence-expenses",
