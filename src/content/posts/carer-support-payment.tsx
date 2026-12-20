@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -87,6 +88,10 @@ export default function Post() {
           check before you apply is worth ten minutes.
         </p>
       </Aside>
+
+      <GuideAdvice question="Not sure if your hours or earnings count?">
+        We can help you check how work and caring fit together when you apply for Carer Support Payment.
+      </GuideAdvice>
 
       <H2 id="apply">How to apply for carer support payment</H2>
       <UL>

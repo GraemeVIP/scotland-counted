@@ -22,6 +22,11 @@ const PROMISES = [
 
 const QUICK_ROUTES = [
   {
+    href: "/advice",
+    title: "Ask for free advice",
+    body: "Get a personal reply within 48 hours, often much sooner. Keep in touch by email for as long as you need, free of charge.",
+  },
+  {
     href: "/advertise",
     title: "Advertising and sponsorship",
     body: "See prices, ask for a tailored quote or sponsor Scotland Counted.",
@@ -59,7 +64,7 @@ const FAQ = [
   },
   {
     q: "Can Scotland Counted help with a personal benefit or housing case?",
-    a: "No. We are a public data site, not an advice team. Use our email tool to write to your MP or MSP, or try Citizens Advice Scotland.",
+    a: "Yes. Use the free advice page to ask about benefits, money, housing, work, family problems or a complaint. We reply in confidence within 48 hours, often much sooner.",
   },
   {
     q: "Can my charity or school ask for free data help?",
@@ -149,12 +154,12 @@ export default function ContactPage() {
                 <p className="ui text-[15.5px] font-[620] text-[var(--ink)]">Personal case help</p>
                 <p className="mt-2 text-[15px] leading-[1.55] text-[var(--ink-2)]">
                   <ExplainText>
-                    We cannot give legal, benefit or housing advice. Try Citizens Advice Scotland or your MP or MSP.
+                    For help with money, housing, work, family matters or other problems, use the confidential advice form.
                   </ExplainText>
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4 border-t border-[var(--rule)] pt-4">
-                  <Link href="/about" className="ui text-[14.5px] font-[600] text-[var(--action-text)] hover:underline">
-                    About us →
+                  <Link href="/advice" className="ui text-[16px] font-[600] text-[var(--action-text)] hover:underline">
+                    Ask for free advice →
                   </Link>
                   <Link href="/privacy" className="ui text-[14.5px] font-[600] text-[var(--action-text)] hover:underline">
                     Privacy policy →

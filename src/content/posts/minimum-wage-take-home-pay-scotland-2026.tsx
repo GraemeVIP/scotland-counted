@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -99,6 +100,10 @@ export default function Post() {
         first year of the apprenticeship. After that, an apprentice aged 19 or over is due the
         minimum for their age.
       </P>
+
+      <GuideAdvice question="Think you’re being paid less than the minimum wage?">
+        We can help you check your hours and rate of pay, then work out what to ask your employer.
+      </GuideAdvice>
 
       <H2 id="by-age">Minimum wage Scotland by age, from 16 to over 25</H2>
       <UL>

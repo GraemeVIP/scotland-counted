@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { adviceEvent, adviceLink, adviceSlot, resetAdviceEntry } from "@/lib/adviceAnalytics";
 import { trackEvent } from "@/lib/analytics";
 import { COOKIE_CONSENT_EVENT, flagsFromChoice, readCookieChoice } from "@/lib/consent";
 import { advertLinks, advertSlot, GA4_READY, measureAdvertLink, resetAdvertPlacement } from "@/lib/advertisingAnalytics";
@@ -23,13 +24,27 @@ export default function NudgeTracker() {
 
   useEffect(() => {
     if (pathname !== "/advertise") resetAdvertPlacement();
+    const advicePage = pathname === "/advice";
+    if (!advicePage) resetAdviceEntry();
+    const adviceSelector = advicePage ? "#advice-heading, #advice-message" : 'a[href="/advice"]';
     const seen = new Set<string>();
     const visible = new Set<HTMLElement>();
     const recordViews = () => {
       if (document.visibilityState !== "visible") return;
+      if (advicePage && !seen.has("advice_page") && adviceEvent("page_view")) seen.add("advice_page");
       for (const link of visible) {
         if (!link.isConnected) {
           visible.delete(link);
+          continue;
+        }
+        if (link.matches(adviceSelector)) {
+          if (advicePage) {
+            if (!seen.has("advice_form") && adviceEvent("form_view")) seen.add("advice_form");
+          } else {
+            const slot = adviceSlot(link);
+            const key = "advice_" + slot;
+            if (!seen.has(key) && adviceLink("view", slot)) seen.add(key);
+          }
           continue;
         }
         const slot = advertSlot(link, pathname);
@@ -38,8 +53,10 @@ export default function NudgeTracker() {
       }
     };
     const consentChanged = () => {
-      if (!flagsFromChoice(readCookieChoice()).ga4) resetAdvertPlacement();
-      else recordViews();
+      if (!flagsFromChoice(readCookieChoice()).ga4) {
+        resetAdvertPlacement();
+        resetAdviceEntry();
+      } else recordViews();
     };
     window.addEventListener(GA4_READY, recordViews);
     window.addEventListener(COOKIE_CONSENT_EVENT, consentChanged);
@@ -49,7 +66,7 @@ export default function NudgeTracker() {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.target instanceof HTMLElement && e.target.matches(advertLinks)) {
+          if (e.target instanceof HTMLElement && e.target.matches(`${advertLinks}, ${adviceSelector}`)) {
             if (e.isIntersecting && e.intersectionRatio >= 0.5) visible.add(e.target);
             else visible.delete(e.target);
             continue;
@@ -67,19 +84,33 @@ export default function NudgeTracker() {
     );
 
     const scan = () => {
-      document.querySelectorAll<HTMLElement>(`[data-nudge], ${advertLinks}`).forEach((el) => {
+      document.querySelectorAll<HTMLElement>(`[data-nudge], ${advertLinks}, ${adviceSelector}`).forEach((el) => {
         if (watched.has(el)) return;
         watched.add(el);
         io.observe(el);
       });
     };
     scan();
+    recordViews();
     // Nudges inside tool answers appear later, after a postcode lookup.
     const mo = new MutationObserver(scan);
     mo.observe(document.body, { childList: true, subtree: true });
 
     const onClick = (ev: MouseEvent) => {
       const link = (ev.target as Element | null)?.closest?.("a[href]");
+      if (link instanceof HTMLElement && !advicePage && link.matches(adviceSelector)) {
+        recordViews();
+        adviceLink("click", adviceSlot(link), !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey);
+      }
+      if (advicePage && link) {
+        const href = link.getAttribute("href");
+        if (href === "#question") adviceEvent(link.closest("#examples") ? "return_click" : "hero_click");
+        else if (href === "#examples") adviceEvent("examples_click");
+        else if (href === "#how-we-help") adviceEvent("guidance_click");
+        else if (href === "/privacy" && link.closest("#question")) adviceEvent("privacy_click");
+        else if (href === "/struggling-right-now-scotland" && link.closest("main")) adviceEvent("urgent_click");
+        else if (link.closest("#examples")) adviceEvent("guide_click");
+      }
       if (link instanceof HTMLElement && link.matches(advertLinks)) {
         recordViews();
         measureAdvertLink("click", advertSlot(link, pathname), pathname);
@@ -91,6 +122,12 @@ export default function NudgeTracker() {
       trackEvent("nudge_click", { nudge: name, page_path: pathname, link_to: to });
       trackEvent(`nudge_click_${name}`, { nudge: name, page_path: pathname, link_to: to });
     };
+    const onToggle = (event: Event) => {
+      if (event.target instanceof HTMLDetailsElement && event.target.open && event.target.closest("#examples")) {
+        adviceEvent("example_open");
+      }
+    };
+    if (advicePage) document.addEventListener("toggle", onToggle, true);
     document.addEventListener("click", onClick, true);
 
     return () => {
@@ -99,6 +136,7 @@ export default function NudgeTracker() {
       document.removeEventListener("visibilitychange", recordViews);
       io.disconnect();
       mo.disconnect();
+      document.removeEventListener("toggle", onToggle, true);
       document.removeEventListener("click", onClick, true);
     };
   }, [pathname]);

@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -71,6 +72,10 @@ export default function ElectricityPage() {
           Can’t afford to top up your meter today?{" "}
           <Link href="/crisis-grant-scotland">See how to apply for a Crisis Grant for electricity or heating</Link>.
         </p>
+
+        <GuideAdvice question="Still unsure why your electricity bill is so high?">
+          We can help you check your meter readings and rates or find support with the cost.
+        </GuideAdvice>
 
         <section className={s.method}>
           <h2>About the figures</h2>

@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -103,6 +104,10 @@ export default function Post() {
         adults doing similar work may lawfully receive different hourly pay. Every age rate is on
         the <Link href="/minimum-wage-scotland">minimum wage Scotland</Link> page.
       </P>
+
+      <GuideAdvice question="Which rate should you be getting?">
+        We can help you check what your employer has agreed to pay and what to ask if your payslip looks wrong.
+      </GuideAdvice>
 
       <H2 id="real">How the real Living Wage is worked out</H2>
       <P>

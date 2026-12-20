@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -112,6 +113,10 @@ export default function Post() {
           to get advice.
         </p>
       </Aside>
+
+      <GuideAdvice question="Not sure if you can claim Scottish Child Payment?">
+        Ask us how a change in your benefits, work or family circumstances affects your claim.
+      </GuideAdvice>
 
       <H2 id="apply">How to apply for Scottish Child Payment</H2>
       <P>

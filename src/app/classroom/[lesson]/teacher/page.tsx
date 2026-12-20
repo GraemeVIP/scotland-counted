@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandLogo } from "@/components/BrandLogo";
 import { meta } from "@/lib/seo";
@@ -205,9 +206,9 @@ export default async function ClassroomTeacherNotes({ params }: Props) {
               Send us your rough class totals or one quick note so we can improve our school pages.
             </p>
           </div>
-          <a href="/contact?topic=general" className={styles.nextLink}>
+          <Link prefetch={false} href="/contact?topic=general" className={styles.nextLink}>
             Share teacher feedback →
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -215,6 +216,9 @@ export default async function ClassroomTeacherNotes({ params }: Props) {
         <a href="https://scotlandcounted.org.uk" className={styles.footBrand}>
           <BrandLogo tone="adaptive" height={20} />
         </a>
+        <Link prefetch={false} href="/advice" className="no-print text-[16px] font-semibold underline underline-offset-4">
+          Free advice for families in Scotland →
+        </Link>
         <div className={styles.footMeta}>
           <span>Teacher copy · Free for Scottish schools</span>
           <a href={`https://scotlandcounted.org.uk${path}/teacher`} className={styles.footUrl}>

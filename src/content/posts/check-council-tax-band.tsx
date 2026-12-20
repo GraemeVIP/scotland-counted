@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -64,6 +65,10 @@ export default function Post() {
         <Link href={councilTaxPath("city-of-edinburgh")}>Edinburgh council tax bands</Link>, with
         the water charges included.
       </P>
+
+      <GuideAdvice question="Does the band on your bill look wrong?">
+        We can help you compare it with the official list and work out who to contact.
+      </GuideAdvice>
 
       <H2 id="bands">What the bands mean</H2>
       <P>

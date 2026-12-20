@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -63,6 +64,10 @@ export default function Post() {
         It replaced Council Tax Benefit in 2013, and the rules are the same in every council in
         Scotland. Your council runs it and decides your claim.
       </P>
+
+      <GuideAdvice question="Could you get help with council tax?">
+        Tell us a bit about your household. We’ll help you check which reductions or discounts are worth asking for.
+      </GuideAdvice>
 
       <H2 id="how-much">How much you can get</H2>
       <P>

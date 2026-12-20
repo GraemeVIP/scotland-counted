@@ -40,6 +40,7 @@ export type Item = {
  * alone is short, and people search in their own words ("no money", "appeal").
  */
 const NAV_KEYWORDS: Record<string, string> = {
+  "/advice": "free confidential advice Scotland ask a question email help with money benefits debt rent housing energy bills work employment family consumer rights complaints",
   "/struggling-right-now-scotland": "urgent help emergency cash no money food bank today crisis bills skint",
   "/suicide-scotland-statistics-and-support": "suicide mental health samaritans breathing space helpline crisis cope suicidal statistics",
   "/where-to-apply-scotland": "apply application forms official links mygov how to apply",

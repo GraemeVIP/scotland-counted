@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import CreditTracker from "@/components/winter/CreditTracker";
 import Link from "@/components/IntentLink";
 import { Prose, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
@@ -97,6 +98,10 @@ export default function Post() {
         <Link href={COUNCIL_TAX_CHECKER}>Scotland Counted council tax checker</Link> to find your
         council by postcode and see what it charges for your band.
       </P>
+
+      <GuideAdvice question="Not sure if the £100 payment covers your home?">
+        Ask us how your council tax band affects you, or about other help with energy bills.
+      </GuideAdvice>
 
       <H2 id="when">When will it be paid, and do I need to apply?</H2>
       <P>

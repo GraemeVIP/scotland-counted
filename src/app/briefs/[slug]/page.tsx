@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandLogo } from "@/components/BrandLogo";
 import { meta } from "@/lib/seo";
@@ -251,7 +252,7 @@ export default async function CouncilEvidenceBriefPage({ params }: Props) {
           <div className={styles.moreLinks}>
             <a href={`/councils/${brief.slug}`}>Full council page →</a>
             <a href={`/areas/${brief.slug}`}>Area trends →</a>
-            <a href="/contact?reason=charity-help">Ask for free charity help →</a>
+            <Link prefetch={false} href="/contact?reason=charity-help">Ask for free charity help →</Link>
           </div>
         </div>
       </section>
@@ -260,6 +261,9 @@ export default async function CouncilEvidenceBriefPage({ params }: Props) {
         <a href="https://scotlandcounted.org.uk" className={styles.footBrand}>
           <BrandLogo tone="adaptive" height={20} />
         </a>
+        <Link prefetch={false} href="/advice" className="no-print text-[16px] font-semibold underline underline-offset-4">
+          Free advice for people in {brief.name} →
+        </Link>
         <div className={styles.footMeta}>
           <span>Free for Scottish charities and community groups</span>
           <a href={`https://scotlandcounted.org.uk${brief.path}`} className={styles.footUrl}>

@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -88,6 +89,10 @@ export default function Post() {
         Apply to the council that deals with your housing costs. The application is free. You can
         ask a welfare rights adviser, housing officer or Citizens Advice to help with the form.
       </P>
+
+      <GuideAdvice question="Need help explaining the gap in your rent?">
+        We can help you set out what you pay, what you get and why you need extra help from your council.
+      </GuideAdvice>
 
       <H2 id="covers">What it may cover</H2>
       <UL>

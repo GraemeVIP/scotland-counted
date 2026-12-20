@@ -287,43 +287,11 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    /*
-     * The rail is anchored to the screen, not to the content grid.
-     *
-     * The first version aligned the first card under the heading with a
-     * centring formula. On an ultrawide screen that put a 400px slab of
-     * empty band left of the rail, which read as a mistake, and scrolling
-     * to fill it cut off the first card. A gallery rail earns its full
-     * bleed by using the width: cards start one page gutter from the left
-     * edge and run to the right edge, and the heading above stays on the
-     * grid. Written here because Tailwind would not emit the earlier calc
-     * variant anyway.
-     */
-    padding-left: 1.25rem;
-    /*
-     * Snap aligns to scroll-padding, not to visual padding: without this
-     * the mandatory snap scrolls straight past the gutter on load and
-     * parks the first card hard against the screen edge.
-     */
-    scroll-padding-left: 1.25rem;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
     touch-action: pan-x pan-y;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
-  }
-
-  @media (min-width: 640px) {
-    .blog-carousel-track {
-      padding-left: 2rem;
-      scroll-padding-left: 2rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .blog-carousel-track {
-      padding-left: 3.5rem;
-      scroll-padding-left: 3.5rem;
-    }
   }
 
   .blog-carousel-track::-webkit-scrollbar {
@@ -335,24 +303,6 @@
     overflow: hidden;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-  }
-
-  /*
-   * Two lines, hard stop. A long headline over a photograph is only legible
-   * where the scrim is dark, and the scrim can only be so tall before it
-   * swallows the picture. Clamping the title is what keeps it inside the part
-   * of the image that is actually dark enough to read against, the four-line
-   * titles were climbing onto bare photograph.
-   */
-  .blog-carousel-title {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-  }
-
-  .blog-carousel-viewport {
-    overflow: hidden;
   }
 
   .grain {
@@ -1122,24 +1072,6 @@ select:not([multiple]):not([size]) {
     padding-top: 10px;
     padding-bottom: 10px;
   }
-}
-/* A/B test: every version is in the HTML; only this visitor's one shows. */
-.announce-variant {
-  display: none;
-}
-html:not([data-bar-variant]) .announce-variant[data-variant="lessons"],
-[data-bar-variant="lessons"] .announce-variant[data-variant="lessons"],
-[data-bar-variant="postcode"] .announce-variant[data-variant="postcode"],
-[data-bar-variant="councils"] .announce-variant[data-variant="councils"],
-[data-bar-variant="charities"] .announce-variant[data-variant="charities"] {
-  display: flex;
-}
-/* On the page a version points to, that visitor sees no strip at all. */
-[data-bar-variant="lessons"] .announce-top[data-skip~="lessons"],
-[data-bar-variant="postcode"] .announce-top[data-skip~="postcode"],
-[data-bar-variant="councils"] .announce-top[data-skip~="councils"],
-[data-bar-variant="charities"] .announce-top[data-skip~="charities"] {
-  display: none;
 }
 @media print {
   .announce-top { display: none; }

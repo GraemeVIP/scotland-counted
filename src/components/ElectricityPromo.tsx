@@ -69,51 +69,46 @@ export default function ElectricityPromo({ variant = "card" }: { variant?: "feat
 
   if (variant === "feature") {
     return (
-      <section className="pt-24" aria-labelledby="electricity-promo">
+      <section className="pt-5" aria-labelledby="electricity-promo">
         <div
-          className="relative overflow-hidden rounded-[var(--r-l)] text-white"
-          style={{
-            background:
-              "radial-gradient(70% 90% at 100% 0%, rgba(31,111,255,0.45), transparent 60%), linear-gradient(135deg, #0b4fd0 0%, #06276e 55%, #031234 100%)",
-            boxShadow: "0 40px 80px -40px rgba(2,20,60,0.6)",
-          }}
+          className="relative overflow-hidden rounded-[22px] border border-[var(--rule)] bg-[var(--surface)] text-[var(--ink)]"
         >
-          <div className="grid items-center gap-8 p-7 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-10 lg:p-12">
+          <div className="grid items-center gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12 xl:p-10">
             <div>
-              <p className="ui inline-flex items-center gap-2 rounded-[var(--r-pill)] border border-white/25 bg-white/12 px-3 py-1.5 text-[13px] font-[650] tracking-[0.02em]">
+              <p className="ui inline-flex items-center gap-2 rounded-[var(--r-pill)] bg-[var(--action-tint)] text-[var(--action-text)] px-3 py-1.5 text-[15px] font-[650] tracking-[0.02em]">
                 <Bolt /> Free calculator
               </p>
-              <h2 id="electricity-promo" className="mt-5 max-w-[18ch] text-[clamp(32px,4.2vw,54px)] font-[650] leading-[1.02] tracking-[-0.035em]">
-                What does your home&rsquo;s electricity <span className="serif-accent text-[#d6e4ff]">really cost?</span>
+              <h2 id="electricity-promo" className="mt-5 max-w-[23ch] text-[clamp(30px,3.2vw,46px)] font-[650] leading-[1.02] tracking-[-0.035em]">
+                What does your home&rsquo;s electricity <span className="serif-accent text-[var(--action-text)]">really cost?</span>
               </h2>
-              <p className="mt-5 max-w-[46ch] text-[17px] leading-[1.6] text-white/85">
+              <p className="mt-4 max-w-[58ch] text-[17px] leading-[1.55] text-[var(--ink-2)]">
                 Pick what you use, from the kettle to the tumble dryer. See the cost of each one in
                 pounds and pence at your own rate, and where the money goes.
               </p>
-              <ul className="mt-7 grid gap-2.5 sm:grid-cols-3">
+              <ul className="mt-5 grid gap-4 sm:grid-cols-3">
                 {items.map((item) => (
-                  <li key={item.label} className="rounded-[var(--r-m)] border border-white/18 bg-white/[0.08] px-4 py-3.5">
+                  <li key={item.label} className="flex items-center gap-3 border-l-2 border-[var(--rule-strong)] pl-4 sm:block">
                     <span className="block text-[clamp(26px,2.6vw,32px)] font-[700] leading-none tracking-[-0.02em] tnum">{item.value}</span>
-                    <span className="mt-1.5 block text-[14px] leading-snug text-white/80">{item.label}</span>
+                    <span className="mt-1.5 block text-[15px] leading-snug text-[var(--ink-2)]">{item.label}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[13px] text-white/65">At this quarter&rsquo;s capped Scottish rate.</p>
+              <p className="mt-3 text-[15px] text-[var(--muted)]">At this quarter&rsquo;s capped Scottish rate.</p>
               <Link
                 href={ELECTRICITY_CALCULATOR}
-                className="ui mt-7 inline-flex min-h-[52px] items-center gap-2 rounded-[var(--r-pill)] bg-white px-6 text-[16px] font-[650] text-[#06276e] no-underline shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6)] transition-transform hover:-translate-y-px"
+                className="btn btn-primary mt-5"
               >
                 Work out my costs <span aria-hidden="true">→</span>
               </Link>
             </div>
-            <div className="relative">
+            <div className="relative lg:self-stretch">
               <Image
                 src={ART}
                 width={1080}
                 height={720}
                 alt="A cutaway Scottish home with the lights, television, kettle and washing machine in different rooms."
                 sizes="(min-width: 1024px) 540px, 92vw"
-                className="h-auto w-full rounded-[var(--r-m)]"
+                className="h-auto w-full rounded-[var(--r-m)] lg:absolute lg:inset-0 lg:h-full lg:object-cover"
               />
             </div>
           </div>

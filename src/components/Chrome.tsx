@@ -1,5 +1,6 @@
 "use client";
 
+import { FollowLinks } from "@/components/SocialFollow";
 import Link from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import { ScrollProgress } from "@/components/Motion";
 import { ABOUT, EVIDENCE, INVESTIGATIONS_HUB, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
 import { HubPanel, MobileMenu } from "@/components/SiteMenu";
 import { BrandLogo } from "@/components/BrandLogo";
+import styles from "./Header.module.css";
 import { openCookieSettings } from "@/lib/consent";
 
 export const NAV = PRIMARY;
@@ -22,9 +24,9 @@ function SearchButton() {
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent("open-command"))}
       aria-label="Find your area, or search the site"
-      className="group h-9 w-9 min-[1440px]:h-10 min-[1440px]:w-10 shrink-0 flex items-center justify-center rounded-[var(--r-pill)] border border-white/15 bg-white/[0.04] text-white/90 transition-colors hover:bg-white/12 hover:text-white"
+      className={styles.icon}
     >
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.8-3.8" />
       </svg>
@@ -56,9 +58,13 @@ function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark"
-      className="h-9 w-9 min-[1440px]:h-10 min-[1440px]:w-10 shrink-0 inline-flex items-center justify-center rounded-[var(--r-pill)] border border-white/15 bg-white/[0.04] text-white/90 transition-colors hover:bg-white/12 hover:text-white"
+      className={styles.icon}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <svg className="logo-dark-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+      </svg>
+      <svg className="logo-light-theme" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
       </svg>
     </button>
@@ -104,6 +110,7 @@ export function Header() {
     const mq = window.matchMedia("(min-width: 1280px)");
     const onChange = () => {
       if (mq.matches) setMenuPath(null);
+      else setPanel(null);
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -133,31 +140,14 @@ export function Header() {
       ref={headerRef}
       className="sticky top-0 z-50 no-print px-3 pt-3 sm:px-4 min-[1440px]:px-5"
     >
-      <div
-        className={`max-w-[1400px] mx-auto flex items-center gap-2 min-[1440px]:gap-3 h-[56px] sm:h-[60px] rounded-[var(--r-pill)] pl-4 pr-2 sm:pl-5 sm:pr-2.5 min-[1440px]:pl-6 text-white border border-white/14 transition-shadow ${
-          scrolled
-            ? "shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_16px_42px_-14px_rgba(0,12,40,0.6)]"
-            : "shadow-[0_1px_0_rgba(255,255,255,0.08)_inset,0_10px_30px_-16px_rgba(0,12,40,0.45)]"
-        }`}
-        style={{
-          background: "rgba(3, 18, 52, 0.84)",
-          WebkitBackdropFilter: "blur(20px) saturate(165%)",
-          backdropFilter: "blur(20px) saturate(165%)",
-        }}
-      >
-        <Link
-          href="/"
-          className="shrink-0 flex items-center text-white"
-          onClick={() => setMenuPath(null)}
-          aria-label="Scotland Counted home"
-        >
-          <Wordmark height={28} priority />
+      <div className={styles.bar} data-scrolled={scrolled}>
+        <Link href="/" className="shrink-0" onClick={() => setMenuPath(null)} aria-label="Scotland Counted home">
+          <BrandLogo tone="adaptive" height={30} priority />
         </Link>
 
-        <nav aria-label="Main" className="hidden xl:flex items-center gap-0.5 mx-auto min-w-0">
-          {HUBS.map((hub) => {
+        <nav aria-label="Main" className={styles.navigation}>
+          {[...HUBS, INVESTIGATIONS_HUB].map(hub => {
             const expanded = openHub === hub.id;
-            const here = currentHub === hub.id;
             return (
               <button
                 key={hub.id}
@@ -165,116 +155,44 @@ export function Header() {
                 onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
                 aria-expanded={expanded}
                 aria-controls="hub-panel"
-                className={`group ui inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[520] h-9 px-1 min-[1360px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
-                  expanded
-                    ? "bg-white/16 text-white"
-                    : here
-                      ? "bg-white/10 text-white hover:bg-white/14"
-                      : "text-white/82 hover:text-white hover:bg-white/10"
-                }`}
+                data-active={currentHub === hub.id}
               >
-                <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: hubBarColor(hub.id) }} />
                 {hub.label}
-                <svg
-                  width="9"
-                  height="9"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  aria-hidden="true"
-                  className={`shrink-0 transition-transform ${expanded ? "rotate-180 opacity-100" : "opacity-60 group-hover:opacity-100"}`}
-                >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m5 8 7 7 7-7" />
                 </svg>
               </button>
             );
           })}
-          {(() => {
-            const hub = INVESTIGATIONS_HUB;
-            const expanded = openHub === hub.id;
-            const here = currentHub === hub.id;
-            return (
-              <button
-                type="button"
-                onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
-                aria-expanded={expanded}
-                aria-controls="hub-panel"
-                className={`group ui inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[620] h-9 px-2 min-[1360px]:px-2.5 min-[1440px]:px-3 rounded-[var(--r-pill)] border transition-colors ${
-                  expanded
-                    ? "bg-[#ff5757]/24 border-[#ff5757]/45 text-white"
-                    : here
-                      ? "bg-[#ff5757]/18 border-[#ff5757]/35 text-white"
-                      : "bg-[#ff5757]/10 border-[#ff5757]/22 text-white hover:bg-[#ff5757]/18 hover:border-[#ff5757]/35"
-                }`}
-              >
-                <span aria-hidden="true" className="h-[6px] w-[6px] shrink-0 rounded-full" style={{ background: hubBarColor(hub.id) }} />
-                {hub.label}
-                <svg
-                  width="9"
-                  height="9"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  aria-hidden="true"
-                  className={`shrink-0 transition-transform ${expanded ? "rotate-180 opacity-100" : "opacity-75 group-hover:opacity-100"}`}
-                >
-                  <path d="m5 8 7 7 7-7" />
-                </svg>
-              </button>
-            );
-          })()}
-
-          <span aria-hidden="true" className="mx-1 min-[1360px]:mx-1.5 min-[1440px]:mx-2 h-4 w-px shrink-0 bg-white/18" />
-
-          <Link
-            href="/about"
-            aria-current={pathname === "/about" ? "page" : undefined}
-            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-1 min-[1440px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
-              pathname === "/about" ? "bg-white/14 text-white" : "text-white/75 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            About
-          </Link>
-          <Link
-            href="/contact"
-            aria-current={pathname === "/contact" ? "page" : undefined}
-            className={`ui inline-flex items-center whitespace-nowrap text-[12.5px] min-[1360px]:text-[13px] min-[1440px]:text-[13.5px] font-[500] h-9 px-1 min-[1440px]:px-1.5 rounded-[var(--r-pill)] transition-colors ${
-              pathname === "/contact" ? "bg-white/14 text-white" : "text-white/75 hover:text-white hover:bg-white/10"
-            }`}
-          >
-            Contact
-          </Link>
+          <span className={styles.divider} aria-hidden="true" />
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact</Link>
         </nav>
 
-        <div className="ml-auto xl:ml-0 shrink-0 flex items-center gap-1.5 min-[1440px]:gap-2">
+        <div className={styles.actions}>
           <Link
             href="/advertise"
             data-advertise="header"
             aria-current={pathname === "/advertise" ? "page" : undefined}
-            className="ui hidden min-[390px]:inline-flex min-h-10 items-center px-1 text-[15px] font-semibold text-[#b7daff] no-underline hover:text-white hover:underline focus-visible:underline sm:px-2"
+            className={styles.advertise}
           >
             Advertise
           </Link>
           <SearchButton />
           <ThemeToggle />
-          <Link
-            href="/blog"
-            className="ui hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--r-pill)] bg-white px-3 min-[1440px]:px-4 h-9 min-[1440px]:h-10 text-[13px] min-[1440px]:text-[14px] font-[600] text-[#00336f] shadow-[0_1px_0_rgba(255,255,255,0.6)_inset,0_6px_18px_-8px_rgba(0,0,0,0.45)] transition-transform hover:-translate-y-px"
-          >
+          <Link href="/blog" className={styles.guides}>
             All guides <span aria-hidden="true">→</span>
           </Link>
           <button
             type="button"
-            className="xl:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 inline-flex items-center justify-center rounded-[var(--r-pill)] border border-white/15 bg-white/[0.04] text-white transition-colors hover:bg-white/12"
+            className={`${styles.icon} ${styles.menu}`}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label="Menu"
             onClick={() => setMenuPath(open ? null : pathname)}
           >
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <path d={open ? "M6 6l12 12M18 6L6 18" : "M3 6h18M3 12h18M3 18h18"} />
             </svg>
           </button>
         </div>
@@ -324,6 +242,7 @@ export function Header() {
 }
 
 export function Footer() {
+  const home = usePathname() === "/";
   const tools = [
     { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
     { href: "/tax-bands-scotland", label: "Scottish tax bands" },
@@ -401,7 +320,7 @@ export function Footer() {
         <div className="beam a" />
         <div className="beam b" />
       </div>
-      <div className="max-w-[1232px] mx-auto px-5 sm:px-8 lg:px-14 pt-14 pb-10">
+      <div className={`mx-auto pt-14 pb-10 ${home ? "max-w-[1448px] px-4 sm:px-6" : "max-w-[1232px] px-5 sm:px-8 lg:px-14"}`}>
         <div className="grid gap-10">
           <div className="grid gap-6 lg:grid-cols-[minmax(360px,1fr)_minmax(0,1.15fr)] lg:items-end">
             <div className="min-w-0">
@@ -412,6 +331,10 @@ export function Footer() {
               Scotland Counted is run entirely on a non profit basis for the people of Scotland.
               Advertising and sponsorship help keep our guides, tools and reporting free for everyone.
             </p>
+            <div className="mt-5">
+              <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>
+              <FollowLinks placement="footer" />
+            </div>
             </div>
             <div className="flex flex-wrap gap-2 lg:justify-end">
               {tools.map((t) => (
@@ -473,21 +396,6 @@ export function Footer() {
               </li>
             )}
           </ul>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {site.social.x && (
-              <a
-                href={`https://x.com/${site.social.x}`}
-                rel="noopener noreferrer me"
-                target="_blank"
-                className="ui inline-flex items-center gap-2 rounded-[var(--r-pill)] border border-white/15 px-3.5 py-1.5 text-white transition-colors hover:bg-white/10"
-              >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-                @{site.social.x}
-              </a>
-            )}
-          </div>
         </div>
       </div>
     </footer>

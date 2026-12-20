@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandLogo } from "@/components/BrandLogo";
 import { meta } from "@/lib/seo";
@@ -199,6 +200,9 @@ export default async function ClassroomWorksheet({ params }: Props) {
         <a href="https://scotlandcounted.org.uk" className={styles.footBrand}>
           <BrandLogo tone="adaptive" height={20} />
         </a>
+        <Link prefetch={false} href="/advice" className="no-print text-[16px] font-semibold underline underline-offset-4">
+          Free advice for families in Scotland →
+        </Link>
         <div className={styles.footMeta}>
           <span>Free Scottish data for Modern Studies</span>
           <a href={`https://scotlandcounted.org.uk${path}`} className={styles.footUrl}>

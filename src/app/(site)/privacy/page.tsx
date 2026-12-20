@@ -82,6 +82,10 @@ export default function Privacy() {
                 b: "We choose adverts to suit the page you are reading. Businesses can view totals and averages for their own adverts. These include clicks, page views and, where available, broad areas and how readers found us. We never share your details, exact location or recordings of your visit with them.",
               },
               {
+                t: "Asking for advice",
+                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. If we need help from a qualified legal expert, we’ll ask your permission before sharing anything that identifies you. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
+              },
+              {
                 t: "Using the contact form",
                 b: "Your name, email, topic, note and any business or booking details you send go through Web3Forms to our inbox. That lets us write back. Leave out private case notes. We never add you to a mailing list.",
               },
@@ -243,7 +247,7 @@ export default function Privacy() {
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["hCaptcha", "Checks for automated weekly email requests", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends contact notes and requests for the weekly email to our inbox", "For the weekly email, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for the weekly email to our inbox", "For advice, your email address, question and any topics you select. For the weekly email, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],

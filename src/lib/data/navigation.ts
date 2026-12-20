@@ -158,6 +158,7 @@ export const HUBS: Hub[] = [
       {
         heading: "Apply, appeal and crisis help",
         items: [
+          { href: "/advice", label: "Ask for free advice" },
           { href: "/where-to-apply-scotland", label: "Where to apply: 24 direct links", tag: "New" },
           { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Turned down? Challenge it", tag: "New" },
           { href: "/crisis-grant-scotland", label: "Crisis Grants and council phone numbers", tag: "32 councils" },
@@ -456,6 +457,7 @@ export const ABOUT: NavItem[] = [
   { href: "/about", label: "About Scotland Counted" },
   { href: "/for-organisations", label: "For organisations" },
   { href: "/advertise", label: "Advertising and sponsorship" },
+  { href: "/advice", label: "Free confidential advice" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
 ];

@@ -1,5 +1,6 @@
 import { Header, Footer } from "@/components/Chrome";
 import CommandPalette from "@/components/Command";
+import AdvicePromotion from "@/components/AdvicePromotion";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import CookieBanner from "@/components/CookieBanner";
 import NudgeTracker from "@/components/NudgeTracker";
@@ -25,6 +26,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main" className="flex-1">
         {children}
       </main>
+      <AdvicePromotion />
       <Footer />
       {analyticsEnabled && <CookieBanner />}
       <CommandPalette />

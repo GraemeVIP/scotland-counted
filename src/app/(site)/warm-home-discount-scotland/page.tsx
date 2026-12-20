@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import WarmHome from "@/components/trackers/WarmHome";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, SectionHead, CTA, Callout } from "@/components/Blocks";
@@ -212,6 +213,10 @@ export default function WarmHomeDiscountScotlandPage() {
               caption="Exact 2026/27 criteria from GOV.UK (The Warm Home Discount Scheme: if you live in Scotland)."
             />
           </div>
+
+          <GuideAdvice question="Unsure if you qualify for the Warm Home Discount?">
+            We can help you check whether you need to apply to your supplier. You can ask us about other money worries too.
+          </GuideAdvice>
         </ContentFrame>
 
         <ContentFrame as="section" className="pt-16">

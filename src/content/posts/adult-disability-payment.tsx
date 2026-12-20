@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -68,6 +69,10 @@ export default function Post() {
           Payment and tells you when. You can&apos;t get both at the same time.
         </p>
       </Aside>
+
+      <GuideAdvice question="Unsure how to describe the help you need?">
+        We can help you put everyday examples into words for your Adult Disability Payment application.
+      </GuideAdvice>
 
       <H2 id="apply">How to apply for adult disability payment</H2>
       <P>The application comes in two parts, online or by phone and paper.</P>

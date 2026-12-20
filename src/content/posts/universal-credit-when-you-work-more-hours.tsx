@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -129,6 +130,10 @@ export default function Post() {
           help with rent.
         </LI>
       </UL>
+
+      <GuideAdvice question="Do your Universal Credit figures look different?">
+        We can help you compare your pay dates with the dates on your statement and check what changed.
+      </GuideAdvice>
 
       <H2 id="working-hours">Universal Credit and working hours: what the jobcentre expects</H2>
       <P>

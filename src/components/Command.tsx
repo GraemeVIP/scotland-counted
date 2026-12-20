@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { adviceLink } from "@/lib/adviceAnalytics";
 import { useRouter } from "next/navigation";
 import type { Item } from "@/lib/commandRegistry";
 import { HUBS, INVESTIGATIONS_HUB, hubColor, type HubId } from "@/lib/data/navigation";
@@ -306,6 +307,7 @@ export default function CommandPalette() {
       }
       return;
     }
+    if (item.href === "/advice") adviceLink("click", "search");
     setOpen(false);
     router.push(item.href);
   }

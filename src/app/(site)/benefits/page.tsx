@@ -110,6 +110,9 @@ export default function BenefitsPage() {
               Check who can get a Crisis Grant and how to apply.
             </Link>
           </p>
+          <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
+            Unsure what you can claim? <Link href="/advice" className="font-semibold underline underline-offset-4">Ask us for free benefits advice</Link> about your circumstances.
+          </p>
           {hub.groups.map((group) => (
             <section key={group.heading} className="pb-12">
               <SectionHead eyebrow={hub.label} title={group.heading} />

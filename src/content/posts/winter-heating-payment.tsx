@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { WINTER_HEATING_PAYMENT as WHP } from "@/lib/data/benefits";
@@ -40,6 +41,10 @@ export default function Post() {
         </LI>
         <LI>Support for Mortgage Interest, with a child under 5 or one of the premiums above</LI>
       </UL>
+
+      <GuideAdvice question="Does your benefit qualify you for Winter Heating Payment?">
+        Tell us what you get and we’ll help you check which rules apply to you.
+      </GuideAdvice>
 
       <H2 id="when">When is it paid?</H2>
       <P>

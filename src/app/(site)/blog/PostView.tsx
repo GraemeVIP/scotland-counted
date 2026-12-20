@@ -3,6 +3,7 @@ import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
 import ArticleToc from "@/components/ArticleToc";
+import AdvicePromotion from "@/components/AdvicePromotion";
 import AuthorBio from "@/components/AuthorBio";
 import { Page } from "@/components/Blocks";
 import EditorialImage from "@/components/EditorialImage";
@@ -280,6 +281,8 @@ export function PostView({ slug }: { slug: string }) {
             </>
           )}
         </article>
+
+        <AdvicePromotion inline />
 
         {EXPENSE_STORY_SLUGS.has(post.slug) && (
           <div className="pt-12 max-w-[940px] mx-auto">

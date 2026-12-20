@@ -11,6 +11,7 @@ export default function SharePage({
   text,
   path,
   label = "Share",
+  hideFacebook = false,
   className = "",
 }: {
   title: string;
@@ -19,6 +20,7 @@ export default function SharePage({
   path?: string;
   /** Short lead-in label shown beside the share buttons. */
   label?: string;
+  hideFacebook?: boolean;
   className?: string;
 }) {
   const pathname = usePathname() || "/";
@@ -72,19 +74,21 @@ export default function SharePage({
             <path d="M8.1 6.65c-.29 0-.61.11-.88.41-.38.42-1.09 1.13-1.09 2.46 0 1.34.97 2.79 1.12 2.99.15.2 1.98 3.19 4.97 4.35 2.45.96 3.01.78 3.57.72.62-.07 1.93-.8 2.2-1.57.27-.77.27-1.44.19-1.58-.08-.14-.29-.21-.61-.37l-2.24-1.06c-.3-.12-.51-.16-.72.16l-1.02 1.24c-.19.21-.38.23-.69.08a8.06 8.06 0 0 1-3.94-3.47c-.15-.27 0-.42.13-.56.47-.51.74-.87.89-1.2.1-.22.04-.42-.04-.58l-.85-2.04c-.17-.4-.36-.39-.63-.39Z" />
           </svg>
         </a>
-        <a
-          href={facebookHref}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          onClick={() => trackShare("facebook", { contentType: "page", itemId: sharePath, pagePath: pathname })}
-          className={`${iconClass} bg-[#0860cf] hover:bg-[#064ba5]`}
-          aria-label={`Share on Facebook: ${title}`}
-          title="Share on Facebook"
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d={facebookPath} />
-          </svg>
-        </a>
+        {!hideFacebook && (
+          <a
+            href={facebookHref}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            onClick={() => trackShare("facebook", { contentType: "page", itemId: sharePath, pagePath: pathname })}
+            className={`${iconClass} bg-[#0860cf] hover:bg-[#064ba5]`}
+            aria-label={`Share on Facebook: ${title}`}
+            title="Share on Facebook"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={facebookPath} />
+            </svg>
+          </a>
+        )}
         <a
           href={xHref}
           target="_blank"

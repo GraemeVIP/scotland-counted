@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, SectionHead, CTA } from "@/components/Blocks";
 import EditorialImage from "@/components/EditorialImage";
@@ -120,6 +121,10 @@ export default function SimdPostcodeCheckerPage() {
               },
             }}
           />
+
+          <GuideAdvice question="Looking for support where you live?">
+            Tell us your council area and what you need. We’ll help you find local services or grants.
+          </GuideAdvice>
         </ContentFrame>
 
         <ContentFrame className="pt-10">

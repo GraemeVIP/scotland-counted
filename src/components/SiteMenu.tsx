@@ -470,6 +470,15 @@ export function MobileMenu({
           </button>
 
           <Link
+            href="/advice"
+            onClick={onNavigate}
+            aria-current={pathname === "/advice" ? "page" : undefined}
+            className="ui flex min-h-12 items-center justify-between gap-3 rounded-[var(--r-m)] bg-[#082459] px-4 py-3 text-[16px] font-semibold text-white no-underline"
+          >
+            Ask for free advice <span aria-hidden="true" className="text-[#ffda80]">→</span>
+          </Link>
+
+          <Link
             href="/advertise"
             onClick={onNavigate}
             data-advertise="menu"

@@ -117,16 +117,16 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
 
   return (
     <section
-      className="border-y border-[var(--rule)] bg-[var(--paper-2)] py-12 sm:py-16"
+      className="pb-2"
       aria-labelledby="more-to-explore"
     >
-      <div className="max-w-[1232px] mx-auto px-5 sm:px-8 lg:px-14">
+      <div className="max-w-[1448px] mx-auto px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="max-w-[680px]">
             <p className="kicker mb-2 text-[var(--brand)]">Read, check, understand</p>
             <h2
               id="more-to-explore"
-              className="display-stat text-[clamp(32px,3.8vw,50px)] max-w-[18ch]"
+              className="h2 text-[clamp(32px,3.8vw,50px)]"
             >
               Something useful to read
             </h2>
@@ -181,60 +181,29 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
 
       </div>
 
-      {/*
-        The track escapes the content container. Its left padding mirrors the
-        grid exactly, the responsive gutters below 1,232px and the centring
-        formula above it, so the first card sits flush under the heading. The
-        right-hand side is unconstrained: the next card is cut by the edge of
-        the screen, which is the one boundary a reader trusts to mean "keep
-        going". Padding on a scroll container also clips scrolled cards at the
-        content edge on the left, which keeps the rail on the grid mid-scroll.
-      */}
-      <div className="blog-carousel-viewport relative mt-7 min-w-0 max-w-full">
+      <div className="mx-auto mt-7 max-w-[1448px] px-4 sm:px-6">
           <div
             ref={trackRef}
             onKeyDown={onKeyDown}
-            className="blog-carousel-track flex min-w-0 max-w-full snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 pr-5 sm:pr-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand)]"
+            className="blog-carousel-track relative flex min-w-0 max-w-full snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand)]"
             tabIndex={0}
             role="region"
             aria-roledescription="carousel"
             aria-label="Scotland Counted explainers and investigations"
           >
             {posts.map((post, index) => {
-              const category = getPostCategory(post.category);
-
               return (
                 <article
                   key={post.slug}
                   ref={(node) => {
                     cardRefs.current[index] = node;
                   }}
-                  /*
-                   * No per-card scale or dimming. Both were tied to the single
-                   * "active" index, which is meaningless when two or three
-                   * cards are on screen: it dimmed cards the reader was
-                   * plainly looking at, and re-animated every card on every
-                   * scroll. The hover lift carries the life instead.
-                   */
-                  className="group snap-start overflow-hidden rounded-[var(--r-l)] border border-[var(--rule)] bg-[var(--surface)] shadow-[var(--shadow-1)] transition-shadow duration-300 ease-[var(--ease)] hover:shadow-[var(--shadow-3)] motion-reduce:transition-none"
+                  className="group min-w-0 shrink-0 basis-full snap-start overflow-hidden rounded-[22px] border border-[var(--rule)] bg-[var(--surface)] transition-colors hover:border-[var(--action-text)] md:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-40px)/3)]"
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${index + 1} of ${posts.length}: ${post.title}`}
-                  /*
-                   * One whole card on a phone, several on a wide screen.
-                   *
-                   * The rail used to sit at 78vw everywhere, so a phone always
-                   * showed a sliver of the next card down the right-hand edge.
-                   * A slice that thin does not read as "there is more", it
-                   * reads as a card that has been cut off, and it pulled the
-                   * one you were meant to be reading off centre. 100% here is
-                   * the width of the track, so the card fills the screen on a
-                   * phone and caps at 430px once there is room for company.
-                   * Swiping is signposted by the hint and the rail below.
-                   */
-                  style={{ flex: "0 0 min(430px, 100%)" }}
                 >
-                  <Link href={postPath(post.slug)} className="block no-underline">
+                  <Link href={postPath(post.slug)} className="flex h-full flex-col no-underline">
                     <div className="relative aspect-[1.9/1] overflow-hidden bg-[var(--deep)]">
                       {post.image ? (
                         <Image
@@ -242,41 +211,25 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
                           alt={post.image.alt}
                           fill
                           loading={index === 0 ? "eager" : "lazy"}
-                          sizes="(min-width: 1024px) 430px, 100vw"
+                          sizes="(min-width: 1280px) 456px, (min-width: 768px) 50vw, 100vw"
                           className="object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                           style={{ objectPosition: post.image.objectPosition ?? "center" }}
                         />
                       ) : (
                         <div className="absolute inset-0 saltire-hero" />
                       )}
-                      {/*
-                        The scrim was 0.12 opaque at the halfway mark and clear
-                        above it, fine behind a two-line title, useless behind
-                        a four-line one, where the top lines sat on bare
-                        photograph. It now holds opacity most of the way up, and
-                        the title is capped at two lines so it cannot climb into
-                        the part that is still bright.
-                      */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-[rgba(12,18,34,0.94)] via-[rgba(12,18,34,0.62)] to-[rgba(12,18,34,0.12)]" />
-                      <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6">
-                        {/* The dark-background variant: these sit on a scrimmed
-                            photograph, where the light-index colours fail. */}
-                        <p
-                          className="ui text-[15px] font-[620]"
-                          style={{ color: category?.colorOnDark ?? "#8bb8ff" }}
-                        >
-                          {category?.name ?? "Explained"}
-                        </p>
-                        <h3 className="blog-carousel-title mt-2 text-[23px] font-[640] leading-[1.12] tracking-[-0.025em] text-white sm:text-[27px]">
-                          {post.title}
-                        </h3>
-                      </div>
                     </div>
-                    <div className="p-4 sm:p-5">
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <p className="ui text-[15px] font-semibold text-[var(--action-text)]">
+                        {getPostCategory(post.category)?.name ?? "Explained"}
+                      </p>
+                      <h3 className={`mt-2 mb-3 font-[620] leading-[1.16] tracking-[-0.03em] group-hover:text-[var(--action-text)] ${post.title.length > 90 ? "text-[22px]" : "text-[clamp(22px,2vw,27px)]"}`}>
+                        {post.title}
+                      </h3>
                       <p className="blog-carousel-excerpt text-[15.5px] leading-[1.5] text-[var(--ink-2)]">
                         {post.standfirst}
                       </p>
-                      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
                         <p className="ui text-[15px] font-[540] text-[var(--ink-3)]">
                           {fmtDate(post.updated ?? post.date)} · {post.readingMinutes} min read
                         </p>
@@ -291,18 +244,7 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
             })}
           </div>
 
-          {/*
-            There is deliberately no edge treatment here.
-
-            This corner held a round, shadowed → glyph on a gradient wash. The
-            glyph was the worse half, pointer-events:none meant a click passed
-            through it to the headline underneath and opened whichever article
-            happened to be there, but the wash was not pulling its weight
-            either. A card cut off by the edge of the rail already says the rail
-            continues; painting the page colour over that card only makes it
-            look faded or broken, and costs a card its right-hand third.
-          */}
-        </div>
+      </div>
 
         <p className="ui mt-3 flex items-center gap-2 px-5 text-[15px] font-[540] text-[var(--ink-3)] sm:hidden">
           Swipe to browse <span aria-hidden="true" className="text-[var(--brand)]">→</span>
@@ -313,7 +255,7 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
           on screen the old sum reported a reader who could already see a fifth
           of the rail as 6% through it.
         */}
-        <div className="mx-auto max-w-[1232px] px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto max-w-[1448px] px-4 sm:px-6">
           <div className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--rule)]" aria-hidden="true">
             <div
               className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-200 ease-[var(--ease)] motion-reduce:transition-none"

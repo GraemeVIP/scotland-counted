@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Page, PageHeader, HeaderFacts, InShort } from "@/components/Blocks";
 import { JsonLd, faqJsonLd, meta } from "@/lib/seo";
@@ -145,6 +146,10 @@ export default function CouncilTaxPage() {
         </PageHeader>
 
         <CouncilTaxLookup />
+
+        <GuideAdvice question="Need help making sense of your council tax bill?">
+          We can help you check your band, water charges and any discounts you might be missing.
+        </GuideAdvice>
 
         <NextStepStrip
           className="mt-7"

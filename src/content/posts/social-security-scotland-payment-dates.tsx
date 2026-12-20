@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import { paymentDate, paymentGap, winterDates } from "@/lib/paymentGap";
 import PaymentGap from "@/components/winter/PaymentGap";
 import Link from "@/components/IntentLink";
@@ -46,6 +47,10 @@ export default function Post() {
         regular 28 December payment arrives on 23 December, your next usual date would be
         25 January 2027. If you usually get paid on 4 January, the money comes on 31 December and your next date would be 1 February. Check your own payment schedule.
       </P>
+
+      <GuideAdvice question="Still waiting for a payment?">
+        We can help you check when it was due and how to chase it up.
+      </GuideAdvice>
 
       <H2 id="all">Every bank holiday change to 2028</H2>
       <P>

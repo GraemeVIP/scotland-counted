@@ -158,6 +158,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/data`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6, lastModified: seoRefresh },
     { url: `${site.url}/advertise`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${site.url}/advice`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-20T00:00:00Z") },
     { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/corrections`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/accessibility`, changeFrequency: "yearly", priority: 0.3, lastModified: repositioning },

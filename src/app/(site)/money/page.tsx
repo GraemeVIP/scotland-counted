@@ -179,6 +179,9 @@ export default function MoneyHub() {
               Every figure links to the official source it came from, and the tax year it
               applies to is always on the page.
             </p>
+            <p>
+              If your pay looks wrong or you’re struggling to cover the bills, <Link href="/advice" className="font-semibold underline underline-offset-4">ask for free help with money worries</Link>.
+            </p>
           </InShort>
 
           <section className="pt-12">

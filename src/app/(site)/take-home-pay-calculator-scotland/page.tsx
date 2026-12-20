@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import PayChange from "@/components/winter/PayChange";
 import { Suspense } from "react";
 import Link from "@/components/IntentLink";
@@ -129,6 +130,10 @@ export default function TakeHomePayCalculator() {
           >
             <Calculator />
           </Suspense>
+
+          <GuideAdvice question="Does your payslip show a different amount?">
+            We can help you check your tax code and deductions and work out what to ask payroll.
+          </GuideAdvice>
           <PayChange />
         </ContentFrame>
 

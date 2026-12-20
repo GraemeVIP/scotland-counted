@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { CITY_ORDER, CITY_PAY } from "@/lib/data/money";
 import { Prose, Lead, P, H2, H3, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
@@ -89,6 +90,10 @@ export default function Post() {
           </>
         }
       />
+
+      <GuideAdvice question="Is your housing payment falling short of your rent?">
+        We can help you check your local rate and look for help with the gap.
+      </GuideAdvice>
 
       <H2 id="glasgow">LHA Glasgow 2026: the Greater Glasgow gap</H2>
       <BigStat

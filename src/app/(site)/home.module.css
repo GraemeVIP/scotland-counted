@@ -1,0 +1,83 @@
+.home {
+  --home-line: var(--rule-strong);
+  --home-radius: 22px;
+}
+
+.home :global(.eyebrow),
+.home :global(.tile-key),
+.home :global(.kicker) {
+  font: 600 15px/1.35 var(--font-sans);
+  text-transform: none;
+  letter-spacing: .005em;
+}
+
+.home :global(.eyebrow) { color: var(--action-text); }
+.home :global(.tile),
+.resources {
+  border-radius: var(--home-radius);
+  box-shadow: 0 4px 16px rgb(6 28 67 / 4%);
+}
+.resources {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.home :global(.tile) :global(.display-stat) { color: var(--action-text); }
+.wage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(20px, 2.5vw, 40px);
+  border-radius: var(--home-radius);
+  color: white;
+  background: radial-gradient(ellipse at 100% 0%, #1469d9, transparent 74%), linear-gradient(145deg, #064397, #061c49);
+  text-decoration: none;
+}
+.wage :global(.tile-key) { color: #e1edff; }
+.wage:hover > :first-child { text-decoration: underline; text-underline-offset: 4px; }
+.compare form {
+  background: var(--paper);
+  border-color: var(--home-line);
+  padding: clamp(20px, 2.6vw, 40px);
+  box-shadow: none;
+}
+.compare form label { font-size: 15px; }
+.finding {
+  display: grid;
+  align-items: center;
+  gap: 24px;
+  text-decoration: none;
+}
+.finding:hover :global(.display-stat) { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+@media (min-width: 640px) {
+  .wage { grid-column: span 2; }
+}
+@media (min-width: 1024px) {
+  .wage { grid-row: span 2; }
+  .finding { grid-template-columns: .85fr 1.15fr; gap: 40px; }
+}
+
+.home h2[id] { scroll-margin-top: 52px; }
+.connect {
+  display: grid;
+  gap: 20px;
+}
+.connect > aside,
+.connect > div > section { margin: 0; }
+.connect > aside > a,
+.connect > div > section {
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-radius: var(--home-radius);
+  padding: clamp(22px, 3vw, 36px);
+}
+.connect > aside > a { height: 100%; background: var(--surface); }
+.connect > div > section { height: 100%; }
+.connect > aside > a > svg { display: none; }
+.connect > div h2 { font-size: 24px; }
+.connect > aside > a > span { align-self: flex-start; }
+@media (min-width: 900px) {
+  .connect { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

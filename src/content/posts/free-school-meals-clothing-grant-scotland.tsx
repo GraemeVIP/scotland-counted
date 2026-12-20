@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import SchoolPayments from "@/components/trackers/SchoolPayments";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
@@ -145,6 +146,10 @@ export default function Post() {
         <a href="https://www.falkirk.gov.uk/benefits/free-school-meals-and-school-clothing-grants">Falkirk</a>,
         a family with two eligible pupils can expect £45 at Christmas, £10 in February and £50 at Easter.
       </P>
+
+      <GuideAdvice question="Unsure which school costs you can get help with?">
+        We can help you check the rules for meals, clothing and holiday payments in your council area.
+      </GuideAdvice>
 
       <H2 id="apply">How to apply</H2>
       <H3>Use one council application where possible</H3>

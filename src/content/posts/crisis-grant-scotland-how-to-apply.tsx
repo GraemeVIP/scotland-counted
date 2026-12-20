@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import CrisisGrantDirectory from "@/components/CrisisGrantDirectory";
 import Link from "@/components/IntentLink";
 import { Prose, P, H2, H3, UL, LI, Aside } from "@/components/Prose";
@@ -34,6 +35,10 @@ export default function Post() {
         you are now. If you’re stranded and need help to get home, ask the council where you’re stuck.
         See the <a href="https://www.gov.scot/publications/scottish-welfare-fund-statutory-guidance-2/pages/5/">rules on where to apply</a>.
       </P>
+
+      <GuideAdvice question="Need help before you apply for a Crisis Grant?">
+        We can help you work out what to put on the form. If you need help today, contact your council now. Don’t wait for our reply.
+      </GuideAdvice>
 
       <H2 id="covers">What can it pay for?</H2>
       <UL>

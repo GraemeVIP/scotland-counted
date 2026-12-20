@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -64,6 +65,10 @@ export default function Post() {
         ]}
         caption="The qualifying benefits are Pension Credit, Universal Credit, income based Jobseeker's Allowance, income related ESA and Income Support. mygov.scot has an eligibility checker for other situations, including care homes."
       />
+
+      <GuideAdvice question="Not sure how much winter fuel payment you should get?">
+        We can help you check the amount for your household and who to contact if it looks wrong.
+      </GuideAdvice>
 
       <H2 id="when">When is the winter fuel payment paid?</H2>
       <P>
