@@ -68,7 +68,7 @@ export default function Privacy() {
             postcode only until the email tool reads it. Sum tools run inside your browser.
           </p>
           <p>
-            We have no login accounts. The weekly winter email is optional. Sending a question does not sign you up.
+            We have no login accounts. Registering your interest in The Count is optional. Sending a question does not add you to the list.
           </p>
         </InShort>
 
@@ -98,8 +98,8 @@ export default function Privacy() {
                 b: "Sums run on your own device. Pay and pension figures stay out of visit stats. Council tax lookups only send the postcode to find your council.",
               },
               {
-                t: "The weekly winter email",
-                b: "When you start a request, hCaptcha checks for automated submissions. Web3Forms sends us your email address, your request and the title and link of the article you used. We ask you to confirm by reply. We use your consent to send one email a week until 31 January 2027. You can stop at any time by replying with Stop. We keep the request and reply to record your choice. We keep a record of opt outs so we know who to leave out.",
+                t: "Registering interest in The Count",
+                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address and the title and link of the article you used. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time.",
               },
             ].map((row) => (
               <div
@@ -246,8 +246,8 @@ export default function Privacy() {
               <tbody>
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
-                  ["hCaptcha", "Checks for automated weekly email requests", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for the weekly email to our inbox", "For advice, your email address, question and any topics you select. For the weekly email, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
+                  ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],
@@ -280,7 +280,7 @@ export default function Privacy() {
                 the <Link href="/contact">contact page</Link>.
               </p>
               <p>
-                You can also use the contact page to cancel the weekly email. We won’t add you again unless you ask.
+                You can also use the contact page to ask us to remove your address from the interest list for The Count.
               </p>
             </div>
             <div className="space-y-4 text-[17px] leading-[1.6] text-[var(--ink-2)]">

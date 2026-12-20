@@ -79,7 +79,7 @@ export const site = {
   },
 
   /**
-   * The old council alert form stays disabled. Winter email requests use the contact form ID.
+   * The old council alert form stays disabled. Registrations of interest use the contact form ID.
    */
   web3formsKey: "",
 

@@ -60,7 +60,7 @@ const FAQ = [
   },
   {
     q: "Why do you ask for my name and email?",
-    a: "So we can write back to you. This form does not sign you up for the weekly email.",
+    a: "So we can write back to you. Sending a question does not register your interest in The Count.",
   },
   {
     q: "Can Scotland Counted help with a personal benefit or housing case?",

@@ -3,14 +3,12 @@
 import { useEffect, useState } from "react";
 import { creditByCouncil, creditCheck, creditChecked } from "@/lib/data/energyCredit";
 import { councils } from "@/lib/data/councils";
-import { useWinterDigestOpen } from "./WinterDigest";
 import SharePage from "@/components/SharePage";
 import { trackEvent } from "@/lib/analytics";
 import s from "./tools.module.css";
 
 const areas = councils.map(({name, slug}) => ({name, slug, ...creditByCouncil[slug]}));
 export default function CreditTracker() {
-  const digestOpen = useWinterDigestOpen();
   const [postcode, setPostcode] = useState("");
   const [slug, setSlug] = useState("");
   const [band, setBand] = useState("");
@@ -97,6 +95,6 @@ export default function CreditTracker() {
         {a.update && <p>{a.update}</p>}{a.paidInFull && <p>{a.paidInFull}</p>}<div><a href={a.url}>{a.update ? "Read the council notice" : "Visit the council site"}</a></div>
       </li>)}</ul>
     </details>
-    {digestOpen && <p><a href="#winter-email" onClick={() => trackEvent("energy_credit_digest_click")}>Get Scotland’s bills and payments update every Sunday</a> until 31 January 2027.</p>}
+    <p><a href="#winter-email" onClick={() => trackEvent("energy_credit_digest_click")}>Register your interest in email updates about bills and payments</a></p>
   </section>;
 }

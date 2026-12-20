@@ -657,8 +657,8 @@ export const sources: Source[] = [
     id: "clacks-energy-credit-2026",
     title: "Scottish Energy Payment",
     publisher: "Clackmannanshire Council",
-    url: "https://www.clacks.gov.uk/housing/scottishenergypayment/",
-    used: "December target and the main home check on 30 November.",
+    url: "https://www.clacks.gov.uk/housing/scottishenergypaymentfaq/",
+    used: "Two payment phases and the January Direct Debit reduction.",
   },
   {
     id: "renfrewshire-energy-credit-2026",
@@ -1540,8 +1540,8 @@ export const sources: Source[] = [
     id: "north-ayrshire-energy-credit-2026",
     title: "£100 payment to help with energy costs",
     publisher: "North Ayrshire Council",
-    url: "https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs",
-    used: "North Ayrshire’s December 2026 credit target, automatic assessment and local eligibility details.",
+    url: "https://www.north-ayrshire.gov.uk/news/update-on-100-support-with-energy-costs",
+    used: "The credit already applied, the unchanged December payment and the January to March instalments.",
   },
   {
     id: "energy-payment-extension-scotland",

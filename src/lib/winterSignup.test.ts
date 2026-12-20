@@ -17,7 +17,7 @@ test("a missing challenge response, trap field or invalid email prevents a reque
   assert.equal(winterSignupData(form, "sample", title, url), null);
 });
 
-test("the notification uses the article metadata and keeps the consent workflow intact", () => {
+test("the notification uses the article metadata and records interest without a subscription", () => {
   const form = new FormData();
   form.set("email", "reader@example.org");
   form.set("article_url", "https://example.org/?postcode=private");
@@ -29,7 +29,7 @@ test("the notification uses the article metadata and keeps the consent workflow 
   assert.equal(result.get("article"), title);
   assert.equal(result.get("h-captcha-response"), "sample");
   assert.equal(result.get("email"), "reader@example.org");
-  assert.equal(result.get("subject"), "The Count | Winter email request");
-  assert.match(String(result.get("message")), /ask me to confirm/);
+  assert.equal(result.get("subject"), "The Count | Registration of interest");
+  assert.equal(result.get("message"), "I’m interested in The Count. Please let me know if it launches.");
   assert.equal(result.has("extra"), false);
 });

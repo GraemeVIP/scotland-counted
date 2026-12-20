@@ -8,12 +8,12 @@ export function winterSignupData(input: FormData, token: string, title: string, 
   // Send only the canonical article, never the visitor's query string or hash.
   const data = new FormData();
   data.set("access_key", formKey);
-  data.set("subject", "The Count | Winter email request");
+  data.set("subject", "The Count | Registration of interest");
   data.set("from_name", "Scotland Counted");
   data.set("email", email.trim());
   data.set("article", title);
   data.set("article_url", articleUrl);
-  data.set("message", "Please ask me to confirm one weekly Scotland Counted email until 31 January 2027.");
+  data.set("message", "I’m interested in The Count. Please let me know if it launches.");
   data.set("h-captcha-response", token);
   return data;
 }

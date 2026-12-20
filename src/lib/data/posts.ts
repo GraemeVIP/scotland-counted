@@ -3376,13 +3376,13 @@ export const posts: Post[] = [
     description:
       "When will you get the £100 council tax credit? Check all 32 Scottish councils by postcode to see the latest dates and what happens if you’ve paid in full.",
     standfirst:
-      "It depends on your council and how you pay. If you qualify and pay by Direct Debit, Fife will take £100 less in January. Dundee will take it off your final instalment. Check your postcode below.",
+      "North Ayrshire has added the £100 to eligible accounts. Dumfries and Galloway will do it on 22 December. Your Direct Debit could stay the same until March. Check your council below.",
     date: "2026-10-30",
-    updated: "2026-12-17",
+    updated: "2026-12-20",
     checked: "2026-12-17",
     category: "money-and-bills",
     tags: ["£100 energy payment", "Council tax bands", "Energy bills", "UK Budget"],
-    readingMinutes: 4,
+    readingMinutes: 5,
     guideImage: true,
     image: {
       src: "/images/editorial/guide-100-energy-payment-scotland.webp",
@@ -3409,13 +3409,13 @@ export const posts: Post[] = [
         { label: "Bands E to H", value: "If you get Council Tax Reduction" },
         { label: "Dundee", value: "Final Direct Debit instalment" },
         { label: "Fife", value: "January 2027 Direct Debit" },
-        { label: "Clackmannanshire and North Ayrshire", value: "December 2026 target" },
-        { label: "Renfrewshire", value: "Watch for a letter. No date yet." },
+        { label: "North Ayrshire", value: "Credit added. Savings from January" },
+        { label: "Dumfries and Galloway", value: "22 December 2026" },
       ],
-      asOf: "All 32 councils checked on 17 December 2026",
+      asOf: "All 32 checked on 17 December. Seven updates on 20 December 2026.",
       source: {
         publisher: "Scottish Government",
-        url: "https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/",
+        url: "https://www.gov.scot/publications/local-government-finance-circular-11-2026-gbp100-energy-payment-guidance-for-local-authorities/",
       },
       nextStep: { label: "Check your council and band", href: "#council-check" },
     },
@@ -3432,7 +3432,7 @@ export const posts: Post[] = [
     faq: [
       {
         q: "Who gets the £100 energy payment?",
-        a: "The Scottish plan covers all households in council tax bands A to D and households in bands E to H that get Council Tax Reduction.",
+        a: "The council checks your main home on 30 November 2026. Bands A to D and homes receiving Council Tax Reduction qualify. Special rules cover some exempt homes.",
       },
       {
         q: "Is Scotland getting the £100 energy payment?",
@@ -3444,7 +3444,7 @@ export const posts: Post[] = [
       },
       {
         q: "When will the £100 energy payment be paid in Scotland?",
-        a: "The Scottish Budget analysis gave January 2027 as the start, but Clackmannanshire, Fife and North Ayrshire aim to add the credit in December 2026. Check your council for its timetable. The 4 January start date is for England only.",
+        a: "North Ayrshire has added the credit. Dumfries and Galloway will add it on 22 December and East Ayrshire by 31 December. Check your council for its timetable. The 4 January start date is for England only.",
       },
       {
         q: "Will the £100 go into my bank account?",
@@ -3456,7 +3456,7 @@ export const posts: Post[] = [
       },
       {
         q: "Do I need to apply for the £100 energy payment in Scotland?",
-        a: "Clackmannanshire, Fife, North Ayrshire and Renfrewshire say eligible households do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
+        a: "East Ayrshire, Argyll and Bute, Dumfries and Galloway, Fife and Renfrewshire say you do not need to apply. If you live elsewhere, check your council’s website for instructions rather than assuming the same process.",
       },
       {
         q: "How do I find out my council tax band in Scotland?",
