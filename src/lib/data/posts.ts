@@ -1483,7 +1483,7 @@ export const posts: Post[] = [
     title:
       "Kilmarnock MP Lillian Jones’s £23,437 power bill: how one £20,385 payment took 84% of Scotland’s MP other costs",
     seoTitle:
-      "Kilmarnock MP Lillian Jones £23,437 Yu Energy Bill (84% of MP Other Costs)",
+      "Lillian Jones £23,437 Power Bill: £20,385 Took 84% of Other Costs",
     description:
       "Public cash paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones, equal to over nine years of her office power bills. The £20,385 entry alone took 84% of Scotland's MP other costs.",
     standfirst:

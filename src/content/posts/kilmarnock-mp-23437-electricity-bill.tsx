@@ -648,10 +648,10 @@ export default function KilmarnockMp23437ElectricityBill() {
         £174.50 for an office TV licence, and £90 for a printed giant cheque.
       </P>
       <P>
-        On top of her £232,765 staff payroll, taxpayers also paid <strong>£3,756</strong> for
-        outside digital, comms, and press help. That covered £1,500 to Warriers Studio in May 2026,
-        £1,500 for comms support in July 2026, and £756 to the Press Association for staff training.
-        The files do not say what work came back for those two £1,500 bills.
+        We also found <strong>£3,756</strong> for outside digital, comms, and press help across her
+        staffing files. That includes £1,500 to Warriers Studio inside her 2025/26 staffing total,
+        plus £1,500 for comms support and £756 to the Press Association in 2026/27. The files do not
+        say what work came back for either £1,500 bill.
       </P>
 
       <Aside title="IPSA did claw back a £84 duplicate banner">
@@ -664,8 +664,8 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       <P>
         In 2025/26, her full IPSA total was <strong>£341,200</strong>, not counting her MP pay.
-        Take out her staff budget (£232,765) and she spent <strong>£108,435</strong>. That puts her
-        15th of Scotland&apos;s 57 MPs, and 3rd for office spend.
+        Take out her 2025/26 staffing spend (£232,765) and she spent <strong>£108,435</strong>. That
+        puts her 15th of Scotland&apos;s 57 MPs, and 3rd for office spend.
       </P>
 
       <Expand summary="Check and download all 233 entries since July 2024">
