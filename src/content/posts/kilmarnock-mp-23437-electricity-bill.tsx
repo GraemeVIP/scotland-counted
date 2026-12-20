@@ -193,10 +193,10 @@ export default function KilmarnockMp23437ElectricityBill() {
             than a full year&apos;s rent on her office.
           </>,
           <>
-            Her normal office pot had only <strong>£4,260</strong> left. Instead of bursting her
-            cap, IPSA paid £20,385 from an uncapped side pot where she took{" "}
+            Her normal office pot had only <strong>£4,260</strong> left. IPSA paid £20,385 from its
+            uncapped other costs pot instead, where that single payment took{" "}
             <a href="#how-ipsa-paid-it">
-              <strong>84% of every £1 spent by all 57 Scottish MPs</strong>
+              <strong>84p of every £1 spent by all 57 Scottish MPs</strong>
             </a>
             .
           </>,
@@ -369,7 +369,7 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       {/* ------------------------------------------------------------ 2 */}
       <Finding n={2} id="how-ipsa-paid-it">
-        How one bill took 84% of Scotland&apos;s uncapped pot
+        How one £20,385 payment took 84% of Scotland&apos;s MP other costs
       </Finding>
       <P>
         That £23,437 bill was strange enough on its own. Then we checked how IPSA paid it, and the
@@ -646,6 +646,12 @@ export default function KilmarnockMp23437ElectricityBill() {
       <P>
         She also billed £840 marked only &ldquo;EAST AYRSHIRE&rdquo;, £295 for a front cover advert,
         £174.50 for an office TV licence, and £90 for a printed giant cheque.
+      </P>
+      <P>
+        On top of her £232,765 staff payroll, taxpayers also paid <strong>£3,756</strong> for
+        outside digital, comms, and press help. That covered £1,500 to Warriers Studio in May 2026,
+        £1,500 for comms support in July 2026, and £756 to the Press Association for staff training.
+        The files do not say what work came back for those two £1,500 bills.
       </P>
 
       <Aside title="IPSA did claw back a £84 duplicate banner">
