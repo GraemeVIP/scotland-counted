@@ -52,7 +52,7 @@ export default function FirstPage() {
     <p>That is £26,000 in cash before legal fees, even when your tax bill is zero. Check the <G t="valuation">valuation</G> in the <a href={sources.home}>Home Report</a>. Then run your numbers in our <Link href={guides.costs.href}>house purchase costs tool</Link>.</p>
 
     <h2>Lifetime ISA rules and claiming relief</h2>
-    <p>Using a UK Lifetime ISA (LISA)? Your account must be open for at least 12 months, and the home must cost £450,000 or less. Tell your solicitor early. Some firms charge a small extra fee to claim the bonus. Check quotes on our <Link href={guides.fees.href}>solicitor fees page</Link> first.</p>
-    <p>Your solicitor claims the £600 tax cut on your <a href={sources.lbtt}>tax form</a> on entry day. Check the final bill before you send your cash.</p>
+    <p>Using a UK Lifetime ISA (LISA)? You must wait at least 12 months from your first payment into the account before you buy. The home must cost £450,000 or less and you need a mortgage. Check the <a href="https://www.gov.uk/lifetime-isa/withdrawing-money-from-your-lifetime-isa">Lifetime ISA rules</a> with your solicitor before you take money out. Check quotes on our <Link href={guides.fees.href}>solicitor fees page</Link> first.</p>
+    <p>If you qualify, ask your solicitor to claim up to £600 in relief on your <a href={sources.lbtt}>tax form</a>. Check the final bill before you send your cash.</p>
   </BuyingGuide>;
 }

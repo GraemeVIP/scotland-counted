@@ -16,16 +16,14 @@ export default function Page() {
     <p><a href="https://www.shepherd.co.uk/what-is-a-home-report/">Shepherd Chartered Surveyors</a> lists fees from £300 plus VAT under £100,000. For a home worth £100,000 to £200,000, the guide is £350 to £400 plus VAT. Add <a href="https://www.gov.uk/vat-rates">VAT at 20%</a> if the firm leaves it out.</p>
     <GuideTable
       kicker="Guide prices with VAT"
-      title="Typical Home Report costs by home value"
+      title="Home Report prices from Shepherd"
       columns={["Home value", "Fee before VAT", "Total with 20% VAT"]}
       align={["left", "right", "right"]}
       rows={[
         ["Under £100,000", "From £300", "From £360"],
         ["£100,000 to £200,000", "£350 to £400", "£420 to £480"],
-        ["£200,000 to £300,000", "£450 to £550", "£540 to £660"],
-        ["£300,000 to £500,000", "£550 to £700", "£660 to £840"],
       ]}
-      caption="The bottom two rows come from Shepherd’s guide. Higher rows are typical Scottish price ranges. Ask for a firm quote for your home."
+      caption="These are examples from one firm. Ask for a quote for your own home, including VAT."
     />
 
     <h2>What is inside a Scottish Home Report?</h2>
@@ -60,7 +58,7 @@ export default function Page() {
     <p>Selling and buying too? Keep this bill apart from your <Link href={guides.fees.href}>solicitor fees for the new home</Link>.</p>
 
     <h2>How buyers get a copy</h2>
-    <p>Ask the seller, agent or solicitor for the report. Under <a href="https://www.mygov.scot/buy-home/home-report">Scottish Government rules</a>, they must send it within nine working days. If they say no without good cause, call your council’s trading standards team.</p>
+    <p>Ask the seller, agent or solicitor for the report. Under <a href="https://www.mygov.scot/buy-home/home-report">Scottish Government rules</a>, they must usually give you a copy within nine days of your request. If they say no without good cause, call your council’s trading standards team.</p>
     <p>Some sales skip the Home Report. These include brand new homes, holiday homes, mixed shop and flat sales, and unsafe homes.</p>
 
     <h2>Does a Home Report run out after three months?</h2>

@@ -33,14 +33,14 @@ export default function Page() {
     <GuideTable
       kicker="Worked examples"
       title="Home Energy Scotland window loan sums"
-      columns={["Loan sum", "1.5% fee", "Total repaid", "Over 10 years"]}
+      columns={["Loan sum", "1.5% fee", "Total repaid", "Monthly payment and term"]}
       align={["left", "right", "right", "right"]}
       rows={[
-        ["£4,000", "£60", "£4,060", "£34 a month"],
-        ["£6,000", "£90", "£6,090", "£51 a month"],
-        ["£8,000 (max)", "£120", "£8,120", "£68 a month"],
+        ["£4,000", "£60", "£4,060", "£67.67 over 5 years"],
+        ["£6,000", "£90", "£6,090", "£50.75 over 10 years"],
+        ["£8,000 (max)", "£120", "£8,120", "£67.67 over 10 years"],
       ]}
-      caption="Monthly sums are rounded examples over 10 years. Check the exact term in your written offer."
+      caption="We divide the total by 60 months for £4,000 and by 120 months for £6,000 and £8,000. Payments are rounded to the nearest penny. Check your written offer."
     />
     <p>Say your quote is £9,500 and you get the full £8,000 loan. You still need £1,500 of your own cash. Read the <a href={sources.terms}>loan rules</a> and wait for your offer in writing before any firm starts.</p>
 
@@ -58,7 +58,7 @@ export default function Page() {
     </ul>
 
     <h2>What if an ad says the windows are free?</h2>
-    <p>Be wary of social media ads promising "free Scottish window grants". Ask for the real scheme name in writing first. Check any offer direct with <a href={sources.contact}>Home Energy Scotland</a> before you pay a deposit or sign.</p>
+    <p>Be wary of social media ads promising “free Scottish window grants”. Ask for the real scheme name in writing first. Check any offer direct with <a href={sources.contact}>Home Energy Scotland</a> before you pay a deposit or sign.</p>
     <p>If your home is cold and you get a qualifying benefit, ask <Link href={funding.warmer.href}>Warmer Homes Scotland</Link> for a check. You can also see if <Link href={funding.insulation.href}>loft or wall grants</Link> save more heat for less money.</p>
   </Guide>;
 }
