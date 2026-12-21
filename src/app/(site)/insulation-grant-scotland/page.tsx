@@ -24,11 +24,11 @@ export default function Page() {
         ["Room in roof", "Up to £3,000", "Yes"],
         ["Solid wall (inside or out)", "Up to £7,500", "Yes"],
       ]}
-      caption="The scheme will not fund spray foam. You can add a 0% loan to pay the rest."
+      caption="The scheme excludes spray foam. A loan may cover some of your share. Each job has a limit on the total grant and loan."
     />
 
     <h2>Worked examples: what you pay</h2>
-    <p>Each job has a 75% rule and a fixed pound cap. You get the lower of the two sums.</p>
+    <p>For each job, compare 75% of the cost with the grant limit. The smaller figure is the most you could get. The limit for all your jobs together still applies.</p>
     <GuideTable
       kicker="Worked examples"
       title="How the 75% rule and job caps work"
@@ -41,9 +41,10 @@ export default function Page() {
         ["Solid wall £10,000 + loft £2,000 (usual)", "£7,500 (total cap)", "£4,500"],
         ["Solid wall £10,000 + loft £2,000 (rural)", "£9,000 (rural cap)", "£3,000"],
       ]}
-      caption="If you borrow your share on the 0% loan, add the 1.5% fee (up to £150)."
+      caption="For a loan, allow for the fee of 1.5%, capped at £150. Borrowing depends on credit and affordability checks."
     />
 
+    <p>Take the £2,400 loft example. The most you can get for the job is £2,000 in total. With a £1,500 grant, that leaves up to £500 as a loan. You would still need £400 of your own money. A £500 loan adds a £7.50 fee.</p>
     <h2>What to check before you apply</h2>
     <p>You need an <G t="epc">EPC</G> before you apply for an insulation grant. Home Energy Scotland uses it to see what your home needs.</p>
     <p>If your EPC says you need loft or <G t="cavity-wall">cavity wall</G> work, you must usually do that first. If your walls are not safe to fill, ask a trained surveyor for proof in writing. Read the <a href={sources.terms}>scheme rules</a> first.</p>
@@ -51,10 +52,10 @@ export default function Page() {
     <h2>Scottish flats, tenements and warrants</h2>
     <p>Flats and old stone blocks in Scotland have extra steps to check first.</p>
     <ul>
-      <li><strong>Shared roofs and walls.</strong> In a tenement, all owners often share the roof and outer walls. Check your title deeds or ask your factor before you book work.</li>
-      <li><strong>Building warrants.</strong> Outside wall work needs a council building warrant. Ask the firm who gets it and pays the fee. You need a copy to claim your grant.</li>
-      <li><strong>Damp and fresh air.</strong> Old stone walls need to breathe. Ask the firm how they check for damp and keep air moving in each room.</li>
-      <li><strong>No spray foam.</strong> The scheme will not fund roof spray foam. Many banks will not lend on a house that has spray foam on roof beams.</li>
+      <li><strong>Shared roofs and walls.</strong> Read your <a href="https://www.mygov.scot/tenement-repairs-common-areas">title deeds and the rules for shared areas</a>. Ask your factor or solicitor whose permission you need before you book work.</li>
+      <li><strong>Building warrants.</strong> For an external wall insulation claim, the scheme asks for a copy of your building warrant. Check with the council before work starts.</li>
+      <li><strong>Damp and fresh air.</strong> Ask the installer to check for damp and explain how fresh air will reach each room.</li>
+      <li><strong>No spray foam.</strong> The scheme will not fund roof spray foam. If your home already has it, ask your lender what checks it needs.</li>
     </ul>
 
     <h2>Choosing a firm and checking quotes</h2>

@@ -51,15 +51,15 @@ const FAQ = [
   },
   {
     q: "What is the Additional Dwelling Supplement (ADS) rate in Scotland?",
-    a: "The rate is 8% for deals from 5 December 2024. It usually applies from £40,000 if you still own another home at the end of the day you buy. Check the rules if you’re replacing your main home.",
+    a: "For a new purchase the rate is 8%. A contract agreed before 5 December 2024 may use the old rate. It usually applies from £40,000 if you still own another home at the end of the day you buy. Check the rules if you’re replacing your main home.",
   },
   {
     q: "Can I reclaim ADS if I sell my old home later?",
-    a: "You may be able to claim it back. You must sell within 36 months. The old home must have been your main home at some point in the 36 months before you bought. You must live in the new one as your main home too. Joint buyers have extra rules.",
+    a: "For purchases from 1 April 2024, you usually have 36 months to sell your old home. The old home must have been your main home at some point in the 36 months before you bought. You must live in the new one as your main home too. Joint buyers have extra rules.",
   },
   {
     q: "When do you have to pay LBTT?",
-    a: "Your solicitor usually deals with this when you get the keys. You have 30 days from the date the deal takes effect to file the form. Pay the tax when you file it.",
+    a: "Your solicitor usually deals with this when you get the keys. Count 30 days from the day after the deal takes effect. That’s the usual deadline to file. Pay when you file. Filing late does not give you more time to pay.",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function LbttCalculatorPage() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`ui rounded-full border px-3.5 py-1.5 text-[14.5px] font-[580] no-underline transition-colors ${
+                  className={`ui rounded-full border px-3.5 py-1.5 text-[15px] font-[580] no-underline transition-colors ${
                     active
                       ? "border-[var(--brand)] bg-[var(--brand)] text-white"
                       : "border-[var(--rule-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--brand)] hover:text-[var(--action-text)]"
@@ -187,7 +187,7 @@ export default function LbttCalculatorPage() {
               {
                 href: "/mansion-tax-scotland",
                 label: "Over £1 million?",
-                blurb: "New council tax Bands I and J start in April 2028. See who pays.",
+                blurb: "Check the plans for higher council tax bands and which homes they could affect.",
               },
             ]}
           />
@@ -206,7 +206,11 @@ export default function LbttCalculatorPage() {
             title="Residential LBTT bands in Scotland"
           />
           <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
-            You pay <G t="lbtt">LBTT</G> in bands. Each rate hits only the slice of the price in that band. If the <Link href="/second-home-stamp-duty-scotland">Additional Dwelling Supplement</Link> applies, you pay an extra 8% on the full price from £40,000.
+            You pay <G t="lbtt">LBTT</G> in bands. Each rate applies only to the part of the price in that band. If the <Link href="/second-home-stamp-duty-scotland">Additional Dwelling Supplement</Link> applies, you pay an extra 8% on the full price from £40,000.
+          </p>
+          <p className="mt-4 max-w-[66ch] text-[17px] leading-relaxed">
+            This estimate is for one home bought on its own. If you buy several homes together or a shop with a flat, ask your solicitor to check the rules.
+            See <a className="underline" href="https://revenue.scot/taxes/land-buildings-transaction-tax/how-submit-amend-or-pay-lbtt/how-pay-lbtt">when to pay Revenue Scotland</a>.
           </p>
           <div className="mt-6">
             <GuideTable

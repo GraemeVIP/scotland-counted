@@ -20,10 +20,10 @@ export default function BuyingPage() {
     tool={<BuyingCosts />}>
     <h2>What happens if you bid above the valuation?</h2>
     <p>In Scotland, many homes are listed as Offers Over. A flat in Glasgow might be listed at £190,000, while the Home Report <G t="valuation">valuation</G> is £200,000. Say your offer of £220,000 wins.</p>
-    <p>If your bank lends 90% of its £200,000 valuation, it lends you £180,000. You must pay both the £20,000 deposit and the £20,000 gap above valuation in cash. The asking price plays no part in the bank’s maths.</p>
+    <p>If your bank lends 90% of its £200,000 valuation, it lends you £180,000. You must pay both the £20,000 deposit and the £20,000 gap above valuation in cash. We use the lower of your offer and the bank’s value. Check what your lender will actually lend before you bid.</p>
 
     <h2>Full worked budget for a Scottish home move</h2>
-    <p>Here is every upfront cost lined up for that £220,000 home move (moving home, 10% deposit, £200,000 valuation).</p>
+    <p>Here’s one example for a home mover. We use a 10% deposit on a value of £200,000. The legal fee and bank costs are examples. Add your own moving costs and any loan fees on top.</p>
     <GuideTable
       kicker="Worked example"
       title="Upfront cash for a £220,000 offer (£200,000 valuation)"
@@ -37,27 +37,27 @@ export default function BuyingPage() {
         ["Mortgage registration fee", "£80"],
         [<Link key="fees" href={guides.fees.href}>Example solicitor fee (with VAT)</Link>, "£1,074"],
         ["Allow for searches and bank transfers", "£300"],
-        ["Total upfront cash needed", "£43,484"],
+        ["Cash for the items shown", "£43,484"],
       ]}
       caption="Your own legal quote, outlays and removal van costs will vary. Check if you qualify for first time buyer relief or owe the 8% second home charge."
     />
 
     <h2>How Offers Over, closing dates and missives work</h2>
-    <p>Buying in Scotland works differently from England. Knowing the four steps stops you paying for surveys or removals too early.</p>
+    <p>The asking price is a starting point. Follow the <a href="https://www.mygov.scot/buy-home/make-offer">Scottish guide to making an offer</a> before you bid.</p>
     <ol className="list-decimal space-y-2.5 pl-6">
       <li><strong>Read the Home Report.</strong> The seller usually pays for the <a href={sources.home}>Home Report</a>. Ask the agent for it before you view or bid.</li>
-      <li><strong>Note interest through a solicitor.</strong> Your solicitor tells the seller’s agent you are keen so you get notice if a closing date is set.</li>
-      <li><strong>Submit a written offer.</strong> At a closing date, every buyer puts in one sealed bid by noon on a set day.</li>
-      <li><strong>Conclude missives and pay.</strong> Once both solicitors sign the final letters (missives), the deal is legally binding. You transfer your cash to your solicitor just before the date of entry.</li>
+      <li><strong>Note interest through a solicitor.</strong> Ask your solicitor to tell the agent you’re keen. Check whether the seller has set a deadline.</li>
+      <li><strong>Submit a written offer.</strong> Your solicitor sends the bid by the <a href="https://www.mygov.scot/sell-home/closing-date-and-offers">deadline set by the seller</a>. Check the exact date and time.</li>
+      <li><strong>Conclude missives and pay.</strong> The two firms exchange letters called missives. Once both sides agree the final terms, the deal binds you. Ask when to send the cash and when to insure the home.</li>
     </ol>
     <p>Selling your own home too? <Link href={guides.report.href}>Check your Home Report cost with VAT</Link> and add your selling agent and legal fees before counting what cash you have left.</p>
 
     <h2>What to check before moving your savings</h2>
     <p>Put the fee with VAT from your <Link href={guides.fees.href}>solicitor quote</Link> into the calculator above. Add any searches, ID checks, survey fees and removal van quotes separately.</p>
-    <p>We work out <a href={sources.lbtt}><G t="lbtt">LBTT</G></a> on the full price you pay. The fee to <a href={sources.registration}>register your ownership</a> uses the higher of the price and the valuation, plus <a href={sources.security}>£80 to register one mortgage</a>. Ask your solicitor for a final cash statement at least a week before entry.</p>
+    <p>We work out <G t="lbtt">LBTT</G> on the price you pay. Check the <a href={sources.lbtt}>tax bands</a>. We use the higher of the price and the value you enter for the <a href={sources.registration}>title fee</a>. Ask your solicitor to check that value. We add <a href={sources.security}>£80 to register a mortgage</a> on one title.</p>
 
     <h2>Can you afford the monthly bills after moving in?</h2>
-    <p>Your mortgage is only part of the monthly cost. Add <Link href="/council-tax-bands-scotland">council tax and Scottish Water</Link>, buildings cover, energy bills, repairs and any property factor fees if you buy a flat or modern estate home.</p>
-    <p>Test a 1% or 2% rise in the mortgage rate above to see how safe your budget is. Compare the monthly total with your <Link href="/take-home-pay-calculator-scotland">Scottish take home pay</Link> before you bid.</p>
+    <p>We spread the full <Link href="/council-tax-bands-scotland">council tax and water bill</Link> over 12 months. We use the <a href="https://www.gov.scot/publications/council-tax-datasets/">Scottish Government rates</a> and <a href="https://www.scottishwater.co.uk/your-home/your-charges/your-charges-2026-2027/unmetered-charges-2026-2027">Scottish Water charges</a> for 2026/27. Your bill may differ if you get a discount or have a meter.</p>
+    <p>We assume you repay the loan and interest at a fixed rate for the full term. Try a change from 5% to 6% to see what a rise would cost. Add repairs, insurance, energy and shared building costs too. Compare the monthly total with your <Link href="/take-home-pay-calculator-scotland">Scottish take home pay</Link> before you bid.</p>
   </BuyingGuide>;
 }

@@ -21,7 +21,7 @@ const content: Record<Topic, { answer: QuickAnswerData; faq: { q: string; a: str
   fees: {
     answer: {
       label: "What will the final bill include?",
-      detail: "Ask for the fee with VAT, plus all bills the firm pays for you. In this Glasgow example the total is £1,554 before tax on the home and any other costs.",
+      detail: "Ask for the fee with VAT, plus all bills the firm pays for you. Using one Glasgow firm’s legal fee and the official register fees gives £1,554 before purchase tax and other costs.",
       source: { publisher: "The Glasgow Law Practice", url: "https://www.theglasgowlawpractice.co.uk/property/example-conveyancing-fees-buying/" },
     },
     faq: [
@@ -36,14 +36,14 @@ const content: Record<Topic, { answer: QuickAnswerData; faq: { q: string; a: str
       source: { publisher: "Revenue Scotland", url: "https://revenue.scot/taxes/land-buildings-transaction-tax/lbtt-legislation-guidance/lbtt3001-exemptions-reliefs/lbtt3010-tax-reliefs/lbtt3048-first-time-buyer-relief" },
     },
     faq: [
-      { q: "Does renting a flat count as owning it?", a: "No. If you’ve only ever rented, that alone won’t stop you getting the tax cut. Check the rules for anyone buying with you too." },
+      { q: "Does renting a flat count as owning it?", a: "An ordinary tenancy doesn’t count. A long lease on a home elsewhere in the UK can count. Tell your solicitor what rights you held." },
       { q: "Do I get £600 back if I buy for £140,000?", a: "No. At that price the usual tax bill is already zero. The relief cuts the tax you owe. You don’t get cash towards your deposit." },
     ],
   },
   second: {
     answer: {
       label: "What does the extra 8% apply to?",
-      detail: "If you owe the extra tax, it starts at a price of £40,000. You pay it on the whole price, on top of the usual tax. The size of your loan makes no difference.",
+      detail: "For a single home bought on its own, the extra tax can apply from £40,000. You pay it on the whole price, on top of the usual tax. The size of your loan makes no difference.",
       source: { publisher: "Revenue Scotland", url: "https://revenue.scot/taxes/land-buildings-transaction-tax/additional-dwelling-supplement-ads" },
     },
     faq: [
@@ -87,7 +87,7 @@ const content: Record<Topic, { answer: QuickAnswerData; faq: { q: string; a: str
   solar: {
     answer: {
       label: "Can I get the £5,000 loan for standard solar panels?",
-      detail: "No. That loan is for systems that heat water, including some that also make power. The main scheme won’t fund a new application for ordinary solar panels or a battery.",
+      detail: "No. That solar loan is for systems that heat water, including some that also make power. The main scheme won’t fund a new application for ordinary solar panels or a battery.",
       source: energy,
     },
     faq: [

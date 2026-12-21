@@ -68,7 +68,7 @@ export default function Guide({ topic, children, tool }: { topic: Topic; childre
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`ui rounded-full border px-3.5 py-1.5 text-[14.5px] font-[580] no-underline transition-colors ${
+              className={`ui rounded-full border px-3.5 py-1.5 text-[15px] font-[580] no-underline transition-colors ${
                 active
                   ? "border-[var(--brand)] bg-[var(--brand)] text-white"
                   : "border-[var(--rule-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--brand)] hover:text-[var(--action-text)]"

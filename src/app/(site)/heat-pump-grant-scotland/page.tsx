@@ -24,37 +24,37 @@ export default function Page() {
       ]}
       caption="A £4,500 loan has a 1.5% fee of £67.50, so you pay back £4,567.50 in all."
     />
-    <p>The rural uplift helps remote homes and some rural homes with no mains gas. Ask <a href={sources.grant}>Home Energy Scotland</a> to check your postcode first. Do not count on £9,000 until they say yes.</p>
+    <p>The uplift can apply in remote rural areas and on islands. In other rural areas you may qualify if your home is off the gas grid. Ask <a href={sources.grant}>Home Energy Scotland</a> to check your postcode first. Do not count on £9,000 until they say yes.</p>
 
     <h2>Which heat pumps can get a grant?</h2>
     <p>The pump must heat your whole home and give you hot water. Ask the fitter how it will heat each room on a cold winter night.</p>
     <GuideTable
       kicker="Eligible systems"
       title="Comparing heat pump types in Scotland"
-      columns={["Type of pump", "Best fit", "Grant limit"]}
+      columns={["Type of pump", "What to check", "Grant limit"]}
       rows={[
-        ["Air source heat pump", "Most houses with an outside wall or yard", "Up to £7,500 (£9,000 rural)"],
-        ["Ground source heat pump", "Rural homes with large garden space", "Up to £7,500 (£9,000 rural)"],
-        ["Water source heat pump", "Homes by a loch, burn or borehole", "Up to £7,500 (£9,000 rural)"],
+        ["Air source heat pump", "Ask where the outdoor unit and pipes will go", "Up to £7,500 (£9,000 rural)"],
+        ["Ground source heat pump", "Ask how much space the pipes or borehole need", "Up to £7,500 (£9,000 rural)"],
+        ["Water source heat pump", "Ask about the water source and any permits you need", "Up to £7,500 (£9,000 rural)"],
       ]}
       caption="Pumps that only blow warm air, hybrid boiler pumps, and exhaust air pumps do not count."
     />
     <ul>
       <li>You cannot claim this grant to swap a heat pump you already own.</li>
       <li>You must own the home and live in it as your main address.</li>
-      <li>Both the pump and the fitter must be on the MCS list.</li>
+      <li>Use a registered MCS installer. Ask for proof the pump meets the scheme’s product rules.</li>
     </ul>
 
     <h2>Will a heat pump cut my bills?</h2>
-    <p>A heat pump runs on power, not gas. One unit of power costs more than one unit of mains gas. To beat a new gas boiler on cost, the pump must run well at low heat. Good insulation and the right size of pipes and radiators matter a lot.</p>
-    <p>Homes that leave oil, LPG or old electric storage heaters often see the biggest drop in bills. Ask each firm for a yearly running cost in writing. Check the unit rate they used against <Link href="/electricity-cost-calculator-scotland">your own power bill</Link>.</p>
+    <p>A heat pump uses electricity to move heat. What it costs depends on your tariff, the heat your home needs and how well the pump works. A cheaper price per unit of gas alone can’t tell you which system will cost less.</p>
+    <p>Ask for a yearly estimate in units of electricity and pounds. Compare it with your current fuel use and <Link href="/electricity-cost-calculator-scotland">electricity costs</Link>. The <a href="https://energysavingtrust.org.uk/advice/air-source-heat-pumps/">Energy Saving Trust</a> explains how the tariff affects your bill.</p>
 
     <h2>Do I need loft work or planning consent?</h2>
     <p>You do not need an <G t="epc">EPC</G> to start a heat pump form. Home Energy Scotland will still check if your home loses too much heat. If it needs loft or <G t="cavity-wall">cavity wall</G> work, you may have to fit that first. See <Link href={funding.insulation.href}>what those grants pay</Link>.</p>
-    <p>Most houses in Scotland do not need full planning consent for one air source pump. Size and noise rules near next door still apply. Flats, tenements and listed homes have tighter rules. Check with your council planning team before you sign.</p>
+    <p>Under <a href="https://www.gov.scot/publications/circular-1-2024-householder-permitted-development-rights/pages/6/">Scottish planning rules</a>, some air source pumps can go in without an application. The limit for this route is one per building, even for a block of flats. Check the site, noise rules and any listed status with the council first.</p>
 
     <h2>How to check heat pump quotes</h2>
-    <p>Quotes for the exact same house can sit £3,000 apart. One firm may keep your old radiators. Another may fit bigger ones so the pump runs for less.</p>
+    <p>Compare what each quote includes. One firm may keep your old radiators. Another may suggest bigger ones. Ask what each room needs.</p>
     <ul>
       <li>Ask each firm to work out heat loss for each room in winter.</li>
       <li>Ask for clear prices for the pump, tank, pipes and new radiators.</li>
@@ -63,6 +63,6 @@ export default function Page() {
     </ul>
 
     <h2>What if I cannot pay the gap?</h2>
-    <p>If you get benefits or have a cold home, check <Link href={funding.warmer.href}>Warmer Homes Scotland</Link> first. It can fit a heat pump and insulation at no upfront cost if you qualify.</p>
+    <p>If you get benefits or have a cold home, check <Link href={funding.warmer.href}>Warmer Homes Scotland</Link> first. Warmworks will check which work suits your home. Ask if you need to pay a share.</p>
   </Guide>;
 }

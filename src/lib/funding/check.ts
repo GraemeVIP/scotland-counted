@@ -45,7 +45,7 @@ export function fundingAdvice(a: Answers) {
   } else {
     if (tenant) tips.push("Tell your landlord about any fault with the heat. They must keep it in working order. Ask for their consent for any other work.");
     if (a.household === "medical") {
-      tips.push("Tell Home Energy Scotland about the form when you call. The usual six month rule may not apply. Ask them to check the other home rules too.");
+      tips.push("Tell Home Energy Scotland about the form when you call. The usual six month rule may not apply. If you have an SR1, ask which household rule applies as well.");
     } else if (a.home === "no") {
       tips.push("One of the home rules may rule out Warmer Homes Scotland. Ask an adviser to check before you pay for any work.");
     } else if (a.household === "no") {
@@ -59,7 +59,7 @@ export function fundingAdvice(a: Answers) {
     if (owner && a.started === "no") {
       switch (a.job) {
         case "pump":
-          tips.push(a.heating === "pump" ? "The main scheme won’t give you a grant to replace a heat pump. Ask about a loan before you order one." : "Ask about a heat pump grant of up to £7,500. In some areas the cap is £9,000. Your pump must meet all your heating and hot water needs.");
+          tips.push(a.heating === "pump" ? "The main scheme won’t give you a grant to replace a heat pump. Ask about a replacement loan. Tell the team if you had public funds or heat incentive payments for the old pump." : "Ask about a heat pump grant of up to £7,500. In some areas the cap is £9,000. Your pump must meet all your heating and hot water needs.");
           break;
         case "solar":
           tips.push("The main scheme won’t fund new applications for standard solar panels. Ask about local help before you pay for a roof check.");
@@ -76,7 +76,7 @@ export function fundingAdvice(a: Answers) {
         case "warmer":
           tips.push("If Warmer Homes can’t help, ask about a grant for a heat pump or for work to keep heat in.");
       }
-      if (a.heating === "oil" || a.heating === "electric") tips.push("If you’re off the gas grid, tell the adviser. They can check if your address gets more help. Your council name alone can’t tell us that.");
+      if (a.heating === "oil" || a.heating === "electric") tips.push("Tell the adviser if you’re off the gas grid. They can check local help. Your council name alone can’t tell us what you can get.");
     }
   }
   return { tips, urgent: noHeat, showWarmer: owner || tenant };

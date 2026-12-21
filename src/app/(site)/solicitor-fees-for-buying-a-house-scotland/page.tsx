@@ -19,11 +19,11 @@ export default function FeesPage() {
     facts={[["£895", "example legal fee before VAT"], ["£179", "VAT at 20%"], ["£480", "title and mortgage registration"]]}
     tool={<QuoteComparison />}>
     <h2>What does a Scottish solicitor actually charge?</h2>
-    <p><G t="conveyancing">Conveyancing</G> is the legal work to transfer a home into your name. Every Scottish home purchase bill has two parts: the firm’s own legal fee (plus <a href="https://www.gov.uk/vat-rates">VAT at 20%</a>), and third party bills called <G t="outlays">outlays</G>.</p>
-    <p><a href="https://www.theglasgowlawpractice.co.uk/property/example-conveyancing-fees-buying/">The Glasgow Law Practice</a> gives a published example of £895 plus VAT (£1,074) for a £200,000 home. Adding £400 for title registration and £80 for mortgage registration brings that example to £1,554 before searches and <Link href={guides.lbtt.href}>any LBTT you owe</Link>.</p>
+    <p><G t="conveyancing">Conveyancing</G> is the legal work to transfer a home into your name. Ask for the fee with <a href="https://www.gov.uk/vat-rates">VAT</a> and a list of <G t="outlays">outlays</G>. These are costs the firm pays for you.</p>
+    <p><a href="https://www.theglasgowlawpractice.co.uk/property/example-conveyancing-fees-buying/">The Glasgow Law Practice</a> quotes £895 plus VAT in its example for a £200,000 home. That’s £1,074 with VAT. We take only the legal fee from that example. We use the official fees below for the rest. Add £400 for the title and £80 for the mortgage. That makes £1,554 before searches and <Link href={guides.lbtt.href}>any LBTT you owe</Link>.</p>
 
     <h2>Official Registers of Scotland fee bands</h2>
-    <p>Every solicitor pays the exact same <a href={sources.registration}>Registers of Scotland title fee</a>. It is based on the higher of your purchase price or the home’s value. Notice how bidding £200,001 instead of £200,000 jumps the fee by £130.</p>
+    <p>The <a href={sources.registration}>title fee</a> depends on the higher of the price and the value. At £200,000 the fee is £400. At £200,001 it rises by £130. We add <a href={sources.security}>£80 for one mortgage</a> on one title.</p>
     <GuideTable
       kicker="Official Land Register fees"
       title="Scottish title registration fees by property price"
@@ -39,16 +39,16 @@ export default function FeesPage() {
         ["£500,001 to £700,000", "£800", "£880"],
         ["£700,001 to £1,000,000", "£930", "£1,010"],
       ]}
-      caption="Standard residential transfers of one title. Add £80 to register one mortgage (standard security). No VAT is charged on Registers of Scotland fees."
+      caption="Examples for one title. The last column already includes the mortgage fee. Additional titles or deeds can cost more."
     />
 
     <h2>Extra charges that often sit outside the headline quote</h2>
-    <p>A low headline legal fee often leaves out common admin charges. Check every quote for these extra lines before picking a firm.</p>
+    <p>Ask each firm for a full price in writing. Check these costs before you choose.</p>
     <ul>
-      <li><strong>ID and anti money laundering checks.</strong> Often £25 to £60 per buyer.</li>
-      <li><strong>Bank transfer fee.</strong> Many firms charge £25 to £45 to send the purchase cash by CHAPS.</li>
-      <li><strong>Lifetime ISA or gifted deposit fee.</strong> Expect £50 to £150 extra if your firm has to check a parent’s gift or claim a LISA bonus.</li>
-      <li><strong>Acting for your mortgage lender.</strong> Some quotes price this separately unless your firm is already on your bank’s panel.</li>
+      <li><strong>Proof of ID.</strong> Do you pay for each buyer or just once?</li>
+      <li><strong>Bank fees.</strong> Is there a charge each time the firm sends money?</li>
+      <li><strong>Help with the deposit.</strong> Ask what it costs to use a Lifetime ISA or a gift from your family.</li>
+      <li><strong>Your lender.</strong> Can the firm act for your bank too? Is that in the price?</li>
       <li><strong>Losing a closing date bid.</strong> Check how many notes of interest and offers are free before you get charged.</li>
     </ul>
 
@@ -59,6 +59,6 @@ export default function FeesPage() {
       <li>What do I pay if the seller turns down my offer or the deal falls through?</li>
       <li>Will you charge extra if I am also selling, buying a new build or using a Lifetime ISA?</li>
     </ul>
-    <p>When comparing quotes above, strip out LBTT and registration fees first so you do not count them twice. Once you pick a quote, carry the total into your <Link href={guides.costs.href}>house purchase costs budget</Link> to see the full cash needed for entry day.</p>
+    <p>Leave tax and the cost of putting the home in your name out of the quotes you enter. We add the title and mortgage fees once. Pick a quote to see your <Link href={guides.costs.href}>full budget for the move</Link>.</p>
   </BuyingGuide>;
 }
