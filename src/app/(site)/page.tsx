@@ -17,6 +17,17 @@ import { COUNCIL_SEARCH_NAMES, councilTaxBandPath, councilTaxPath } from "@/lib/
 import AreaComparePicker from "@/components/AreaComparePicker";
 import { POPULAR_PAIRS, compareHref } from "@/components/ComparePromo";
 
+const quickLinks = [
+  ["/home-energy-scotland-grants", "Home energy grants"],
+  ["/house-purchase-costs-scotland", "House buying costs"],
+  ["/simd-postcode-checker", "SIMD postcode checker"],
+  ["/check-council-tax-band", "Council tax band check"],
+  ["/take-home-pay-calculator-scotland", "Take home pay"],
+  ["/social-security-scotland-payment-dates", "Benefit payment dates"],
+  ["/100-energy-payment-scotland", "£100 energy payment"],
+  ["/winter-fuel-payment-scotland", "Winter Fuel Payment"],
+];
+
 const frame = "mx-auto w-full max-w-[1448px] px-4 sm:px-6";
 const glasgowD = bandFor("glasgow-city", "D");
 const range = bandDRange();
@@ -114,6 +125,13 @@ export default function Home() {
 
       <div className={styles.home}>
         <div className={frame}>
+          <nav aria-label="Popular tools and guides" className="ui grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[var(--rule)] py-3 text-[15px] font-semibold sm:flex sm:flex-wrap sm:justify-between lg:gap-x-5">
+            {quickLinks.map(([href, label]) => (
+              <Link key={href} href={href} className="inline-flex min-h-11 items-center leading-snug text-[var(--action-text)] underline underline-offset-4">
+                {label}
+              </Link>
+            ))}
+          </nav>
           <div className="grid gap-5 pt-6 sm:pt-10 xl:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)]">
             <AdvicePromotion inline />
             {/* ---------- Public education & good causes ---------- */}

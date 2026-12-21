@@ -10,6 +10,8 @@
  * Command.tsx imports the Item type with `import type`, which is erased at
  * compile time and does not pull this module back into the main bundle.
  */
+import { funding } from "./funding/guides.ts";
+import { guides } from "./lbtt/guides.ts";
 import { councils } from "@/lib/data/councils";
 import { constituencies } from "@/lib/data/constituencies";
 import { indicators, lifeExpectancy, deprivation } from "@/lib/data/indicators";
@@ -153,6 +155,24 @@ const CORE: Item[] = [
     group: "Main pages",
     keywords: "mansion tax scotland council tax band i band j high value dwellings bill dementia exemption",
   },
+  ...Object.entries(funding).map(([key, page]) => ({
+    label: page.title,
+    href: page.href,
+    group: key === "funding" ? ("Free tools" as const) : ("Main pages" as const),
+    keywords: `${page.label} ${page.intro} ${key === "funding" ? "funding checker help heating grants" : ""}`,
+  })),
+  {
+    label: "Home Report cost Scotland",
+    href: guides.report.href,
+    group: "Free tools",
+    keywords: "survey VAT home value report fees seller",
+  },
+  ...[guides.costs, guides.fees, guides.first, guides.second].map(({ href, label, detail }) => ({
+    href,
+    label,
+    group: "Free tools" as const,
+    keywords: `${detail} buying property conveyancing Scotland mortgage stamp duty LBTT ADS`,
+  })),
   {
     label: "LBTT calculator Scotland (Stamp Duty)",
     href: "/lbtt-calculator-scotland",

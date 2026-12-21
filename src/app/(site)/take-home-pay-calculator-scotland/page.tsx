@@ -13,6 +13,7 @@ import Calculator from "./Calculator";
 import Faq from "@/components/Faq";
 import { ExplainText } from "@/components/ExplainServer";
 import { SALARIES, salaryPath } from "@/lib/routeMap";
+import { CITY_ORDER, CITY_PAY } from "@/lib/data/money";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = meta({
@@ -146,7 +147,13 @@ export default function TakeHomePayCalculator() {
           <p className="mt-6 text-[18px] leading-[1.6] text-[var(--ink-2)] max-w-[62ch]">
             Every salary calculator gives you a figure and stops. What matters is whether the figure
             covers rent, council tax, energy and food where you live. On full time minimum wage in
-            Glasgow it does not, and we show the whole household budget rather than asserting it.
+            Glasgow it does not. Compare what&apos;s left on the minimum wage in{" "}
+            {CITY_ORDER.map((slug, index) => (
+              <span key={slug}>
+                {index === 0 ? "" : index === CITY_ORDER.length - 1 ? " and " : ", "}
+                <Link href={CITY_PAY[slug].path}>{CITY_PAY[slug].name}</Link>
+              </span>
+            ))}.
           </p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-w-[1000px]">

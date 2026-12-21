@@ -149,19 +149,22 @@ export function Header() {
           {[...HUBS, INVESTIGATIONS_HUB].map(hub => {
             const expanded = openHub === hub.id;
             return (
-              <button
-                key={hub.id}
-                type="button"
-                onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
-                aria-expanded={expanded}
-                aria-controls="hub-panel"
-                data-active={currentHub === hub.id}
-              >
-                {hub.label}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m5 8 7 7 7-7" />
-                </svg>
-              </button>
+              <div key={hub.id} className={styles.hub} data-active={currentHub === hub.id}>
+                <Link href={hub.href} onClick={closePanel} aria-current={pathname === hub.href ? "page" : undefined}>
+                  {hub.label}
+                </Link>
+                <button
+                  type="button"
+                  aria-label={`${hub.label} menu`}
+                  onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
+                  aria-expanded={expanded}
+                  aria-controls={expanded ? "hub-panel" : undefined}
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m5 8 7 7 7-7" />
+                  </svg>
+                </button>
+              </div>
             );
           })}
           <span className={styles.divider} aria-hidden="true" />
@@ -243,39 +246,27 @@ export function Header() {
 
 export function Footer() {
   const home = usePathname() === "/";
-  const tools = [
-    { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
-    { href: "/tax-bands-scotland", label: "Scottish tax bands" },
-    { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator" },
-    { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
-    { href: "/council-tax-bands-scotland", label: "Council tax by band" },
-    { href: "/simd-postcode-checker", label: "SIMD postcode checker" },
-    { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
-  ];
-  /* Curated high-demand destinations per hub so internal authority flows to top money, winter, council, area and school pages. */
   const footerByHub: Record<string, { href: string; label: string }[]> = {
     money: [
+      { href: "/house-purchase-costs-scotland", label: "House purchase costs" },
+      { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
+      { href: "/home-report-cost-scotland", label: "Home Report costs" },
       { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
       { href: "/tax-bands-scotland", label: "Scottish income tax bands" },
-      { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator" },
       { href: "/minimum-wage-scotland", label: "Minimum wage Scotland" },
-      { href: "/real-living-wage-scotland", label: "Real Living Wage" },
-      { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
     ],
     benefits: [
+      { href: "/home-energy-scotland-grants", label: "Home Energy Scotland grants" },
+      { href: "/warmer-homes-scotland", label: "Warmer Homes Scotland" },
       { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
       { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
-      { href: "/winter-heating-payment", label: "Winter Heating Payment" },
-      { href: "/adult-disability-payment", label: "Adult Disability Payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
       { href: "/crisis-grant-scotland#numbers", label: "Crisis grant phone numbers" },
     ],
     tax: [
-      { href: "/council-tax-bands-scotland", label: "Bands for every council" },
       { href: "/glasgow-council-tax-bands", label: "Glasgow council tax bands" },
       { href: "/edinburgh-council-tax-bands", label: "Edinburgh council tax bands" },
       { href: "/check-council-tax-band", label: "Check your band" },
-      { href: "/single-person-discount-council-tax-scotland", label: "Single person discount" },
       { href: "/council-tax-reduction-scotland", label: "Council tax reduction" },
     ],
     area: [
@@ -284,24 +275,17 @@ export function Footer() {
       { href: "/best-place-to-live-in-scotland", label: "Best places to live" },
       { href: "/safest-place-to-live-in-scotland", label: "Safest places to live" },
       { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live" },
-      { href: "/glasgow-vs-edinburgh", label: "Glasgow vs Edinburgh" },
     ],
     reps: [
       { href: "/who-is-my-msp", label: "Who is my MSP" },
       { href: "/representatives/msps", label: "All 129 MSPs" },
-      { href: "/representatives", label: "All 57 MPs" },
       { href: "/mp-expenses-scotland", label: "MP expenses" },
       { href: "/councils", label: "All 32 council records" },
-      { href: "/who-decides", label: "Who decides what" },
-      { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
     ],
     schools: [
       { href: "/national-5-modern-studies", label: "National 5 Modern Studies" },
       { href: "/higher-modern-studies", label: "Higher Modern Studies" },
-      { href: "/nat-5-modern-studies-past-papers", label: "Nat 5 past papers" },
-      { href: "/higher-modern-studies-past-papers", label: "Higher past papers" },
       { href: "/modern-studies-teaching-resources", label: "For teachers" },
-      { href: "/poverty-in-scotland-quiz", label: "Poverty quiz" },
     ],
   };
   const columns = [
@@ -335,17 +319,6 @@ export function Footer() {
               <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>
               <FollowLinks placement="footer" />
             </div>
-            </div>
-            <div className="flex flex-wrap gap-2 lg:justify-end">
-              {tools.map((t) => (
-                <Link
-                  key={t.href}
-                  href={t.href}
-                  className="ui rounded-[var(--r-pill)] border border-white/15 bg-white/5 px-3.5 py-2 text-[14px] font-[500] text-white transition-colors hover:bg-white/12"
-                >
-                  {t.label}
-                </Link>
-              ))}
             </div>
           </div>
 

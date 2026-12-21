@@ -1,4 +1,5 @@
 import Link from "@/components/IntentLink";
+import { guides } from "@/lib/lbtt/guides";
 import { Page, ContentFrame, PageHeader, HeaderFacts, InShort, SectionHead, CTA, Card } from "@/components/Blocks";
 import { JsonLd, faqJsonLd, meta } from "@/lib/seo";
 import Faq from "@/components/Faq";
@@ -88,6 +89,12 @@ const GROUPS = [
     ],
   },
   {
+    id: "buying",
+    title: "Buying a home in Scotland",
+    intro: "Check how much you need to put down, what you’ll pay in tax and what a solicitor’s quote covers.",
+    items: Object.values(guides).map(({ href, label, detail }) => ({ href, label, blurb: detail })),
+  },
+  {
     id: "bills",
     title: "Bills and housing",
     intro: "The costs that arrive whether or not the money is there.",
@@ -110,6 +117,7 @@ const GROUPS = [
     intro: "Payments and grants that exist, and how to apply for them.",
     items: [
       { href: "/warm-home-discount-scotland", label: "Warm Home Discount Scotland (£150)", blurb: "Who gets £150 automatically in the Core Group and who must apply directly to their supplier" },
+      { href: "/home-energy-scotland-grants", label: "Home Energy Scotland grants", blurb: "Check what help you could get for heat pumps, insulation, windows and solar" },
       { href: "/100-energy-payment-scotland", label: "£100 energy payment Scotland", blurb: "Which council tax bands A to D qualify and when councils will pay it" },
       { href: "/scottish-child-payment", label: "Scottish Child Payment", blurb: "How much it is and who can get it" },
       { href: "/crisis-grant-scotland", label: "Crisis Grants", blurb: "Emergency money, and how to apply" },

@@ -14,6 +14,8 @@
  * rather than crowding the menu.
  */
 
+import { funding } from "../funding/guides.ts";
+
 export type NavItem = { href: string; label: string; tag?: string };
 
 /** "investigations" is the red Investigations menu; it is not one of the six sections in HUBS. */
@@ -101,12 +103,17 @@ export const HUBS: Hub[] = [
         ],
       },
       {
-        heading: "Bills and prices",
+        heading: "Buying a home and bills",
         items: [
-          { href: "/lbtt-calculator-scotland", label: "LBTT calculator (Stamp Duty)", tag: "Tool" },
-          { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
+          { href: "/house-purchase-costs-scotland", label: "House purchase costs", tag: "Tool" },
+          { href: "/lbtt-calculator-scotland", label: "LBTT calculator", tag: "Tool" },
+          { href: "/home-report-cost-scotland", label: "Home Report costs" },
+          { href: "/solicitor-fees-for-buying-a-house-scotland", label: "Solicitor fees and quotes" },
+          { href: "/first-time-buyer-stamp-duty-scotland", label: "First time buyer relief" },
+          { href: "/second-home-stamp-duty-scotland", label: "Second home 8% ADS" },
           { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator", tag: "Tool" },
           { href: "/energy-price-cap-scotland", label: "Energy price cap" },
+          { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
           { href: "/cost-of-living-scotland", label: "Why the cost of living is so high" },
           { href: "/blog/why-food-prices-stay-high-when-inflation-falls", label: "Why food prices stay high" },
         ],
@@ -114,6 +121,7 @@ export const HUBS: Hub[] = [
     ],
     top: [
       { href: "/minimum-wage-scotland", label: "Minimum wage" },
+      { href: "/house-purchase-costs-scotland", label: "House purchase costs" },
       { href: "/30000-after-tax-scotland", label: "£30,000 after tax" },
       { href: "/average-salary-scotland", label: "Average salary" },
     ],
@@ -144,15 +152,22 @@ export const HUBS: Hub[] = [
         ],
       },
       {
-        heading: "Families and winter",
+        heading: "Home grants, winter and families",
         items: [
-          { href: "/scottish-child-payment", label: "Scottish Child Payment" },
-          { href: "/best-start-grant", label: "Best Start Grant" },
-          { href: "/blog/free-school-meals-clothing-grant-scotland", label: "School holiday payments and meals" },
+          { href: funding.funding.href, label: "Home Energy Scotland grants", tag: "Checker" },
+          { href: funding.warmer.href, label: "Warmer Homes Scotland" },
+          { href: funding.solar.href, label: "Solar panel grants" },
+          { href: funding.pump.href, label: "Heat pump grants" },
+          { href: funding.insulation.href, label: "Loft and wall insulation" },
+          { href: funding.windows.href, label: "Double glazing loans" },
+          { href: funding.boiler.href, label: "Boiler grants and ECO4" },
+          { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
           { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
           { href: "/winter-heating-payment", label: "Winter Heating Payment" },
           { href: "/warm-home-discount-scotland", label: "Warm Home Discount (£150)" },
-          { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
+          { href: "/scottish-child-payment", label: "Scottish Child Payment" },
+          { href: "/best-start-grant", label: "Best Start Grant" },
+          { href: "/blog/free-school-meals-clothing-grant-scotland", label: "Free school meals and clothing" },
         ],
       },
       {
@@ -171,6 +186,7 @@ export const HUBS: Hub[] = [
       },
     ],
     top: [
+      { href: funding.funding.href, label: "Home energy grants" },
       { href: "/adult-disability-payment", label: "Adult Disability Payment" },
       { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
@@ -479,6 +495,8 @@ export function hubForPath(pathname: string): HubId | null {
   if (pathname.startsWith("/areas") || pathname.startsWith("/constituencies") || pathname.startsWith("/indicators")) return "area";
   if (pathname.startsWith("/representatives")) return "reps";
   if (pathname.startsWith("/councils") || pathname.endsWith("-council-tax-bands") || pathname.startsWith("/council-tax-band-")) return "tax";
+  if (Object.values(funding).some(page => page.href === pathname)) return "benefits";
+  if (["/home-report-cost-scotland", "/first-time-buyer-stamp-duty-scotland", "/second-home-stamp-duty-scotland", "/solicitor-fees-for-buying-a-house-scotland"].includes(pathname)) return "money";
   if (pathname.endsWith("-after-tax-scotland")) return "money";
   if (
     pathname.startsWith("/mp-expenses-scotland") ||

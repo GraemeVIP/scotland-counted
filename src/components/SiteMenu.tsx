@@ -498,32 +498,37 @@ export function MobileMenu({
                   className="overflow-hidden rounded-[var(--r-m)] border bg-[var(--surface)] transition-colors"
                   style={{ borderColor: isOpen ? `color-mix(in srgb, ${color} 35%, var(--rule))` : "var(--rule)" }}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpen(isOpen ? null : hub.id)}
-                    className="flex min-h-[60px] w-full items-center gap-3 px-3.5 py-2.5 text-left text-[var(--ink)]"
+                  <div
+                    className="flex items-stretch"
                     style={isOpen ? { background: `color-mix(in srgb, ${color} 9%, var(--surface))` } : undefined}
                   >
-                    <SectionTile name={hub.id} color={color} size={38} solid={isOpen} />
-                    <span className="ui min-w-0 flex-1 text-[17px] font-[640] leading-tight">{hub.label}</span>
-                    <span className="ui shrink-0 text-[13.5px] text-[var(--muted)]">
-                      {hub.groups.reduce((n, g) => n + g.items.length, 0)} pages
-                    </span>
-                    <svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="3"
-                      aria-hidden="true"
-                      className={`shrink-0 text-[var(--muted)] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                    <Link href={hub.href} onClick={onNavigate} className="flex min-h-[60px] flex-1 items-center gap-3 pl-3.5 text-[var(--ink)] no-underline">
+                      <SectionTile name={hub.id} color={color} size={38} solid={isOpen} />
+                      <span className="ui text-[17px] font-[640] leading-tight">{hub.label}</span>
+                    </Link>
+                    <button
+                      type="button"
+                      aria-label={`${hub.label} menu`}
+                      aria-expanded={isOpen}
+                      aria-controls={isOpen ? panelId : undefined}
+                      onClick={() => setOpen(isOpen ? null : hub.id)}
+                      className="ui flex items-center gap-3 px-3.5 text-[15px] text-[var(--ink-2)]"
                     >
-                      <path d="m5 8 7 7 7-7" />
-                    </svg>
-                  </button>
+                      {hub.groups.reduce((n, g) => n + g.items.length, 0)} pages
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        aria-hidden="true"
+                        className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      >
+                        <path d="m5 8 7 7 7-7" />
+                      </svg>
+                    </button>
+                  </div>
                   {isOpen && (
                     <div id={panelId} className="px-3.5 pt-1 pb-4">
                       {hub.help && (

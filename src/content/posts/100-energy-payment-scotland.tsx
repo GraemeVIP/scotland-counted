@@ -5,7 +5,7 @@ import { Prose, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
 import NextStepStrip from "@/components/NextStepStrip";
 import { SCOTTISH_ASSESSORS, bandValueLabel } from "@/lib/data/councilTaxHelp";
-import { postPath } from "@/lib/routeMap";
+import { councilTaxBandPath, postPath } from "@/lib/routeMap";
 
 const BANDS_A_TO_D = ["A", "B", "C", "D"] as const;
 const BANDS_E_TO_H = ["E", "F", "G", "H"] as const;
@@ -83,7 +83,7 @@ export default function Post() {
 
       <H2 id="bands">Which council tax bands are covered?</H2>
       <P>
-        Check which band applied on 30 November 2026. Scottish council tax bands are based on what a home
+        <Link href="/check-council-tax-band">Check your council tax band</Link> and choose it below to see what you pay in each council area. Scottish council tax bands are based on what a home
         was worth on 1 April 1991.
       </P>
       <GuideTable
@@ -91,8 +91,8 @@ export default function Post() {
         title="Which bands are in the £100 plan"
         columns={["Band", "Value in April 1991", "Who is covered"]}
         rows={[
-          ...BANDS_A_TO_D.map((b) => [`Band ${b}`, bandValueLabel(b), "Your main home on 30 November"]),
-          ...BANDS_E_TO_H.map((b) => [`Band ${b}`, bandValueLabel(b), "If you get Council Tax Reduction"]),
+          ...BANDS_A_TO_D.map((b) => [<Link key={b} className="underline" href={councilTaxBandPath(b)}>Band {b}</Link>, bandValueLabel(b), "Your main home on 30 November"]),
+          ...BANDS_E_TO_H.map((b) => [<Link key={b} className="underline" href={councilTaxBandPath(b)}>Band {b}</Link>, bandValueLabel(b), "If you get Council Tax Reduction"]),
         ]}
         caption="Scottish band values from the Scottish Assessors. The table shows the Scottish plan announced on 30 November 2026."
       />
@@ -202,6 +202,12 @@ export default function Post() {
         Scottish plan uses Council Tax Reduction to reach more of those households.
       </P>
 
+      <P>
+        Does your home lose heat fast?{" "}
+        <Link href="/home-energy-scotland-grants#check">Check for grants to keep it warm</Link>.
+        If your boiler has stopped,{" "}
+        <Link href="/boiler-replacement-grants-scotland">see who can help with a repair or a new boiler</Link>.
+      </P>
       <H2 id="other-help">Other help with energy bills this winter</H2>
       <P>You can also check what other help is available in Scotland.</P>
       <div id="heating-oil-and-lpg">

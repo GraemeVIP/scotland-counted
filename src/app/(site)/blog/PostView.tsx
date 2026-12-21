@@ -16,7 +16,7 @@ import { postBodies } from "@/content/posts";
 import Faq from "@/components/Faq";
 import QuickAnswer from "@/components/QuickAnswer";
 import { QuickTake } from "@/components/ExpenseKit";
-import { postPath } from "@/lib/routeMap";
+import { COUNCIL_SEARCH_NAMES, councilTaxPath, postPath } from "@/lib/routeMap";
 import ComparePromo from "@/components/ComparePromo";
 import ElectricityPromo from "@/components/ElectricityPromo";
 import CrisisGrantCheck from "@/components/CrisisGrantCheck";
@@ -24,7 +24,7 @@ import CrisisGrantNav from "@/components/CrisisGrantNav";
 import grantStyles from "@/components/CrisisGrantCheck.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExpenseStoryRail } from "@/components/ExpenseStoryRail";
-import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
+import { EXPENSE_STORY_SLUGS, getExpenseStory } from "@/lib/data/expenseStories";
 import { nudgesFor, readNextFor } from "@/lib/data/nudges";
 import { KeepReading } from "@/components/KeepReading";
 
@@ -86,7 +86,10 @@ export function PostView({ slug }: { slug: string }) {
   if (!post || !Body) notFound();
 
   const category = getPostCategory(post.category);
-  const isExpenseStory = EXPENSE_STORY_SLUGS.has(post.slug);
+  const story = getExpenseStory(post.slug);
+  const isExpenseStory = Boolean(story);
+  const local = story?.person;
+  const council = local?.councilSlug;
   const showCompare = COMPARE_POSTS[post.slug] !== undefined || post.category === "poverty-explained";
   // The compare box already sits below these pages, so their tool is a different one.
   const { tool, bridge } = nudgesFor(post.slug, showCompare ? ["/compare-areas"] : []);
@@ -281,6 +284,20 @@ export function PostView({ slug }: { slug: string }) {
             </>
           )}
         </article>
+
+        {council && local?.seat && (
+          <nav aria-label="Local guides and expenses" className="mx-auto my-8 max-w-[940px] border-y border-[var(--rule)] py-5">
+            <h2 className="text-[22px] font-semibold">More about {COUNCIL_SEARCH_NAMES[council]}</h2>
+            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-[16px] font-medium text-[var(--action-text)] underline-offset-4">
+              <Link className="underline" href={`/areas/${council}`}>{COUNCIL_SEARCH_NAMES[council]} area guide</Link>
+              <Link className="underline" href={councilTaxPath(council)}>{COUNCIL_SEARCH_NAMES[council]} council tax bands</Link>
+              <Link className="underline" href={`/mp-expenses-scotland/search?mp=${local.seat}`}>Search expenses for {local.name}</Link>
+              {post.slug === "kilmarnock-mp-23437-electricity-bill" && (
+                <Link className="underline" href="/electricity-cost-calculator-scotland">Work out your electricity costs</Link>
+              )}
+            </div>
+          </nav>
+        )}
 
         <AdvicePromotion inline />
 

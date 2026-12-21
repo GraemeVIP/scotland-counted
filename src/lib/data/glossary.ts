@@ -15,6 +15,20 @@ export type Term = {
 };
 
 export const terms: Term[] = [
+  { id: "lbtt", term: "LBTT", def: "Land and Buildings Transaction Tax. This is the tax you may pay when you buy a home or land in Scotland." },
+  { id: "ads", term: "Additional Dwelling Supplement", def: "An extra tax you may owe when you buy a home and still own another one. You may see it called ADS." },
+  { id: "valuation", term: "Valuation", def: "An estimate of what a home is worth. A bank uses its own figure to decide how much it will lend." },
+  { id: "conveyancing", term: "Conveyancing", def: "The legal work to move a home from the name of the seller into the name of the buyer." },
+  { id: "outlays", term: "Outlays", def: "Bills your solicitor pays for you and adds to your bill, such as the fee to put your name on the land register." },
+  { id: "buyer-relief", term: "First time buyer relief", def: "A cut in Scottish property tax for people who qualify when they buy their first home." },
+  { id: "vat", term: "VAT", def: "Value Added Tax. A firm may include this tax in its price or add it to the bill at the end." },
+  { id: "epc", term: "Energy Performance Certificate", def: "A report, often called an EPC, that rates how well a home uses energy and lists ways to cut waste." },
+  { id: "eco4", term: "ECO4", def: "The fourth Energy Company Obligation scheme. It puts a duty on large energy firms to help some homes use less heat and power." },
+  { id: "solar-pv", term: "Solar PV", def: "Panels that turn light into electricity. PV stands for photovoltaic. Other solar panels heat water instead." },
+  { id: "rural-uplift", term: "Rural uplift", def: "Extra help with the cost of work in some rural or island homes. The scheme checks the address." },
+  { id: "cavity-wall", term: "Cavity wall", def: "A wall built in two layers with a gap between them. A firm can check if it is safe to fill the gap to keep heat in." },
+  { id: "secondary-glazing", term: "Secondary glazing", def: "An extra pane of glass fitted inside your window. You keep the old window in place." },
+  { id: "warmworks", term: "Warmworks", def: "The team that runs Warmer Homes Scotland. It checks your home and arranges work through firms it approves." },
   {
     id: "ahc",
     term: "After housing costs",

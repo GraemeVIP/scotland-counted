@@ -231,6 +231,13 @@ export default function SimdPostcodeCheckerPage() {
             </table>
           </div>
           <p className="mt-4 text-[15px] text-[var(--ink-2)]">
+            Comparing places to live? Check{" "}
+            <Link href="/council-tax-bands-scotland">council tax across all 32 councils</Link> or see how areas compare for{" "}
+            <Link href="/cheapest-place-to-live-in-scotland">living costs</Link> and{" "}
+            <Link href="/safest-place-to-live-in-scotland">recorded crime</Link>.{" "}
+            <Link href="/house-purchase-costs-scotland">Check the cost of buying a home</Link>.
+          </p>
+          <p className="mt-3 text-[15px] text-[var(--ink-2)]">
             Studying this for Modern Studies? See{" "}
             <Link href="/poverty-in-scotland">poverty in Scotland</Link>,{" "}
             <Link href="/indicators/glasgow-deprivation">Glasgow deprivation figures</Link>, or{" "}

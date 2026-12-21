@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { funding } from "@/lib/funding/guides";
+import { guides } from "@/lib/lbtt/guides";
 import { councils } from "@/lib/data/councils";
 import { classroomLessonPath, classroomLessons } from "@/lib/data/classroom";
 import { evidenceBriefPath } from "@/lib/data/evidenceBriefs";
@@ -80,9 +82,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/lbtt-calculator-scotland`,
       changeFrequency: "yearly",
       priority: 0.9,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
       images: [`${site.url}/images/editorial/lbtt-calculator-scotland-stamp-duty.webp`],
     },
+    ...Object.entries({ ...funding, report: guides.report }).map(([key, page]) => ({
+      url: `${site.url}${page.href}`,
+      images: [`${site.url}/images/editorial/sc-home-${key}.webp`],
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
+    })),
+    ...[guides.costs, guides.fees, guides.first, guides.second].map(({ href }) => ({
+      url: `${site.url}${href}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
+    })),
     {
       url: `${site.url}/simd-postcode-checker`,
       changeFrequency: "yearly",

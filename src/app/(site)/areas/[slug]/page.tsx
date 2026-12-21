@@ -1,3 +1,4 @@
+import { BudgetLink } from "@/components/property/BudgetLink";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
 import { Page, Col, PageHeader, CTA, InShort, EvidenceDetails } from "@/components/Blocks";
@@ -25,7 +26,10 @@ import {
 } from "@/lib/data/councilExtra";
 import { asOneIn, changeInWords } from "@/lib/plain-language";
 import Faq from "@/components/Faq";
-import { councilTaxPath } from "@/lib/routeMap";
+import { councilTaxPath, postPath, SALARIES, salaryPath } from "@/lib/routeMap";
+import { metricById } from "@/lib/data/compareAreas";
+import { ASHE_2026, asheCouncil, CITY_ORDER, CITY_PAY } from "@/lib/data/money";
+import { pounds } from "@/lib/data/quickAnswers";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const SEARCH_PLACE_NAMES: Record<string, string> = {
@@ -93,6 +97,18 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
   const rose = c.change > 0;
   const vsScotland = +(c.pcts[9] - SCOTLAND_PCTS[9]).toFixed(1);
   const plainShare = asOneIn(c.pcts[9]);
+
+  const { annual, annualCv } = asheCouncil(slug);
+  const city = CITY_ORDER.find((key) => key === slug);
+  const example = annual == null ? null : SALARIES.reduce((best, amount) =>
+    Math.abs(amount - annual) < Math.abs(best - annual) ? amount : best
+  );
+  const house = metricById("house_price");
+  const rent = metricById("rent");
+  const price = house?.values[slug];
+  const monthlyRent = rent?.values[slug];
+  const rentalArea = rent?.groups?.[slug];
+  const guideLink = "font-semibold text-[var(--action-text)] underline underline-offset-4";
 
   const faq = [
     {
@@ -276,6 +292,29 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
 
               <MinimumWageReality className="mt-8" />
 
+              <div className="my-6 max-w-[68ch] space-y-3 text-[17px] leading-relaxed text-[var(--ink-2)]">
+                <h3 className="h3 text-[var(--ink)]">What would you take home?</h3>
+                <p>
+                  {annual != null && example != null ? (
+                    <>
+                      In {ASHE_2026.period}, the middle salary for full time employees living in {placeName} was{" "}
+                      <strong>{pounds(annual)} a year</strong> before tax.{" "}
+                      {(annualCv ?? 0) > 10 && "The ONS says to treat this estimate with caution. "}
+                      For a similar salary, see <Link className={guideLink} href={salaryPath(example)}>what you keep on {pounds(example)} after tax</Link>.
+                    </>
+                  ) : (
+                    <>The ONS did not publish an annual salary figure for {placeName} in {ASHE_2026.period} because the sample was too small.</>
+                  )}{" "}
+                  <Link className={guideLink} href="/average-salary-scotland#councils">Compare pay across Scotland</Link> or{" "}
+                  <Link className={guideLink} href="/take-home-pay-calculator-scotland">work out your own take home pay</Link>.
+                </p>
+                <p>
+                  <Link className={guideLink} href={city ? CITY_PAY[city].path : "/minimum-wage-scotland"}>
+                    {city ? `What’s left after bills on the minimum wage in ${CITY_PAY[city].name}?` : "Check the minimum wage for your age and hours"}
+                  </Link>
+                </p>
+              </div>
+
               <div className="grid gap-5 lg:grid-cols-2 mt-5">
                 <Figure
                   n={2}
@@ -400,8 +439,31 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
         <Faq items={faq} className="pt-12" />
 
         <section className="mt-10 border border-[var(--rule)] bg-[var(--surface)] p-6 sm:p-7">
-          <p className="label mb-2">Your local bill</p>
-          <h2 className="h3 mb-3">Council tax in {placeName}</h2>
+          <p className="label mb-2">Housing costs</p>
+          <h2 className="h3 mb-3">Buying or renting in {placeName}</h2>
+          <div className="max-w-[68ch] space-y-3 text-[16px] leading-relaxed text-[var(--ink-2)]">
+            <p>
+              {house && price != null && (
+                <>The <Link className={guideLink} href="/cheapest-place-to-live-in-scotland#all-areas">average house price</Link> in {placeName} was <strong>{house.format(price)}</strong> in {house.period}.{" "}</>
+              )}
+              Buying a home? <Link className={guideLink} href="/lbtt-calculator-scotland">Work out the Land and Buildings Transaction Tax (LBTT)</Link> on your offer or{" "}
+              <BudgetLink className={guideLink} start={{ area: slug, price: price ?? undefined }}>estimate buying costs and bills in {placeName}</BudgetLink>.
+            </p>
+            <p>
+              {rent && monthlyRent != null && (
+                <>
+                  <Link className={guideLink} href="/cheapest-place-to-live-in-scotland#rent">Average private rent</Link> was <strong>{rent.format(monthlyRent)} a month</strong> in {rent.period}.{" "}
+                  {rentalArea && `That figure covers the wider ${rentalArea} rental area. `}
+                </>
+              )}
+              <Link className={guideLink} href={`${postPath("local-housing-allowance-rent-shortfall-scotland")}#rates`}>Check how much help you could get with private rent</Link>.
+            </p>
+          </div>
+          <p className="mt-3 max-w-[68ch] text-base leading-relaxed">
+            Check <Link className={guideLink} href="/home-report-cost-scotland">what a Home Report costs</Link> or{" "}
+            <Link className={guideLink} href="/home-energy-scotland-grants#check">find help to keep your home warm</Link>.
+          </p>
+          <h3 className="h3 mb-3 mt-6">Council tax in {placeName}</h3>
           <p className="max-w-[68ch] text-[16px] text-[var(--ink-2)] leading-[1.65]">
             See the 2026/27 price for every band, how much it rose from last year and the separate
             Scottish Water charge collected on the same bill.
