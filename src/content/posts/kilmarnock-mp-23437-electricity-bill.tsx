@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { GuideTable } from "@/components/GuideTable";
 import { Prose, P, H3, Aside, PostCTA } from "@/components/Prose";
+import { ExplainText } from "@/components/ExplainServer";
 
 /*
  * Written in Graeme's voice (graeme-writing skill). Every expense figure comes
@@ -182,10 +183,17 @@ export default function KilmarnockMp23437ElectricityBill() {
       <QuickTake
         items={[
           <>
-            Public cash paid <strong>£23,437</strong> to Yu Energy for Kilmarnock MP{" "}
-            <Link href={JONES.href}>Lillian Jones</Link>, in two claims dated the same day. The
-            larger line is the <strong>biggest single power or gas claim by any UK MP</strong> since
-            April 2022.
+            <strong>Update (21 December 2026):</strong> Kilmarnock MP{" "}
+            <Link href={JONES.href}>Lillian Jones</Link> has replied on Facebook.{" "}
+            <a href="#lillian-jones-reply">
+              <strong>Read her full statement word for word below.</strong>
+            </a>{" "}
+            We are checking her claims and will publish our full findings shortly.
+          </>,
+          <>
+            Public cash paid <strong>£23,437</strong> to Yu Energy for Lillian Jones, in two claims
+            dated the same day. The larger line is the{" "}
+            <strong>biggest single power or gas claim by any UK MP</strong> since April 2022.
           </>,
           <>
             At her office&apos;s earlier rate of £215 a month, £23,437 buys{" "}
@@ -202,11 +210,8 @@ export default function KilmarnockMp23437ElectricityBill() {
           </>,
           <>
             That equals <strong>156 Warm Home Discounts</strong>, after she voted to cut the Winter
-            Fuel Payment. IPSA shows <strong>£0</strong> paid back.
-          </>,
-          <>
-            On 20 December 2026, Scotland Counted sent IPSA an FOI request for the full bills, meter
-            readings, and the emails behind the sign off.
+            Fuel Payment. IPSA shows <strong>£0</strong> paid back. On 20 December 2026, Scotland
+            Counted sent IPSA an FOI for the full bills, meter reads, and sign off emails.
           </>,
         ]}
       />
@@ -260,6 +265,86 @@ export default function KilmarnockMp23437ElectricityBill() {
             </p>
             <p className="mt-3 text-[17px] leading-[1.5] text-[var(--ink-2)]">
               Millions of pensioners lost up to <strong>£300</strong> of help to heat their homes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="lillian-jones-reply"
+        aria-label="Lillian Jones MP response"
+        className="not-prose my-10 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] border-l-[6px] border-l-[var(--action-text)] bg-[var(--surface)] text-[var(--ink)] shadow-[0_14px_34px_-26px_rgba(10,16,34,0.35)]"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule)] bg-[var(--surface-2)] px-6 py-4 sm:px-8">
+          <div className="flex items-center gap-3">
+            <Face name={JONES.name} href={JONES.href} size={42} />
+            <div>
+              <p className="ui text-[12.5px] font-[700] uppercase tracking-[0.07em] text-[var(--action-text)]">
+                21 December 2026 · MP Response
+              </p>
+              <p className="ui text-[16px] font-[680] leading-[1.3] text-[var(--ink)]">
+                Lillian Jones MP replied on Facebook
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="px-6 py-6 sm:px-8 sm:py-7">
+          <p className="mb-4 text-[16px] leading-[1.55] text-[var(--ink-2)]">
+            After this piece was shared in Kilmarnock, Lillian Jones posted a reply on Facebook.
+            Here are her exact words, in full:
+          </p>
+          <blockquote className="space-y-3 border-l-[3px] border-[var(--rule-strong)] pl-5 text-[16.5px] leading-[1.65] text-[var(--ink)]">
+            <p>
+              &ldquo;I&apos;ve seen the latest article about the electricity costs for my
+              constituency office, and I want to make something absolutely clear.
+            </p>
+            <p>
+              This was not a case of excessive electricity consumption. It was the result of a
+              serious dispute with Yu Energy over extraordinarily high standing charges.
+            </p>
+            <p>
+              When our previous supplier withdrew from the market, our electricity supply was
+              transferred to Yu Energy without consultation. Due to errors in how our meter had
+              previously been classified, the company treated our office as a very high energy user,
+              resulting in completely disproportionate charges.
+            </p>
+            <p>
+              I challenged these charges repeatedly, including taking the matter to the Energy
+              Ombudsman. Despite those efforts, the charges were not overturned.
+            </p>
+            <p>
+              Throughout this process, I worked closely and transparently with the Independent
+              Parliamentary Standards Authority (IPSA). We eventually managed to change suppliers,
+              but the outstanding bill still had to be paid.
+            </p>
+            <p>
+              I find it deeply concerning that an energy company can impose such extraordinary
+              charges, leaving customers with so little effective recourse.
+            </p>
+            <p>
+              These were costs associated with running my constituency office, where my team and I
+              support residents across Kilmarnock and Loudoun, not my personal household.
+            </p>
+            <p>
+              I continue to raise this issue with Energy Ministers and am seeking an opportunity to
+              debate the matter in the House of Commons.
+            </p>
+            <p>
+              If this can happen to a constituency office, it can happen to small businesses,
+              charities and community organisations across the country. That&apos;s why I&apos;m
+              determined to keep challenging it.&rdquo;
+            </p>
+          </blockquote>
+          <div className="mt-6 rounded-[var(--r-s)] border border-[var(--rule)] bg-[color-mix(in_srgb,var(--action-text)_6%,var(--surface))] px-5 py-4 text-[16px] leading-[1.6] text-[var(--ink-2)]">
+            <p className="font-[680] text-[var(--ink)]">
+              We are checking her claims now
+            </p>
+            <p className="mt-1.5">
+              <ExplainText>
+                Scotland Counted is now checking each part of her reply against public files. We
+                have also asked her for proof, such as the Energy Ombudsman letter. We will update
+                this page as soon as our checks end.
+              </ExplainText>
             </p>
           </div>
         </div>
@@ -483,12 +568,12 @@ export default function KilmarnockMp23437ElectricityBill() {
       <H3>What IPSA&apos;s own rules say</H3>
       <P>
         <a href="https://www.ipsaonline.org.uk/guidance/exceptional-funding">IPSA&apos;s rules</a>{" "}
-        allow extra cash when an office hits rare, surprise costs. The guidance is blunt: MPs cannot
-        use it just to top up a pot without proof, or for normal bills they could plan for.
+        allow extra cash for rare, surprise bills. The rules are blunt. MPs cannot use it just to
+        top up a pot with no proof. Nor does it cover bills they could plan for.
       </P>
       <P>
         That is why the paper trail matters. The public files do not say if Jones asked for extra
-        cash, who signed it off, or why. They do not show that she broke any rule.
+        cash. They do not name who signed it off, or why. They do not show that she broke any rule.
       </P>
       <P>
         Both Yu Energy lines share claim code 200013554, with an extra &ldquo;C&rdquo; on the first
@@ -502,11 +587,11 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       <Aside title="20 December 2026 · We sent IPSA an FOI for the bills">
         <p>
-          Scotland Counted has sent IPSA a formal FOI request for the full Yu Energy bills, meter
-          readings, and the exact dates they covered. We also asked for every email and note showing
-          who agreed to pay these costs outside her office cap and why.
+          Scotland Counted sent IPSA a formal FOI for the full Yu Energy bills, meter reads, and
+          bill dates. We also asked for every note and email showing who let this skip her office
+          cap, and why.
         </p>
-        <p>We will update this page and publish the findings as soon as IPSA replies.</p>
+        <p>We will update this page as soon as IPSA replies.</p>
       </Aside>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -648,10 +733,10 @@ export default function KilmarnockMp23437ElectricityBill() {
         £174.50 for an office TV licence, and £90 for a printed giant cheque.
       </P>
       <P>
-        We also found <strong>£3,756</strong> for outside digital, comms, and press help across her
-        staffing files. That includes £1,500 to Warriers Studio inside her 2025/26 staffing total,
-        plus £1,500 for comms support and £756 to the Press Association in 2026/27. The files do not
-        say what work came back for either £1,500 bill.
+        We also found <strong>£3,756</strong> for outside digital, comms, and press help in her
+        staff files. That covers £1,500 to Warriers Studio in her 2025/26 staff pot. It also covers
+        £1,500 for comms help and £756 to the Press Association in 2026/27. The files do not say
+        what work came back for either £1,500 bill.
       </P>
 
       <Aside title="IPSA did claw back a £84 duplicate banner">

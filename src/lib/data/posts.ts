@@ -1487,13 +1487,13 @@ export const posts: Post[] = [
     description:
       "Public cash paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones, equal to over nine years of her office power bills. The £20,385 entry alone took 84% of Scotland's MP other costs.",
     standfirst:
-      "Taxpayers paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones in two claims dated 19 May 2026. That is more than nine years of power at her office's earlier rate, and the £20,385 entry is the biggest single MP power claim in the UK since 2022. Her office pot had only £4,260 left. IPSA put £20,385 into its uncapped other costs pot instead. That single payment took 84p of every £1 spent in other costs across all 57 Scottish MPs.",
+      "Taxpayers paid £23,437 to Yu Energy for Kilmarnock MP Lillian Jones on 19 May 2026. That buys over nine years of power at her old office rate. The £20,385 line is the biggest single MP power claim in the UK since 2022. Her office pot had only £4,260 left. IPSA put £20,385 in its uncapped other costs pot instead, taking 84p of every £1 across all 57 Scottish MPs.",
     date: "2026-11-22",
-    updated: "2026-12-20",
-    checked: "2026-12-20",
+    updated: "2026-12-21",
+    checked: "2026-12-21",
     category: "politics-explained",
     tags: ["MP expenses Scotland", "Lillian Jones", "Kilmarnock", "Energy bills", "IPSA", "Scottish Labour"],
-    readingMinutes: 6,
+    readingMinutes: 7,
     image: {
       src: "/images/editorial/kilmarnock-mp-23437-electricity-bill.webp",
       alt: "Commercial grey metal electricity meter cabinet and heavy power cables mounted on a red sandstone Scottish high street building in winter rain",
@@ -1509,6 +1509,7 @@ export const posts: Post[] = [
       type: "image/jpeg",
     },
     toc: [
+      { id: "lillian-jones-reply", label: "Update: Lillian Jones's response" },
       { id: "the-receipts", label: "Nine years of power on one date" },
       { id: "how-ipsa-paid-it", label: "How one £20,385 payment took 84% of Scotland's MP other costs" },
       { id: "uk-number-one", label: "Number one of every UK MP since 2022" },
@@ -1516,6 +1517,10 @@ export const posts: Post[] = [
       { id: "office-costs", label: "What filled up her office pot (and all 233 entries)" },
     ],
     faq: [
+      {
+        q: "Has Lillian Jones responded to this investigation?",
+        a: "Yes. On 21 December 2026 she posted a reply on Facebook blaming high standing charges, a supplier transfer, and a past meter error. We have published her full statement word for word on this page. We are now checking her claims and will update this article shortly.",
+      },
       {
         q: "How much went to Yu Energy for Lillian Jones?",
         a: "Two claims dated 19 May 2026 came to £23,436.95 on Yu Energy account 2000294348. One was £20,384.74 for 2025/26, and the next was £3,052.21 for 2026/27. Both are marked Paid, with £0 paid back.",

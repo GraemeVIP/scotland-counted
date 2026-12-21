@@ -1541,6 +1541,42 @@ export const terms: Term[] = [
     def: "How National Records of Scotland counts suicides. It includes deaths ruled as intentional self-harm plus deaths where intent could not be proved for sure.",
     tech: "NRS groups intentional self-harm and events of undetermined intent together to give a consistent Scottish yearly total.",
   },
+  {
+    id: "standing-charges",
+    term: "Standing charges",
+    def: "Daily energy fees charged just for staying connected to the power or gas grid, even when you use no energy at all.",
+    tech: "Separate from the unit price paid for each kWh used. Business out of contract standing charges can be far higher than home rates.",
+  },
+  {
+    id: "energy-ombudsman",
+    term: "Energy Ombudsman",
+    def: "The free, independent referee that settles energy bill disputes between customers and suppliers when talks break down.",
+    tech: "Covers homes, microbusinesses and small businesses. Its rulings are binding on the energy firm if the customer accepts them.",
+  },
+  {
+    id: "business-questions",
+    term: "Business Questions",
+    def: "A weekly House of Commons session where MPs ask the Leader of the House to make time for a debate on an issue.",
+    tech: "Recorded in Hansard under Business of the House, usually every Thursday morning when the Commons sits.",
+  },
+  {
+    id: "early-day-motions",
+    term: "Early Day Motions",
+    def: "Short formal proposals tabled by MPs in the House of Commons to put an issue on the public record and gather backing from other MPs.",
+    tech: "Few Early Day Motions are debated, but MPs use them to highlight local campaigns or call for action.",
+  },
+  {
+    id: "half-hourly-meter",
+    term: "Half hourly meter",
+    def: "A commercial power meter that sends usage readings every 30 minutes, normally fitted in bigger business sites with heavier power loads.",
+    tech: "Classified separately from standard non half hourly meters. Out of contract standing charges on half hourly meters can exceed £30 a day.",
+  },
+  {
+    id: "deemed-contract",
+    term: "Deemed contract",
+    def: "A costly default energy plan that kicks in automatically when a firm moves into a building and uses power without signing a fixed contract.",
+    tech: "Deemed business rates are usually far higher than fixed deals, though Ofgem rules normally let deemed customers switch supplier at any time.",
+  },
 ];
 
 export const termsById: Record<string, Term> = Object.fromEntries(

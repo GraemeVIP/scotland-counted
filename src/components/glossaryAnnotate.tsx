@@ -268,6 +268,12 @@ const AUTO_GLOSSARY_IDS = [
   "risk-ratio",
   "procurator-fiscal",
   "probable-suicide",
+  "standing-charges",
+  "energy-ombudsman",
+  "business-questions",
+  "early-day-motions",
+  "half-hourly-meter",
+  "deemed-contract",
 ] as const;
 
 const autoTerms = AUTO_GLOSSARY_IDS.flatMap((id) => {
