@@ -6,8 +6,9 @@ import { ExplainText } from "@/components/ExplainServer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import {
   CANCER_62_BY_TYPE,
+  CANCER_LATEST_QUARTER as Q,
   NHS_PERIODS,
-  NHS_PAGES_UPDATED,
+  NHS_TRACKER_UPDATED,
   PLANNED_CARE_DEPRIVATION,
   NHS_SCOTLAND_SUMMARY as S,
   NHS_SOURCES,
@@ -25,7 +26,7 @@ export const metadata = meta({
     "Official Public Health Scotland CSV data for all 14 Health Boards: 91,717 over 12 hours in A&E, 96,339 waits over 12 weeks for inpatient or day-case treatment, 585,953 removed without treatment, cancer waits and delayed discharges.",
   path: "/nhs-scotland-waiting-times",
   type: "article",
-  modified: NHS_PAGES_UPDATED.iso,
+  modified: NHS_TRACKER_UPDATED.iso,
 });
 
 const colorVar = (color: string) => ({ "--c": color }) as CSSProperties;
@@ -59,7 +60,7 @@ export default function NhsScotlandWaitingTimesPage() {
         "@type": "WebPage",
         name: "NHS Scotland Waiting Times, Hospital Data & Buried Figures (2026)",
         url: `${site.url}/nhs-scotland-waiting-times`,
-        dateModified: NHS_PAGES_UPDATED.iso,
+        dateModified: NHS_TRACKER_UPDATED.iso,
       }} />
       <Breadcrumbs
         crumbs={[
@@ -87,7 +88,7 @@ export default function NhsScotlandWaitingTimesPage() {
               </ExplainText>
             </div>
             <p className="ui mt-4 text-sm text-[var(--muted)]">
-              Last updated <time dateTime={NHS_PAGES_UPDATED.iso}>{NHS_PAGES_UPDATED.label}</time>
+              Last updated <time dateTime={NHS_TRACKER_UPDATED.iso}>{NHS_TRACKER_UPDATED.label}</time>
             </p>
           </div>
 
@@ -372,14 +373,27 @@ export default function NhsScotlandWaitingTimesPage() {
           {/* Section 4: Cancer waits & Diagnostic scans */}
           <section className="pb-14">
             <SectionHead
-              eyebrow={`Cancer & Scans · ${NHS_PERIODS.cancer4q}`}
-              title="Cancer 62-day waits and scan backlogs"
+              eyebrow={`Cancer treatment · ${NHS_PERIODS.cancer4q}`}
+              title="How long people waited to start cancer treatment"
             />
             <p className={s.cardText} style={{ maxWidth: "66ch", marginTop: 8 }}>
               <ExplainText>
-                Once cancer is confirmed, 95.0% start care within 31 days. The bottleneck is the
-                62-day urgent target: only {S.cancer.standard62Pct}% started in time, so{" "}
-                {fmt(S.cancer.standard62Missed)} urgent patients missed the target.
+                {fmt(S.cancer.standard62TreatedWithin)} of {fmt(S.cancer.standard62Eligible)} eligible
+                patients ({S.cancer.standard62Pct}%) started their first cancer treatment within 62
+                days of an eligible referral. {fmt(S.cancer.standard62Missed)} took longer. The
+                separate 31-day standard starts at the decision to treat, not at diagnosis. On
+                that measure, {fmt(S.cancer.standard31TreatedWithin)} of {fmt(S.cancer.standard31Eligible)}{" "}
+                eligible patients ({S.cancer.standard31Pct}%) started within 31 days. Both standards
+                aim for {S.cancer.standard62TargetPct}%. These figures cover patients who started
+                treatment, not those still waiting.
+              </ExplainText>
+            </p>
+
+            <p className={s.cardText} style={{ maxWidth: "66ch", marginTop: 8 }}>
+              <ExplainText>
+                In {Q.period} alone, the 62-day rate fell from {Q.previous62Pct}% to
+                {" "}{Q.standard62Pct}%, and no NHS board reached 95%. The 31-day rate fell
+                from {Q.previous31Pct}% to {Q.standard31Pct}%.
               </ExplainText>
             </p>
 
@@ -388,7 +402,7 @@ export default function NhsScotlandWaitingTimesPage() {
                 <div key={c.type} className={s.rankRow}>
                   <div>
                     <p className={s.rankName}>{c.type}</p>
-                    <p className={s.rankMeta}>{fmt(c.eligible)} urgent referrals in 12 months</p>
+                    <p className={s.rankMeta}>{fmt(c.eligible)} eligible cases in 12 months</p>
                   </div>
                   <div className={s.rankBarWrap}>
                     <div className={s.barTrack} aria-hidden="true">
@@ -406,17 +420,22 @@ export default function NhsScotlandWaitingTimesPage() {
               ))}
             </div>
 
+            <SectionHead
+              eyebrow={`Snapshot at ${NHS_PERIODS.diagnosticsLatest}`}
+              title="Ongoing waits for eight key diagnostic tests"
+            />
+
             <div className={s.grid2}>
               <div className={s.card} style={colorVar("var(--hub-tax)")}>
                 <span className={s.iconChip}>
                   <Icon name="scan" />
                 </span>
-                <p className={s.cardKicker}>Imaging scans (MRI, CT, Ultrasound)</p>
+                <p className={s.cardKicker}>Radiology (MRI, CT, barium studies and non-obstetric ultrasound)</p>
                 <p className={s.bigFig}>{fmt(S.diagnostics.imagingOver6w)}</p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Scan waits over six weeks out of {fmt(S.diagnostics.imagingTotal)} ongoing
-                    scan waits (as at {NHS_PERIODS.diagnosticsLatest}).
+                    Of {fmt(S.diagnostics.imagingTotal)} ongoing radiology waits,
+                    {" "}{S.diagnostics.imagingOver6wPct}% were already over six weeks.
                   </ExplainText>
                 </p>
               </div>
@@ -431,12 +450,15 @@ export default function NhsScotlandWaitingTimesPage() {
                 </p>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Almost half of endoscopy waits ({fmt(S.diagnostics.endoscopyOver6w)} of{" "}
-                    {fmt(S.diagnostics.endoscopyTotal)}) pass the 6-week limit.
+                    {fmt(S.diagnostics.endoscopyOver6w)} of {fmt(S.diagnostics.endoscopyTotal)} ongoing
+                    endoscopy waits were already over six weeks.
                   </ExplainText>
                 </p>
               </div>
             </div>
+            <p className={s.cardText}>
+              These figures count waits, not individual people or tests completed late.
+            </p>
           </section>
 
           <div className="pb-12"><InvestigationFeature compact /></div>
@@ -452,6 +474,8 @@ export default function NhsScotlandWaitingTimesPage() {
                 </ExplainText>
               </p>
               <ul className={s.sourceList}>
+                <li><a href="https://publichealthscotland.scot/publications/cancer-waiting-times/cancer-waiting-times-1-july-to-30-september-2026/">Public Health Scotland: July to September 2026 cancer release</a></li>
+                <li><a href="https://publichealthscotland.scot/publications/nhs-waiting-times-diagnostics/diagnostic-waiting-times-waits-for-key-diagnostic-tests-8-december-2026/">Public Health Scotland: October 2026 diagnostics release</a></li>
                 {NHS_SOURCES.map((src) => (
                   <li key={src.href}>
                     <a href={src.href} target="_blank" rel="noopener noreferrer">

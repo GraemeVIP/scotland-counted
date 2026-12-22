@@ -12,9 +12,10 @@
  * - Stage of Treatment Waiting Times: snapshot as at 31 Oct 2026
  * - Waitlist Removals: Oct 2025 to Sep 2026 (4 quarters)
  * - Delayed Discharges: Oct 2025 to Sep 2026 (12 months; daily beds as at Sep 2026)
- * - Cancer Waiting Times: Jul 2025 to Jun 2026 (4 quarters: 2025Q3 to 2026Q2)
+ * - Cancer Waiting Times: Oct 2025 to Sep 2026 (national and by cancer type)
+ * - Health board explorer cancer figures: Jul 2025 to Jun 2026
  * - Cancelled Planned Operations: Oct 2025 to Sep 2026 (12 months)
- * - Diagnostic Scans & Endoscopy: snapshot as at 30 Sep 2026
+ * - Diagnostic Scans & Endoscopy: snapshot as at 31 Oct 2026
  */
 
 export type HealthBoardRecord = {
@@ -67,12 +68,15 @@ export const NHS_PERIODS = {
   removals4q: "October 2025 to September 2026",
   delayedDischarges12m: "October 2025 to September 2026",
   delayedDischargesLatest: "September 2026",
-  cancer4q: "July 2025 to June 2026",
+  cancer4q: "October 2025 to September 2026",
+  boardCancer4q: "July 2025 to June 2026",
   cancelledOps12m: "October 2025 to September 2026",
-  diagnosticsLatest: "30 September 2026",
+  diagnosticsLatest: "31 October 2026",
 } as const;
 
 export const NHS_PAGES_UPDATED = { iso: "2026-12-15", label: "15 December 2026" } as const;
+
+export const NHS_TRACKER_UPDATED = { iso: "2026-12-22", label: "22 December 2026" } as const;
 
 export const PLANNED_CARE_DEPRIVATION = {
   snapshot: "30 September 2026",
@@ -136,14 +140,14 @@ export const NHS_SCOTLAND_SUMMARY = {
     averageDailyBedsBlocked: 1_973,
   },
   cancer: {
-    standard62Eligible: 18_764,
-    standard62TreatedWithin: 13_561,
-    standard62Missed: 5_203,
-    standard62Pct: 72.3,
+    standard62Eligible: 18_865,
+    standard62TreatedWithin: 13_737,
+    standard62Missed: 5_128,
+    standard62Pct: 72.8,
     standard62TargetPct: 95.0,
-    standard31Eligible: 29_034,
-    standard31TreatedWithin: 27_587,
-    standard31Pct: 95.0,
+    standard31Eligible: 29_224,
+    standard31TreatedWithin: 27_696,
+    standard31Pct: 94.8,
     standard31TargetPct: 95.0,
   },
   cancelledOps: {
@@ -155,14 +159,14 @@ export const NHS_SCOTLAND_SUMMARY = {
     dailyHospitalCapacityCancellations: 20,
   },
   diagnostics: {
-    imagingTotal: 86_216,
-    imagingOver6w: 18_892,
-    imagingOver6wPct: 21.9,
-    endoscopyTotal: 25_345,
-    endoscopyOver6w: 11_801,
-    endoscopyOver6wPct: 46.6,
-    totalWaiting: 111_561,
-    totalOver6w: 30_693,
+    imagingTotal: 86_974,
+    imagingOver6w: 22_351,
+    imagingOver6wPct: 25.7,
+    endoscopyTotal: 24_062,
+    endoscopyOver6w: 10_877,
+    endoscopyOver6wPct: 45.2,
+    totalWaiting: 111_036,
+    totalOver6w: 33_228,
   },
   accountability: {
     nhsComplaintsAnnual: 34_220,
@@ -186,13 +190,21 @@ export const WORST_AE_HOSPITALS: HospitalAeRecord[] = [
   { code: "A111H", name: "University Hospital Crosshouse", board: "Ayrshire and Arran", attendances: 64_810, within4hPct: 61.2, over4h: 25_178, over8h: 10_672, over12h: 6_721 },
 ];
 
+export const CANCER_LATEST_QUARTER = {
+  period: "July to September 2026",
+  standard62Pct: 72.9,
+  previous62Pct: 73.6,
+  standard31Pct: 94.2,
+  previous31Pct: 94.8,
+} as const;
+
 export const CANCER_62_BY_TYPE: CancerTypeRecord[] = [
-  { type: "Urological (prostate, bladder, kidney)", eligible: 5_246, within62: 2_414, pct: 46.0 },
-  { type: "Cervical", eligible: 151, within62: 80, pct: 53.0 },
-  { type: "Colorectal (bowel)", eligible: 2_726, within62: 1_959, pct: 71.9 },
-  { type: "Head and neck", eligible: 712, within62: 533, pct: 74.9 },
-  { type: "Ovarian", eligible: 263, within62: 209, pct: 79.5 },
-  { type: "Lymphoma", eligible: 353, within62: 290, pct: 82.2 },
+  { type: "Urological (prostate, bladder, kidney)", eligible: 5_241, within62: 2_474, pct: 47.2 },
+  { type: "Cervical", eligible: 166, within62: 90, pct: 54.2 },
+  { type: "Colorectal (bowel)", eligible: 2_787, within62: 2_015, pct: 72.3 },
+  { type: "Head and neck", eligible: 708, within62: 533, pct: 75.3 },
+  { type: "Ovarian", eligible: 254, within62: 199, pct: 78.3 },
+  { type: "Lymphoma", eligible: 355, within62: 288, pct: 81.1 },
 ];
 
 export const HEALTH_BOARDS: HealthBoardRecord[] = [
