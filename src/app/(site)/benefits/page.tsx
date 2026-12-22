@@ -25,40 +25,15 @@ export const metadata = meta({
 const hub = HUBS.find((h) => h.id === "benefits")!;
 const byPath = new Map(posts.map((post) => [postPath(post.slug), post]));
 const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: string }> = {
-  "/home-energy-scotland-grants": {
+  "https://www.gov.uk/benefits-calculators": {
+    value: "GOV.UK",
+    unit: "Free calculators",
+    standfirst: "Choose a calculator to check which benefits you might get.",
+  },
+  "/home-energy-scotland-grants#check": {
     value: "Home energy",
     unit: "Free funding check",
     standfirst: "See what help you can get for heating, windows and insulation. Find local help too.",
-  },
-  "/warmer-homes-scotland": {
-    value: "Warmer Homes",
-    unit: "Scottish Government",
-    standfirst: "Check who qualifies for funded heating and insulation, how Warmworks assesses homes and what to expect.",
-  },
-  "/solar-panel-grants-scotland": {
-    value: "£5,000 loan",
-    unit: "solar water heating",
-    standfirst: "Standard solar PV funding closed in June 2024. Compare quotes, solar water loans and Warmer Homes rules.",
-  },
-  "/heat-pump-grant-scotland": {
-    value: "Up to £7,500",
-    unit: "£9,000 rural",
-    standfirst: "Check if your home could qualify for a heat pump grant plus 0% loan rules before booking an installer.",
-  },
-  "/insulation-grant-scotland": {
-    value: "Up to 75%",
-    unit: "job caps apply",
-    standfirst: "Grant caps for loft, cavity, floor and solid wall insulation, EPC rules and Scottish tenement checks.",
-  },
-  "/double-glazing-grants-scotland": {
-    value: "Up to £8,000",
-    unit: "0% repayable loan",
-    standfirst: "Check Home Energy Scotland loan rules for upgrading single glazing, repayment examples and quote checks.",
-  },
-  "/boiler-replacement-grants-scotland": {
-    value: "2027 rules",
-    unit: "after ECO4",
-    standfirst: "See when Warmer Homes Scotland can fund a boiler, tenant repair rights and urgent steps if heat fails.",
   },
   "/where-to-apply-scotland": {
     value: "24",
@@ -144,6 +119,9 @@ export default function BenefitsPage() {
             <Link className="font-semibold underline underline-offset-4" href="/crisis-grant-scotland">
               Check who can get a Crisis Grant and how to apply.
             </Link>
+          </p>
+          <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
+            Need a warmer home? <Link className="font-semibold underline underline-offset-4" href="/home-energy-scotland-grants#check">Check home energy grants</Link> or <Link className="font-semibold underline underline-offset-4" href="/homes-and-energy">see all Homes &amp; Energy guides</Link>.
           </p>
           <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
             Unsure what you can claim? <Link href="/advice" className="font-semibold underline underline-offset-4">Ask us for free benefits advice</Link> about your circumstances.

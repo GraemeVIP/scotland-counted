@@ -21,7 +21,7 @@ export default function BuyingGuide({ current, title, intro, example, facts, too
 }) {
   const guide = guides[current];
   return <>
-    <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Your money", path: "/money" }, { name: guide.label, path: guide.href }]} />
+    <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Homes & Energy", path: "/homes-and-energy" }, { name: guide.label, path: guide.href }]} />
     <Page>
       <PageHeader title={title} eyebrow="Buying a home · Scotland" lede={intro}>
         <a href="#calculator" className="btn btn-primary mt-4">Use the calculator ↓</a>

@@ -114,6 +114,7 @@
      its panel wash, so a section looks the same wherever it appears. */
   --hub-money: #946200;
   --hub-benefits: #0b6b63;
+  --hub-homes: #096685;
   --hub-tax: #0b57d0;
   --hub-area: #b4430a;
   --hub-reps: #6d28d9;
@@ -122,6 +123,7 @@
   /* The same sections on the navy header bar, which is navy in both themes. */
   --hub-money-bar: #fbbf24;
   --hub-benefits-bar: #2dd4bf;
+  --hub-homes-bar: #67e8f9;
   --hub-tax-bar: #7fb2ff;
   --hub-area-bar: #fb923c;
   --hub-reps-bar: #c4b5fd;
@@ -193,6 +195,7 @@
 
   --hub-money: #f6b443;
   --hub-benefits: #3fd1c0;
+  --hub-homes: #67e8f9;
   --hub-tax: #8bb8ff;
   --hub-area: #fd9a5a;
   --hub-reps: #c9b8ff;

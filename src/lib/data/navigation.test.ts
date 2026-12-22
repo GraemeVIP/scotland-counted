@@ -4,7 +4,9 @@ import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { topLevelSegments } from "../routeMap.ts";
-import { ABOUT, EVIDENCE, EXPLAINERS, HUBS, INVESTIGATIONS, PRIMARY, hubForPath } from "./navigation.ts";
+import { guides } from "../lbtt/guides.ts";
+import { checkerPath, funding } from "../funding/guides.ts";
+import { ABOUT, HOMES, EVIDENCE, EXPLAINERS, HUBS, INVESTIGATIONS, PRIMARY, hubForPath } from "./navigation.ts";
 
 /**
  * The navigation registry feeds the header, both menus, /browse and the 404,
@@ -53,19 +55,34 @@ const allHrefs = menuItems.map((item) => item.href);
 
 test("every navigation link points at a route that exists", () => {
   for (const href of allHrefs) {
+    if (href === "https://www.gov.uk/benefits-calculators") continue;
     const isDynamic = DYNAMIC_PREFIXES.some((p) => href.startsWith(p) && href.length > p.length);
-    assert.ok(ROUTES.has(href) || isDynamic, `${href} is in the navigation but has no page`);
+    assert.ok(ROUTES.has(href.split("#")[0]) || isDynamic, `${href} is in the navigation but has no page`);
   }
 });
 
-test("six sections, each with three groups of real links", () => {
-  assert.equal(HUBS.length, 6);
-  assert.equal(new Set(HUBS.map((hub) => hub.id)).size, 6, "two sections share an id");
+test("seven sections, each with three groups of real links", () => {
+  assert.equal(HUBS.length, 7);
+  assert.equal(new Set(HUBS.map((hub) => hub.id)).size, 7, "two sections share an id");
   for (const hub of HUBS) {
     assert.equal(hub.groups.length, 3, `${hub.label} should have three groups`);
     for (const group of hub.groups) assert.ok(group.items.length >= 2, `${hub.label}: ${group.heading} is nearly empty`);
     assert.ok(hub.top.length >= 2, `${hub.label} has no most searched links`);
   }
+});
+
+test("Homes & Energy owns the buying and grants guides without taking over area or council pages", () => {
+  assert.deepEqual(HUBS.map(hub => hub.id), ["money", "benefits", "homes", "tax", "area", "reps", "schools"]);
+  const links = HOMES.groups.flatMap(group => group.items.map(item => item.href));
+  assert.equal(new Set(links).size, links.length);
+  for (const page of [...Object.values(guides), ...Object.values(funding)]) {
+    assert.ok(links.includes(page.href), page.href);
+    assert.equal(hubForPath(page.href), "homes", page.href);
+  }
+  assert.ok(HUBS.find(hub => hub.id === "benefits")?.groups.some(group => group.items.some(item => item.href === checkerPath)));
+  assert.equal(hubForPath("/check-council-tax-band"), "tax");
+  assert.equal(hubForPath("/simd-postcode-checker"), "area");
+  assert.equal(hubForPath("/electricity-cost-calculator-scotland"), "homes");
 });
 
 test("the short list holds every section front door, Investigations and Explainers", () => {

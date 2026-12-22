@@ -18,6 +18,7 @@ import AreaComparePicker from "@/components/AreaComparePicker";
 import { POPULAR_PAIRS, compareHref } from "@/components/ComparePromo";
 
 const quickLinks = [
+  ["/homes-and-energy", "Homes & Energy"],
   ["/home-energy-scotland-grants", "Home energy grants"],
   ["/house-purchase-costs-scotland", "House buying costs"],
   ["/simd-postcode-checker", "SIMD postcode checker"],

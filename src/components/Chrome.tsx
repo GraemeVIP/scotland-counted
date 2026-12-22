@@ -167,9 +167,6 @@ export function Header() {
               </div>
             );
           })}
-          <span className={styles.divider} aria-hidden="true" />
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
-          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact</Link>
         </nav>
 
         <div className={styles.actions}>
@@ -248,16 +245,20 @@ export function Footer() {
   const home = usePathname() === "/";
   const footerByHub: Record<string, { href: string; label: string }[]> = {
     money: [
-      { href: "/house-purchase-costs-scotland", label: "House purchase costs" },
-      { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
-      { href: "/home-report-cost-scotland", label: "Home Report costs" },
+      { href: "/average-salary-scotland", label: "Average salary" },
       { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
       { href: "/tax-bands-scotland", label: "Scottish income tax bands" },
       { href: "/minimum-wage-scotland", label: "Minimum wage Scotland" },
     ],
-    benefits: [
-      { href: "/home-energy-scotland-grants", label: "Home Energy Scotland grants" },
+    homes: [
+      { href: "/house-purchase-costs-scotland", label: "House buying costs" },
+      { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
+      { href: "/home-report-cost-scotland", label: "Home Report costs" },
+      { href: "/home-energy-scotland-grants", label: "Home energy grants" },
       { href: "/warmer-homes-scotland", label: "Warmer Homes Scotland" },
+      { href: "/electricity-cost-calculator-scotland", label: "Electricity costs" },
+    ],
+    benefits: [
       { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
       { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
@@ -295,7 +296,7 @@ export function Footer() {
       href: hub.href,
       items: footerByHub[hub.id] ?? hub.groups.flatMap((group) => group.items).slice(0, 5),
     })),
-    { title: "Evidence", color: undefined, href: "/methods", items: EVIDENCE },
+    { title: "Evidence", color: undefined, href: "/methods", items: EVIDENCE.filter((item) => item.href !== "/methods") },
   ];
 
   return (
@@ -306,23 +307,23 @@ export function Footer() {
       </div>
       <div className={`mx-auto pt-14 pb-10 ${home ? "max-w-[1448px] px-4 sm:px-6" : "max-w-[1232px] px-5 sm:px-8 lg:px-14"}`}>
         <div className="grid gap-10">
-          <div className="grid gap-6 lg:grid-cols-[minmax(360px,1fr)_minmax(0,1.15fr)] lg:items-end">
-            <div className="min-w-0">
-            <Link href="/" className="text-white" aria-label="Scotland Counted home">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <Link href="/" className="text-white" aria-label="Scotland Counted home">
               <Wordmark height={34} />
             </Link>
-            <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
-              Scotland Counted is run entirely on a non profit basis for the people of Scotland.
-              Advertising and sponsorship help keep our guides, tools and reporting free for everyone.
-            </p>
-            <div className="mt-5">
+              <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
+                Scotland Counted is run entirely on a non profit basis for the people of Scotland.
+                Advertising and sponsorship help keep our guides, tools and reporting free for everyone.
+              </p>
+            </div>
+            <div>
               <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>
               <FollowLinks placement="footer" />
             </div>
-            </div>
           </div>
 
-          <nav aria-label="Footer" className="grid gap-x-6 gap-y-9 border-t border-white/10 pt-9 grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
+          <nav aria-label="Footer" className="grid gap-x-6 gap-y-9 border-t border-white/10 pt-9 grid-cols-2 md:grid-cols-4 min-[1440px]:grid-cols-8">
             {columns.map((column) => (
               <div key={column.title}>
                 <Link href={column.href} className="ui inline-flex items-center gap-2 text-[15px] font-[620] text-white no-underline">
@@ -332,7 +333,7 @@ export function Footer() {
                 <ul className="mt-3.5 grid gap-2">
                   {column.items.map((item) => (
                     <li key={item.href + item.label}>
-                      <Link href={item.href} className="ui block text-[14.5px] leading-[1.35] text-white/80 transition-colors hover:text-white">
+                      <Link href={item.href} className="ui block text-[15px] leading-[1.35] text-white/80 transition-colors hover:text-white">
                         {item.label}
                       </Link>
                     </li>

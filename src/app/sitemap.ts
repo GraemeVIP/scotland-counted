@@ -34,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const core: MetadataRoute.Sitemap = [
     { url: site.url, changeFrequency: "monthly", priority: 1, lastModified: seoRefresh },
     { url: `${site.url}/areas`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
+    { url: `${site.url}/homes-and-energy`, changeFrequency: "weekly", priority: 0.95, images: [`${site.url}/images/editorial/homes-and-energy-scotland.webp`] },
     { url: `${site.url}/money`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRefresh },
     { url: `${site.url}/benefits`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/where-to-apply-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },

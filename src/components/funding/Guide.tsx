@@ -30,7 +30,7 @@ export default function Guide({ topic, children, tool }: { topic: Topic; childre
   return <>
     <Breadcrumbs crumbs={[
       { name: "Home", path: "/" },
-      report ? { name: "Your money", path: "/money" } : { name: "Benefits", path: "/benefits" },
+      { name: "Homes & Energy", path: "/homes-and-energy" },
       ...(!hub && !report ? [{ name: "Home energy", path: funding.funding.href }] : []),
       { name: page.label, path: page.href },
     ]} />

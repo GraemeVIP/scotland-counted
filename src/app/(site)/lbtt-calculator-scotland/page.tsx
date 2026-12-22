@@ -75,7 +75,7 @@ export default function LbttCalculatorPage() {
     <>
       <Breadcrumbs crumbs={[
           { name: "Home", path: "/" },
-          { name: "Your money", path: "/money" },
+          { name: "Homes & Energy", path: "/homes-and-energy" },
           { name: "LBTT calculator Scotland", path: "/lbtt-calculator-scotland" },
         ]} />
       <JsonLd data={faqJsonLd(FAQ)} />

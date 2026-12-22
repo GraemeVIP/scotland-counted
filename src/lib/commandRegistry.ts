@@ -42,6 +42,7 @@ export type Item = {
  * alone is short, and people search in their own words ("no money", "appeal").
  */
 const NAV_KEYWORDS: Record<string, string> = {
+  "/homes-and-energy": "buying house moving property heating energy bills grants home costs",
   "/advice": "free confidential advice Scotland ask a question email help with money benefits debt rent housing energy bills work employment family consumer rights complaints",
   "/struggling-right-now-scotland": "urgent help emergency cash no money food bank today crisis bills skint",
   "/suicide-scotland-statistics-and-support": "suicide mental health samaritans breathing space helpline crisis cope suicidal statistics",
@@ -223,8 +224,12 @@ function menuIndex() {
       if (!index.has(href)) index.set(href, { label, section: hub.id, group: hub.label });
     };
     add(hub.href, `${hub.label}: every page`);
-    for (const group of hub.groups) for (const item of group.items) add(item.href, item.label);
-    add(hub.feature.href, hub.feature.title);
+    for (const group of hub.groups) {
+      for (const item of group.items) {
+        if (!item.secondary && item.href.startsWith("/")) add(item.href, item.label);
+      }
+    }
+    if (!hub.feature.href.includes("#")) add(hub.feature.href, hub.feature.title);
   }
   return index;
 }

@@ -92,7 +92,10 @@ const GROUPS = [
     id: "buying",
     title: "Buying a home in Scotland",
     intro: "Check how much you need to put down, what you’ll pay in tax and what a solicitor’s quote covers.",
-    items: Object.values(guides).map(({ href, label, detail }) => ({ href, label, blurb: detail })),
+    items: [
+      { href: "/homes-and-energy", label: "Homes & Energy", blurb: "Buying costs, grants, bills and local area guides in one place" },
+      ...Object.values(guides).map(({ href, label, detail }) => ({ href, label, blurb: detail })),
+    ],
   },
   {
     id: "bills",
@@ -101,7 +104,6 @@ const GROUPS = [
     items: [
       { href: "/council-tax-bands-scotland", label: "Council tax by band", blurb: "All 32 councils, water charges shown separately" },
       { href: "/mansion-tax-scotland", label: "Mansion tax Scotland: Bands I and J", blurb: "How the new £1m and £2m council tax bands and backdated dementia discounts work" },
-      { href: "/lbtt-calculator-scotland", label: "LBTT calculator Scotland (Stamp Duty)", blurb: "Work out residential LBTT, first-time buyer relief and 8% ADS" },
       { href: "/blog/how-council-tax-works-scotland", label: "How council tax works", blurb: "Bands, discounts and the help most people miss" },
       { href: "/council-tax-increase-scotland", label: "Council tax rises and next year’s plans", blurb: "Check your band, next year’s budget meetings and what a change could cost" },
       { href: "/where-can-i-afford-to-live-in-scotland", label: "Where can I afford to live?", blurb: "Compare rent, mortgages, council tax and water against your income in all 32 areas" },
@@ -164,7 +166,7 @@ export default function MoneyHub() {
         <PageHeader
           eyebrow="Your money"
           title="What you earn, what you keep and what it costs"
-          lede="Two calculators and a set of plain English answers about pay, council tax, benefits and bills in Scotland. Everything you type into a calculator stays in your browser."
+          lede="Free calculators and a set of plain English answers about pay, council tax, benefits and bills in Scotland. Everything you type into a calculator stays in your browser."
           panel={
             <HeaderFacts
               label="The figures behind this page"

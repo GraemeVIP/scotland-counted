@@ -195,7 +195,7 @@ export default function Browse() {
                     {group.items.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} className="text-[16.5px]">
-                          {item.label}
+                          {item.label}{item.tag === "GOV.UK" && " (GOV.UK)"}
                         </Link>
                       </li>
                     ))}

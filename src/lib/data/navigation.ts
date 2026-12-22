@@ -6,20 +6,16 @@
  * Editing this file is how the navigation changes; there is deliberately
  * nowhere else to do it.
  *
- * Six sections, shaped by what people actually come looking for: money and
- * pay, benefits, council tax, their area, who represents them, and Modern
- * Studies for schools. Every page belongs to exactly one section, so nothing
- * is more than two clicks from anywhere. The pages that make the site
- * checkable (data, methods, corrections) sit in the footer on every page
- * rather than crowding the menu.
+ * A page can also appear as a shortcut in another menu. The primary section
+ * supplies its active state, mobile panel and search grouping.
  */
+import { funding, checkerPath } from "../funding/guides.ts";
+import { guides } from "../lbtt/guides.ts";
 
-import { funding } from "../funding/guides.ts";
+export type NavItem = { href: string; label: string; tag?: string; secondary?: boolean };
 
-export type NavItem = { href: string; label: string; tag?: string };
-
-/** "investigations" is the red Investigations menu; it is not one of the six sections in HUBS. */
-export type HubId = "money" | "benefits" | "tax" | "area" | "reps" | "schools" | "investigations";
+/** "investigations" is the red Investigations menu; it is not one of the seven sections in HUBS. */
+export type HubId = "money" | "benefits" | "homes" | "tax" | "area" | "reps" | "schools" | "investigations";
 
 /**
  * The featured box at the left of each panel. `kind` picks the control:
@@ -42,7 +38,7 @@ export type Hub = {
   href: string;
   intro: string;
   feature: HubFeature;
-  groups: { heading: string; items: NavItem[] }[];
+  groups: { heading: string; jumpLabel?: string; items: NavItem[] }[];
   /** Shown as chips along the bottom of the panel. */
   top: NavItem[];
   /**
@@ -65,12 +61,69 @@ export function helpItems(hub: Hub): NavItem[] {
   return (hub.help?.hrefs ?? []).map((href) => all.find((item) => item.href === href)!).filter(Boolean);
 }
 
+export const HOMES: Hub = {
+  id: "homes",
+  label: "Homes & Energy",
+  href: "/homes-and-energy",
+  intro: "Plan a move, check the bills and find help to keep your home warm.",
+  feature: {
+    kind: "link",
+    kicker: "Free funding check",
+    title: "What help could you get?",
+    text: "Tell us about your home and the work you need. We’ll show you which schemes to try first.",
+    cta: "Check my options",
+    href: checkerPath,
+  },
+  groups: [
+    {
+      heading: "Buying a home", jumpLabel: "Buying",
+      items: [
+        { href: guides.costs.href, label: "House buying calculator", tag: "Tool" },
+        { href: guides.lbtt.href, label: "LBTT calculator", tag: "Tool" },
+        { href: guides.report.href, label: "Home Report costs" },
+        { href: guides.fees.href, label: "Compare solicitor fees" },
+        { href: guides.first.href, label: "First time buyers" },
+        { href: guides.second.href, label: "Second home tax" },
+      ],
+    },
+    {
+      heading: "Energy grants", jumpLabel: "Grants",
+      items: [
+        { href: funding.funding.href, label: "Home energy grants", tag: "Checker" },
+        { href: funding.warmer.href, label: funding.warmer.label },
+        { href: funding.solar.href, label: funding.solar.label },
+        { href: funding.pump.href, label: funding.pump.label },
+        { href: funding.insulation.href, label: funding.insulation.label },
+        { href: funding.windows.href, label: "Double glazing loans" },
+        { href: funding.boiler.href, label: funding.boiler.label },
+      ],
+    },
+    {
+      heading: "Household costs", jumpLabel: "Bills",
+      items: [
+        { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator" },
+        { href: "/energy-price-cap-scotland", label: "Energy price cap" },
+        { href: "/check-council-tax-band", label: "Check your council tax band", secondary: true },
+        { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live", secondary: true },
+        { href: "/safest-place-to-live-in-scotland", label: "Safest places to live", secondary: true },
+        { href: "/simd-postcode-checker", label: "SIMD postcode checker", secondary: true },
+        { href: "/compare-areas", label: "Compare two areas", secondary: true },
+      ],
+    },
+  ],
+  top: [
+    { href: "/council-tax-bands-scotland", label: "Council tax bills" },
+    { href: "/warm-home-discount-scotland", label: "Warm Home Discount" },
+    { href: "/crisis-grant-scotland#numbers", label: "Urgent help with fuel" },
+  ],
+};
+
 export const HUBS: Hub[] = [
   {
     id: "money",
     label: "Money",
     href: "/money",
-    intro: "What you earn, what you keep and the legal minimum.",
+    intro: "Check your wages, work out your take home pay and plan for everyday bills.",
     feature: {
       kind: "salary",
       kicker: "Calculator",
@@ -81,21 +134,23 @@ export const HUBS: Hub[] = [
     },
     groups: [
       {
-        heading: "Pay and tax",
+        heading: "Pay and tax", jumpLabel: "Pay",
         items: [
-          { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator", tag: "Tool" },
+          { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
           { href: "/tax-bands-scotland", label: "Scottish income tax bands" },
-          { href: "/scottish-budget-2027-28", label: "Scottish Budget 2027/28", tag: "3 Dec" },
+          { href: "/scottish-budget-2027-28", label: "Scottish Budget 2027/28" },
+          { href: "/take-home-pay-calculator-scotland#all-salaries", label: "Salary after tax tables" },
           { href: "/30000-after-tax-scotland", label: "£30,000 after tax" },
           { href: "/average-salary-scotland", label: "Average salary in Scotland" },
         ],
       },
       {
-        heading: "Minimum wage",
+        heading: "Wages and work", jumpLabel: "Wages",
         items: [
           { href: "/minimum-wage-scotland", label: "Minimum wage Scotland" },
           { href: "/minimum-wage-2027", label: "Minimum wage 2027", tag: "April" },
           { href: "/real-living-wage-scotland", label: "Real Living Wage" },
+          { href: "/blog/universal-credit-when-you-work-more-hours", label: "Working more hours" },
           { href: "/minimum-wage-in-glasgow-scotland", label: "Minimum wage in Glasgow" },
           { href: "/minimum-wage-in-edinburgh-scotland", label: "Minimum wage in Edinburgh" },
           { href: "/minimum-wage-aberdeen", label: "Minimum wage in Aberdeen" },
@@ -103,25 +158,20 @@ export const HUBS: Hub[] = [
         ],
       },
       {
-        heading: "Buying a home and bills",
+        heading: "Everyday money", jumpLabel: "Bills",
         items: [
-          { href: "/house-purchase-costs-scotland", label: "House purchase costs", tag: "Tool" },
-          { href: "/lbtt-calculator-scotland", label: "LBTT calculator", tag: "Tool" },
-          { href: "/home-report-cost-scotland", label: "Home Report costs" },
-          { href: "/solicitor-fees-for-buying-a-house-scotland", label: "Solicitor fees and quotes" },
-          { href: "/first-time-buyer-stamp-duty-scotland", label: "First time buyer relief" },
-          { href: "/second-home-stamp-duty-scotland", label: "Second home 8% ADS" },
-          { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator", tag: "Tool" },
-          { href: "/energy-price-cap-scotland", label: "Energy price cap" },
+          { href: "/cost-of-living-scotland", label: "Cost of living" },
+          { href: "/blog/why-food-prices-stay-high-when-inflation-falls", label: "Food prices" },
           { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
-          { href: "/cost-of-living-scotland", label: "Why the cost of living is so high" },
-          { href: "/blog/why-food-prices-stay-high-when-inflation-falls", label: "Why food prices stay high" },
+          { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator", secondary: true },
+          { href: "/blog/local-housing-allowance-rent-shortfall-scotland", label: "Help with rent", secondary: true },
+          { href: HOMES.href, label: HOMES.label, secondary: true },
         ],
       },
     ],
     top: [
       { href: "/minimum-wage-scotland", label: "Minimum wage" },
-      { href: "/house-purchase-costs-scotland", label: "House purchase costs" },
+      { href: guides.costs.href, label: "House buying costs" },
       { href: "/30000-after-tax-scotland", label: "£30,000 after tax" },
       { href: "/average-salary-scotland", label: "Average salary" },
     ],
@@ -141,8 +191,9 @@ export const HUBS: Hub[] = [
     },
     groups: [
       {
-        heading: "Disability and caring",
+        heading: "Benefits and caring", jumpLabel: "Benefits",
         items: [
+          { href: "/social-security-scotland-payment-dates", label: "Benefit payment dates" },
           { href: "/adult-disability-payment", label: "Adult Disability Payment" },
           { href: "/adult-disability-payment-phone-number", label: "Adult Disability Payment phone number" },
           { href: "/disability-support-scotland", label: "Disability support and your rights", tag: "New" },
@@ -152,33 +203,27 @@ export const HUBS: Hub[] = [
         ],
       },
       {
-        heading: "Home grants, winter and families",
+        heading: "Families and winter", jumpLabel: "Families",
         items: [
-          { href: funding.funding.href, label: "Home Energy Scotland grants", tag: "Checker" },
-          { href: funding.warmer.href, label: "Warmer Homes Scotland" },
-          { href: funding.solar.href, label: "Solar panel grants" },
-          { href: funding.pump.href, label: "Heat pump grants" },
-          { href: funding.insulation.href, label: "Loft and wall insulation" },
-          { href: funding.windows.href, label: "Double glazing loans" },
-          { href: funding.boiler.href, label: "Boiler grants and ECO4" },
-          { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
-          { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
-          { href: "/winter-heating-payment", label: "Winter Heating Payment" },
-          { href: "/warm-home-discount-scotland", label: "Warm Home Discount (£150)" },
           { href: "/scottish-child-payment", label: "Scottish Child Payment" },
           { href: "/best-start-grant", label: "Best Start Grant" },
           { href: "/blog/free-school-meals-clothing-grant-scotland", label: "Free school meals and clothing" },
+          { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
+          { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
+          { href: "/winter-heating-payment", label: "Winter Heating Payment" },
+          { href: "/warm-home-discount-scotland", label: "Warm Home Discount" },
+          { href: checkerPath, label: "Home energy grants", tag: "Checker", secondary: true },
         ],
       },
       {
-        heading: "Apply, appeal and crisis help",
+        heading: "Help and applications", jumpLabel: "Apply",
         items: [
+          { href: "https://www.gov.uk/benefits-calculators", label: "Benefits calculators", tag: "GOV.UK" },
           { href: "/advice", label: "Ask for free advice" },
-          { href: "/where-to-apply-scotland", label: "Where to apply: 24 direct links", tag: "New" },
-          { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Turned down? Challenge it", tag: "New" },
-          { href: "/crisis-grant-scotland", label: "Crisis Grants and council phone numbers", tag: "32 councils" },
+          { href: "/where-to-apply-scotland", label: "Where to apply" },
+          { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Challenge a decision" },
+          { href: "/crisis-grant-scotland", label: "Crisis Grants and phone numbers" },
           { href: "/blog/discretionary-housing-payment-scotland", label: "Discretionary Housing Payment" },
-          { href: "/blog/universal-credit-when-you-work-more-hours", label: "Universal Credit and extra hours" },
           { href: "/blog/local-housing-allowance-rent-shortfall-scotland", label: "Housing benefit and rent gaps" },
           { href: "/struggling-right-now-scotland", label: "Short of money today" },
           { href: "/suicide-scotland-statistics-and-support", label: "Struggling to cope: 24/7 support" },
@@ -186,8 +231,7 @@ export const HUBS: Hub[] = [
       },
     ],
     top: [
-      { href: funding.funding.href, label: "Home energy grants" },
-      { href: "/adult-disability-payment", label: "Adult Disability Payment" },
+      { href: checkerPath, label: "Check energy grants" },
       { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
     ],
@@ -197,6 +241,7 @@ export const HUBS: Hub[] = [
       hrefs: ["/struggling-right-now-scotland", "/suicide-scotland-statistics-and-support"],
     },
   },
+  HOMES,
   {
     id: "tax",
     label: "Council tax",
@@ -401,7 +446,7 @@ export const INVESTIGATIONS: NavItem = { href: "/blog/category/politics-explaine
 /**
  * The red Investigations menu in the header. It opens a panel like the six
  * sections, with a featured investigation. Kept out of HUBS so the
- * six sections (and the footer columns built from them) stay as they are.
+ * seven sections (and the footer columns built from them) stay as they are.
  */
 export const INVESTIGATIONS_HUB: Hub = {
   id: "investigations",
@@ -490,18 +535,16 @@ export const hubBarColor = (id: HubId) => `var(--hub-${id}-bar)`;
 export function hubForPath(pathname: string): HubId | null {
   for (const hub of HUBS) {
     if (pathname === hub.href) return hub.id;
-    if (hub.groups.some((group) => group.items.some((item) => item.href === pathname))) return hub.id;
+    if (hub.groups.some((group) => group.items.some((item) => !item.secondary && item.href === pathname))) return hub.id;
   }
   if (pathname.startsWith("/areas") || pathname.startsWith("/constituencies") || pathname.startsWith("/indicators")) return "area";
   if (pathname.startsWith("/representatives")) return "reps";
   if (pathname.startsWith("/councils") || pathname.endsWith("-council-tax-bands") || pathname.startsWith("/council-tax-band-")) return "tax";
-  if (Object.values(funding).some(page => page.href === pathname)) return "benefits";
-  if (["/home-report-cost-scotland", "/first-time-buyer-stamp-duty-scotland", "/second-home-stamp-duty-scotland", "/solicitor-fees-for-buying-a-house-scotland"].includes(pathname)) return "money";
   if (pathname.endsWith("-after-tax-scotland")) return "money";
   if (
     pathname.startsWith("/mp-expenses-scotland") ||
     pathname.startsWith(INVESTIGATIONS.href) ||
-    INVESTIGATIONS_HUB.groups.some((group) => group.items.some((item) => item.href === pathname))
+    INVESTIGATIONS_HUB.groups.some((group) => group.items.some((item) => !item.secondary && item.href === pathname))
   ) {
     return "investigations";
   }
