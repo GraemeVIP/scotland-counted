@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "@/components/IntentLink";
@@ -726,6 +727,7 @@ export default function Calculator() {
 
             {/* The moment after the answer. Two nudges: one that puts the
                 reader's own pay next to a real MP bill, and the next tools. */}
+            {hasInput && !inputProblem && calc.net > 0 && <CountAfterResult />}
             {hasInput && !inputProblem && calc.net > 0 && <PayInContext net={calc.net} />}
 
             <NextStepStrip

@@ -1,3 +1,4 @@
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { Page, ContentFrame, PageHeader, SectionHead, HeaderFacts } from "@/components/Blocks";
 import QuickAnswer from "@/components/QuickAnswer";
 import Faq from "@/components/Faq";
@@ -168,6 +169,7 @@ export default function GlasgowVsEdinburghPage() {
       <div className="max-w-[1232px] mx-auto px-5 sm:px-8 lg:px-14">
         <ContentFrame className="pb-4">
           <AreaComparison a={G} b={E} />
+          <CountAfterResult />
         </ContentFrame>
       </div>
       <Page>

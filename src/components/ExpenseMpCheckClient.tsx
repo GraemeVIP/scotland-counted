@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
@@ -177,6 +178,7 @@ export default function ExpenseMpCheckClient({
           )}
         </div>
       )}
+      {!currentSlug && state === "found" && mp && seat && <CountAfterResult />}
     </>
   );
 

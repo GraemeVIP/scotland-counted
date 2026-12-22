@@ -6,6 +6,11 @@ export const topics = [
 
 export function countHook(path: string) {
   const rules: [RegExp, string][] = [
+    [/simd-postcode-checker/, "Want to know when the SIMD rankings change and what that means for university entry?"],
+    [/warm-home-discount/, "Want to know when suppliers open applications for help with energy bills?"],
+    [/compare-areas|glasgow-vs-edinburgh/, "Want to see which areas are catching up when the next figures come out?"],
+    [/mp-expenses-scotland/, "Want to see what MPs and MSPs claim when the next expenses are published?"],
+    [/lbtt-calculator|house-purchase-costs/, "Want to know when the tax or fees on buying a home in Scotland change?"],
     [/housing-allowance|housing-payment/, "Would it help to know how much of your rent you can get help with and where to apply if you’re short?"],
     [/winter-fuel|heating-payment/, "Want to know who qualifies for help with heating, how much it’s worth and when it’s paid?"],
     [/branchform|ministerial-cars/, "Want to know what the next set of public records reveals about decisions made in Scotland?"],

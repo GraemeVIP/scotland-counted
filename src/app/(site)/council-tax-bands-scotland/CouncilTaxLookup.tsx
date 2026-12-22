@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import Link from "@/components/IntentLink";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -251,6 +252,7 @@ export default function CouncilTaxLookup() {
             })}
           </div>
 
+          <CountAfterResult />
           <EnergyPaymentNote />
 
           <details className="mt-5 rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface)] px-4 py-3"><summary className="cursor-pointer text-[16px] font-semibold text-[var(--brand)]">How common is each band in this area?</summary>          {(() => {

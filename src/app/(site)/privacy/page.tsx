@@ -99,7 +99,7 @@ export default function Privacy() {
               },
               {
                 t: "Registering interest in The Count",
-                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time.",
+                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it and whether you register. We leave your email address and topic choices out of those reports." : ""),
               },
             ].map((row) => (
               <div

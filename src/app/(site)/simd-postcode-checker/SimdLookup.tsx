@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { councils } from "@/lib/data/councils";
@@ -275,6 +276,9 @@ export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
             )}
           </div>
         )}
+      </div>
+      {result && <CountAfterResult />}
+      <div>
         {result?.mp && (
           <YourMpExpenses
             name={result.mp.name}

@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { BudgetLink } from "@/components/property/BudgetLink";
 import { useState } from "react";
 import { calculateLbtt, LBTT_DATA, type BuyerType } from "@/lib/lbtt/engine";
@@ -173,6 +174,7 @@ export default function LbttCalculator() {
           </BudgetLink>
         </aside>}
       </div>
+      {valid && <CountAfterResult />}
     </section>
   );
 }

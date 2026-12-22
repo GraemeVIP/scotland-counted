@@ -1,3 +1,4 @@
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { redirect } from "next/navigation";
 import { Page, ContentFrame, PageHeader, SectionHead, HeaderFacts } from "@/components/Blocks";
 import { RankingLinks } from "@/components/AreaRanking";
@@ -129,6 +130,7 @@ export default async function CompareAreasPage({
       <div className="max-w-[1232px] mx-auto px-5 sm:px-8 lg:px-14">
         <ContentFrame className="pb-16">
           <AreaComparison a={a} b={b} />
+          <CountAfterResult />
           {/* The comparison is the answer. The best next click is the bill
               people pay in each place, then a check on one street. */}
           <NextStepStrip

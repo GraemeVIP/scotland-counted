@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { useState, type ReactNode } from "react";
 import { BudgetLink, useBudgetStart } from "./BudgetLink";
 import Link from "@/components/IntentLink";
@@ -151,6 +152,7 @@ export function BuyingCosts() {
         budget: { value: f.value, interest: f.interest, years: f.years, extras: f.extras, moving: f.moving, mortgage: f.mortgage, bills: f.bills },
       }}>Compare solicitor quotes →</BudgetLink>
     </>}</Results>
+    {ok && <CountAfterResult />}
   </div>;
 }
 

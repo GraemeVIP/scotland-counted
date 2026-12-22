@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { useState } from "react";
 import { suppliers, type Supplier } from "@/lib/data/warmHome";
 import s from "./guide.module.css";
@@ -14,7 +15,7 @@ export default function WarmHome() {
   const [route, setRoute] = useState("unsure");
   const supplier = suppliers.find(item => item.name === name);
   const automatic = route === "auto";
-  return <section id="supplier-check" className={s.tool} aria-labelledby="supplier-title">
+  return <><section id="supplier-check" className={s.tool} aria-labelledby="supplier-title">
     <div className={s.head}>
       <div className={s.eyebrow}>Scotland · Winter 2026/27 · Checked 16 December</div>
       <h2 id="supplier-title">Can I still apply for the £150?</h2>
@@ -60,5 +61,7 @@ export default function WarmHome() {
       </details>
       <p><a href="https://www.gov.uk/the-warm-home-discount-scheme/energy-suppliers">GOV.UK supplier list</a> · <a href="https://www.changeworks.org.uk/energy-advice/financial-support/warm-home-discount/">Changeworks application updates</a></p>
     </div>
-  </section>;
+  </section>
+    {(supplier || automatic || route === "sent") && <CountAfterResult />}
+  </>;
 }

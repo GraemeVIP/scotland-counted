@@ -24,10 +24,11 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <AnnouncementBar />
       <NudgeTracker />
       <Header />
-      <main id="main" className="flex-1">
-        {children}
-      </main>
-      <NewsletterSignup />
+      <NewsletterSignup>
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+      </NewsletterSignup>
       <AdvicePromotion />
       <Footer />
       {analyticsEnabled && <CookieBanner />}
