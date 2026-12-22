@@ -20,6 +20,20 @@ export type SimdSummary = {
   explanation: string;
 };
 
+/**
+ * The data zone a SIMD 2020v2 rank belongs to.
+ *
+ * SIMD 2020v2 ranks the 2011 data zones. postcodes.io now puts the newer 2022
+ * zones in its plain `lsoa` field, so read `lsoa11` and never fall back: a 2022
+ * zone next to a 2020 rank names the wrong neighbourhood.
+ */
+export function simdDataZone(result: {
+  lsoa11?: string | null;
+  codes?: { lsoa11?: string | null };
+}): { name: string; code: string | null } {
+  return { name: result.lsoa11 ?? "Scottish data zone", code: result.codes?.lsoa11 ?? null };
+}
+
 export function simdFromRank(rawRank: number): SimdSummary | null {
   if (!Number.isFinite(rawRank) || rawRank < 1 || rawRank > SIMD_TOTAL_DATA_ZONES) {
     return null;

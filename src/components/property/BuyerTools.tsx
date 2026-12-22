@@ -6,7 +6,7 @@ import { BudgetLink, useBudgetStart } from "./BudgetLink";
 import Link from "@/components/IntentLink";
 import { BAND_LETTERS, chargesFor } from "@/lib/data/councilTax";
 import { COUNCIL_SEARCH_NAMES, councilTaxPath } from "@/lib/routeMap";
-import { purchase, registration, repayment } from "@/lib/lbtt/purchase";
+import { buyingExample, purchase, registration, repayment } from "@/lib/lbtt/purchase";
 import type { BuyerType } from "@/lib/lbtt/engine";
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2, minimumFractionDigits: 0 });
@@ -66,15 +66,17 @@ const invalidMessage = <p>Check the highlighted amounts to see your estimate.</p
 
 export function BuyingCosts() {
   const start = useBudgetStart();
-  const initialPrice = String(start.price ?? 220000);
-  const initialDeposit = String(start.deposit ?? 10);
+  const initialPrice = String(start.price ?? buyingExample.price);
+  // A price carried over from another page has no valuation yet, so match it. Otherwise open on the worked example.
+  const initialValue = String(start.price ?? buyingExample.value);
+  const initialDeposit = String(start.deposit ?? buyingExample.deposit);
   const [buyer, setBuyer] = useState<BuyerType>(start.buyer ?? "standard");
   const [area, setArea] = useState(start.area ?? "");
   const [band, setBand] = useState(start.band ?? "D");
   const [cash, setCash] = useState(+initialDeposit === 100);
   const { fields: f, field } = useFields({
-    price: initialPrice, value: initialPrice, deposit: +initialDeposit === 100 ? "10" : initialDeposit, interest: "5", years: "25",
-    legal: String(start.legal ?? 1200), outlays: String(start.outlays ?? 0), extras: "0", moving: "500", mortgage: "0", bills: "0", ...start.budget,
+    price: initialPrice, value: initialValue, deposit: +initialDeposit === 100 ? "10" : initialDeposit, interest: "5", years: "25",
+    legal: String(start.legal ?? buyingExample.legal), outlays: String(start.outlays ?? buyingExample.outlays), extras: "0", moving: String(buyingExample.moving), mortgage: "0", bills: "0", ...start.budget,
   });
   const ok = valid(f.price, 1, 99999999, true) && valid(f.value, 1, 99999999, true)
     && [f.legal, f.outlays, f.extras, f.moving, f.bills].every(x => valid(x, 0, 99999999, false))
@@ -89,7 +91,7 @@ export function BuyingCosts() {
   return <div className={panel}>
     <div className="min-w-0 space-y-5">
       <h2 className="h3">Your offer and mortgage</h2>
-      <p>{start.area && !start.budget ? `We’ve used the average house price in ${COUNCIL_SEARCH_NAMES[start.area]} and Band D as an example. ` : "Change any figure to match your purchase. "}
+      <p>{start.area && !start.budget ? `We’ve used the average house price in ${COUNCIL_SEARCH_NAMES[start.area]} and Band D as an example. ` : start.price ? "Change any figure to match your purchase. " : "This starts with an offer £20,000 above the valuation. Change any figure to match your purchase. "}
         Enter the same amount twice if the price matches the valuation.</p>
       <div className={grid}>
         {field("price", "Your offer (£)", 1, 99999999, true)}

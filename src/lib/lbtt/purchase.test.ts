@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { purchase, registration, repayment } from "./purchase.ts";
+import { exampleBudget, purchase, registration, repayment } from "./purchase.ts";
 
 test("valuation shortfall is paid once and LBTT uses the full offer", () => {
   const r = purchase(220000, 200000, 10, "standard");
@@ -20,4 +20,9 @@ test("repayment mortgage, zero interest and no borrowing", () => {
   assert.equal(repayment(120000, 0, 20), 500);
   assert.equal(repayment(180000, 5, 25).toFixed(2), "1052.26");
   assert.equal(repayment(0, 5, 25), 0);
+});
+
+test("the published worked example adds up", () => {
+  const r = exampleBudget();
+  assert.deepEqual([r.deposit + r.gap, r.tax.totalTax, r.title, r.security, r.cash], [40000, 1500, 530, 80, 43984]);
 });

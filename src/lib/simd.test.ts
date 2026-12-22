@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { simdFromRank, SIMD_TOTAL_DATA_ZONES } from "./simd.ts";
+import { simdDataZone, simdFromRank, SIMD_TOTAL_DATA_ZONES } from "./simd.ts";
 
 test("SIMD decile and quintile boundaries match 6,976 Scottish data zones", () => {
   const most = simdFromRank(1);
@@ -21,4 +21,19 @@ test("rejects invalid SIMD ranks", () => {
   assert.equal(simdFromRank(-5), null);
   assert.equal(simdFromRank(7000), null);
   assert.equal(simdFromRank(Number.NaN), null);
+});
+
+test("names the 2011 data zone the SIMD 2020 rank belongs to", () => {
+  // AB10 1XG as postcodes.io returns it: the 2011 and 2022 zones differ.
+  const ab10 = {
+    lsoa: "West End North - 01",
+    lsoa11: "City Centre West - 03",
+    codes: { lsoa: "S01013550", lsoa11: "S01006584" },
+  };
+  assert.deepEqual(simdDataZone(ab10), { name: "City Centre West - 03", code: "S01006584" });
+});
+
+test("leaves the zone unnamed when only the newer geography comes back", () => {
+  const newer = { lsoa: "West End North - 01", codes: { lsoa: "S01013550" } };
+  assert.deepEqual(simdDataZone(newer), { name: "Scottish data zone", code: null });
 });

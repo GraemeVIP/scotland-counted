@@ -27,3 +27,12 @@ export function purchase(price: number, value: number, depositPercent: number, b
   const { title, security } = registration(price, value, loan > 0);
   return { deposit, loan, gap, tax, title, security, upfront: deposit + gap + tax.totalTax + title + security };
 }
+
+/** The worked example on the buying costs page. The calculator opens on the same figures. */
+export const buyingExample = { price: 220000, value: 200000, deposit: 10, legal: 1074, outlays: 300, moving: 500 };
+
+export function exampleBudget() {
+  const { price, value, deposit, legal, outlays, moving } = buyingExample;
+  const costs = purchase(price, value, deposit, "standard");
+  return { ...costs, cash: costs.upfront + legal + outlays + moving };
+}
