@@ -1,3 +1,4 @@
+import { countHook } from "@/lib/countTopics";
 import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
@@ -248,6 +249,11 @@ export function PostView({ slug }: { slug: string }) {
             </>
           )}
 
+          <p className="mx-auto mt-5 max-w-[1120px] border-l-4 border-[var(--action)] pl-4 text-[17px] leading-relaxed">
+            {countHook(post.slug)}{" "}
+            <a className="font-semibold text-[var(--action-text)] underline underline-offset-4" href="#the-count">Register your interest in The Count</a>
+          </p>
+
           {!grantGuide && post.quickAnswer && (
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
@@ -269,7 +275,6 @@ export function PostView({ slug }: { slug: string }) {
             ) : <ArticleToc items={post.toc} />}
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
-              {!grantGuide && post.category === "money-and-bills" && <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />}
             </div>
           </div>
           {grantGuide && (
@@ -279,10 +284,12 @@ export function PostView({ slug }: { slug: string }) {
                 <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">Find your council, check your chances and write an editable letter as you answer.</p>
               </div>
               <CrisisGrantCheck guide />
-              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />
               {publication}
             </>
           )}
+          <div className="mx-auto max-w-[1120px]">
+            <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />
+          </div>
         </article>
 
         {council && local?.seat && (

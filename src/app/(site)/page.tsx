@@ -1,3 +1,4 @@
+import WinterDigest from "@/components/winter/WinterDigest";
 import AdvicePromotion from "@/components/AdvicePromotion";
 import { FollowPanel } from "@/components/SocialFollow";
 import Link from "@/components/IntentLink";
@@ -133,6 +134,7 @@ export default function Home() {
               </Link>
             ))}
           </nav>
+          <WinterDigest title="" path="/" />
           <div className="grid gap-5 pt-6 sm:pt-10 xl:grid-cols-[minmax(0,2.25fr)_minmax(0,1fr)]">
             <AdvicePromotion inline />
             {/* ---------- Public education & good causes ---------- */}

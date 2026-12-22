@@ -605,6 +605,7 @@ export function MobileMenu({
             </Link>
           </div>
 
+          <a href="#the-count" onClick={onNavigate} className="ui block rounded-lg bg-[var(--action-tint)] p-4 text-[17px] font-semibold text-[var(--action-text)]">The Count · Our free newsletter →</a>
           <div className="flex justify-center">
             <FollowLinks placement="menu" />
           </div>

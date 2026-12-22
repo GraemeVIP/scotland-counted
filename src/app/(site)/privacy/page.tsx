@@ -99,7 +99,7 @@ export default function Privacy() {
               },
               {
                 t: "Registering interest in The Count",
-                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address and the title and link of the article you used. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time.",
+                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time.",
               },
             ].map((row) => (
               <div
@@ -247,7 +247,7 @@ export default function Privacy() {
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],

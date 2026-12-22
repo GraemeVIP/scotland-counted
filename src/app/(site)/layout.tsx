@@ -1,3 +1,4 @@
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { Header, Footer } from "@/components/Chrome";
 import CommandPalette from "@/components/Command";
 import AdvicePromotion from "@/components/AdvicePromotion";
@@ -26,6 +27,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main" className="flex-1">
         {children}
       </main>
+      <NewsletterSignup />
       <AdvicePromotion />
       <Footer />
       {analyticsEnabled && <CookieBanner />}
