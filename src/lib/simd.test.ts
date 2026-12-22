@@ -34,6 +34,6 @@ test("names the 2011 data zone the SIMD 2020 rank belongs to", () => {
 });
 
 test("leaves the zone unnamed when only the newer geography comes back", () => {
-  const newer = { lsoa: "West End North - 01", codes: { lsoa: "S01013550" } };
+  const newer = { lsoa: "West End North - 01", lsoa11: null, codes: { lsoa: "S01013550", lsoa11: null } };
   assert.deepEqual(simdDataZone(newer), { name: "Scottish data zone", code: null });
 });
