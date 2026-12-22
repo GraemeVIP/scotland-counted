@@ -140,7 +140,7 @@ export default function NhsBoardExplorer() {
           )}
           <p className={s.metricSub}>
             <ExplainText>
-              Out of {fmt(board.cancer62Eligible)} urgent cancer referrals ({NHS_PERIODS.cancer4q}).
+              Out of {fmt(board.cancer62Eligible)} eligible first treatments ({NHS_PERIODS.boardCancer4q}).
             </ExplainText>
           </p>
         </div>
