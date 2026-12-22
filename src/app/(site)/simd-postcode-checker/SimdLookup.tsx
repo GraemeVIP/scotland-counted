@@ -5,7 +5,7 @@ import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { councils } from "@/lib/data/councils";
 import { councilTaxPath } from "@/lib/routeMap";
-import { simdFromRank, SIMD_TOTAL_DATA_ZONES, type SimdSummary } from "@/lib/simd";
+import { simdDataZone, simdFromRank, SIMD_TOTAL_DATA_ZONES, type SimdSummary } from "@/lib/simd";
 import { YourMpExpenses } from "@/components/ExpenseNudges";
 import { placeSlug } from "@/lib/expenseNudges";
 
@@ -30,13 +30,13 @@ type PostcodesIoPayload = {
     country: string | null;
     admin_district: string | null;
     admin_ward: string | null;
-    lsoa: string | null;
+    lsoa11?: string | null;
     parliamentary_constituency_2024?: string | null;
     parliamentary_constituency?: string | null;
     index_of_multiple_deprivation: number | null;
     codes?: {
       admin_district?: string | null;
-      lsoa?: string | null;
+      lsoa11?: string | null;
     };
   };
 };
@@ -51,6 +51,8 @@ export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
 
   async function runLookup(raw: string) {
     const compact = raw.replace(/\s+/g, "").toUpperCase();
+    // Clear the last answer first, so a mistyped postcode never sits above someone else's result.
+    setResult(null);
     if (compact.length < 5) {
       setStatus("error");
       setError("Enter a full Scottish postcode, for example G12 8QQ.");
@@ -59,7 +61,6 @@ export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
 
     setStatus("loading");
     setError("");
-    setResult(null);
 
     try {
       const response = await fetch(
@@ -101,14 +102,15 @@ export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
       const councilCode = r.codes?.admin_district ?? null;
       const matched = councilCode ? councils.find((c) => c.code === councilCode) : null;
 
+      const zone = simdDataZone(r);
       const seat = r.parliamentary_constituency_2024 ?? r.parliamentary_constituency ?? "";
       const mp = seat ? mps.find((m) => m.slug === placeSlug(seat)) ?? null : null;
 
       setResult({
         postcode: r.postcode,
         mp,
-        neighbourhood: r.lsoa ?? "Scottish data zone",
-        dataZoneCode: r.codes?.lsoa ?? null,
+        neighbourhood: zone.name,
+        dataZoneCode: zone.code,
         ward: r.admin_ward ?? null,
         councilName: matched?.name ?? r.admin_district ?? "Scotland",
         councilSlug: matched?.slug ?? null,

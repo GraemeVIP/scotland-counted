@@ -5,6 +5,10 @@ import { meta } from "@/lib/seo";
 import { guides } from "@/lib/lbtt/guides";
 import BuyingGuide, { sources } from "@/components/property/BuyingGuide";
 import { BuyingCosts } from "@/components/property/BuyerTools";
+import { buyingExample, exampleBudget } from "@/lib/lbtt/purchase";
+
+const gbp = (n: number) => `£${n.toLocaleString("en-GB")}`;
+const budget = exampleBudget();
 
 export const metadata = meta({
   title: "House purchase costs Scotland | Buying calculator",
@@ -23,21 +27,22 @@ export default function BuyingPage() {
     <p>If your bank lends 90% of its £200,000 valuation, it lends you £180,000. You must pay both the £20,000 deposit and the £20,000 gap above valuation in cash. We use the lower of your offer and the bank’s value. Check what your lender will actually lend before you bid.</p>
 
     <h2>Full worked budget for a Scottish home move</h2>
-    <p>Here’s one example for a home mover. We use a 10% deposit on a value of £200,000. The legal fee and bank costs are examples. Add your own moving costs and any loan fees on top.</p>
+    <p>Here’s one example for a home mover. We use a 10% deposit on a value of £200,000. The legal fee, searches and moving costs are examples. The calculator above starts with the same figures. Swap in your own, and add any loan fees.</p>
     <GuideTable
       kicker="Worked example"
       title="Upfront cash for a £220,000 offer (£200,000 valuation)"
       columns={["Cost line", "Amount"]}
       align={["left", "right"]}
       rows={[
-        ["10% deposit on £200,000 valuation", "£20,000"],
-        ["Cash gap above valuation", "£20,000"],
-        [<Link key="lbtt" href={guides.lbtt.href}>Standard LBTT on £220,000</Link>, "£1,500"],
-        ["Registers of Scotland title fee", "£530"],
-        ["Mortgage registration fee", "£80"],
-        [<Link key="fees" href={guides.fees.href}>Example solicitor fee (with VAT)</Link>, "£1,074"],
-        ["Allow for searches and bank transfers", "£300"],
-        ["Cash for the items shown", "£43,484"],
+        ["10% deposit on £200,000 valuation", gbp(budget.deposit)],
+        ["Cash gap above valuation", gbp(budget.gap)],
+        [<Link key="lbtt" href={guides.lbtt.href}>Standard LBTT on £220,000</Link>, gbp(budget.tax.totalTax)],
+        ["Registers of Scotland title fee", gbp(budget.title)],
+        ["Mortgage registration fee", gbp(budget.security)],
+        [<Link key="fees" href={guides.fees.href}>Example solicitor fee (with VAT)</Link>, gbp(buyingExample.legal)],
+        ["Allow for searches and bank transfers", gbp(buyingExample.outlays)],
+        ["Allow for moving costs", gbp(buyingExample.moving)],
+        ["Cash for the items shown", gbp(budget.cash)],
       ]}
       caption="Your own legal quote, outlays and removal van costs will vary. Check if you qualify for first time buyer relief or owe the 8% second home charge."
     />
