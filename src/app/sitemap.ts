@@ -101,9 +101,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     {
       url: `${site.url}/simd-postcode-checker`,
-      changeFrequency: "yearly",
+      changeFrequency: "monthly",
       priority: 0.9,
-      lastModified: new Date("2026-12-14"),
+      lastModified: new Date("2026-12-23"),
       images: [`${site.url}/images/editorial/simd-postcode-checker-scotland.webp`],
     },
     {
