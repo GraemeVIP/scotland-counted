@@ -315,6 +315,15 @@ function renderStaticRouteOg(path: string) {
         photoPath: "/images/share/mp-msp-receipt-finder-scotland.jpg",
       });
 
+    case "/benefits-calculator":
+      return ogInvestigationCard({
+        eyebrow: "Money and benefits",
+        eyebrowColor: "#6db5fc",
+        title: "Scottish benefits calculator",
+        subtitle: "Check what your household could get, from help with rent and childcare to Pension Credit.",
+        photoPath: "/images/share/benefits-check-glasgow.jpg",
+      });
+
     case "/warm-home-discount-scotland":
       return ogInvestigationCard({
         eyebrow: "Energy Bill Help · Scotland 2026/27",

@@ -19,7 +19,7 @@ export default function NewsletterSignup({ children }: { children: React.ReactNo
   const path = usePathname();
   const [registered, setRegistered] = useState(false);
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
-  const inline = path === "/" || /^\/blog\/[^/]+$/.test(path) || Object.values(POST_PATHS).includes(path);
+  const inline = (path === "/benefits-calculator" && !slot) || path === "/" || /^\/blog\/[^/]+$/.test(path) || Object.values(POST_PATHS).includes(path);
   const invitation = <WinterDigest key={path} title="" path={path} result={!!slot} />;
   return (
     <CountSession.Provider value={{ registered, markRegistered: () => setRegistered(true) }}>

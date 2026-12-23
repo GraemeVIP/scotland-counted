@@ -71,6 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/what-happens-when-you-email-your-mp`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
     { url: `${site.url}/council-tax-bands-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/electricity-cost-calculator-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-14") },
+    { url: `${site.url}/benefits-calculator/rules`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${site.url}/benefits-calculator`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: new Date("2026-12-14") },
     {
       url: `${site.url}/tax-bands-scotland`,

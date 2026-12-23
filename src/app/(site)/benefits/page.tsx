@@ -25,6 +25,7 @@ export const metadata = meta({
 const hub = HUBS.find((h) => h.id === "benefits")!;
 const byPath = new Map(posts.map((post) => [postPath(post.slug), post]));
 const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: string }> = {
+  "/benefits-calculator": {value:"Free", unit:"Personal check", standfirst:"Check pensions, wages and Scottish support for yourself or someone else."},
   "https://www.gov.uk/benefits-calculators": {
     value: "GOV.UK",
     unit: "Free calculators",

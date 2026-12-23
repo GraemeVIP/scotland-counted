@@ -5,6 +5,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { SectionIcon, SectionTile } from "@/components/SectionIcon";
 import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
+import { pushPage } from "@/lib/pageNavigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { POSTCODE_SESSION_KEY } from "@/lib/representatives";
 import { BANK_HOLIDAY_PAYMENT_DATES } from "@/lib/data/benefits";
@@ -67,13 +68,13 @@ function FeatureForm({ feature, onNavigate }: { feature: HubFeature; onNavigate:
     if (feature.kind === "salary") {
       const amount = v.replace(/[^0-9.]/g, "");
       onNavigate();
-      router.push(amount ? `${feature.href}?s=${encodeURIComponent(amount)}` : feature.href);
+      pushPage(router, amount ? `${feature.href}?s=${encodeURIComponent(amount)}` : feature.href);
       return;
     }
     if (feature.kind === "council") {
       if (!v) return;
       onNavigate();
-      router.push(councilTaxPath(v));
+      pushPage(router, councilTaxPath(v));
       return;
     }
     const postcode = v.toUpperCase();
@@ -82,7 +83,7 @@ function FeatureForm({ feature, onNavigate }: { feature: HubFeature; onNavigate:
       // The lookup on the page reads the carried postcode and runs it on arrival.
       sessionStorage.setItem(POSTCODE_SESSION_KEY, postcode);
       onNavigate();
-      router.push(`${feature.href}#postcode-lookup`);
+      pushPage(router, `${feature.href}#postcode-lookup`);
       return;
     }
     // postcode-area: resolve the council here, then open its area page.
@@ -98,7 +99,7 @@ function FeatureForm({ feature, onNavigate }: { feature: HubFeature; onNavigate:
       const slug = result.council?.slug;
       if (!response.ok || !slug) throw new Error("not found");
       onNavigate();
-      router.push(`/areas/${slug}`);
+      pushPage(router, `/areas/${slug}`);
     } catch {
       setState("error");
     }

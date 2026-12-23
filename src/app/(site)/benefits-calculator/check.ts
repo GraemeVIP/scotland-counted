@@ -1,0 +1,1333 @@
+import {
+  creditByCouncil,
+  exemptionReasons,
+  studentQuestion,
+  studentResult,
+  type Method,
+  type Balance,
+} from "../../../lib/data/energyCredit.ts";
+// 2026/27. See research/benefits-engine for source links and supported scenarios.
+export const weeklyMinimum = 238,
+  jointMinimum = 363.25,
+  severeDisabilityExtra = 86.05,
+  carerExtra = 48.15,
+  disabilityLower = 76.7,
+  disabilityHigher = 114.6,
+  scpWeekly = 28.2;
+export const RATES_END = "2027-04-05";
+export function ratesCurrent(now = new Date()) {
+  return (
+    now.getTime() >= Date.parse("2026-04-06T00:00:00+01:00") &&
+    now.getTime() < Date.parse(RATES_END + "T00:00:00+01:00")
+  );
+}
+export const AGE = {
+  no: "Not yet",
+  under75: "Yes, and under 75",
+  over75: "Yes, 75 or over",
+};
+export const HOME = {
+  council: "Council tenant",
+  association: "Housing association tenant",
+  private: "Private tenant",
+  mortgage: "Homeowner with a mortgage",
+  owner: "Homeowner without a mortgage",
+  free: "Living rent free with family or friends",
+  shared: "Shared ownership (part rent, part buy)",
+  supported: "Temporary or supported housing",
+  other: "Something else or not sure",
+} as const;
+export function fundingTenure(a: Answers) {
+  switch (a.renting) {
+    case HOME.council:
+    case HOME.association:
+      return "social";
+    case HOME.private:
+      return "rent";
+    case HOME.mortgage:
+    case HOME.owner:
+      return "owner";
+    default:
+      return "";
+  }
+}
+export const tenant = (a: Answers) =>
+  fundingTenure(a) === "social" || a.renting === HOME.private;
+export const needsHousingAdvice = (a: Answers) =>
+  !fundingTenure(a) && a.renting !== HOME.free;
+
+export const HELP = {
+  either: "Yes, during the day or at night",
+  both: "Yes, during the day and at night",
+};
+export const fields = [
+  "council",
+  "age",
+  "household",
+  "partnerAge",
+  "partnerCare",
+  "sameCare",
+  "outsideCarer",
+  "quickCare",
+  "help",
+  "disability",
+  "component",
+  "carerPaid",
+  "caring",
+  "carerAward",
+  "carerAmount",
+  "credit",
+  "guarantee",
+  "simple",
+  "pension",
+  "frequency",
+  "savings",
+  "renting",
+  "liable",
+  "band",
+  "reduction",
+  "discount",
+  "november",
+  "oldCouncil",
+  "oldBand",
+  "oldReduction",
+  "oldReason",
+  "studentHome",
+  "creditMethod",
+  "creditBalance",
+  "workAge",
+  "uc",
+  "children",
+  "first",
+  "childBenefit",
+  "scp",
+  "workSimple",
+  "pay",
+  "housing",
+  "childcare",
+  "careCount",
+  "young",
+  "rentEligible",
+  "hb",
+  "urgent",
+  "circumstance",
+  "mode",
+  "carerPay",
+  "carerQualifies",
+  "access",
+] as const;
+export type Field = (typeof fields)[number];
+export type Answers = Record<Field, string> & {
+  compareCredit?: boolean;
+  people?: string[];
+  sharedAdults?: boolean;
+  childSummary?: string;
+  bestStart?: boolean;
+  bestFoods?: boolean;
+  awardName?: string;
+  careReview?: boolean;
+  careEvidence?: CareEvidence;
+  rentalArea?: string;
+  estimatedPay?: boolean;
+  rentEstimate?: boolean;
+  periodStart?: string;
+  pensions?: import("./plain.ts").Income[];
+  summaries?: Partial<Record<Field, string>>;
+  childDisabled?: number;
+  childSevere?: number;
+  childExempt?: boolean;
+  childNeeds?: boolean;
+  childUnknown?: boolean;
+  partnerDisabled?: boolean;
+  partnerHelp?: boolean;
+  partnerCarer?: string;
+  partnerPaid?: string;
+  ownSavingsAge?: SavingsAge;
+  partnerSavingsAge?: SavingsAge;
+  under35?: boolean;
+  partner75?: boolean;
+  childcareCount?: number;
+  periodEnd?: string;
+  recentPay?: boolean;
+  payFrequency?: import("./plain").Period;
+
+  ownBand?: string;
+  partnerBand?: string;
+};
+export const pensioner = (a: Answers) =>
+  [AGE.under75, AGE.over75].includes(a.age);
+export const couple = (a: Answers) => a.household === "With a partner";
+export const needsHelp = (a: Answers) =>
+  a.help === HELP.either || a.help === HELP.both;
+export const pensionRoute = (a: Answers) =>
+  pensioner(a) && (!couple(a) || a.partnerAge === "Yes");
+export const working = (a: Answers) =>
+  a.age === AGE.no && (!couple(a) || a.partnerAge === "No");
+export const qualifiesExtra = (a: Answers) =>
+  a.household === "Alone" &&
+  !a.sharedAdults &&
+  a.disability === "Yes" &&
+  a.component === "Yes" &&
+  a.carerPaid === "No";
+export const moneyFields = [
+  "pension",
+  "savings",
+  "pay",
+  "housing",
+  "childcare",
+  "rentEligible",
+  "carerPay",
+];
+export const countFields = ["children", "young"];
+export const numeric = (k: string) =>
+  moneyFields.includes(k) || countFields.includes(k);
+const pence = (n: number) => Math.round(n * 100 + 1e-7) / 100;
+export function basicCredit(
+  pension: number,
+  savings: number,
+  frequency: string,
+  extra = 0,
+  joint = false,
+) {
+  const payments =
+    frequency === "month"
+      ? 12
+      : frequency === "four"
+        ? 13
+        : frequency === "fortnight"
+          ? 26
+          : frequency === "year"
+            ? 1
+            : 52;
+  const weekly = Math.round((Math.round(pension * 100) * payments) / 52) / 100;
+  const deemed = Math.max(
+    0,
+    Math.ceil((Math.round(savings * 100) - 1000000) / 50000),
+  );
+  const minimum = pence((joint ? jointMinimum : weeklyMinimum) + extra);
+  return {
+    minimum,
+    weekly,
+    deemed,
+    amount: Math.max(0, pence(minimum - deemed - weekly)),
+  };
+}
+// State Pension Credit Regulations 2002, reg. 7(4): round each part in the claimant's favour.
+export type SavingsAge = "before" | "later" | "check";
+export function savingsCredit(
+  qualifying: number,
+  income: number,
+  minimum: number,
+  joint: boolean,
+) {
+  const threshold = joint ? 32975 : 20807;
+  const excess = Math.max(0, Math.round(qualifying * 100) - threshold);
+  const first = Math.min(joint ? 2010 : 1796, Math.ceil((excess * 3) / 5));
+  const over = Math.max(
+    0,
+    Math.round(income * 100) - Math.round(minimum * 100),
+  );
+  return Math.max(0, first - Math.floor((over * 2) / 5)) / 100;
+}
+export function savingsAge(a: Answers): SavingsAge {
+  const ages = couple(a)
+    ? [a.ownSavingsAge, a.partnerSavingsAge]
+    : [a.ownSavingsAge];
+  if (ages.every((v) => v === "before")) return "before";
+  if (ages.includes("later")) return "later";
+  return "check";
+}
+
+export const paidCarer = "Yes, money is paid",
+  unpaidCarer = "Yes, but the award pays £0";
+const knownAwards = [paidCarer, unpaidCarer];
+export function carerStatus(a: Answers) {
+  const partner = couple(a) ? a.partnerCarer : "";
+  const own = a.caring === "Yes" ? a.carerAward : "";
+  const paid = [
+    ...(own === paidCarer ? [a.carerAmount] : []),
+    ...(partner === paidCarer ? [a.partnerPaid] : []),
+  ];
+  const incomplete = paid.some(
+    (n) =>
+      !n || !Number.isFinite(Number(n)) || Number(n) <= 0 || Number(n) > 86.45,
+  );
+  const ownAward = knownAwards.includes(own),
+    partnerAward = knownAwards.includes(partner ?? "");
+  const unclaimed = own === "No" && a.carerQualifies === "Yes";
+  const askOutside =
+    (working(a) || pensionRoute(a)) &&
+    (unclaimed || partner === "Eligible care");
+  const ownUC = ownAward || (unclaimed && a.outsideCarer === "No");
+  const otherUC =
+    partnerAward || (partner === "Eligible care" && a.outsideCarer === "No");
+  const ambiguous = ownUC && otherUC && !["Yes", "No"].includes(a.sameCare);
+  const review =
+    incomplete ||
+    (working(a) && askOutside && a.outsideCarer !== "No") ||
+    (ownAward && partnerAward && a.sameCare === "Yes") ||
+    (working(a) && own === "No" && a.carerQualifies === "Not sure") ||
+    [own, partner].some((n) => n === "Not sure" || n === "Yes") ||
+    (ambiguous && (working(a) || (ownAward && partnerAward)));
+  const count =
+    Number(ownUC) +
+    Number(otherUC) -
+    Number(ownUC && otherUC && a.sameCare === "Yes");
+  const weekly = review ? 0 : paid.reduce((sum, v) => sum + Number(v), 0);
+  return {
+    review,
+    weekly,
+    pcExtra: carerExtra * (Number(ownAward) + Number(partnerAward)),
+    ucExtra: review ? 0 : pence(count * 209.34),
+    monthly: pence((weekly * 52) / 12),
+    both: ownUC && otherUC,
+    askOutside,
+  };
+}
+export function capExempt(a: Answers) {
+  return Boolean(
+    a.childExempt ||
+    a.partnerDisabled ||
+    (a.disability === "Yes" &&
+      a.awardName &&
+      a.awardName !== "Another payment") ||
+    carerStatus(a).ucExtra,
+  );
+}
+// The daily living or qualifying care component matters here. A mobility award
+// alone can exempt a household from the benefit cap but not the shared rate.
+export function under35RentRate(a: Answers) {
+  if (
+    a.renting !== HOME.private ||
+    !a.under35 ||
+    a.household !== "Alone" ||
+    a.sharedAdults ||
+    a.children !== "0"
+  )
+    return null;
+  if (a.disability === "Not sure") return "check";
+  if (a.disability === "Yes") {
+    if (a.component === "Yes") return "one";
+    if (a.component !== "No") return "check";
+  }
+  return "shared";
+}
+export const sharedRateApplies = (a: Answers) =>
+  under35RentRate(a) === "shared";
+export const childcarePlaces = (a: Answers) =>
+  a.childcareCount ?? Number(a.children);
+export function questionsFor(a: Answers): Field[] {
+  const q: Field[] = ["council", "age"];
+  if (!pensioner(a) && a.age !== AGE.no) return q;
+  q.push("household");
+  if (couple(a)) q.push("partnerAge");
+  q.push("urgent");
+  if (a.mode === "Quick check") q.push("quickCare");
+  const checkCare = a.mode !== "Quick check" || a.quickCare !== "None of these";
+  if (checkCare) q.push("help", "disability");
+  if (couple(a)) q.push("partnerCare");
+  if (
+    !a.awardName &&
+    a.disability === "Yes" &&
+    pensioner(a) &&
+    a.household === "Alone"
+  ) {
+    q.push("component");
+  }
+  if (
+    a.household === "Alone" &&
+    !a.sharedAdults &&
+    (needsHelp(a) || (a.disability === "Yes" && a.component === "Yes"))
+  )
+    q.push("carerPaid");
+  if (checkCare) q.push("caring");
+  if (a.caring === "Yes") {
+    q.push("carerAward");
+    if (a.carerAward === paidCarer) q.push("carerAmount");
+    if (a.carerAward === "No") {
+      q.push("carerQualifies");
+      if (a.carerQualifies === "Yes") q.push("carerPay");
+    }
+  }
+  if (carerStatus(a).askOutside) q.push("outsideCarer");
+  if (carerStatus(a).both) q.push("sameCare");
+  q.push("renting");
+  if (
+    !a.people ||
+    a.people.includes("Children or young people") ||
+    a.people.includes("Not sure")
+  )
+    q.push("children");
+  if (+a.children > 0) {
+    if (!a.childSummary) q.push("young");
+    q.push("childBenefit");
+    if (+a.young > 0) q.push("scp");
+  }
+  const estimate = a.mode === "Full check" || a.mode === "Quick check";
+  const noChildren = a.children === "0";
+  if (pensioner(a)) {
+    q.push("credit");
+    if (a.credit === "Yes") q.push("guarantee");
+    if (
+      estimate &&
+      pensionRoute(a) &&
+      (a.credit === "No" || !!a.compareCredit) &&
+      !carerStatus(a).review &&
+      !a.sharedAdults &&
+      a.household !== "With other adults" &&
+      noChildren
+    ) {
+      q.push("simple");
+      if (a.simple === "Yes") q.push("pension", "savings");
+    }
+    if (tenant(a)) {
+      q.push("hb");
+      if (
+        estimate &&
+        a.hb === "No" &&
+        a.guarantee === "Yes" &&
+        !a.sharedAdults &&
+        a.household !== "With other adults"
+      )
+        q.push("rentEligible");
+    }
+  } else if (working(a)) {
+    q.push("uc");
+    if (
+      estimate &&
+      !carerStatus(a).review &&
+      a.children !== "Not sure" &&
+      !a.sharedAdults &&
+      a.household !== "With other adults"
+    ) {
+      if (!a.ownBand || (couple(a) && !a.partnerBand)) q.push("workAge");
+      if (
+        a.workAge !== "Under 18" &&
+        a.workAge !== "Not sure" &&
+        !needsHousingAdvice(a)
+      ) {
+        q.push("workSimple");
+        if (a.workSimple === "Yes") {
+          q.push("pay");
+          if (+a.children) {
+            if (!a.childSummary) q.push("first");
+            if (childcarePlaces(a) > 0) q.push("childcare");
+            if (childcarePlaces(a) > 1 && +a.childcare > 0) q.push("careCount");
+          }
+          if (tenant(a)) q.push("housing");
+          q.push("savings");
+        }
+      }
+    }
+  }
+
+  q.push("liable");
+  if (a.liable === "Yes") {
+    q.push("band", "reduction");
+    if (a.household === "Alone") q.push("discount");
+  }
+  return q;
+}
+
+// These answers refine the plan without blocking the first result.
+export function optionalFields(a: Answers): Field[] {
+  const fields: Field[] = ["circumstance"];
+  if (a.age === AGE.no && !a.ownBand) fields.push("access");
+  fields.push(...energyQuestions(a));
+  return fields;
+}
+export function clean(a: Answers) {
+  const next = { ...a };
+  if (!couple(next)) {
+    delete next.partnerBand;
+    delete next.partner75;
+    delete next.partnerSavingsAge;
+  }
+  if (!couple(next) || !next.partnerCare) {
+    delete next.partnerDisabled;
+    delete next.partnerHelp;
+    delete next.partnerCarer;
+    delete next.partnerPaid;
+  }
+  if (working(next) && next.ownBand && (!couple(next) || next.partnerBand)) {
+    const bands = [next.ownBand, next.partnerBand];
+    next.workAge = bands.includes("Under 18")
+      ? "Under 18"
+      : bands.includes("At least one aged 25 or over")
+        ? "At least one aged 25 or over"
+        : "All under 25";
+  }
+  for (let i = 0; i < fields.length; i++) {
+    const asked = [...questionsFor(next), ...optionalFields(next)];
+    let changed = false;
+    for (const k of fields)
+      if (
+        !(
+          k === "workAge" &&
+          working(next) &&
+          next.ownBand &&
+          (!couple(next) || next.partnerBand)
+        ) &&
+        !(k === "access" && next.ownBand && next.age === AGE.no) &&
+        !(k === "component" && next.awardName && next.disability === "Yes") &&
+        !(
+          k === "children" &&
+          next.people &&
+          !next.people.includes("Children or young people") &&
+          !next.people.includes("Not sure")
+        ) &&
+        !(
+          (k === "first" || k === "young") &&
+          next.childSummary &&
+          +next.children > 0
+        ) &&
+        k !== "frequency" &&
+        k !== "mode" &&
+        !asked.includes(k) &&
+        next[k] !== ""
+      ) {
+        next[k] = "";
+        changed = true;
+      }
+    if (!changed) break;
+  }
+  if (!questionsFor(next).includes("pension")) next.frequency = "four";
+  if (+next.young > +next.children) {
+    next.young = "";
+    next.scp = "";
+  }
+  if (!next.pension) delete next.pensions;
+  if (!next.pay) {
+    delete next.periodStart;
+    delete next.periodEnd;
+    delete next.payFrequency;
+    delete next.recentPay;
+
+    delete next.estimatedPay;
+  }
+  if (!next.housing && !next.rentEligible) delete next.rentEstimate;
+  if (!next.household) {
+    delete next.people;
+    delete next.sharedAdults;
+  }
+  if (!next.disability) delete next.awardName;
+  if (!next.help || !needsHelp(next)) {
+    delete next.careReview;
+    delete next.careEvidence;
+  }
+  if (!next.children) delete next.childSummary;
+  if (!next.childSummary) {
+    delete next.childcareCount;
+    delete next.bestStart;
+    delete next.bestFoods;
+    delete next.childDisabled;
+    delete next.childSevere;
+    delete next.childExempt;
+    delete next.childNeeds;
+    delete next.childUnknown;
+  }
+  if (next.summaries)
+    next.summaries = Object.fromEntries(
+      Object.entries(next.summaries).filter(([key]) => next[key as Field]),
+    );
+  return next;
+}
+export function energyRoute(a: Answers) {
+  if (
+    a.november === "Exempt" ||
+    (a.november === "Different bill" && a.oldBand === "Exempt")
+  )
+    return "exempt";
+  const same = a.november === "Same bill and reduction";
+  if (!same && a.november !== "Different bill") return "check";
+  if (same && a.liable !== "Yes") return "check";
+  const band = same ? a.band : a.oldBand;
+  return ["A", "B", "C", "D"].includes(band) ||
+    (same ? a.reduction : a.oldReduction) === "Yes"
+    ? "credit"
+    : "check";
+}
+// The old council is a separate answer. Never send a mover to their current
+// council for the November payment just because it was selected earlier.
+export function energyFacts(a: Answers) {
+  const route = energyRoute(a);
+  const slug = a.november === "Different bill" ? a.oldCouncil : a.council;
+  const exemption = route === "exempt" ? exemptionReasons.get(a.oldReason) : undefined;
+  const reason = exemption?.kind === "student"
+    ? studentResult(studentQuestion.choices.find(([label]) => label === a.studentHome)?.[1] ?? exemption, creditByCouncil[slug])
+    : exemption;
+  const eligible = route === "credit" || reason?.verdict === "yes";
+  const local = eligible && slug ? creditByCouncil[slug] : undefined;
+  const exempt = reason?.kind === "exempt" || reason?.kind === "student";
+  const method = a.creditMethod as Method;
+  const balance = a.creditBalance as Balance;
+  const bank = !!local?.direct && ["ten", "twelve", "dd"].includes(method);
+  const payroll = !!local?.payroll && method === "payroll";
+  return {
+    route,
+    slug,
+    reason,
+    eligible,
+    local,
+    exempt,
+    method,
+    balance,
+    bank,
+    payroll,
+  };
+}
+export function energyQuestions(a: Answers): Field[] {
+  const fields: Field[] = ["november"];
+  const { route, local, exempt, bank, payroll } = energyFacts(a);
+  if (a.november === "Different bill") {
+    fields.push("oldCouncil", "oldBand");
+    if (a.oldBand && !["A", "B", "C", "D", "Exempt"].includes(a.oldBand))
+      fields.push("oldReduction");
+  }
+  if (route === "exempt") {
+    fields.push("oldReason");
+    if (exemptionReasons.get(a.oldReason)?.kind === "student") fields.push("studentHome");
+  }
+  if (local && !exempt && !local.contactOnly && local.note) {
+    if (local.dd || local.manual || local.ten || local.twelve || local.payroll)
+      fields.push("creditMethod");
+    if (!bank && !payroll) fields.push("creditBalance");
+  }
+  return fields;
+}
+export function creditEstimate(a: Answers) {
+  if (
+    carerStatus(a).review ||
+    !pensionRoute(a) ||
+    (a.credit !== "No" && !a.compareCredit) ||
+    a.simple !== "Yes" ||
+    !a.pension ||
+    !a.savings ||
+    !Number.isFinite(+a.pension + +a.savings) ||
+    !["Full check", "Quick check"].includes(a.mode) ||
+    a.children !== "0" ||
+    a.sharedAdults ||
+    a.household === "With other adults"
+  )
+    return null;
+  const carer = carerStatus(a);
+  const base = basicCredit(
+    +a.pension,
+    +a.savings,
+    a.frequency,
+    (qualifiesExtra(a) ? severeDisabilityExtra : 0) + carer.pcExtra,
+    couple(a),
+  );
+  const guarantee = Math.max(0, pence(base.amount - carer.weekly));
+  const income = pence(base.weekly + base.deemed + carer.weekly);
+  const savings =
+    savingsAge(a) === "before"
+      ? savingsCredit(income, income, base.minimum, couple(a))
+      : 0;
+  return {
+    ...base,
+    guarantee,
+    savings,
+    income,
+    amount: pence(guarantee + savings),
+    carer,
+  };
+}
+export const childBenefitWeekly = (n: number) =>
+  n > 0 ? pence(27.05 + (n - 1) * 17.9) : 0;
+// These are components of a calculation, never an award in their own right.
+export function ucStartingAmounts(a: Answers) {
+  if (
+    !working(a) ||
+    !["All under 25", "At least one aged 25 or over"].includes(a.workAge)
+  )
+    return null;
+  const under = a.workAge === "All under 25";
+  const standard = couple(a)
+    ? under
+      ? 528.34
+      : 666.97
+    : under
+      ? 338.58
+      : 424.9;
+  const count = +a.children;
+  const known =
+    Number.isInteger(count) && count > 0 && ["Yes", "No"].includes(a.first);
+  const children = known
+    ? pence(count * 303.94 + (a.first === "Yes" ? 47.94 : 0))
+    : 0;
+  const disability = known
+    ? pence((a.childDisabled ?? 0) * 164.79 + (a.childSevere ?? 0) * 514.71)
+    : 0;
+  return { standard, children, disability };
+}
+export function universal(a: Answers, net = +a.pay) {
+  if (
+    !Number.isFinite(
+      net + +a.savings + +a.childcare + +a.housing + +a.children,
+    ) ||
+    carerStatus(a).review ||
+    !working(a) ||
+    a.sharedAdults ||
+    a.household === "With other adults" ||
+    (childcarePlaces(a) > 1 &&
+      +a.childcare > 0 &&
+      !["One", "Two or more"].includes(a.careCount)) ||
+    a.workSimple !== "Yes" ||
+    !a.pay ||
+    !a.savings ||
+    !a.children ||
+    !["Full check", "Quick check"].includes(a.mode) ||
+    +a.savings > 16000 ||
+    a.workAge === "Not sure" ||
+    a.workAge === "Under 18" ||
+    !a.workAge ||
+    needsHousingAdvice(a) ||
+    (tenant(a) && !a.housing) ||
+    (+a.children > 0 &&
+      ((childcarePlaces(a) > 0 && !a.childcare) ||
+        !a.first ||
+        a.first === "Not sure"))
+  )
+    return null;
+  const parts = ucStartingAmounts(a);
+  if (!parts) return null;
+  const { standard, children, disability } = parts;
+  const rent = tenant(a) ? +a.housing : 0;
+  const status = carerStatus(a),
+    carer = status.ucExtra;
+  const care =
+    childcarePlaces(a) > 0
+      ? Math.min(
+          pence(+a.childcare * 0.85),
+          childcarePlaces(a) === 1 || a.careCount === "One" ? 1071.09 : 1836.16,
+        )
+      : 0;
+  const allowance = +a.children ? (rent ? 427 : 710) : 0;
+  const earnings = pence(Math.max(0, net - allowance) * 0.55);
+  const capital = pence(
+    Math.max(0, Math.ceil((Math.round(+a.savings * 100) - 600000) / 25000)) *
+      4.35,
+  );
+  const amount = Math.max(
+    0,
+    pence(
+      standard +
+        rent +
+        children +
+        care +
+        carer +
+        disability -
+        status.monthly -
+        earnings -
+        capital,
+    ),
+  );
+  const limit = couple(a) || +a.children ? 1835 : 1229.42;
+  const capRisk =
+    !capExempt(a) &&
+    net < 881 &&
+    amount + (childBenefitWeekly(+a.children) * 52) / 12 > limit;
+  return {
+    standard,
+    rent,
+    children,
+    care,
+    carer,
+    disability,
+    carerDeduction: status.monthly,
+    allowance,
+    earnings,
+    capital,
+    amount,
+    capRisk,
+  };
+}
+export type Link = {
+  key: "credit" | "discount" | "uc" | "housing";
+  yearly: number;
+  weekly: number | null;
+};
+export function moneyFor(a: Answers, bandCharge?: number): Link[] {
+  const links: Link[] = [];
+  const pc = creditEstimate(a),
+    uc = universal(a);
+  if (pc?.amount && a.credit === "No")
+    links.push({
+      key: "credit",
+      weekly: pc.amount,
+      yearly: pence(pc.amount * 52),
+    });
+  if (
+    uc?.amount &&
+    !uc.capRisk &&
+    !a.childUnknown &&
+    !a.estimatedPay &&
+    !a.rentEstimate &&
+    a.uc === "No"
+  )
+    links.push({ key: "uc", weekly: null, yearly: pence(uc.amount * 12) });
+  if (
+    a.hb === "No" &&
+    !a.rentEstimate &&
+    a.guarantee === "Yes" &&
+    a.credit === "Yes" &&
+    tenant(a) &&
+    pensionRoute(a) &&
+    !a.sharedAdults &&
+    a.household !== "With other adults" &&
+    Number.isFinite(+a.rentEligible) &&
+    +a.rentEligible > 0
+  )
+    links.push({
+      key: "housing",
+      weekly: +a.rentEligible,
+      yearly: pence(+a.rentEligible * 52),
+    });
+  if (
+    a.household === "Alone" &&
+    !a.sharedAdults &&
+    a.liable === "Yes" &&
+    a.reduction === "No" &&
+    a.discount === "No" &&
+    bandCharge
+  )
+    links.push({
+      key: "discount",
+      weekly: null,
+      yearly: pence(bandCharge / 4),
+    });
+  return links;
+}
+export const yearlyTotal = (links: Link[]) =>
+  pence(links.reduce((sum, l) => sum + l.yearly, 0));
+
+// Separate day and night screens. This illustrates a possible rate, never an award.
+export const careOptions = {
+  day: [
+    "Once a day or less",
+    "Help several times throughout the day",
+    "Continual supervision to prevent serious danger",
+    "Not sure",
+  ],
+  night: [
+    "Brief help once a night or less",
+    "Repeated help or help for a long time at night",
+    "Someone must stay awake for long periods or check often to prevent serious danger",
+    "Not sure",
+  ],
+};
+export type CareEvidence = { day: string; night: string; duration: string };
+export function careRate(e?: CareEvidence) {
+  if (!e || e.duration !== "Six months or more") return null;
+  const day = careOptions.day.slice(1, 3).includes(e.day);
+  const night = careOptions.night.slice(1, 3).includes(e.night);
+  return day && night
+    ? disabilityHigher
+    : day || night
+      ? disabilityLower
+      : null;
+}
+export function socialRentExample(a: Answers, monthly: number) {
+  if (
+    (a.renting !== HOME.council && a.renting !== HOME.association) ||
+    !working(a) ||
+    a.workSimple !== "Yes" ||
+    !Number.isFinite(monthly) ||
+    monthly <= 0
+  )
+    return null;
+  return { housing: monthly.toFixed(2), rentEstimate: true };
+}
+
+// Only the individual carer's State Pension offsets Carer Support Payment.
+// Workplace pensions and the other partner's State Pension do not offset it.
+function withPossibleCarerAward(a: Answers): Answers | null {
+  const status = carerStatus(a);
+  if (
+    !pensionRoute(a) ||
+    !status.askOutside ||
+    a.outsideCarer !== "No" ||
+    (status.both && a.sameCare !== "No") ||
+    status.review ||
+    !a.pensions?.length
+  )
+    return null;
+  const next = { ...a };
+  function payment(kind: string) {
+    const state = a.pensions?.find((row) => row.kind === kind);
+    const weekly = state
+      ? basicCredit(+state.amount, 0, state.period).weekly
+      : 0;
+    return Math.max(0, pence(86.45 - weekly));
+  }
+  if (
+    a.caring === "Yes" &&
+    a.carerAward === "No" &&
+    a.carerQualifies === "Yes" &&
+    a.carerPay === "0"
+  ) {
+    const due = payment(
+      couple(a) ? "First person · State Pension" : "State Pension",
+    );
+    next.carerAward = due ? paidCarer : unpaidCarer;
+    next.carerAmount = String(due);
+  }
+  // The simple pension route also rules out paid work by a partner.
+  if (couple(a) && a.partnerCarer === "Eligible care") {
+    const due = payment("Partner · State Pension");
+    next.partnerCarer = due ? paidCarer : unpaidCarer;
+    next.partnerPaid = String(due);
+  }
+  return next;
+}
+
+export type UnlockStep = {
+  key: "padp" | "sda" | "ctr" | "scp" | "carer";
+  title: string;
+  weekly: number | null;
+  yearly: number;
+  opensAfter: string | null;
+  note: string;
+};
+
+/**
+ * Potential extra money that depends on a new assessment or claim succeeding.
+ * Kept strictly separate from moneyFor() so unconfirmed awards are never mixed
+ * into a confirmed annual estimate.
+ */
+export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
+  const steps: UnlockStep[] = [];
+  const alone = a.household === "Alone" && !a.sharedAdults;
+  const weekly = careRate(a.careEvidence);
+  const applyingPadp =
+    !!weekly &&
+    !a.careReview &&
+    pensioner(a) &&
+    needsHelp(a) &&
+    a.disability === "No";
+
+  if (applyingPadp && weekly) {
+    steps.push({
+      key: "padp",
+      title: "Pension Age Disability Payment",
+      weekly,
+      yearly: pence(weekly * 52),
+      opensAfter: null,
+      note: "Subject to Social Security Scotland assessment. Income and savings do not count.",
+    });
+  }
+
+  if (
+    applyingPadp &&
+    alone &&
+    a.carerPaid === "No" &&
+    a.credit === "Yes" &&
+    a.guarantee === "Yes"
+  ) {
+    steps.push({
+      key: "sda",
+      title: "Extra Pension Credit for severe disability",
+      weekly: severeDisabilityExtra,
+      yearly: pence(severeDisabilityExtra * 52),
+      opensAfter: "Pension Age Disability Payment",
+      note: "If the disability award is made, contact the Pension Service to check the addition. A carer’s benefit can affect it.",
+    });
+  }
+
+  const pcNow = a.credit === "No" ? creditEstimate(a) : null;
+  let scenario = a;
+  let pcAfter = pcNow;
+  let condition: string | null = null;
+  if (applyingPadp && alone && a.carerPaid === "No" && pcNow) {
+    scenario = { ...a, disability: "Yes", component: "Yes" };
+    pcAfter = creditEstimate(scenario)!;
+    const extra = pence(pcAfter.amount - pcNow.amount);
+    if (extra > 0) {
+      steps.push({
+        key: "sda",
+        title: "Possible extra Pension Credit",
+        weekly: extra,
+        yearly: pence(extra * 52),
+        opensAfter: "Pension Age Disability Payment",
+        note: pcAfter.guarantee
+          ? "This shows only the increase if the disability award is made and the severe disability rules are met. Ask about Pension Credit now and report any new award."
+          : "If the disability award is made and the severe disability rules are met, this increase would be Savings Credit only. Ask the Pension Service to check it.",
+      });
+    }
+    if (pcAfter.guarantee && !pcNow.guarantee) condition = "a disability award";
+  }
+  // Recalculate the whole award, including Savings Credit, at each step.
+  // This keeps the income gap and any existing entitlement out of the increase.
+  const future = pcAfter && withPossibleCarerAward(scenario);
+  if (future && pcAfter) {
+    const withCare = creditEstimate(future);
+    if (withCare && withCare.amount > pcAfter.amount) {
+      const extra = pence(withCare.amount - pcAfter.amount);
+      const combined = scenario !== a;
+      const payment = pence(withCare.carer.weekly - pcAfter.carer.weekly);
+      const after = combined
+        ? "both the disability and carer awards"
+        : "a carer award";
+      if (withCare.guarantee && !pcAfter.guarantee) condition = after;
+      steps.push({
+        key: "carer",
+        title: "Extra Pension Credit for caring",
+        weekly: extra,
+        yearly: pence(extra * 52),
+        opensAfter: after,
+        note:
+          (combined
+            ? "This is the further increase after the disability award. "
+            : "") +
+          (payment > 0
+            ? "We’ve allowed for £" +
+              payment.toFixed(2) +
+              " a week in new carer payments when working out Pension Credit."
+            : "This assumes a carer award that pays £0 because of State Pension. The award can still increase Pension Credit.") +
+          " Ask Social Security Scotland about Carer Support Payment and tell the Pension Service about any award. Get advice first as the other person could lose support.",
+      });
+      pcAfter = withCare;
+    }
+  }
+  const hasOrUnlocksGuarantee =
+    (a.credit === "Yes" && a.guarantee === "Yes") ||
+    Boolean(pcAfter?.guarantee);
+  if (
+    alone &&
+    pensioner(a) &&
+    a.liable === "Yes" &&
+    a.reduction === "No" &&
+    bandCharge &&
+    hasOrUnlocksGuarantee
+  ) {
+    // Round the discount first so the two amounts never exceed the bill by a penny.
+    const netBill = pence(bandCharge - pence(bandCharge / 4));
+    steps.push({
+      key: "ctr",
+      title: "Council Tax Reduction after the single person discount",
+      weekly: null,
+      yearly: netBill,
+      opensAfter: condition ? "Guarantee Credit after " + condition : null,
+      note:
+        "Ask the council now, even if a Pension Credit claim is pending. This example assumes a 25% discount and full help with the balance. Water charges are separate." +
+        (condition
+          ? " We’ve shown the full balance here only if " +
+            condition +
+            (condition.startsWith("both") ? " lead" : " leads") +
+            " to Guarantee Credit."
+          : ""),
+    });
+  }
+
+  const uc = universal(a);
+  const eligibleScp =
+    +a.young > 0 &&
+    +a.young <= +a.children &&
+    a.scp === "None" &&
+    (a.credit === "Yes" ||
+      a.uc === "Yes" ||
+      Boolean(
+        uc?.amount &&
+        !uc.capRisk &&
+        !a.estimatedPay &&
+        !a.rentEstimate &&
+        !a.childUnknown,
+      ));
+  if (eligibleScp) {
+    const weekly = pence(+a.young * scpWeekly);
+    steps.push({
+      key: "scp",
+      title: `Scottish Child Payment (${a.young} under 16)`,
+      weekly,
+      yearly: pence(weekly * 52),
+      opensAfter:
+        a.credit === "Yes" || a.uc === "Yes" ? null : "Universal Credit",
+      note: "£28.20 a week per child under 16 once a qualifying benefit is in place.",
+    });
+  }
+
+  return steps;
+}
+
+export const unlockTotal = (steps: UnlockStep[]) =>
+  pence(steps.reduce((sum, step) => sum + step.yearly, 0));
+
+// Reconfirm combined finances when the people covered by them change.
+export function revised(a: Answers, k: Field, value: string) {
+  const next = { ...a, [k]: value };
+  if (
+    ["credit", "age", "household", "partnerAge"].includes(k) &&
+    a[k] !== value
+  )
+    delete next.compareCredit;
+  if (k === "quickCare" && value === "None of these") {
+    if (
+      a.under35 &&
+      a.renting === HOME.private &&
+      a.rentEstimate &&
+      a.disability === "Yes"
+    )
+      next.housing = "";
+    next.help = next.disability = next.caring = next.component = "";
+    delete next.awardName;
+  }
+  if (k === "help") {
+    delete next.careEvidence;
+    delete next.careReview;
+  }
+  if (k === "children") {
+    delete next.childSummary;
+    delete next.childcareCount;
+  }
+  if (k === "household") {
+    delete next.people;
+    delete next.sharedAdults;
+  }
+  if (k === "disability") {
+    delete next.awardName;
+    next.component = "";
+  }
+  if (k === "housing" || k === "rentEligible") delete next.rentEstimate;
+  if (k === "pay") {
+    delete next.estimatedPay;
+    delete next.periodStart;
+    delete next.periodEnd;
+    delete next.payFrequency;
+    delete next.recentPay;
+  }
+  if (k === "pension") delete next.pensions;
+  if (k === "council" && a.council !== value) {
+    delete next.rentalArea;
+    next.housing = "";
+    next.rentEligible = "";
+  }
+
+  if (a[k] !== value) {
+    if (
+      [
+        "council",
+        "household",
+        "november",
+        "oldCouncil",
+        "oldBand",
+        "oldReason",
+        "oldReduction",
+      ].includes(k)
+    ) {
+      next.studentHome = "";
+      next.creditMethod = "";
+      next.creditBalance = "";
+    }
+    if (["november", "council", "household"].includes(k)) {
+      next.oldCouncil = next.oldBand = next.oldReason = next.oldReduction = "";
+      if (k !== "november") next.november = "";
+    }
+  }
+  if (k === "carerAward" && a[k] !== value) next.carerAmount = "";
+  if (k === "age" || k === "partnerAge") {
+    if (k === "age") {
+      delete next.ownBand;
+      delete next.under35;
+      delete next.ownSavingsAge;
+      next.access = "";
+    } else {
+      delete next.partnerBand;
+      delete next.partnerSavingsAge;
+    }
+    next.workAge = "";
+  }
+  if (a[k] && a[k] !== value) {
+    if (k === "household" || k === "partnerAge" || k === "age") {
+      if (k === "partnerAge" || k === "household") next.partnerCare = "";
+      for (const key of [
+        "credit",
+        "guarantee",
+        "simple",
+        "pension",
+        "savings",
+        "pay",
+        "uc",
+        "workAge",
+        "workSimple",
+        "rentEligible",
+        "housing",
+        "childcare",
+        "hb",
+        "childBenefit",
+        "scp",
+        "liable",
+        "discount",
+        "reduction",
+      ] as const)
+        next[key] = "";
+    }
+    if (k === "children" || k === "household" || k === "age") {
+      if (a.rentEstimate && a.renting === HOME.private) next.housing = "";
+    }
+    if (["caring", "partnerCare", "carerAward", "carerQualifies"].includes(k)) {
+      next.sameCare = "";
+      next.outsideCarer = "";
+    }
+    if (k === "renting") {
+      next.hb = "";
+      next.housing = "";
+      next.rentEligible = "";
+    }
+    if (k === "liable" && value !== "Yes") {
+      next.band = "";
+      next.reduction = "";
+      next.discount = "";
+    }
+    if (k === "young") next.scp = "";
+    if (k === "children") {
+      if (next.rentEstimate && next.renting === HOME.private) next.housing = "";
+      next.young = "";
+      next.first = "";
+      next.childcare = "";
+      next.childBenefit = "";
+      next.scp = "";
+    }
+    if (
+      ["liable", "band", "reduction"].includes(k) &&
+      next.november === "Same bill and reduction"
+    )
+      next.november = "";
+    if (k === "council") {
+      next.band = "";
+      next.november = "";
+      next.reduction = "";
+      next.discount = "";
+    }
+  }
+  return clean(next);
+}
+
+const stages: Field[][] = [
+  ["council", "age", "household", "partnerAge", "urgent"],
+  [
+    "quickCare",
+    "help",
+    "disability",
+    "component",
+    "carerPaid",
+    "caring",
+    "carerAward",
+    "carerAmount",
+    "outsideCarer",
+    "sameCare",
+    "partnerCare",
+    "carerQualifies",
+    "carerPay",
+  ],
+  ["renting", "children", "young", "childBenefit", "scp"],
+  [
+    "credit",
+    "guarantee",
+    "simple",
+    "pension",
+    "hb",
+    "rentEligible",
+    "uc",
+    "workAge",
+    "workSimple",
+    "first",
+    "childcare",
+    "careCount",
+    "housing",
+    "pay",
+    "savings",
+  ],
+  ["liable", "band", "reduction", "discount"],
+];
+
+export const stageNames = [
+  "Household",
+  "Care and health",
+  "Home and family",
+  "Money",
+  "Council Tax",
+];
+export function stageFor(k: Field) {
+  const stage = stages.findIndex((group) => group.includes(k));
+  return stage + 1;
+}
+
+// Commit derived facts together. Birth dates, postcodes and individual wage dates
+// stay in the current input component and never enter the household record.
+export function guidedAnswer(
+  a: Answers,
+  k: Field,
+  value: string,
+  patch: Partial<Answers> = {},
+  summary?: string,
+): Answers {
+  const next = revised(a, k, value);
+  if (k === "household") {
+    if (a.people?.slice().sort().join() === patch.people?.slice().sort().join())
+      return a;
+    if (a.people?.join() !== patch.people?.join()) {
+      next.children = "";
+      next.childSummary = undefined;
+      next.young = "";
+      next.first = "";
+      next.scp = "";
+      next.childBenefit = "";
+      next.childcare = "";
+      next.careCount = "";
+      if (a.rentEstimate && a.renting === HOME.private) next.housing = "";
+      if (a.sharedAdults !== patch.sharedAdults) {
+        next.housing = "";
+        next.rentEligible = "";
+        next.workSimple = "";
+        next.simple = "";
+      }
+    }
+  }
+  if (
+    k === "children" &&
+    (a.children !== value ||
+      a.young !== patch.young ||
+      a.childSummary !== patch.childSummary) &&
+    a.renting === HOME.private
+  )
+    next.housing = "";
+  if (k === "children") {
+    if (a.people)
+      next.sharedAdults =
+        a.people.includes("Parents") || a.people.includes("Other adults");
+    if (a.young !== patch.young) next.scp = "";
+    if (a.children !== value || a.childcareCount !== patch.childcareCount) {
+      next.childcare = "";
+      next.childBenefit = "";
+      next.careCount = "";
+    }
+  }
+  if (k === "council" && a.rentalArea !== patch.rentalArea) {
+    next.housing = "";
+    delete next.rentEstimate;
+  }
+  if (
+    k === "pay" &&
+    (a.periodStart !== patch.periodStart ||
+      a.periodEnd !== patch.periodEnd ||
+      value !== a.pay)
+  )
+    next.childcare = "";
+  if (k === "disability" && a.awardName !== patch.awardName)
+    next.carerPaid = "";
+  const summaries = { ...next.summaries };
+  if (summary) summaries[k] = summary;
+  else delete summaries[k];
+  const updated = clean({ ...next, ...patch, summaries });
+  if (
+    k === "disability" &&
+    a.rentEstimate &&
+    under35RentRate(a) !== under35RentRate(updated)
+  ) {
+    updated.housing = "";
+    delete updated.rentEstimate;
+    delete updated.summaries?.housing;
+  }
+  return updated;
+}

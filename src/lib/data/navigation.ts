@@ -193,6 +193,7 @@ export const HUBS: Hub[] = [
       {
         heading: "Benefits and caring", jumpLabel: "Benefits",
         items: [
+          { href: "/benefits-calculator", label: "Scottish benefits calculator", tag: "New" },
           { href: "/social-security-scotland-payment-dates", label: "Benefit payment dates" },
           { href: "/adult-disability-payment", label: "Adult Disability Payment" },
           { href: "/adult-disability-payment-phone-number", label: "Adult Disability Payment phone number" },
