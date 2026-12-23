@@ -141,8 +141,8 @@ export const topics: Topic[] = [
   },
   {
     id: "mp-expenses",
-    name: "MP expenses",
-    line: "What Scotland’s MPs claimed, what taxpayers paid and who gave MPs gifts.",
+    name: "MP and MSP expenses",
+    line: "What our politicians claimed, what taxpayers paid and who gave them gifts.",
     hue: "reps",
     slugs: [
       "scottish-mps-flights-climate-expenses",
@@ -163,14 +163,6 @@ export const topics: Topic[] = [
       "scottish-mps-tv-licence-expenses",
       "worst-scottish-mp-expenses",
       "scottish-mp-expenses-and-freebies-investigation",
-    ],
-  },
-  {
-    id: "msps-and-ministers",
-    name: "MSPs and ministers",
-    line: "What Holyrood’s politicians cost, and the SNP money investigation.",
-    hue: "investigations",
-    slugs: [
       "maree-todd-miami-car-hire",
       "snp-ministerial-cars-scotland",
       "meghan-gallacher-msp-low-expenses",
@@ -183,7 +175,7 @@ export const topics: Topic[] = [
     id: "contact-your-politicians",
     name: "Contact your politicians",
     line: "Find your MP, MSP or councillor and write to them.",
-    hue: "reps",
+    hue: "tax",
     slugs: ["who-is-my-msp", "who-is-my-local-councillor-by-postcode", "how-to-contact-your-mp-or-msp"],
   },
   {

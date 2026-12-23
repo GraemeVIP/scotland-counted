@@ -302,7 +302,8 @@ export function HubPanel({ hub, onNavigate }: { hub: Hub; onNavigate: () => void
             </div>
           )}
           {groups.map((group) => (
-            <div key={group.heading} className="min-w-0">
+            // The long expenses list stands beside two shorter groups, so no column is left half empty.
+            <div key={group.heading} className={`min-w-0 ${hub.id === "investigations" && group.items.length > 7 ? "row-span-2" : ""}`}>
               <p
                 className="ui mb-1.5 flex items-center gap-2 text-[15px] font-[720] uppercase tracking-[0.06em]"
                 style={{ color: `color-mix(in srgb, ${color} 78%, var(--ink))` }}
