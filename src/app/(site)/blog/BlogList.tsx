@@ -150,8 +150,8 @@ function Shelf({ topic, posts }: { topic: Topic; posts: Post[] }) {
         ))}
       </div>
 
-      {/* One or two left over are simply shown. A button that reveals one link wastes a tap. */}
-      {rest.length > 0 && rest.length < 3 && <Rows posts={rest} className="mt-3" />}
+      {/* One or two left over are simply shown. A button that reveals one story wastes a tap. */}
+      {rest.length > 0 && rest.length < 3 && <MoreCards posts={rest} />}
       {rest.length >= 3 && (
         <details className="group/more mt-4">
           <summary className="ui flex min-h-12 w-full cursor-pointer list-none items-center justify-center gap-2 rounded-[var(--r-s)] border border-[var(--rule-strong)] bg-[var(--surface)] px-5 text-[16px] font-[620] text-[var(--action-text)] transition-colors hover:border-[var(--action-text)] md:w-fit [&::-webkit-details-marker]:hidden">
@@ -169,7 +169,7 @@ function Shelf({ topic, posts }: { topic: Topic; posts: Post[] }) {
               <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </summary>
-          <Rows posts={rest} className="mt-3" />
+          <MoreCards posts={rest} />
         </details>
       )}
     </section>
@@ -183,7 +183,7 @@ function ShelfCard({ post, lead, wide }: { post: Post; lead: boolean; wide: bool
     <article className="tile group min-w-0 overflow-hidden">
       <Link
         href={postPath(post.slug)}
-        className={`h-full no-underline ${wide ? "grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center" : row ? "flex items-stretch md:block" : "block"}`}
+        className={`h-full no-underline ${row ? "flex items-stretch" : "block"} ${wide ? "md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:items-center" : "md:block"}`}
       >
         <div
           className={`relative overflow-hidden bg-[var(--paper-3)] ${row ? "w-[112px] shrink-0 md:aspect-[3/2] md:w-full" : "aspect-[16/9] md:aspect-[3/2]"}`}
@@ -206,7 +206,7 @@ function ShelfCard({ post, lead, wide }: { post: Post; lead: boolean; wide: bool
             {post.title}
           </h3>
           {(lead || wide) && (
-            <p className={`mt-2 line-clamp-2 text-[16px] leading-[1.5] text-[var(--ink-2)] ${wide ? "" : "md:hidden"}`}>{post.standfirst}</p>
+            <p className={`mt-2 line-clamp-2 text-[16px] leading-[1.5] text-[var(--ink-2)] ${row ? "hidden md:[display:-webkit-box]" : ""} ${wide ? "" : "md:hidden"}`}>{post.standfirst}</p>
           )}
           <Meta post={post} />
         </div>
@@ -215,20 +215,14 @@ function ShelfCard({ post, lead, wide }: { post: Post; lead: boolean; wide: bool
   );
 }
 
-function Rows({ posts, className }: { posts: Post[]; className: string }) {
+/** The rest of a shelf, with the same photo cards. Photos inside a closed list are not downloaded until it opens. */
+function MoreCards({ posts }: { posts: Post[] }) {
   return (
-    <ul className={`grid gap-x-8 ${posts.length > 1 ? "md:grid-cols-2" : ""} ${className}`}>
+    <div className={`mt-3 grid gap-3 md:mt-5 md:gap-5 ${posts.length > 1 ? "md:grid-cols-3" : ""}`}>
       {posts.map((post) => (
-        <li key={post.slug} className="border-b border-[var(--rule)]">
-          <Link href={postPath(post.slug)} className="group block py-3.5 no-underline">
-            <span className="block text-[17px] font-[580] leading-[1.35] text-[var(--ink)] transition-colors group-hover:text-[var(--action-text)] group-hover:underline">
-              {post.title}
-            </span>
-            <Meta post={post} />
-          </Link>
-        </li>
+        <ShelfCard key={post.slug} post={post} lead={false} wide={posts.length === 1} />
       ))}
-    </ul>
+    </div>
   );
 }
 

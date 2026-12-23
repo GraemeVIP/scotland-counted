@@ -463,7 +463,7 @@ export const INVESTIGATIONS_HUB: Hub = {
   },
   groups: [
     {
-      heading: "MP expenses",
+      heading: "MP and MSP expenses",
       items: [
         { href: "/mp-expenses-scotland", label: "MP expenses and donations" },
         { href: "/mp-expenses-scotland/search", label: "Search every MP receipt", tag: "Tool" },
@@ -471,11 +471,6 @@ export const INVESTIGATIONS_HUB: Hub = {
         { href: "/blog/kilmarnock-mp-23437-electricity-bill", label: "£23,437 energy bill" },
         { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights" },
         { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
-      ],
-    },
-    {
-      heading: "MSPs and ministers",
-      items: [
         { href: "/blog/snp-ministerial-cars-scotland", label: "Scottish ministers’ car journeys" },
         { href: "/blog/maree-todd-miami-car-hire", label: "£5,458 on World Cup car hire" },
         { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
