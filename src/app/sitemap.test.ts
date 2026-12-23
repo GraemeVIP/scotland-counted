@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { funding } from "../lib/funding/guides.ts";
+import { guides } from "../lib/lbtt/guides.ts";
 
 /**
  * Every static page must appear in the sitemap.
@@ -31,6 +33,23 @@ function staticRoutes(dir = APP, prefix = ""): string[] {
   return out;
 }
 
+/** Pages the sitemap adds in a loop, so their addresses aren't typed out in it. */
+const LOOPED = new Set(
+  [
+    ...Object.values(funding),
+    guides.report,
+    guides.costs,
+    guides.fees,
+    guides.first,
+    guides.second,
+  ].map(({ href }) => href),
+);
+
+test("the sitemap still loops over the grant and home buying guides", () => {
+  assert.match(SITEMAP, /\.\.\.funding, report: guides\.report/);
+  assert.match(SITEMAP, /guides\.costs, guides\.fees, guides\.first, guides\.second/);
+});
+
 /**
  * Pages deliberately kept out of the sitemap. Each needs a reason, so that
  * leaving something out stays a decision rather than an oversight.
@@ -43,7 +62,7 @@ const DELIBERATELY_ABSENT: Record<string, string> = {
 test("every static page is listed in the sitemap", () => {
   const missing: string[] = [];
   for (const route of staticRoutes()) {
-    if (route in DELIBERATELY_ABSENT) continue;
+    if (route in DELIBERATELY_ABSENT || LOOPED.has(route)) continue;
     // The root is `site.url` with nothing appended, so it never appears as a
     // path and is checked separately below.
     if (route === "/") continue;
