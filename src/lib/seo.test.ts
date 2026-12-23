@@ -185,7 +185,7 @@ test("no entity claims a legal form, a qualification or a reviewer", () => {
 
 test("every URL in the graph is absolute and on the canonical host", () => {
   const urls = JSON.stringify(orgJsonLd()).match(/"https?:\/\/[^"]+"/g) ?? [];
-  const allowed = [site.url, site.organisation.url, site.author.url, "https://schema.org"];
+  const allowed = [site.url, site.organisation.url, site.author.url, site.social.facebook, "https://schema.org"];
   if (site.social.x) allowed.push(`https://x.com/${site.social.x}`);
   for (const raw of urls) {
     const url = raw.slice(1, -1);

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Write a bank scam complaint in Scotland | Scotland Counted</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#10263d;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#072941;color:white}
+nav,main{max-width:1150px;margin:auto;padding:0 24px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px;flex-wrap:wrap}
+nav a{color:white;font-size:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;text-decoration:none}
+main{padding-block:36px 60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.035em}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.02em}
+h3{font-size:18px}
+p{margin-top:10px}
+.intro{max-width:74ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}
+section,aside{background:white;border:1px solid #ccd8e2;border-radius:17px;padding:clamp(16px,2.5vw,28px);min-width:0}
+section + section{margin-top:16px}
+aside{position:sticky;top:12px;border-top:5px solid #0c64c5}
+label,legend{font-size:16px;font-weight:650;display:block;margin-top:16px}
+input,textarea,select,button{font:inherit;min-width:0}
+input,textarea,select{color:#122941;border:1px solid #7a90a6;border-radius:8px;width:100%;padding:10px;margin-top:6px;background:white;font-weight:400;display:block}
+textarea{resize:vertical;line-height:1.5}
+small,.hint{display:block;font-size:15px;color:#40566b;line-height:1.45;font-weight:400}
+small{margin:4px 0}
+.notice{background:#e0f4ef;border-left:4px solid #147562;padding:12px 16px;font-size:16px;color:#103e37;margin-top:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset+fieldset{border-top:1px solid #ccd8e2;margin-top:18px;padding-top:14px}
+legend{padding:0;color:#185b9d}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+button{cursor:pointer;background:white;border:1px solid #1c5ea8;color:#104e91;font-size:16px;line-height:1.3;font-weight:650;border-radius:9px;min-height:44px;padding:10px 14px}
+button:hover{background:#eff6ff}button:disabled{background:#e6ebf1;color:#495971;border-color:#9dabb9;cursor:not-allowed}
+.primary{color:white;background:#0756ac;border-color:#0756ac}
+.primary:hover{background:#083e7a}
+.remove{border:0;padding-inline:2px;text-decoration:underline;color:#8e3030}
+:focus-visible{outline:3px solid #136dcc;outline-offset:3px}
+.total{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;padding-top:12px;border-top:1px solid #ccd8e2}
+output{font-size:25px;font-weight:750;color:#085a50}
+#draft{height:clamp(265px,42vh,600px);font:17px/1.55 Georgia,serif;background:#fbfcff;padding:16px}
+#status,#feedback{color:#164c46;font-size:16px;font-weight:600}
+#notes{background:#f3f7fb;border-radius:10px;padding:12px 14px;margin-top:14px}
+#sheet,[hidden]{display:none!important}
+@media(max-width:860px){.layout{grid-template-columns:1fr}aside{position:static}nav,main{padding-inline:15px}main{padding-top:22px}}
+@media(max-width:550px){.pair{grid-template-columns:1fr}.actions button{flex:1 1 auto}}
+@media(max-height:740px){aside{position:static}}
+@page{size:A4;margin:20mm}
+@media print{body{background:white;color:#111;font:12pt/1.45 Georgia,serif}header,main{display:none}#sheet:not([hidden]){display:block!important;white-space:pre-wrap;overflow-wrap:anywhere}#sheet::first-line{font-weight:bold;font-size:15pt}}
+</style>
+<script defer src="/data/bank-complaint.js"></script>
+</head>
+<body>
+<header><nav><a class="brand" href="/"><img src="/brand/sc-mark.webp" width="36" height="36" alt="">Scotland Counted</a><a href="/blog/scammed-bank-refund-scotland#complaint">Back to your refund rights</a></nav></header>
+<main>
+<h1>Write a complaint to your bank</h1>
+<p class="intro">For anyone in Scotland who has lost money to a scam. If it’s just happened, phone the bank first. Use this page to record the call and challenge a refusal, delay or partial refund.</p>
+<p class="notice"><strong>Your details stay in this tab.</strong> Save your work before closing or refreshing. Leave out PINs, passwords, security codes and full card or account numbers.</p>
+<noscript><p>Turn on JavaScript to build your letter, or use the example in the guide.</p></noscript>
+<div class="layout">
+<form id="case" autocomplete="off" spellcheck="false">
+<section>
+<h2>1. Which payments are you disputing?</h2>
+<p class="hint">Add a row for each payment. Choose what happened to each one so the letter asks the right questions.</p>
+<div id="payments"></div>
+<div class="actions"><button type="button" id="add">+ Add another payment</button></div>
+<div class="total"><strong>Amount not refunded</strong><output id="total" aria-live="polite">£0.00</output></div>
+</section>
+<section>
+<h2>2. What happened?</h2>
+<label>Your name<input name="customer" autocomplete="off" maxlength="100" required></label>
+<label>Bank or card provider<input name="bank" required maxlength="100"></label>
+<label>What were you told and what happened next?<small>Include what you thought you were paying for, any warnings and when you realised something was wrong.</small><textarea name="story" rows="4" required></textarea></label>
+<div class="pair"><label>When did you tell the bank?<input name="reported" type="date" required></label><label>Bank reference, if known<input name="reference" maxlength="100"></label></div>
+<label>Police Scotland crime reference, if available<small>Call 101 to report fraud in Scotland. You can continue without this number.</small><input name="crn" maxlength="100"></label>
+<label>What has the bank done so far?<textarea name="reply" rows="2" placeholder="For example, the bank said it couldn’t recover the money." required></textarea></label>
+<label>Why are you unhappy with that response?<textarea name="reason" rows="3" required></textarea></label>
+<label>Evidence you can provide, if any<textarea name="evidence" rows="2" placeholder="For example, an invoice, messages or a screenshot of the advert."></textarea></label>
+<label>Anything else you want the bank to consider?<small>Include any difficulties at the time, urgent bills, charges or support you need.</small><textarea name="impact" rows="2"></textarea></label>
+</section>
+<section>
+<h2>3. Your private call record</h2>
+<p class="hint">Optional. These notes stay out of the letter. You can save them separately, even before the letter is ready.</p>
+<label>Calls and next steps<textarea name="notes" rows="5" placeholder="Time, adviser’s name, action promised, evidence needed and when they’ll call back."></textarea></label>
+<div class="pair"><label>Complaint sent<input type="date" name="sent"></label><label>Final response dated<input type="date" name="final"></label></div>
+<label>Complaint reference<input name="complaintRef" maxlength="100"></label>
+<div class="actions"><button type="button" id="saveNotes">Save call record</button><button type="button" id="printNotes">Print record or save PDF</button></div>
+<p class="hint">The editable record opens in Word or Pages. Keep it with the bank’s response.</p>
+</section>
+<div class="actions"><button type="submit" class="primary" id="build">Create my letter</button><button type="button" class="remove" id="clear">Clear all details</button></div>
+<p id="feedback" role="status"></p>
+</form>
+<aside id="result">
+<h2 id="previewTitle" tabindex="-1">Your letter</h2>
+<p id="instructions">Enter the payments and your account of what happened. Choose “Create my letter” to review and edit it here.</p>
+<div id="notes"><strong>What the bank will be asked to review</strong><p id="approach"></p></div>
+<div id="ready" hidden>
+<label for="draft">Check the wording and make any changes</label>
+<textarea id="draft" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions"><button type="button" class="primary" id="copy">Copy letter</button><button type="button" id="save">Download editable letter</button><button type="button" id="print">Print or save PDF</button></div>
+<p class="hint">The download is an editable RTF document for Word or Pages. Send the letter through your bank’s secure complaints service. This page sends nothing.</p>
+</div>
+<p role="status" id="status"></p>
+</aside>
+</div>
+</main>
+<div id="sheet"></div>
+<template id="payment">
+<fieldset>
+<legend>Payment 1</legend>
+<label>What happened?<select name="kind" required>
+<option value="">Choose the closest match</option>
+<option value="transfer">I was tricked into a bank transfer</option>
+<option value="unauthorised">I didn’t authorise this payment</option>
+<option value="debit">I bought something by debit card</option>
+<option value="credit">I bought something by credit card</option>
+<option value="direct">A Direct Debit was taken in error</option>
+<option value="other">Other or unsure</option>
+</select></label>
+<div class="pair"><label>Payment date<input name="date" type="date" required></label><label>Recipient or statement name<input name="recipient" maxlength="140" required></label></div>
+<div class="pair"><label>Amount paid (£)<input name="paid" inputmode="decimal" type="number" min="0.01" step="0.01" required></label><label>Already refunded (£)<input name="returned" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></label></div>
+<button class="remove" type="button" hidden>Remove payment</button>
+</fieldset>
+</template>
+</body>
+</html>

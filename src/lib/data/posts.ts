@@ -147,6 +147,146 @@ export const featuredInvestigation = "nhs-grampian-cancer-surgery";
 
 export const posts: Post[] = [
   {
+    slug: "maree-todd-miami-car-hire",
+    title: "Taxpayers paid £5,458 for car hire on Maree Todd’s World Cup visit. Flights for all five people cost just £27 more",
+    description: "Maree Todd’s Miami trip cost taxpayers £14,303 for five people. More than a third went on car hire. See the bill, her car journeys at home and her Edinburgh flat.",
+    standfirst: "The Scottish Government tells us what each person spent on flights and hotels. For more than a third of the Miami bill, all we get is a price for car hire.",
+    date: "2026-12-23",
+    checked: "2026-12-23",
+    seoTitle: "Maree Todd’s £5,458 World Cup Car Hire Bill in Miami",
+    category: "politics-explained",
+    tags: [
+      "Maree Todd",
+      "MSP expenses",
+      "Ministerial cars",
+      "World Cup"
+    ],
+    readingMinutes: 3,
+    image: {
+      src: "/images/editorial/maree-todd-expenses.jpg",
+      alt: "Maree Todd MSP",
+      caption: "Maree Todd attended Scotland’s match against Brazil in Miami on 24 June 2026.",
+      creditLabel: "© Scottish Parliament."
+    },
+    toc: [
+      {
+        id: "miami",
+        label: "What taxpayers got for £5,458"
+      },
+      {
+        id: "cars",
+        label: "Her government cars back home"
+      },
+      {
+        id: "flat",
+        label: "Council tax on the Edinburgh flat"
+      },
+      {
+        id: "records",
+        label: "Check the numbers"
+      }
+    ],
+    faq: [],
+    sourceIds: [
+      "sp-allowances-open-data",
+      "sc-car-files",
+      "sc-car-rules",
+      "sc-nov-travel",
+      "sc-miami",
+      "sc-miami-tickets",
+      "sc-flat-uplift"
+    ]
+  },
+  {
+    slug: "scammed-bank-refund-scotland",
+    title: "I’ve been scammed in Scotland. Does my bank have to give me my money back?",
+    seoTitle: "Scammed in Scotland? Get Your Money Back From the Bank",
+    description: "What to do after a scam in Scotland. When your bank must refund you, how to report it to Police Scotland and using the sheriff court. Free complaint letter.",
+    standfirst: "You can still be entitled to a refund even if you sent the money yourself. Here’s what to say on the first call, how to fight a refusal and where Scots law works differently from the English advice you’ll find online.",
+    date: "2026-12-23",
+    checked: "2026-12-23",
+    category: "money-and-bills",
+    tags: ["Scams", "Bank refunds", "Police Scotland", "Scots law", "Sheriff court", "Chargeback", "Financial Ombudsman"],
+    readingMinutes: 13,
+    quickAnswer: {
+      label: "If it’s just happened",
+      detail: "Call your bank now on the number printed on your card or statement. Ask it to secure the account and try to stop the money. You can gather the paperwork afterwards.",
+      rows: [
+        { label: "Report fraud to Police Scotland", value: "101" },
+        { label: "Emergency", value: "999" },
+        { label: "Advice Direct Scotland", value: "0808 164 6000" },
+      ],
+      nextStep: { label: "What to say to your bank", href: "#now" },
+    },
+    image: {
+      src: "/images/editorial/scam-bank-refund-scotland.webp",
+      alt: "A woman on the phone at her kitchen table takes notes beside her bank card.",
+      caption: "Write down when you first called the bank and ask for a claim reference. Keep the complaint reference separately if you need to challenge the decision.",
+      creditLabel: "AI-generated image.",
+      aspect: "video",
+    },
+    toc: [
+      { id: "now", label: "What to say on the first call" },
+      { id: "police", label: "Call 101 and get a crime reference" },
+      { id: "which", label: "Find your type of payment" },
+      { id: "transfer", label: "I sent a bank transfer" },
+      { id: "unauthorised", label: "Someone else took the money" },
+      { id: "direct-debit", label: "A Direct Debit I didn’t agree to" },
+      { id: "card", label: "I paid by card" },
+      { id: "dispute", label: "The bank says it’s a civil dispute" },
+      { id: "complaint", label: "Challenge a refusal and write your letter" },
+      { id: "court", label: "Taking it to court in Scotland" },
+      { id: "scotland", label: "Help in Scotland" },
+    ],
+    faq: [
+      { q: "Do I need a police reference before I phone my bank?", a: "Phone the bank immediately. Report the fraud to Police Scotland on 101 and pass on the reference when you have it. In an emergency call 999." },
+      { q: "Can I still claim if the money has left the scammer’s account?", a: "Yes. Ask the bank to assess your right to reimbursement even if it couldn’t recover the original transfer." },
+      { q: "Do I report a scam to Action Fraud if I live in Scotland?", a: "No. Call Police Scotland on 101, or 999 in an emergency. Action Fraud was replaced by Report Fraud, which covers England, Wales and Northern Ireland." },
+      { q: "How long do I have to go to court over a scam in Scotland?", a: "Most claims for money run out after five years in Scotland. In England it’s usually six. Claims of £5,000 or less use simple procedure at the sheriff court." },
+      { q: "Do I have to pay someone to challenge my bank’s decision?", a: "No. You can complain to your bank and take the complaint to the Financial Ombudsman Service yourself for free." },
+    ],
+    sourceIds: ["refund-scots", "refund-police", "refund-crn", "refund-clearup", "refund-enquiries", "refund-fca", "refund-app", "refund-policy", "refund-warnings", "refund-fosapp", "refund-law", "refund-rbs", "refund-dd", "refund-cards", "refund-75", "refund-car", "refund-disp", "refund-limits", "refund-contact", "refund-review", "refund-local", "refund-recorded", "refund-fraud-act", "refund-copfs", "refund-compensation-order", "refund-simple-procedure", "refund-court-fees", "refund-prescription", "refund-fsma", "refund-asp", "refund-opg"],
+  },
+  {
+    slug: "scotland-ae-waiting-times",
+    title: "Five Scottish hospitals recorded 14,439 A&E stays over 12 hours. Here’s where we’d start",
+    seoTitle: "Scotland’s A&E waits over 12 hours by hospital and a £2.5m plan",
+    description: "Compare A&E waits at all 30 major Scottish departments. Five recorded 14,439 stays over 12 hours in 13 weeks. Here’s where we’d spend £2.5 million and why.",
+    standfirst: "That’s nearly half the total at Scotland’s 30 major A&Es in just 13 weeks. Two of the five had fewer visits than last year, yet their long stays rose by 65% between them. Here’s what we’d do with £2.5 million and how you could tell if it worked.",
+    date: "2026-12-23",
+    checked: "2026-12-23",
+    category: "politics-explained",
+    tags: ["A&E waiting times", "NHS Scotland", "Hospitals", "Social care", "Delayed discharge"],
+    readingMinutes: 11,
+    image: {
+      src: "/images/editorial/scotland-ae-waiting-times.webp",
+      alt: "An older man in an orange waterproof sits alone beneath a hospital wall clock, with an ambulance outside the rain streaked window.",
+      caption: "The clock runs from arrival until the patient goes home, moves to a ward or is transferred. It includes time spent getting care.",
+      creditLabel: "AI-generated image.",
+      aspect: "video",
+    },
+    toc: [
+      { id: "five", label: "Where the long waits are" },
+      { id: "hospital", label: "Find your hospital" },
+      { id: "beds", label: "What Lanarkshire tells us" },
+      { id: "shift", label: "Which shift would you buy?" },
+      { id: "cost", label: "How we’d spend £2.5 million" },
+      { id: "test", label: "What would count as success?" },
+      { id: "numbers", label: "Check the figures" },
+    ],
+    faq: [
+      {
+        q: "Does a 12 hour stay mean nobody saw the patient for 12 hours?",
+        a: "No. It includes assessment, tests, treatment and time waiting to leave A&E. The weekly figures don’t tell us how much of each visit was spent waiting for a bed.",
+      },
+      {
+        q: "Is the £2.5 million plan NHS policy?",
+        a: "No. It’s a Scotland Counted proposal for a trial. The budget and targets are ours. The hospital figures come from Public Health Scotland.",
+      },
+    ],
+    sourceIds: ["phs-ae-weekly-dec26", "phs-ae-site-list", "phs-ae-month-oct26", "phs-ae-standard", "phs-ae-comparison", "phs-delays-oct26", "sg-flow-2026", "audit-nhs-2026", "homecare-price-scotland", "nhs24-urgent-care"],
+  },
+  {
     slug: "how-to-cut-homelessness-in-scotland",
     title: "Scotland’s £100.4 million bill for hostels and B&Bs. Who could have stepped in sooner?",
     seoTitle: "Part 2 of 2: Scotland’s £100.4m bill for hostels and B&Bs",

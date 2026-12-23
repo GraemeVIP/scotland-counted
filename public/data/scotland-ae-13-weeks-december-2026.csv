@@ -1,0 +1,781 @@
+Week ending,TreatmentLocation,Hospital,Visits,Within 4 hours,Over 4 hours,Over 8 hours,Over 12 hours,Unplanned visits,Unplanned over 12 hours
+2025-09-21,A111H,University Hospital Crosshouse,1297,882,415,152,74,1283,74
+2025-09-21,A210H,University Hospital Ayr,739,497,242,76,40,719,39
+2025-09-21,B120H,Borders General Hospital,724,461,263,84,52,683,52
+2025-09-21,C121H,Lorn & Islands Hospital,199,177,22,1,0,198,0
+2025-09-21,C313H,Inverclyde Royal Hospital,601,508,93,9,1,600,1
+2025-09-21,C418H,Royal Alexandra Hospital,1105,571,534,241,69,1084,69
+2025-09-21,F704H,Victoria Hospital (NHS Fife),1397,855,542,100,24,1360,23
+2025-09-21,G107H,Glasgow Royal Infirmary,1682,753,929,404,178,1661,178
+2025-09-21,G405H,Queen Elizabeth University Hospital,2118,1040,1078,417,128,2082,128
+2025-09-21,G513H,Royal Hospital for Children Glasgow,1482,1374,108,3,0,1481,0
+2025-09-21,H103H,Caithness General Hospital,213,149,64,32,25,184,20
+2025-09-21,H202H,Raigmore Hospital,822,501,321,126,67,796,67
+2025-09-21,H212H,Belford Hospital,196,162,34,8,3,180,2
+2025-09-21,L106H,University Hospital Monklands,1286,732,554,155,54,1286,54
+2025-09-21,L302H,University Hospital Hairmyres,1237,613,624,296,130,1236,130
+2025-09-21,L308H,University Hospital Wishaw,1433,779,654,321,182,1432,182
+2025-09-21,N101H,Aberdeen Royal Infirmary,1178,541,637,202,46,1174,46
+2025-09-21,N121H,Royal Aberdeen Children's Hospital,378,315,63,3,0,360,0
+2025-09-21,N411H,Dr Gray's Hospital,497,342,155,54,23,469,23
+2025-09-21,R103H,Balfour Hospital,160,151,9,0,0,149,0
+2025-09-21,S308H,St John's Hospital,1317,878,439,81,40,1152,40
+2025-09-21,S314H,Royal Infirmary of Edinburgh,2613,1351,1262,453,231,2507,231
+2025-09-21,S319H,Royal Hospital for Children and Young People (Edinburgh),1000,920,80,2,0,964,0
+2025-09-21,T101H,Ninewells Hospital,1255,1038,217,0,0,1199,0
+2025-09-21,T202H,Perth Royal Infirmary,535,473,62,3,1,502,1
+2025-09-21,V217H,Forth Valley Royal Hospital,1251,639,612,267,103,1202,103
+2025-09-21,W107H,Western Isles Hospital,102,92,10,0,0,97,0
+2025-09-21,Y144H,Galloway Community Hospital,282,255,27,4,1,263,0
+2025-09-21,Y146H,Dumfries & Galloway Royal Infirmary,769,556,213,54,21,722,21
+2025-09-21,Z102H,Gilbert Bain Hospital,172,138,34,3,0,172,0
+2025-09-28,A111H,University Hospital Crosshouse,1355,883,472,201,122,1348,122
+2025-09-28,A210H,University Hospital Ayr,680,422,258,144,99,668,98
+2025-09-28,B120H,Borders General Hospital,720,415,305,133,102,682,99
+2025-09-28,C121H,Lorn & Islands Hospital,164,147,17,0,0,159,0
+2025-09-28,C313H,Inverclyde Royal Hospital,568,451,117,8,0,565,0
+2025-09-28,C418H,Royal Alexandra Hospital,1130,697,433,178,54,1099,54
+2025-09-28,F704H,Victoria Hospital (NHS Fife),1337,824,513,97,31,1283,30
+2025-09-28,G107H,Glasgow Royal Infirmary,1711,827,884,396,114,1692,113
+2025-09-28,G405H,Queen Elizabeth University Hospital,2011,1010,1001,297,87,1979,87
+2025-09-28,G513H,Royal Hospital for Children Glasgow,1459,1371,88,0,0,1455,0
+2025-09-28,H103H,Caithness General Hospital,228,186,42,14,8,217,6
+2025-09-28,H202H,Raigmore Hospital,777,530,247,78,60,755,60
+2025-09-28,H212H,Belford Hospital,195,137,58,13,3,185,3
+2025-09-28,L106H,University Hospital Monklands,1171,724,447,117,33,1171,33
+2025-09-28,L302H,University Hospital Hairmyres,1185,543,642,255,114,1183,114
+2025-09-28,L308H,University Hospital Wishaw,1289,692,597,307,145,1289,145
+2025-09-28,N101H,Aberdeen Royal Infirmary,1166,486,680,337,96,1164,95
+2025-09-28,N121H,Royal Aberdeen Children's Hospital,355,286,69,5,1,339,1
+2025-09-28,N411H,Dr Gray's Hospital,553,295,258,96,37,511,30
+2025-09-28,R103H,Balfour Hospital,161,155,6,0,0,150,0
+2025-09-28,S308H,St John's Hospital,1298,830,468,129,67,1131,67
+2025-09-28,S314H,Royal Infirmary of Edinburgh,2579,1348,1231,415,141,2458,141
+2025-09-28,S319H,Royal Hospital for Children and Young People (Edinburgh),1092,1003,89,1,0,1057,0
+2025-09-28,T101H,Ninewells Hospital,1248,1018,230,9,0,1197,0
+2025-09-28,T202H,Perth Royal Infirmary,474,427,47,4,0,443,0
+2025-09-28,V217H,Forth Valley Royal Hospital,1204,602,602,252,95,1158,95
+2025-09-28,W107H,Western Isles Hospital,135,125,10,0,0,122,0
+2025-09-28,Y144H,Galloway Community Hospital,284,243,41,4,1,262,1
+2025-09-28,Y146H,Dumfries & Galloway Royal Infirmary,754,498,256,91,49,702,47
+2025-09-28,Z102H,Gilbert Bain Hospital,174,144,30,3,0,169,0
+2025-10-05,A111H,University Hospital Crosshouse,1291,882,409,170,128,1277,128
+2025-10-05,A210H,University Hospital Ayr,659,406,253,145,108,647,103
+2025-10-05,B120H,Borders General Hospital,704,474,230,95,52,666,52
+2025-10-05,C121H,Lorn & Islands Hospital,168,151,17,1,1,168,1
+2025-10-05,C313H,Inverclyde Royal Hospital,595,397,198,45,23,594,23
+2025-10-05,C418H,Royal Alexandra Hospital,1154,691,463,188,66,1138,65
+2025-10-05,F704H,Victoria Hospital (NHS Fife),1347,840,507,128,37,1296,37
+2025-10-05,G107H,Glasgow Royal Infirmary,1689,949,740,211,57,1674,56
+2025-10-05,G405H,Queen Elizabeth University Hospital,2077,948,1129,409,118,2042,117
+2025-10-05,G513H,Royal Hospital for Children Glasgow,1339,1282,57,1,0,1339,0
+2025-10-05,H103H,Caithness General Hospital,223,162,61,37,29,203,27
+2025-10-05,H202H,Raigmore Hospital,768,497,271,106,61,739,61
+2025-10-05,H212H,Belford Hospital,174,132,42,8,7,165,6
+2025-10-05,L106H,University Hospital Monklands,1213,697,516,182,75,1213,75
+2025-10-05,L302H,University Hospital Hairmyres,1193,610,583,295,148,1192,148
+2025-10-05,L308H,University Hospital Wishaw,1267,719,548,295,179,1267,179
+2025-10-05,N101H,Aberdeen Royal Infirmary,1183,435,748,423,142,1181,142
+2025-10-05,N121H,Royal Aberdeen Children's Hospital,354,305,49,3,0,339,0
+2025-10-05,N411H,Dr Gray's Hospital,539,355,184,61,20,500,20
+2025-10-05,R103H,Balfour Hospital,172,155,17,3,0,159,0
+2025-10-05,S308H,St John's Hospital,1273,828,445,137,58,1132,58
+2025-10-05,S314H,Royal Infirmary of Edinburgh,2602,1471,1131,397,188,2479,188
+2025-10-05,S319H,Royal Hospital for Children and Young People (Edinburgh),1065,984,81,2,0,1036,0
+2025-10-05,T101H,Ninewells Hospital,1143,976,167,3,0,1103,0
+2025-10-05,T202H,Perth Royal Infirmary,477,426,51,1,0,437,0
+2025-10-05,V217H,Forth Valley Royal Hospital,1247,557,690,335,133,1219,132
+2025-10-05,W107H,Western Isles Hospital,118,107,11,1,0,111,0
+2025-10-05,Y144H,Galloway Community Hospital,274,244,30,5,1,249,1
+2025-10-05,Y146H,Dumfries & Galloway Royal Infirmary,748,496,252,86,36,687,33
+2025-10-05,Z102H,Gilbert Bain Hospital,159,127,32,3,0,155,0
+2025-10-12,A111H,University Hospital Crosshouse,1296,846,450,176,105,1283,105
+2025-10-12,A210H,University Hospital Ayr,655,356,299,153,91,637,90
+2025-10-12,B120H,Borders General Hospital,688,421,267,97,59,651,59
+2025-10-12,C121H,Lorn & Islands Hospital,198,181,17,0,0,198,0
+2025-10-12,C313H,Inverclyde Royal Hospital,560,393,167,33,9,557,8
+2025-10-12,C418H,Royal Alexandra Hospital,1135,577,558,195,67,1119,67
+2025-10-12,F704H,Victoria Hospital (NHS Fife),1479,920,559,224,101,1436,101
+2025-10-12,G107H,Glasgow Royal Infirmary,1740,866,874,331,90,1726,90
+2025-10-12,G405H,Queen Elizabeth University Hospital,2013,897,1116,300,90,1983,89
+2025-10-12,G513H,Royal Hospital for Children Glasgow,1471,1371,100,1,0,1470,0
+2025-10-12,H103H,Caithness General Hospital,200,150,50,22,15,181,13
+2025-10-12,H202H,Raigmore Hospital,765,488,277,103,55,744,55
+2025-10-12,H212H,Belford Hospital,200,153,47,6,4,183,4
+2025-10-12,L106H,University Hospital Monklands,1274,667,607,261,104,1274,104
+2025-10-12,L302H,University Hospital Hairmyres,1171,629,542,267,160,1170,160
+2025-10-12,L308H,University Hospital Wishaw,1334,742,592,353,192,1333,192
+2025-10-12,N101H,Aberdeen Royal Infirmary,1115,446,669,323,119,1107,119
+2025-10-12,N121H,Royal Aberdeen Children's Hospital,324,291,33,1,0,310,0
+2025-10-12,N411H,Dr Gray's Hospital,530,319,211,61,25,462,21
+2025-10-12,R103H,Balfour Hospital,167,153,14,0,0,156,0
+2025-10-12,S308H,St John's Hospital,1337,962,375,68,15,1159,15
+2025-10-12,S314H,Royal Infirmary of Edinburgh,2600,1266,1334,372,151,2488,151
+2025-10-12,S319H,Royal Hospital for Children and Young People (Edinburgh),1092,1021,71,2,0,1059,0
+2025-10-12,T101H,Ninewells Hospital,1209,968,241,16,0,1161,0
+2025-10-12,T202H,Perth Royal Infirmary,489,435,54,1,0,468,0
+2025-10-12,V217H,Forth Valley Royal Hospital,1268,556,712,335,166,1206,166
+2025-10-12,W107H,Western Isles Hospital,101,94,7,0,0,96,0
+2025-10-12,Y144H,Galloway Community Hospital,271,241,30,4,1,244,1
+2025-10-12,Y146H,Dumfries & Galloway Royal Infirmary,774,517,257,60,21,739,21
+2025-10-12,Z102H,Gilbert Bain Hospital,150,130,20,0,0,149,0
+2025-10-19,A111H,University Hospital Crosshouse,1219,800,419,165,111,1209,111
+2025-10-19,A210H,University Hospital Ayr,653,427,226,91,43,647,43
+2025-10-19,B120H,Borders General Hospital,612,357,255,126,100,563,95
+2025-10-19,C121H,Lorn & Islands Hospital,175,163,12,0,0,169,0
+2025-10-19,C313H,Inverclyde Royal Hospital,515,410,105,8,4,513,4
+2025-10-19,C418H,Royal Alexandra Hospital,1019,627,392,116,21,999,21
+2025-10-19,F704H,Victoria Hospital (NHS Fife),1274,771,503,185,80,1216,80
+2025-10-19,G107H,Glasgow Royal Infirmary,1620,743,877,397,149,1602,147
+2025-10-19,G405H,Queen Elizabeth University Hospital,1963,1046,917,230,54,1928,52
+2025-10-19,G513H,Royal Hospital for Children Glasgow,1215,1124,91,0,0,1213,0
+2025-10-19,H103H,Caithness General Hospital,157,118,39,21,16,146,15
+2025-10-19,H202H,Raigmore Hospital,759,516,243,63,30,730,30
+2025-10-19,H212H,Belford Hospital,203,168,35,6,4,194,2
+2025-10-19,L106H,University Hospital Monklands,1149,756,393,77,16,1149,16
+2025-10-19,L302H,University Hospital Hairmyres,1143,623,520,247,149,1142,149
+2025-10-19,L308H,University Hospital Wishaw,1232,683,549,305,165,1232,165
+2025-10-19,N101H,Aberdeen Royal Infirmary,1072,423,649,269,87,1072,87
+2025-10-19,N121H,Royal Aberdeen Children's Hospital,269,225,44,1,0,264,0
+2025-10-19,N411H,Dr Gray's Hospital,467,309,158,39,17,406,14
+2025-10-19,R103H,Balfour Hospital,173,143,30,2,1,162,1
+2025-10-19,S308H,St John's Hospital,1278,895,383,77,26,1109,26
+2025-10-19,S314H,Royal Infirmary of Edinburgh,2553,1428,1125,361,171,2437,171
+2025-10-19,S319H,Royal Hospital for Children and Young People (Edinburgh),838,779,59,2,0,819,0
+2025-10-19,T101H,Ninewells Hospital,1192,965,227,21,1,1151,1
+2025-10-19,T202H,Perth Royal Infirmary,449,396,53,7,1,407,1
+2025-10-19,V217H,Forth Valley Royal Hospital,1123,486,637,293,121,1063,121
+2025-10-19,W107H,Western Isles Hospital,109,95,14,0,0,99,0
+2025-10-19,Y144H,Galloway Community Hospital,274,231,43,8,2,240,1
+2025-10-19,Y146H,Dumfries & Galloway Royal Infirmary,668,440,228,79,28,610,27
+2025-10-19,Z102H,Gilbert Bain Hospital,155,138,17,4,1,153,1
+2025-10-26,A111H,University Hospital Crosshouse,1295,830,465,207,124,1282,124
+2025-10-26,A210H,University Hospital Ayr,672,390,282,155,114,668,113
+2025-10-26,B120H,Borders General Hospital,735,406,329,129,78,695,77
+2025-10-26,C121H,Lorn & Islands Hospital,182,164,18,0,0,181,0
+2025-10-26,C313H,Inverclyde Royal Hospital,568,396,172,28,7,567,7
+2025-10-26,C418H,Royal Alexandra Hospital,1042,662,380,101,17,1026,17
+2025-10-26,F704H,Victoria Hospital (NHS Fife),1325,720,605,172,65,1283,64
+2025-10-26,G107H,Glasgow Royal Infirmary,1731,744,987,529,257,1713,256
+2025-10-26,G405H,Queen Elizabeth University Hospital,2034,850,1184,466,156,2000,155
+2025-10-26,G513H,Royal Hospital for Children Glasgow,1405,1328,77,0,0,1404,0
+2025-10-26,H103H,Caithness General Hospital,174,123,51,28,25,166,25
+2025-10-26,H202H,Raigmore Hospital,757,504,253,76,37,737,37
+2025-10-26,H212H,Belford Hospital,193,167,26,5,0,177,0
+2025-10-26,L106H,University Hospital Monklands,1277,562,715,338,163,1277,163
+2025-10-26,L302H,University Hospital Hairmyres,1293,602,691,346,183,1293,183
+2025-10-26,L308H,University Hospital Wishaw,1403,739,664,413,218,1403,218
+2025-10-26,N101H,Aberdeen Royal Infirmary,1121,462,659,340,116,1118,115
+2025-10-26,N121H,Royal Aberdeen Children's Hospital,256,236,20,1,1,249,1
+2025-10-26,N411H,Dr Gray's Hospital,512,284,228,95,35,474,31
+2025-10-26,R103H,Balfour Hospital,140,132,8,1,0,129,0
+2025-10-26,S308H,St John's Hospital,1246,864,382,98,46,1091,46
+2025-10-26,S314H,Royal Infirmary of Edinburgh,2601,1582,1019,395,222,2473,222
+2025-10-26,S319H,Royal Hospital for Children and Young People (Edinburgh),1016,926,90,2,0,984,0
+2025-10-26,T101H,Ninewells Hospital,1207,1061,146,3,0,1169,0
+2025-10-26,T202H,Perth Royal Infirmary,434,403,31,5,2,403,2
+2025-10-26,V217H,Forth Valley Royal Hospital,1156,451,705,353,170,1102,170
+2025-10-26,W107H,Western Isles Hospital,119,110,9,0,0,109,0
+2025-10-26,Y144H,Galloway Community Hospital,254,210,44,8,0,238,0
+2025-10-26,Y146H,Dumfries & Galloway Royal Infirmary,748,542,206,46,22,702,22
+2025-10-26,Z102H,Gilbert Bain Hospital,152,134,18,0,0,150,0
+2025-11-02,A111H,University Hospital Crosshouse,1269,905,364,131,80,1251,80
+2025-11-02,A210H,University Hospital Ayr,608,378,230,109,85,600,85
+2025-11-02,B120H,Borders General Hospital,684,435,249,91,59,639,58
+2025-11-02,C121H,Lorn & Islands Hospital,161,143,18,0,0,161,0
+2025-11-02,C313H,Inverclyde Royal Hospital,528,396,132,21,5,526,5
+2025-11-02,C418H,Royal Alexandra Hospital,1098,651,447,174,51,1076,50
+2025-11-02,F704H,Victoria Hospital (NHS Fife),1331,890,441,164,71,1282,71
+2025-11-02,G107H,Glasgow Royal Infirmary,1604,772,832,430,195,1588,194
+2025-11-02,G405H,Queen Elizabeth University Hospital,2005,849,1156,423,151,1971,151
+2025-11-02,G513H,Royal Hospital for Children Glasgow,1572,1430,142,1,0,1571,0
+2025-11-02,H103H,Caithness General Hospital,184,117,67,36,25,171,22
+2025-11-02,H202H,Raigmore Hospital,713,456,257,112,60,689,60
+2025-11-02,H212H,Belford Hospital,174,138,36,5,2,166,2
+2025-11-02,L106H,University Hospital Monklands,1242,645,597,237,111,1242,111
+2025-11-02,L302H,University Hospital Hairmyres,1253,568,685,365,222,1251,222
+2025-11-02,L308H,University Hospital Wishaw,1302,682,620,392,219,1301,219
+2025-11-02,N101H,Aberdeen Royal Infirmary,1168,475,693,369,132,1163,132
+2025-11-02,N121H,Royal Aberdeen Children's Hospital,358,284,74,8,0,352,0
+2025-11-02,N411H,Dr Gray's Hospital,560,274,286,126,54,490,44
+2025-11-02,R103H,Balfour Hospital,154,144,10,0,0,131,0
+2025-11-02,S308H,St John's Hospital,1281,836,445,139,56,1115,56
+2025-11-02,S314H,Royal Infirmary of Edinburgh,2578,1629,949,312,95,2444,95
+2025-11-02,S319H,Royal Hospital for Children and Young People (Edinburgh),1042,933,109,4,0,1018,0
+2025-11-02,T101H,Ninewells Hospital,1279,1042,237,16,2,1235,2
+2025-11-02,T202H,Perth Royal Infirmary,486,435,51,10,0,447,0
+2025-11-02,V217H,Forth Valley Royal Hospital,1243,530,713,357,151,1190,151
+2025-11-02,W107H,Western Isles Hospital,128,113,15,0,0,115,0
+2025-11-02,Y144H,Galloway Community Hospital,260,206,54,20,5,232,4
+2025-11-02,Y146H,Dumfries & Galloway Royal Infirmary,752,530,222,71,25,689,24
+2025-11-02,Z102H,Gilbert Bain Hospital,177,151,26,2,0,171,0
+2025-11-09,A111H,University Hospital Crosshouse,1344,925,419,197,132,1328,132
+2025-11-09,A210H,University Hospital Ayr,660,370,290,150,111,654,111
+2025-11-09,B120H,Borders General Hospital,785,450,335,154,111,747,111
+2025-11-09,C121H,Lorn & Islands Hospital,194,173,21,0,0,192,0
+2025-11-09,C313H,Inverclyde Royal Hospital,554,438,116,13,4,554,4
+2025-11-09,C418H,Royal Alexandra Hospital,1127,636,491,159,36,1104,36
+2025-11-09,F704H,Victoria Hospital (NHS Fife),1456,896,560,164,66,1405,65
+2025-11-09,G107H,Glasgow Royal Infirmary,1702,752,950,568,258,1687,258
+2025-11-09,G405H,Queen Elizabeth University Hospital,2106,977,1129,460,189,2062,188
+2025-11-09,G513H,Royal Hospital for Children Glasgow,1776,1428,348,3,0,1774,0
+2025-11-09,H103H,Caithness General Hospital,220,148,72,40,30,206,26
+2025-11-09,H202H,Raigmore Hospital,744,515,229,84,45,718,45
+2025-11-09,H212H,Belford Hospital,201,168,33,4,1,183,1
+2025-11-09,L106H,University Hospital Monklands,1248,622,626,241,102,1248,102
+2025-11-09,L302H,University Hospital Hairmyres,1320,567,753,363,203,1319,203
+2025-11-09,L308H,University Hospital Wishaw,1347,673,674,458,262,1347,262
+2025-11-09,N101H,Aberdeen Royal Infirmary,1176,426,750,425,128,1170,127
+2025-11-09,N121H,Royal Aberdeen Children's Hospital,365,300,65,3,0,352,0
+2025-11-09,N411H,Dr Gray's Hospital,566,307,259,117,67,503,57
+2025-11-09,R103H,Balfour Hospital,169,164,5,2,0,151,0
+2025-11-09,S308H,St John's Hospital,1372,877,495,155,87,1193,87
+2025-11-09,S314H,Royal Infirmary of Edinburgh,2622,1546,1076,371,176,2508,176
+2025-11-09,S319H,Royal Hospital for Children and Young People (Edinburgh),1197,1018,179,10,2,1174,2
+2025-11-09,T101H,Ninewells Hospital,1255,1126,129,4,0,1218,0
+2025-11-09,T202H,Perth Royal Infirmary,513,451,62,3,1,478,1
+2025-11-09,V217H,Forth Valley Royal Hospital,1254,550,704,379,208,1207,208
+2025-11-09,W107H,Western Isles Hospital,128,121,7,1,0,116,0
+2025-11-09,Y144H,Galloway Community Hospital,320,254,66,14,3,295,3
+2025-11-09,Y146H,Dumfries & Galloway Royal Infirmary,833,593,240,77,28,770,28
+2025-11-09,Z102H,Gilbert Bain Hospital,201,166,35,2,1,193,1
+2025-11-16,A111H,University Hospital Crosshouse,1288,826,462,197,129,1269,129
+2025-11-16,A210H,University Hospital Ayr,615,398,217,108,70,606,68
+2025-11-16,B120H,Borders General Hospital,662,439,223,105,82,626,82
+2025-11-16,C121H,Lorn & Islands Hospital,166,153,13,1,0,161,0
+2025-11-16,C313H,Inverclyde Royal Hospital,554,395,159,29,4,554,4
+2025-11-16,C418H,Royal Alexandra Hospital,1131,679,452,135,27,1037,25
+2025-11-16,F704H,Victoria Hospital (NHS Fife),1350,894,456,142,71,1306,68
+2025-11-16,G107H,Glasgow Royal Infirmary,1599,676,923,519,235,1590,233
+2025-11-16,G405H,Queen Elizabeth University Hospital,1918,1054,864,284,123,1855,117
+2025-11-16,G513H,Royal Hospital for Children Glasgow,1700,1390,310,3,0,1514,0
+2025-11-16,H103H,Caithness General Hospital,184,119,65,32,22,177,19
+2025-11-16,H202H,Raigmore Hospital,747,519,228,31,12,721,12
+2025-11-16,H212H,Belford Hospital,165,143,22,4,1,151,1
+2025-11-16,L106H,University Hospital Monklands,1149,685,464,166,48,1149,48
+2025-11-16,L302H,University Hospital Hairmyres,1231,686,545,204,107,1230,107
+2025-11-16,L308H,University Hospital Wishaw,1347,741,606,320,190,1345,190
+2025-11-16,N101H,Aberdeen Royal Infirmary,1085,455,630,302,98,1082,98
+2025-11-16,N121H,Royal Aberdeen Children's Hospital,356,278,78,2,0,342,0
+2025-11-16,N411H,Dr Gray's Hospital,555,338,217,101,42,520,40
+2025-11-16,R103H,Balfour Hospital,148,139,9,0,0,135,0
+2025-11-16,S308H,St John's Hospital,1262,871,391,137,78,1100,78
+2025-11-16,S314H,Royal Infirmary of Edinburgh,2472,1574,898,268,117,2354,117
+2025-11-16,S319H,Royal Hospital for Children and Young People (Edinburgh),1240,1118,122,4,0,1210,0
+2025-11-16,T101H,Ninewells Hospital,1182,978,204,16,3,1150,3
+2025-11-16,T202H,Perth Royal Infirmary,479,407,72,6,0,444,0
+2025-11-16,V217H,Forth Valley Royal Hospital,1267,587,680,308,143,1218,143
+2025-11-16,W107H,Western Isles Hospital,128,121,7,1,0,117,0
+2025-11-16,Y144H,Galloway Community Hospital,281,240,41,5,1,259,1
+2025-11-16,Y146H,Dumfries & Galloway Royal Infirmary,767,504,263,87,28,702,25
+2025-11-16,Z102H,Gilbert Bain Hospital,167,133,34,4,0,158,0
+2025-11-23,A111H,University Hospital Crosshouse,1209,769,440,201,133,1198,133
+2025-11-23,A210H,University Hospital Ayr,689,379,310,148,77,686,77
+2025-11-23,B120H,Borders General Hospital,652,405,247,127,109,623,109
+2025-11-23,C121H,Lorn & Islands Hospital,170,151,19,4,0,169,0
+2025-11-23,C313H,Inverclyde Royal Hospital,544,427,117,6,0,544,0
+2025-11-23,C418H,Royal Alexandra Hospital,1047,698,349,77,6,1033,6
+2025-11-23,F704H,Victoria Hospital (NHS Fife),1386,852,534,171,71,1354,71
+2025-11-23,G107H,Glasgow Royal Infirmary,1586,759,827,417,141,1571,141
+2025-11-23,G405H,Queen Elizabeth University Hospital,1913,1071,842,240,80,1878,80
+2025-11-23,G513H,Royal Hospital for Children Glasgow,1708,1486,222,1,0,1707,0
+2025-11-23,H103H,Caithness General Hospital,202,134,68,35,27,189,25
+2025-11-23,H202H,Raigmore Hospital,724,522,202,20,4,702,4
+2025-11-23,H212H,Belford Hospital,186,147,39,4,0,171,0
+2025-11-23,L106H,University Hospital Monklands,1240,698,542,161,50,1240,50
+2025-11-23,L302H,University Hospital Hairmyres,1151,545,606,267,126,1151,126
+2025-11-23,L308H,University Hospital Wishaw,1258,731,527,315,188,1258,188
+2025-11-23,N101H,Aberdeen Royal Infirmary,1159,443,716,371,130,1153,130
+2025-11-23,N121H,Royal Aberdeen Children's Hospital,348,289,59,3,0,334,0
+2025-11-23,N411H,Dr Gray's Hospital,458,278,180,86,49,428,35
+2025-11-23,R103H,Balfour Hospital,160,144,16,1,0,149,0
+2025-11-23,S308H,St John's Hospital,1275,839,436,180,110,1098,110
+2025-11-23,S314H,Royal Infirmary of Edinburgh,2400,1724,676,198,75,2289,75
+2025-11-23,S319H,Royal Hospital for Children and Young People (Edinburgh),1191,1086,105,5,0,1159,0
+2025-11-23,T101H,Ninewells Hospital,1230,1066,164,4,1,1180,1
+2025-11-23,T202H,Perth Royal Infirmary,446,402,44,2,1,414,1
+2025-11-23,V217H,Forth Valley Royal Hospital,1291,647,644,322,165,1224,165
+2025-11-23,W107H,Western Isles Hospital,119,103,16,1,0,109,0
+2025-11-23,Y144H,Galloway Community Hospital,275,242,33,10,1,250,1
+2025-11-23,Y146H,Dumfries & Galloway Royal Infirmary,760,496,264,65,16,707,15
+2025-11-23,Z102H,Gilbert Bain Hospital,177,145,32,3,1,170,1
+2025-11-30,A111H,University Hospital Crosshouse,1176,761,415,199,134,1156,134
+2025-11-30,A210H,University Hospital Ayr,665,365,300,159,93,660,91
+2025-11-30,B120H,Borders General Hospital,641,376,265,144,111,610,105
+2025-11-30,C121H,Lorn & Islands Hospital,168,147,21,1,0,168,0
+2025-11-30,C313H,Inverclyde Royal Hospital,585,423,162,32,11,581,11
+2025-11-30,C418H,Royal Alexandra Hospital,1102,812,290,95,10,1077,10
+2025-11-30,F704H,Victoria Hospital (NHS Fife),1458,846,612,195,68,1413,68
+2025-11-30,G107H,Glasgow Royal Infirmary,1681,782,899,426,149,1660,149
+2025-11-30,G405H,Queen Elizabeth University Hospital,2051,973,1078,485,163,2005,162
+2025-11-30,G513H,Royal Hospital for Children Glasgow,1941,1469,472,16,0,1940,0
+2025-11-30,H103H,Caithness General Hospital,193,138,55,29,20,173,20
+2025-11-30,H202H,Raigmore Hospital,783,501,282,93,45,769,45
+2025-11-30,H212H,Belford Hospital,173,151,22,3,1,166,1
+2025-11-30,L106H,University Hospital Monklands,1219,548,671,307,162,1216,161
+2025-11-30,L302H,University Hospital Hairmyres,1280,573,707,374,213,1278,212
+2025-11-30,L308H,University Hospital Wishaw,1401,766,635,428,255,1401,255
+2025-11-30,N101H,Aberdeen Royal Infirmary,1084,398,686,414,186,1077,186
+2025-11-30,N121H,Royal Aberdeen Children's Hospital,404,330,74,9,0,399,0
+2025-11-30,N411H,Dr Gray's Hospital,522,330,192,90,50,484,45
+2025-11-30,R103H,Balfour Hospital,163,152,11,1,1,143,0
+2025-11-30,S308H,St John's Hospital,1315,805,510,194,120,1160,120
+2025-11-30,S314H,Royal Infirmary of Edinburgh,2607,1509,1098,402,209,2510,209
+2025-11-30,S319H,Royal Hospital for Children and Young People (Edinburgh),1430,1188,242,16,1,1406,1
+2025-11-30,T101H,Ninewells Hospital,1302,1048,254,13,0,1269,0
+2025-11-30,T202H,Perth Royal Infirmary,506,418,88,12,1,482,1
+2025-11-30,V217H,Forth Valley Royal Hospital,1219,601,618,294,147,1174,147
+2025-11-30,W107H,Western Isles Hospital,112,105,7,0,0,100,0
+2025-11-30,Y144H,Galloway Community Hospital,280,241,39,6,2,262,2
+2025-11-30,Y146H,Dumfries & Galloway Royal Infirmary,799,488,311,97,39,740,39
+2025-11-30,Z102H,Gilbert Bain Hospital,174,136,38,5,0,169,0
+2025-12-07,A111H,University Hospital Crosshouse,1262,854,408,199,145,1257,145
+2025-12-07,A210H,University Hospital Ayr,606,318,288,149,104,603,104
+2025-12-07,B120H,Borders General Hospital,603,391,212,102,73,567,71
+2025-12-07,C121H,Lorn & Islands Hospital,162,144,18,1,0,158,0
+2025-12-07,C313H,Inverclyde Royal Hospital,556,426,130,24,5,552,5
+2025-12-07,C418H,Royal Alexandra Hospital,1121,700,421,119,21,1105,21
+2025-12-07,F704H,Victoria Hospital (NHS Fife),1452,814,638,193,75,1420,75
+2025-12-07,G107H,Glasgow Royal Infirmary,1693,829,864,448,212,1674,212
+2025-12-07,G405H,Queen Elizabeth University Hospital,2019,919,1100,431,166,1976,164
+2025-12-07,G513H,Royal Hospital for Children Glasgow,1847,1262,585,38,0,1846,0
+2025-12-07,H103H,Caithness General Hospital,207,137,70,38,28,188,27
+2025-12-07,H202H,Raigmore Hospital,788,491,297,103,58,762,58
+2025-12-07,H212H,Belford Hospital,132,112,20,6,2,118,2
+2025-12-07,L106H,University Hospital Monklands,1218,549,669,327,151,1217,151
+2025-12-07,L302H,University Hospital Hairmyres,1223,522,701,364,214,1221,214
+2025-12-07,L308H,University Hospital Wishaw,1305,666,639,417,258,1303,258
+2025-12-07,N101H,Aberdeen Royal Infirmary,1078,404,674,428,199,1074,198
+2025-12-07,N121H,Royal Aberdeen Children's Hospital,388,281,107,15,4,386,4
+2025-12-07,N411H,Dr Gray's Hospital,537,326,211,91,46,498,42
+2025-12-07,R103H,Balfour Hospital,165,154,11,1,0,154,0
+2025-12-07,S308H,St John's Hospital,1301,775,526,211,138,1139,138
+2025-12-07,S314H,Royal Infirmary of Edinburgh,2611,1363,1248,525,316,2507,316
+2025-12-07,S319H,Royal Hospital for Children and Young People (Edinburgh),1432,1200,232,22,0,1411,0
+2025-12-07,T101H,Ninewells Hospital,1281,916,365,57,5,1248,5
+2025-12-07,T202H,Perth Royal Infirmary,494,427,67,6,3,462,3
+2025-12-07,V217H,Forth Valley Royal Hospital,1236,530,706,369,183,1179,183
+2025-12-07,W107H,Western Isles Hospital,132,122,10,0,0,127,0
+2025-12-07,Y144H,Galloway Community Hospital,279,239,40,9,2,262,1
+2025-12-07,Y146H,Dumfries & Galloway Royal Infirmary,719,494,225,86,36,673,35
+2025-12-07,Z102H,Gilbert Bain Hospital,176,144,32,4,0,174,0
+2025-12-14,A111H,University Hospital Crosshouse,1145,777,368,164,110,1133,110
+2025-12-14,A210H,University Hospital Ayr,564,361,203,102,60,560,59
+2025-12-14,B120H,Borders General Hospital,616,409,207,101,80,569,73
+2025-12-14,C121H,Lorn & Islands Hospital,165,150,15,2,2,163,2
+2025-12-14,C313H,Inverclyde Royal Hospital,581,428,153,38,6,577,6
+2025-12-14,C418H,Royal Alexandra Hospital,1053,711,342,117,36,1034,36
+2025-12-14,F704H,Victoria Hospital (NHS Fife),1358,891,467,123,55,1319,54
+2025-12-14,G107H,Glasgow Royal Infirmary,1547,763,784,330,113,1531,113
+2025-12-14,G405H,Queen Elizabeth University Hospital,1839,898,941,281,128,1811,127
+2025-12-14,G513H,Royal Hospital for Children Glasgow,1689,1384,305,18,0,1689,0
+2025-12-14,H103H,Caithness General Hospital,171,112,59,34,29,156,25
+2025-12-14,H202H,Raigmore Hospital,730,465,265,91,47,714,47
+2025-12-14,H212H,Belford Hospital,160,130,30,8,5,138,5
+2025-12-14,L106H,University Hospital Monklands,1178,547,631,365,171,1178,171
+2025-12-14,L302H,University Hospital Hairmyres,1185,658,527,220,112,1184,112
+2025-12-14,L308H,University Hospital Wishaw,1261,715,546,317,197,1261,197
+2025-12-14,N101H,Aberdeen Royal Infirmary,1059,416,643,373,195,1054,195
+2025-12-14,N121H,Royal Aberdeen Children's Hospital,350,269,81,12,3,344,3
+2025-12-14,N411H,Dr Gray's Hospital,512,300,212,98,44,462,38
+2025-12-14,R103H,Balfour Hospital,137,130,7,1,0,118,0
+2025-12-14,S308H,St John's Hospital,1271,842,429,154,74,1102,74
+2025-12-14,S314H,Royal Infirmary of Edinburgh,2439,1465,974,366,237,2322,237
+2025-12-14,S319H,Royal Hospital for Children and Young People (Edinburgh),1349,1111,238,10,1,1318,1
+2025-12-14,T101H,Ninewells Hospital,1259,928,331,37,2,1206,2
+2025-12-14,T202H,Perth Royal Infirmary,508,460,48,5,1,461,1
+2025-12-14,V217H,Forth Valley Royal Hospital,1218,570,648,321,154,1166,153
+2025-12-14,W107H,Western Isles Hospital,112,103,9,0,0,105,0
+2025-12-14,Y144H,Galloway Community Hospital,309,255,54,8,3,274,1
+2025-12-14,Y146H,Dumfries & Galloway Royal Infirmary,713,475,238,84,33,665,32
+2025-12-14,Z102H,Gilbert Bain Hospital,177,146,31,5,1,169,1
+2026-09-20,A111H,University Hospital Crosshouse,1309,712,597,250,157,1290,154
+2026-09-20,A210H,University Hospital Ayr,750,370,380,230,144,749,144
+2026-09-20,B120H,Borders General Hospital,732,458,274,109,61,689,61
+2026-09-20,C121H,Lorn & Islands Hospital,195,165,30,2,2,192,2
+2026-09-20,C313H,Inverclyde Royal Hospital,599,391,208,67,23,592,23
+2026-09-20,C418H,Royal Alexandra Hospital,1193,637,556,207,66,1160,66
+2026-09-20,F704H,Victoria Hospital (NHS Fife),1578,957,621,205,26,1497,26
+2026-09-20,G107H,Glasgow Royal Infirmary,1458,897,561,232,97,1435,97
+2026-09-20,G405H,Queen Elizabeth University Hospital,2042,914,1128,496,195,1978,193
+2026-09-20,G513H,Royal Hospital for Children Glasgow,1613,1384,229,7,0,1605,0
+2026-09-20,H103H,Caithness General Hospital,224,162,62,27,24,212,22
+2026-09-20,H202H,Raigmore Hospital,845,518,327,94,39,799,39
+2026-09-20,H212H,Belford Hospital,201,161,40,12,4,179,4
+2026-09-20,L106H,University Hospital Monklands,1304,560,744,267,87,1302,87
+2026-09-20,L302H,University Hospital Hairmyres,1312,626,686,360,176,1303,176
+2026-09-20,L308H,University Hospital Wishaw,1520,845,675,404,222,1457,222
+2026-09-20,N101H,Aberdeen Royal Infirmary,1371,681,690,246,82,1256,82
+2026-09-20,N121H,Royal Aberdeen Children's Hospital,404,367,37,0,0,378,0
+2026-09-20,N411H,Dr Gray's Hospital,627,359,268,127,60,575,46
+2026-09-20,R103H,Balfour Hospital,185,167,18,0,0,173,0
+2026-09-20,S308H,St John's Hospital,1440,935,505,140,57,1239,57
+2026-09-20,S314H,Royal Infirmary of Edinburgh,2875,1349,1526,645,301,2746,301
+2026-09-20,S319H,Royal Hospital for Children and Young People (Edinburgh),1133,1060,73,2,0,1096,0
+2026-09-20,T101H,Ninewells Hospital,1345,1209,136,3,0,1253,0
+2026-09-20,T202H,Perth Royal Infirmary,532,449,83,5,0,468,0
+2026-09-20,V217H,Forth Valley Royal Hospital,1422,684,738,374,151,1345,151
+2026-09-20,W107H,Western Isles Hospital,116,112,4,0,0,104,0
+2026-09-20,Y144H,Galloway Community Hospital,313,271,42,3,1,291,1
+2026-09-20,Y146H,Dumfries & Galloway Royal Infirmary,785,539,246,69,32,722,32
+2026-09-20,Z102H,Gilbert Bain Hospital,174,149,25,1,0,170,0
+2026-09-27,A111H,University Hospital Crosshouse,1252,675,577,223,124,1244,124
+2026-09-27,A210H,University Hospital Ayr,701,361,340,175,103,699,103
+2026-09-27,B120H,Borders General Hospital,743,476,267,105,72,711,72
+2026-09-27,C121H,Lorn & Islands Hospital,205,168,37,1,0,200,0
+2026-09-27,C313H,Inverclyde Royal Hospital,574,416,158,67,33,572,33
+2026-09-27,C418H,Royal Alexandra Hospital,1206,689,517,154,26,1172,26
+2026-09-27,F704H,Victoria Hospital (NHS Fife),1480,829,651,252,69,1410,67
+2026-09-27,G107H,Glasgow Royal Infirmary,1613,1008,605,189,46,1589,46
+2026-09-27,G405H,Queen Elizabeth University Hospital,2047,772,1275,621,254,2005,252
+2026-09-27,G513H,Royal Hospital for Children Glasgow,1566,1375,191,3,0,1563,0
+2026-09-27,H103H,Caithness General Hospital,208,146,62,36,32,197,31
+2026-09-27,H202H,Raigmore Hospital,920,526,394,101,27,871,27
+2026-09-27,H212H,Belford Hospital,228,183,45,12,7,214,7
+2026-09-27,L106H,University Hospital Monklands,1319,685,634,298,121,1318,121
+2026-09-27,L302H,University Hospital Hairmyres,1286,578,708,413,231,1235,230
+2026-09-27,L308H,University Hospital Wishaw,1414,712,702,394,214,1367,213
+2026-09-27,N101H,Aberdeen Royal Infirmary,1371,599,772,370,98,1241,96
+2026-09-27,N121H,Royal Aberdeen Children's Hospital,441,375,66,0,0,414,0
+2026-09-27,N411H,Dr Gray's Hospital,615,389,226,101,55,544,41
+2026-09-27,R103H,Balfour Hospital,183,164,19,2,1,165,0
+2026-09-27,S308H,St John's Hospital,1427,953,474,139,51,1211,51
+2026-09-27,S314H,Royal Infirmary of Edinburgh,2779,1125,1654,733,344,2649,344
+2026-09-27,S319H,Royal Hospital for Children and Young People (Edinburgh),1181,1102,79,6,0,1133,0
+2026-09-27,T101H,Ninewells Hospital,1334,1142,192,33,8,1238,8
+2026-09-27,T202H,Perth Royal Infirmary,519,483,36,2,1,446,1
+2026-09-27,V217H,Forth Valley Royal Hospital,1326,631,695,310,111,1267,111
+2026-09-27,W107H,Western Isles Hospital,146,138,8,0,0,131,0
+2026-09-27,Y144H,Galloway Community Hospital,303,265,38,7,2,277,2
+2026-09-27,Y146H,Dumfries & Galloway Royal Infirmary,819,551,268,92,31,776,30
+2026-09-27,Z102H,Gilbert Bain Hospital,178,133,45,8,3,168,3
+2026-10-04,A111H,University Hospital Crosshouse,1305,659,646,259,146,1298,146
+2026-10-04,A210H,University Hospital Ayr,729,363,366,186,123,727,123
+2026-10-04,B120H,Borders General Hospital,687,457,230,101,74,646,74
+2026-10-04,C121H,Lorn & Islands Hospital,216,170,46,1,0,209,0
+2026-10-04,C313H,Inverclyde Royal Hospital,584,423,161,46,18,580,18
+2026-10-04,C418H,Royal Alexandra Hospital,1234,696,538,167,37,1214,37
+2026-10-04,F704H,Victoria Hospital (NHS Fife),1477,857,620,205,59,1399,58
+2026-10-04,G107H,Glasgow Royal Infirmary,1871,835,1036,397,121,1854,121
+2026-10-04,G405H,Queen Elizabeth University Hospital,2104,794,1310,638,217,2068,215
+2026-10-04,G513H,Royal Hospital for Children Glasgow,1600,1473,127,0,0,1596,0
+2026-10-04,H103H,Caithness General Hospital,227,157,70,39,31,209,30
+2026-10-04,H202H,Raigmore Hospital,872,506,366,123,33,836,33
+2026-10-04,H212H,Belford Hospital,214,155,59,23,14,194,11
+2026-10-04,L106H,University Hospital Monklands,1253,570,683,341,164,1241,162
+2026-10-04,L302H,University Hospital Hairmyres,1335,515,820,439,244,1285,242
+2026-10-04,L308H,University Hospital Wishaw,1413,706,707,437,258,1367,257
+2026-10-04,N101H,Aberdeen Royal Infirmary,1456,667,789,324,87,1294,86
+2026-10-04,N121H,Royal Aberdeen Children's Hospital,408,326,82,1,0,376,0
+2026-10-04,N411H,Dr Gray's Hospital,578,371,207,67,36,527,35
+2026-10-04,R103H,Balfour Hospital,186,165,21,1,0,164,0
+2026-10-04,S308H,St John's Hospital,1402,915,487,155,70,1201,70
+2026-10-04,S314H,Royal Infirmary of Edinburgh,2633,1180,1453,532,285,2487,285
+2026-10-04,S319H,Royal Hospital for Children and Young People (Edinburgh),1215,1126,89,7,1,1168,1
+2026-10-04,T101H,Ninewells Hospital,1277,1130,147,10,0,1184,0
+2026-10-04,T202H,Perth Royal Infirmary,485,436,49,5,1,429,1
+2026-10-04,V217H,Forth Valley Royal Hospital,1307,616,691,297,113,1242,113
+2026-10-04,W107H,Western Isles Hospital,115,105,10,1,0,108,0
+2026-10-04,Y144H,Galloway Community Hospital,263,231,32,6,3,252,3
+2026-10-04,Y146H,Dumfries & Galloway Royal Infirmary,764,499,265,100,60,711,60
+2026-10-04,Z102H,Gilbert Bain Hospital,165,143,22,0,0,161,0
+2026-10-11,A111H,University Hospital Crosshouse,1250,604,646,220,124,1238,124
+2026-10-11,A210H,University Hospital Ayr,685,405,280,136,71,673,70
+2026-10-11,B120H,Borders General Hospital,715,479,236,83,60,665,60
+2026-10-11,C121H,Lorn & Islands Hospital,184,166,18,1,0,179,0
+2026-10-11,C313H,Inverclyde Royal Hospital,587,450,137,66,38,584,38
+2026-10-11,C418H,Royal Alexandra Hospital,1236,730,506,160,32,1200,32
+2026-10-11,F704H,Victoria Hospital (NHS Fife),1581,924,657,169,65,1515,63
+2026-10-11,G107H,Glasgow Royal Infirmary,1848,846,1002,389,106,1828,106
+2026-10-11,G405H,Queen Elizabeth University Hospital,1971,847,1124,435,228,1927,226
+2026-10-11,G513H,Royal Hospital for Children Glasgow,1455,1377,78,0,0,1453,0
+2026-10-11,H103H,Caithness General Hospital,204,146,58,34,24,193,23
+2026-10-11,H202H,Raigmore Hospital,841,480,361,151,67,803,67
+2026-10-11,H212H,Belford Hospital,210,171,39,19,13,191,11
+2026-10-11,L106H,University Hospital Monklands,1289,599,690,322,132,1277,132
+2026-10-11,L302H,University Hospital Hairmyres,1320,571,749,381,183,1277,183
+2026-10-11,L308H,University Hospital Wishaw,1440,784,656,372,192,1387,192
+2026-10-11,N101H,Aberdeen Royal Infirmary,1434,650,784,321,107,1283,105
+2026-10-11,N121H,Royal Aberdeen Children's Hospital,440,348,92,4,1,415,1
+2026-10-11,N411H,Dr Gray's Hospital,567,384,183,79,51,524,46
+2026-10-11,R103H,Balfour Hospital,181,170,11,0,0,163,0
+2026-10-11,S308H,St John's Hospital,1436,922,514,170,89,1225,89
+2026-10-11,S314H,Royal Infirmary of Edinburgh,2419,1061,1358,504,213,2284,213
+2026-10-11,S319H,Royal Hospital for Children and Young People (Edinburgh),1239,1152,87,5,0,1190,0
+2026-10-11,T101H,Ninewells Hospital,1263,1074,189,11,1,1167,1
+2026-10-11,T202H,Perth Royal Infirmary,521,436,85,6,0,445,0
+2026-10-11,V217H,Forth Valley Royal Hospital,1350,560,790,374,128,1295,126
+2026-10-11,W107H,Western Isles Hospital,116,110,6,0,0,99,0
+2026-10-11,Y144H,Galloway Community Hospital,309,252,57,11,4,294,3
+2026-10-11,Y146H,Dumfries & Galloway Royal Infirmary,854,519,335,113,55,800,52
+2026-10-11,Z102H,Gilbert Bain Hospital,191,167,24,1,1,179,1
+2026-10-18,A111H,University Hospital Crosshouse,1185,718,467,199,112,1181,112
+2026-10-18,A210H,University Hospital Ayr,724,373,351,174,108,716,107
+2026-10-18,B120H,Borders General Hospital,703,439,264,117,69,657,69
+2026-10-18,C121H,Lorn & Islands Hospital,185,161,24,2,0,178,0
+2026-10-18,C313H,Inverclyde Royal Hospital,541,371,170,72,25,538,24
+2026-10-18,C418H,Royal Alexandra Hospital,1181,743,438,163,40,1144,39
+2026-10-18,F704H,Victoria Hospital (NHS Fife),1388,694,694,308,97,1330,95
+2026-10-18,G107H,Glasgow Royal Infirmary,1771,924,847,220,34,1747,34
+2026-10-18,G405H,Queen Elizabeth University Hospital,2072,938,1134,468,195,2026,193
+2026-10-18,G513H,Royal Hospital for Children Glasgow,1353,1177,176,38,18,1350,18
+2026-10-18,H103H,Caithness General Hospital,198,143,55,33,28,183,25
+2026-10-18,H202H,Raigmore Hospital,865,586,279,79,37,828,37
+2026-10-18,H212H,Belford Hospital,198,156,42,14,9,172,8
+2026-10-18,L106H,University Hospital Monklands,1185,576,609,269,123,1183,122
+2026-10-18,L302H,University Hospital Hairmyres,1167,491,676,334,146,1121,143
+2026-10-18,L308H,University Hospital Wishaw,1375,695,680,420,224,1337,223
+2026-10-18,N101H,Aberdeen Royal Infirmary,1387,678,709,304,109,1250,109
+2026-10-18,N121H,Royal Aberdeen Children's Hospital,316,274,42,2,0,307,0
+2026-10-18,N411H,Dr Gray's Hospital,510,310,200,69,31,446,25
+2026-10-18,R103H,Balfour Hospital,136,115,21,0,0,127,0
+2026-10-18,S308H,St John's Hospital,1399,909,490,114,41,1240,41
+2026-10-18,S314H,Royal Infirmary of Edinburgh,2483,1225,1258,421,162,2375,162
+2026-10-18,S319H,Royal Hospital for Children and Young People (Edinburgh),941,881,60,0,0,924,0
+2026-10-18,T101H,Ninewells Hospital,1251,1074,177,16,3,1179,3
+2026-10-18,T202H,Perth Royal Infirmary,457,428,29,1,1,397,1
+2026-10-18,V217H,Forth Valley Royal Hospital,1327,654,673,279,98,1269,98
+2026-10-18,W107H,Western Isles Hospital,125,119,6,0,0,108,0
+2026-10-18,Y144H,Galloway Community Hospital,301,274,27,5,1,277,1
+2026-10-18,Y146H,Dumfries & Galloway Royal Infirmary,788,506,282,89,24,736,23
+2026-10-18,Z102H,Gilbert Bain Hospital,164,146,18,1,0,156,0
+2026-10-25,A111H,University Hospital Crosshouse,1151,620,531,240,153,1139,153
+2026-10-25,A210H,University Hospital Ayr,668,346,322,164,111,663,111
+2026-10-25,B120H,Borders General Hospital,726,453,273,107,74,684,74
+2026-10-25,C121H,Lorn & Islands Hospital,177,151,26,2,0,177,0
+2026-10-25,C313H,Inverclyde Royal Hospital,630,451,179,63,25,627,25
+2026-10-25,C418H,Royal Alexandra Hospital,1188,701,487,193,97,1151,97
+2026-10-25,F704H,Victoria Hospital (NHS Fife),1429,730,699,260,108,1370,105
+2026-10-25,G107H,Glasgow Royal Infirmary,1785,687,1098,561,195,1761,194
+2026-10-25,G405H,Queen Elizabeth University Hospital,2006,868,1138,504,226,1950,224
+2026-10-25,G513H,Royal Hospital for Children Glasgow,1533,1388,145,2,1,1530,1
+2026-10-25,H103H,Caithness General Hospital,195,138,57,34,26,190,26
+2026-10-25,H202H,Raigmore Hospital,776,469,307,76,30,738,30
+2026-10-25,H212H,Belford Hospital,192,153,39,16,9,167,9
+2026-10-25,L106H,University Hospital Monklands,1208,715,493,150,52,1187,52
+2026-10-25,L302H,University Hospital Hairmyres,1313,548,765,379,194,1277,194
+2026-10-25,L308H,University Hospital Wishaw,1439,751,688,418,254,1383,254
+2026-10-25,N101H,Aberdeen Royal Infirmary,1337,575,762,301,102,1216,102
+2026-10-25,N121H,Royal Aberdeen Children's Hospital,308,276,32,1,1,293,1
+2026-10-25,N411H,Dr Gray's Hospital,521,325,196,109,70,472,59
+2026-10-25,R103H,Balfour Hospital,133,117,16,0,0,117,0
+2026-10-25,S308H,St John's Hospital,1329,892,437,127,67,1169,67
+2026-10-25,S314H,Royal Infirmary of Edinburgh,2484,1187,1297,561,265,2376,265
+2026-10-25,S319H,Royal Hospital for Children and Young People (Edinburgh),974,895,79,2,0,940,0
+2026-10-25,T101H,Ninewells Hospital,1151,951,200,16,0,1085,0
+2026-10-25,T202H,Perth Royal Infirmary,402,365,37,5,3,362,3
+2026-10-25,V217H,Forth Valley Royal Hospital,1237,549,688,320,153,1204,152
+2026-10-25,W107H,Western Isles Hospital,123,110,13,0,0,110,0
+2026-10-25,Y144H,Galloway Community Hospital,269,242,27,4,2,255,2
+2026-10-25,Y146H,Dumfries & Galloway Royal Infirmary,776,494,282,105,49,728,47
+2026-10-25,Z102H,Gilbert Bain Hospital,134,114,20,3,0,130,0
+2026-11-01,A111H,University Hospital Crosshouse,1245,693,552,248,148,1237,148
+2026-11-01,A210H,University Hospital Ayr,694,361,333,155,117,684,116
+2026-11-01,B120H,Borders General Hospital,716,461,255,118,92,681,89
+2026-11-01,C121H,Lorn & Islands Hospital,176,150,26,2,0,172,0
+2026-11-01,C313H,Inverclyde Royal Hospital,562,378,184,36,13,560,13
+2026-11-01,C418H,Royal Alexandra Hospital,1227,676,551,253,108,1193,107
+2026-11-01,F704H,Victoria Hospital (NHS Fife),1463,756,707,290,102,1383,95
+2026-11-01,G107H,Glasgow Royal Infirmary,1789,788,1001,539,180,1760,178
+2026-11-01,G405H,Queen Elizabeth University Hospital,2044,846,1198,597,277,2007,275
+2026-11-01,G513H,Royal Hospital for Children Glasgow,1646,1351,295,8,0,1641,0
+2026-11-01,H103H,Caithness General Hospital,220,148,72,40,29,208,26
+2026-11-01,H202H,Raigmore Hospital,808,506,302,99,45,763,45
+2026-11-01,H212H,Belford Hospital,200,147,53,22,11,181,8
+2026-11-01,L106H,University Hospital Monklands,1281,587,694,366,191,1257,189
+2026-11-01,L302H,University Hospital Hairmyres,1282,529,753,412,200,1240,199
+2026-11-01,L308H,University Hospital Wishaw,1350,695,655,380,191,1308,191
+2026-11-01,N101H,Aberdeen Royal Infirmary,1352,622,730,362,169,1217,166
+2026-11-01,N121H,Royal Aberdeen Children's Hospital,376,328,48,3,0,346,0
+2026-11-01,N411H,Dr Gray's Hospital,588,383,205,57,25,518,21
+2026-11-01,R103H,Balfour Hospital,135,126,9,1,1,122,0
+2026-11-01,S308H,St John's Hospital,1338,698,640,207,123,1175,123
+2026-11-01,S314H,Royal Infirmary of Edinburgh,2447,1162,1285,489,286,2335,286
+2026-11-01,S319H,Royal Hospital for Children and Young People (Edinburgh),1089,1009,80,4,0,1057,0
+2026-11-01,T101H,Ninewells Hospital,1332,1077,255,19,0,1239,0
+2026-11-01,T202H,Perth Royal Infirmary,464,429,35,6,2,414,2
+2026-11-01,V217H,Forth Valley Royal Hospital,1312,564,748,331,143,1268,143
+2026-11-01,W107H,Western Isles Hospital,124,111,13,0,0,111,0
+2026-11-01,Y144H,Galloway Community Hospital,288,249,39,9,2,264,2
+2026-11-01,Y146H,Dumfries & Galloway Royal Infirmary,740,471,269,89,49,688,48
+2026-11-01,Z102H,Gilbert Bain Hospital,175,162,13,1,0,170,0
+2026-11-08,A111H,University Hospital Crosshouse,1254,728,526,231,134,1247,132
+2026-11-08,A210H,University Hospital Ayr,653,345,308,145,102,645,101
+2026-11-08,B120H,Borders General Hospital,726,497,229,89,52,691,52
+2026-11-08,C121H,Lorn & Islands Hospital,169,145,24,3,1,159,1
+2026-11-08,C313H,Inverclyde Royal Hospital,631,397,234,86,35,628,35
+2026-11-08,C418H,Royal Alexandra Hospital,1217,705,512,180,60,1177,60
+2026-11-08,F704H,Victoria Hospital (NHS Fife),1448,936,512,168,59,1382,55
+2026-11-08,G107H,Glasgow Royal Infirmary,1743,795,948,379,144,1713,144
+2026-11-08,G405H,Queen Elizabeth University Hospital,1996,789,1207,666,335,1943,332
+2026-11-08,G513H,Royal Hospital for Children Glasgow,1720,1399,321,13,0,1714,0
+2026-11-08,H103H,Caithness General Hospital,210,132,78,37,24,195,24
+2026-11-08,H202H,Raigmore Hospital,803,498,305,91,28,764,28
+2026-11-08,H212H,Belford Hospital,158,131,27,6,3,139,3
+2026-11-08,L106H,University Hospital Monklands,1360,609,751,357,171,1347,171
+2026-11-08,L302H,University Hospital Hairmyres,1327,590,737,421,230,1277,230
+2026-11-08,L308H,University Hospital Wishaw,1414,730,684,443,255,1364,253
+2026-11-08,N101H,Aberdeen Royal Infirmary,1320,596,724,313,116,1163,114
+2026-11-08,N121H,Royal Aberdeen Children's Hospital,460,359,101,3,0,453,0
+2026-11-08,N411H,Dr Gray's Hospital,556,351,205,88,48,484,39
+2026-11-08,R103H,Balfour Hospital,153,148,5,1,0,139,0
+2026-11-08,S308H,St John's Hospital,1427,918,509,152,67,1254,67
+2026-11-08,S314H,Royal Infirmary of Edinburgh,2411,1058,1353,488,249,2280,249
+2026-11-08,S319H,Royal Hospital for Children and Young People (Edinburgh),1228,1064,164,10,0,1187,0
+2026-11-08,T101H,Ninewells Hospital,1251,1032,219,17,3,1165,3
+2026-11-08,T202H,Perth Royal Infirmary,540,506,34,1,0,464,0
+2026-11-08,V217H,Forth Valley Royal Hospital,1353,647,706,292,114,1296,113
+2026-11-08,W107H,Western Isles Hospital,115,101,14,1,0,105,0
+2026-11-08,Y144H,Galloway Community Hospital,269,240,29,4,0,261,0
+2026-11-08,Y146H,Dumfries & Galloway Royal Infirmary,790,503,287,100,35,731,34
+2026-11-08,Z102H,Gilbert Bain Hospital,161,136,25,2,0,153,0
+2026-11-15,A111H,University Hospital Crosshouse,1243,678,565,284,140,1237,140
+2026-11-15,A210H,University Hospital Ayr,663,344,319,157,105,656,105
+2026-11-15,B120H,Borders General Hospital,737,503,234,102,71,693,71
+2026-11-15,C121H,Lorn & Islands Hospital,158,140,18,3,0,151,0
+2026-11-15,C313H,Inverclyde Royal Hospital,605,431,174,52,26,603,26
+2026-11-15,C418H,Royal Alexandra Hospital,1196,626,570,270,112,1162,112
+2026-11-15,F704H,Victoria Hospital (NHS Fife),1503,815,688,297,150,1429,147
+2026-11-15,G107H,Glasgow Royal Infirmary,1734,781,953,435,139,1706,138
+2026-11-15,G405H,Queen Elizabeth University Hospital,1955,903,1052,512,264,1901,260
+2026-11-15,G513H,Royal Hospital for Children Glasgow,1859,1531,328,10,0,1858,0
+2026-11-15,H103H,Caithness General Hospital,215,158,57,31,26,200,23
+2026-11-15,H202H,Raigmore Hospital,803,483,320,133,71,763,71
+2026-11-15,H212H,Belford Hospital,178,127,51,17,10,153,8
+2026-11-15,L106H,University Hospital Monklands,1256,583,673,286,132,1238,131
+2026-11-15,L302H,University Hospital Hairmyres,1279,557,722,404,255,1243,255
+2026-11-15,L308H,University Hospital Wishaw,1351,724,627,392,232,1313,232
+2026-11-15,N101H,Aberdeen Royal Infirmary,1293,556,737,355,153,1181,150
+2026-11-15,N121H,Royal Aberdeen Children's Hospital,418,330,88,9,1,387,1
+2026-11-15,N411H,Dr Gray's Hospital,521,299,222,87,38,470,28
+2026-11-15,R103H,Balfour Hospital,156,133,23,1,0,144,0
+2026-11-15,S308H,St John's Hospital,1425,836,589,174,85,1243,85
+2026-11-15,S314H,Royal Infirmary of Edinburgh,2372,1018,1354,558,267,2239,267
+2026-11-15,S319H,Royal Hospital for Children and Young People (Edinburgh),1229,1065,164,26,1,1187,1
+2026-11-15,T101H,Ninewells Hospital,1354,1162,192,6,0,1271,0
+2026-11-15,T202H,Perth Royal Infirmary,433,407,26,1,1,390,1
+2026-11-15,V217H,Forth Valley Royal Hospital,1232,658,574,240,90,1177,90
+2026-11-15,W107H,Western Isles Hospital,133,124,9,1,0,117,0
+2026-11-15,Y144H,Galloway Community Hospital,289,248,41,11,3,267,3
+2026-11-15,Y146H,Dumfries & Galloway Royal Infirmary,801,504,297,101,59,747,59
+2026-11-15,Z102H,Gilbert Bain Hospital,179,164,15,1,0,171,0
+2026-11-22,A111H,University Hospital Crosshouse,1227,653,574,207,122,1225,122
+2026-11-22,A210H,University Hospital Ayr,603,300,303,181,109,595,108
+2026-11-22,B120H,Borders General Hospital,693,452,241,100,71,646,71
+2026-11-22,C121H,Lorn & Islands Hospital,166,139,27,3,1,164,1
+2026-11-22,C313H,Inverclyde Royal Hospital,610,467,143,44,12,605,12
+2026-11-22,C418H,Royal Alexandra Hospital,1154,631,523,215,109,1124,108
+2026-11-22,F704H,Victoria Hospital (NHS Fife),1396,788,608,223,95,1337,92
+2026-11-22,G107H,Glasgow Royal Infirmary,1699,683,1016,552,243,1673,241
+2026-11-22,G405H,Queen Elizabeth University Hospital,1888,707,1181,636,328,1840,326
+2026-11-22,G513H,Royal Hospital for Children Glasgow,1850,1333,517,15,0,1846,0
+2026-11-22,H103H,Caithness General Hospital,206,160,46,20,17,194,17
+2026-11-22,H202H,Raigmore Hospital,782,442,340,127,68,752,68
+2026-11-22,H212H,Belford Hospital,170,128,42,14,7,153,7
+2026-11-22,L106H,University Hospital Monklands,1243,494,749,402,238,1207,235
+2026-11-22,L302H,University Hospital Hairmyres,1292,496,796,472,283,1253,283
+2026-11-22,L308H,University Hospital Wishaw,1422,674,748,506,290,1383,290
+2026-11-22,N101H,Aberdeen Royal Infirmary,1431,575,856,441,190,1309,189
+2026-11-22,N121H,Royal Aberdeen Children's Hospital,454,362,92,22,2,426,2
+2026-11-22,N411H,Dr Gray's Hospital,536,313,223,87,57,460,42
+2026-11-22,R103H,Balfour Hospital,195,176,19,0,0,168,0
+2026-11-22,S308H,St John's Hospital,1320,799,521,173,107,1153,107
+2026-11-22,S314H,Royal Infirmary of Edinburgh,2454,1125,1329,444,189,2345,189
+2026-11-22,S319H,Royal Hospital for Children and Young People (Edinburgh),1330,1132,198,8,0,1292,0
+2026-11-22,T101H,Ninewells Hospital,1267,963,304,19,1,1198,1
+2026-11-22,T202H,Perth Royal Infirmary,479,387,92,7,1,426,1
+2026-11-22,V217H,Forth Valley Royal Hospital,1379,606,773,436,233,1330,233
+2026-11-22,W107H,Western Isles Hospital,144,133,11,0,0,131,0
+2026-11-22,Y144H,Galloway Community Hospital,292,257,35,7,0,258,0
+2026-11-22,Y146H,Dumfries & Galloway Royal Infirmary,809,513,296,113,67,760,60
+2026-11-22,Z102H,Gilbert Bain Hospital,148,131,17,0,0,140,0
+2026-11-29,A111H,University Hospital Crosshouse,1174,653,521,258,144,1168,144
+2026-11-29,A210H,University Hospital Ayr,603,286,317,164,107,598,107
+2026-11-29,B120H,Borders General Hospital,700,450,250,115,79,678,79
+2026-11-29,C121H,Lorn & Islands Hospital,182,168,14,4,0,177,0
+2026-11-29,C313H,Inverclyde Royal Hospital,548,386,162,60,33,544,33
+2026-11-29,C418H,Royal Alexandra Hospital,1117,636,481,217,88,1090,87
+2026-11-29,F704H,Victoria Hospital (NHS Fife),1385,733,652,278,123,1311,122
+2026-11-29,G107H,Glasgow Royal Infirmary,1657,700,957,454,135,1628,134
+2026-11-29,G405H,Queen Elizabeth University Hospital,1872,711,1161,554,217,1826,215
+2026-11-29,G513H,Royal Hospital for Children Glasgow,1952,1396,556,29,0,1949,0
+2026-11-29,H103H,Caithness General Hospital,197,148,49,26,24,185,21
+2026-11-29,H202H,Raigmore Hospital,832,452,380,163,87,797,87
+2026-11-29,H212H,Belford Hospital,188,143,45,18,8,153,7
+2026-11-29,L106H,University Hospital Monklands,1222,609,613,349,236,1202,236
+2026-11-29,L302H,University Hospital Hairmyres,1300,467,833,436,226,1259,225
+2026-11-29,L308H,University Hospital Wishaw,1296,686,610,389,230,1267,228
+2026-11-29,N101H,Aberdeen Royal Infirmary,1354,534,820,475,224,1215,224
+2026-11-29,N121H,Royal Aberdeen Children's Hospital,428,333,95,6,1,416,1
+2026-11-29,N411H,Dr Gray's Hospital,548,302,246,109,45,497,38
+2026-11-29,R103H,Balfour Hospital,174,157,17,0,0,158,0
+2026-11-29,S308H,St John's Hospital,1381,774,607,207,135,1220,135
+2026-11-29,S314H,Royal Infirmary of Edinburgh,2539,1046,1493,634,326,2401,326
+2026-11-29,S319H,Royal Hospital for Children and Young People (Edinburgh),1361,1165,196,18,0,1328,0
+2026-11-29,T101H,Ninewells Hospital,1284,1091,193,19,3,1197,3
+2026-11-29,T202H,Perth Royal Infirmary,497,455,42,6,3,431,3
+2026-11-29,V217H,Forth Valley Royal Hospital,1331,674,657,285,129,1279,128
+2026-11-29,W107H,Western Isles Hospital,112,106,6,0,0,100,0
+2026-11-29,Y144H,Galloway Community Hospital,255,226,29,3,1,238,0
+2026-11-29,Y146H,Dumfries & Galloway Royal Infirmary,742,451,291,99,52,688,51
+2026-11-29,Z102H,Gilbert Bain Hospital,153,140,13,0,0,143,0
+2026-12-06,A111H,University Hospital Crosshouse,1170,620,550,238,144,1168,144
+2026-12-06,A210H,University Hospital Ayr,622,288,334,190,114,612,114
+2026-12-06,B120H,Borders General Hospital,722,409,313,149,103,705,103
+2026-12-06,C121H,Lorn & Islands Hospital,171,148,23,2,1,161,1
+2026-12-06,C313H,Inverclyde Royal Hospital,577,387,190,53,19,572,19
+2026-12-06,C418H,Royal Alexandra Hospital,1164,606,558,266,100,1133,99
+2026-12-06,F704H,Victoria Hospital (NHS Fife),1430,734,696,294,136,1361,132
+2026-12-06,G107H,Glasgow Royal Infirmary,1675,789,886,433,197,1644,194
+2026-12-06,G405H,Queen Elizabeth University Hospital,1881,788,1093,511,212,1831,208
+2026-12-06,G513H,Royal Hospital for Children Glasgow,1916,1097,819,76,1,1912,1
+2026-12-06,H103H,Caithness General Hospital,198,150,48,22,12,184,12
+2026-12-06,H202H,Raigmore Hospital,767,386,381,138,68,743,67
+2026-12-06,H212H,Belford Hospital,177,112,65,30,16,149,14
+2026-12-06,L106H,University Hospital Monklands,1301,538,763,394,208,1292,207
+2026-12-06,L302H,University Hospital Hairmyres,1263,424,839,503,269,1237,269
+2026-12-06,L308H,University Hospital Wishaw,1373,700,673,385,214,1347,214
+2026-12-06,N101H,Aberdeen Royal Infirmary,1268,548,720,446,203,1149,202
+2026-12-06,N121H,Royal Aberdeen Children's Hospital,410,310,100,15,1,386,1
+2026-12-06,N411H,Dr Gray's Hospital,542,305,237,120,77,482,66
+2026-12-06,R103H,Balfour Hospital,144,140,4,2,1,123,1
+2026-12-06,S308H,St John's Hospital,1387,865,522,182,100,1230,100
+2026-12-06,S314H,Royal Infirmary of Edinburgh,2490,957,1533,653,352,2389,352
+2026-12-06,S319H,Royal Hospital for Children and Young People (Edinburgh),1410,1170,240,20,0,1371,0
+2026-12-06,T101H,Ninewells Hospital,1246,1047,199,24,6,1158,6
+2026-12-06,T202H,Perth Royal Infirmary,486,428,58,9,4,435,4
+2026-12-06,V217H,Forth Valley Royal Hospital,1305,694,611,191,46,1243,46
+2026-12-06,W107H,Western Isles Hospital,120,107,13,2,0,108,0
+2026-12-06,Y144H,Galloway Community Hospital,257,222,35,9,2,240,2
+2026-12-06,Y146H,Dumfries & Galloway Royal Infirmary,733,494,239,82,42,684,40
+2026-12-06,Z102H,Gilbert Bain Hospital,147,126,21,0,0,140,0
+2026-12-13,A111H,University Hospital Crosshouse,1150,642,508,223,128,1135,128
+2026-12-13,A210H,University Hospital Ayr,670,334,336,179,115,662,115
+2026-12-13,B120H,Borders General Hospital,726,403,323,151,112,689,112
+2026-12-13,C121H,Lorn & Islands Hospital,181,156,25,0,0,176,0
+2026-12-13,C313H,Inverclyde Royal Hospital,605,433,172,31,7,604,6
+2026-12-13,C418H,Royal Alexandra Hospital,1146,577,569,294,139,1106,139
+2026-12-13,F704H,Victoria Hospital (NHS Fife),1355,733,622,297,139,1277,133
+2026-12-13,G107H,Glasgow Royal Infirmary,1713,728,985,495,156,1697,156
+2026-12-13,G405H,Queen Elizabeth University Hospital,1918,1108,810,187,58,1872,58
+2026-12-13,G513H,Royal Hospital for Children Glasgow,1825,1325,500,50,2,1820,2
+2026-12-13,H103H,Caithness General Hospital,202,155,47,15,4,186,4
+2026-12-13,H202H,Raigmore Hospital,751,466,285,97,33,732,33
+2026-12-13,H212H,Belford Hospital,172,122,50,18,10,154,9
+2026-12-13,L106H,University Hospital Monklands,1268,542,726,401,245,1253,244
+2026-12-13,L302H,University Hospital Hairmyres,1225,496,729,383,205,1202,205
+2026-12-13,L308H,University Hospital Wishaw,1219,656,563,310,177,1195,176
+2026-12-13,N101H,Aberdeen Royal Infirmary,1181,515,666,396,178,1075,178
+2026-12-13,N121H,Royal Aberdeen Children's Hospital,441,344,97,9,2,430,2
+2026-12-13,N411H,Dr Gray's Hospital,549,283,266,131,69,501,60
+2026-12-13,R103H,Balfour Hospital,176,148,28,0,0,158,0
+2026-12-13,S308H,St John's Hospital,1295,797,498,177,99,1144,99
+2026-12-13,S314H,Royal Infirmary of Edinburgh,2379,904,1475,618,299,2273,299
+2026-12-13,S319H,Royal Hospital for Children and Young People (Edinburgh),1378,1201,177,15,0,1357,0
+2026-12-13,T101H,Ninewells Hospital,1267,913,354,34,2,1173,2
+2026-12-13,T202H,Perth Royal Infirmary,465,402,63,10,5,413,4
+2026-12-13,V217H,Forth Valley Royal Hospital,1267,701,566,183,57,1206,57
+2026-12-13,W107H,Western Isles Hospital,128,114,14,1,0,108,0
+2026-12-13,Y144H,Galloway Community Hospital,272,233,39,8,3,255,3
+2026-12-13,Y146H,Dumfries & Galloway Royal Infirmary,723,470,253,87,47,666,43
+2026-12-13,Z102H,Gilbert Bain Hospital,140,116,24,1,0,132,0

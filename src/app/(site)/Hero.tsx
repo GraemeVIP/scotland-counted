@@ -1,5 +1,6 @@
 "use client";
 
+import { FollowLinks } from "@/components/SocialFollow";
 import Link from "@/components/IntentLink";
 import PostcodeStart, { RESULT_SLOT_ID } from "@/components/PostcodeStart";
 import type { LocalFacts, ResponsibilitySplit } from "@/lib/localFacts";
@@ -113,6 +114,9 @@ export default function Hero({
                   </li>
                 ))}
               </ul>
+              <div className="mt-4 text-white xl:hidden [[data-bar-closed]_&]:block">
+                <FollowLinks placement="hero" />
+              </div>
             </div>
 
             <div className="home-hero-card on-light scale-in min-w-0 rounded-[24px] bg-[var(--surface)] p-5 text-[var(--ink)] shadow-[0_32px_70px_-32px_rgba(0,8,32,0.85),0_0_0_1px_rgba(255,255,255,0.14)] sm:p-7 lg:p-8 xl:p-9">
