@@ -109,7 +109,7 @@ export function PostView({ slug }: { slug: string }) {
 
   const energyGuide = slug === "100-energy-payment-scotland";
   const paymentNotes: Record<string, string> = {
-    "energy-payment-extension-scotland": "No need to apply. How councils use the tax bill.",
+    "energy-payment-extension-scotland": "How councils use the tax bill to pay the £100.",
     "lothian-vjb-council-tax": "The values for bands A to H in April 1991.",
     "moray-valuation-bands": "Where to find the band on your bill.",
   };
@@ -194,7 +194,10 @@ export function PostView({ slug }: { slug: string }) {
                 </nav>
               </header>
               <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
-                <div className="min-w-0"><CreditTracker /></div>
+                <div className="min-w-0">
+                  <CreditTracker />
+                  <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+                </div>
                 <aside className="grid min-w-0 gap-5 lg:mt-7" aria-label="Quick answer">
                   {photo}
                   {post.quickAnswer && <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
@@ -290,9 +293,14 @@ export function PostView({ slug }: { slug: string }) {
 
           {!energyGuide && !grantGuide && photo}
 
-          {!energyGuide && !grantGuide && <div className="mx-auto mt-8 max-w-[1120px]">
-            <WinterDigest key={`${post.slug}-top`} title={post.title} path={postPath(post.slug)} compact />
-          </div>}
+          {!energyGuide && !grantGuide && (
+            <p className="mx-auto mt-4 max-w-[1120px] text-base">
+              Would you read a free email from us?{" "}
+              <a href="#the-count" className="font-semibold text-[var(--action-text)] underline underline-offset-4">
+                Register your interest in The Count
+              </a>
+            </p>
+          )}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
             {grantGuide ? (
@@ -321,9 +329,11 @@ export function PostView({ slug }: { slug: string }) {
               {publication}
             </>
           )}
-          {(energyGuide || grantGuide) && <div className="mx-auto max-w-[1120px]">
-            <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
-          </div>}
+          {!energyGuide && (
+            <div className="mx-auto max-w-[1120px]">
+              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+            </div>
+          )}
         </article>
 
         {council && local?.seat && (

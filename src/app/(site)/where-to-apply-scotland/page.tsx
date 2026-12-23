@@ -79,7 +79,7 @@ export default function WhereToApplyScotlandPage() {
 
           <CTA
             title="Already applied and got turned down?"
-            body="Around half of challenged Crisis Grants and ADP claims get overturned. See the exact deadline and free review steps."
+            body="A first no can be changed. Check the deadline and see the free steps to ask for a review."
             href="/benefit-or-crisis-grant-rejected-scotland"
             cta="Challenge a refusal"
             secondaryHref="/sight-loss-scotland"

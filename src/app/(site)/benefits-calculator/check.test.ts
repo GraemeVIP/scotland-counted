@@ -135,7 +135,7 @@ test("two pensioners, mixed ages and changes to earlier answers", () => {
     component: "Yes",
   };
   assert.equal(creditEstimate(clean(joint))?.amount, 63.25);
-  assert.equal(clean(joint).component, "");
+  assert.equal(clean(joint).component, "Yes");
   for (const partnerAge of ["No", "Not sure", ""]) {
     const changed = clean({ ...joint, partnerAge });
     assert.equal(changed.pension, "");

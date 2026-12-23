@@ -4,6 +4,11 @@ import {
   carerStatus,
   healthStatus,
   jobSearchApplies,
+  jointCarers,
+  sightLoss,
+  asksSightLoss,
+  billChanged,
+  movedHome,
   workHealth,
   savingsAge,
   careRate,
@@ -13,6 +18,7 @@ import {
   scpWeekly,
   childBenefitWeekly,
   creditEstimate,
+  disabilityExtra,
   energyFacts,
   needsHelp,
   pensioner,
@@ -25,7 +31,7 @@ import {
   type Link,
 } from "./check.ts";
 import { councilHelp } from "./councilHelp.ts";
-import { paymentAdvice } from "../../../lib/data/energyCredit.ts";
+import { hallsNote, paymentAdvice } from "../../../lib/data/energyCredit.ts";
 import {
   CRISIS_GRANT_LINES,
   CARER_SUPPORT_PAYMENT as CARER,
@@ -400,16 +406,42 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
     pensionRoute(a) &&
     couple(a) &&
     a.partnerDisabled &&
-    a.disability === "Yes"
+    a.disability === "Yes" &&
+    !a.sharedAdults &&
+    a.component !== "No" &&
+    a.partnerComponent !== "No" &&
+    a.jointCarers !== jointCarers.both
   )
     add(
       "joint-disability",
       "pound",
       "Pension Credit for a disabled couple",
       "Ask about both disability awards",
-      "If both partners receive qualifying payments, the Pension Credit minimum can rise by up to £172.10 a week. Carer payments and anyone else living in the home matter. We have left this out of the estimate.",
+      "If both partners get a qualifying payment, the Pension Credit minimum can rise by £172.10 a week. It’s £86.05 if someone is paid a carer benefit for one of the couple. " +
+        (creditEstimate(a) && qualifiesExtra(a)
+          ? "We’ve included " +
+            money(disabilityExtra(a)) +
+            " a week in the estimate."
+          : "We haven’t included this in the estimate."),
       CLAIM_URL,
       "Check both awards",
+      { phone: a.credit === "Yes" ? PENSION_SERVICE : CLAIM_LINE },
+    );
+  if (
+    asksSightLoss(a) &&
+    [sightLoss.unpaid, sightLoss.unsure].includes(a.sightLoss)
+  )
+    add(
+      "sight-loss",
+      "pound",
+      "Pension Credit when a partner has sight loss",
+      money(severeDisabilityExtra) + " a week more in the minimum",
+      "If one of a couple gets a qualifying care or daily living payment and the other is blind or severely sight impaired, the Pension Credit minimum goes up. Nobody can be paid a carer benefit for the one with the payment. " +
+        (creditEstimate(a) && qualifiesExtra(a)
+          ? "We’ve included this in the estimate."
+          : "We haven’t included this in an estimate."),
+      CLAIM_URL,
+      "Tell the Pension Service",
       { phone: a.credit === "Yes" ? PENSION_SERVICE : CLAIM_LINE },
     );
   if (a.partnerHelp || a.partnerDisabled)
@@ -604,11 +636,14 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
     );
   if (
     (age &&
-      ((needsHelp(a) && careRate(a.careEvidence)) || a.disability !== "No") &&
+      ((needsHelp(a) && careRate(a.careEvidence)) ||
+        ["Yes", "Not sure"].includes(a.disability)) &&
+      // Couples only get the addition when both partners have an award.
+      (!couple(a) || (!!a.partnerDisabled && a.disability !== "Yes")) &&
       !qualifiesExtra(a) &&
       a.component !== "No" &&
       a.carerPaid !== "Yes") ||
-    (age && qualifiesExtra(a) && !has("credit"))
+    (age && !couple(a) && qualifiesExtra(a) && !has("credit"))
   ) {
     add(
       "extra",
@@ -798,7 +833,7 @@ export function paidCards(a: Answers, other: boolean): Card[] {
     energyFacts(a);
   const cards: Card[] = [];
   const subject = other ? "they" : "you";
-  const changed = a.november === "Different bill";
+  const changed = billChanged(a);
   const higher = ["E", "F", "G", "H"].includes(changed ? a.oldBand : a.band);
   const noReduction = (changed ? a.oldReduction : a.reduction) === "No";
   const excluded =
@@ -817,8 +852,10 @@ export function paidCards(a: Answers, other: boolean): Card[] {
           : excluded
             ? "These answers don’t meet the usual band or Council Tax Reduction rules. Check any disability band change or reduction backdated to 30 November 2026 before expecting a credit."
             : changed
-              ? "Use the bill for the old address. Check its band and any Council Tax Reduction on 30 November 2026."
-              : "You don’t need to apply. Check the bill for 30 November 2026. Even if the bill was £0, the home may qualify.");
+              ? movedHome(a)
+                ? "Use the bill for the old address. Check its band and any Council Tax Reduction on 30 November 2026."
+                : "Check the band and any Council Tax Reduction on the bill for 30 November 2026."
+              : "Most homes don’t need to apply. Check the bill for 30 November 2026. Even if the bill was £0, the home may qualify.");
     cards.push({
       key: "energy",
       icon: "bolt",
@@ -833,17 +870,30 @@ export function paidCards(a: Answers, other: boolean): Card[] {
     });
   } else {
     const council = councilHelp[slug];
+    // Some councils check homes people have left in a later group, so the
+    // dates for current bills don't apply to them.
+    const moved = movedHome(a) && !exempt && local?.move;
     const lines = local
-      ? paymentAdvice(local, method, balance, reason?.kind)
+      ? moved
+        ? []
+        : [
+            ...paymentAdvice(local, method, balance, reason?.kind),
+            route === "credit" ? hallsNote(local) : "",
+          ]
       : [];
     const why = [
-      "This home looks eligible. No need to apply.",
+      // Some councils ask exempt homes for bank details, so "no need to apply" would mislead.
+      exempt
+        ? "This home looks eligible. You may need to give the council bank details or ask for the payment."
+        : "This home looks eligible. No need to apply.",
       council?.name ?? "",
       !local
         ? "Choose the council for the November address to see its payment details."
         : exempt
           ? ""
-          : local.note
+          : moved
+            ? moved
+            : local.note
             ? [
                 local.timing && local.timing.replace(/\.$/, "") + ".",
                 local.note,

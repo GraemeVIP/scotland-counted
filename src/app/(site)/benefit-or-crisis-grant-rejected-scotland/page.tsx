@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import { Page, ContentFrame, CTA } from "@/components/Blocks";
 import { ExplainText } from "@/components/ExplainServer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import Link from "@/components/IntentLink";
+import { ADP_STATS_URL, TRIBUNAL_STATS_URL, adpStats } from "@/lib/data/adpStats";
 import { crisisGrantScotland } from "@/lib/data/crisisGrants";
+import { CRISIS_REVIEWS_SOURCE_URL, SPSO_STATISTICS_URL, crisisReviewsScotland as reviews } from "@/lib/data/crisisGrantReviews";
 import { meta } from "@/lib/seo";
 import ChallengeWizardClient from "./ChallengeWizardClient";
 import { Icon, type IconName } from "./icons";
@@ -17,11 +20,12 @@ export const metadata = meta({
 
 const tel = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, "")}`;
 
-/** The header figures, with the low and high ends drawn as a range bar. */
+/** The header figures, each drawn as a bar out of 100. */
 const OVERTURN_RATES = [
-  { value: "50% to 60%", low: 50, high: 60, label: "SPSO Crisis Grant reviews changed." },
-  { value: "45% to 49%", low: 45, high: 49, label: "ADP checks allowed or partly allowed." },
-  { value: "53% to 54%", low: 53, high: 54, label: "ADP appeals won by the claimant." },
+  { pct: reviews.changedPct, label: "Crisis Grant decisions the council changed when asked to look again, 2025/26." },
+  { pct: reviews.ombudsmanPct, label: `Crisis Grant cases the Ombudsman (SPSO) then changed. That’s ${reviews.ombudsmanChanged} out of ${reviews.ombudsmanDecided}.` },
+  { pct: adpStats.checksChangedPct, label: "ADP rechecks that went the claimant’s way, April to October 2026." },
+  { pct: adpStats.appealsWonPct, label: "ADP appeal hearings won by the claimant, April to October 2026." },
 ];
 
 const WORDING: {
@@ -113,9 +117,9 @@ export default function BenefitRejectedScotlandPage() {
               <h1 className={`h1 ${s.heroTitle}`}>Turned down for a benefit or Crisis Grant?</h1>
               <div className={`lede ${s.heroLede}`}>
                 <ExplainText>
-                  A first no is often not final. Around half of challenged Crisis Grants and ADP
-                  claims get changed. Check your cut-off date, build a review note, and see real
-                  council refusal rates.
+                  A first no is often not final. More than 1 in 3 Crisis Grant decisions are changed when
+                  people ask the council to look again. For ADP it’s about 1 in 3. Check your last day to
+                  ask, write your letter and see how often each council says no.
                 </ExplainText>
               </div>
             </div>
@@ -125,21 +129,20 @@ export default function BenefitRejectedScotlandPage() {
                 {OVERTURN_RATES.map((f) => (
                   <li key={f.label} className={s.range}>
                     <div className={s.rangeTop}>
-                      <span className={`figure-num ${s.rangeValue}`}>{f.value}</span>
+                      <span className={`figure-num ${s.rangeValue}`}>{f.pct}%</span>
                       <span className={s.rangeText}>
                         <ExplainText>{f.label}</ExplainText>
                       </span>
                     </div>
                     <div className={s.track} aria-hidden="true">
-                      <span className={s.trackFill} style={{ width: `${f.low}%` }} />
-                      <span
-                        className={s.trackSpread}
-                        style={{ left: `${f.low}%`, width: `${Math.max(1.5, f.high - f.low)}%` }}
-                      />
+                      <span className={s.trackFill} style={{ width: `${f.pct}%` }} />
                     </div>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-[15px]">
+                <Link href="/blog/crisis-grant-refused-review-scotland">See how often your council changes its mind</Link>
+              </p>
             </div>
           </header>
 
@@ -240,7 +243,7 @@ export default function BenefitRejectedScotlandPage() {
               <p className={`m-0 ${s.noteText}`}>
                 <strong>Data sources and plain note:</strong> Across Scotland,{" "}
                 {crisisGrantScotland.rejections.toLocaleString("en-GB")} Crisis Grants were turned
-                down in 2025/26. Rates come from SPSO and Social Security Scotland reports. This
+                down in 2025/26. Rates come from the <a href={CRISIS_REVIEWS_SOURCE_URL}>Scottish Government</a>, <a href={SPSO_STATISTICS_URL}>SPSO</a>, <a href={ADP_STATS_URL}>Social Security Scotland</a> and the <a href={TRIBUNAL_STATS_URL}>tribunal service</a>. This
                 page shares free public facts, not legal advice.{" "}
                 <ExplainText>
                   Call VoiceAbility or Citizens Advice Scotland for free help with your case.

@@ -1,5 +1,6 @@
 import {
   exemptionReasons,
+  hmoQuestion,
   studentQuestion,
 } from "../../../lib/data/energyCredit.ts";
 import {
@@ -8,6 +9,8 @@ import {
   HOME,
   AGE,
   HELP,
+  jointCarers,
+  sightLoss,
   fields,
   type Answers,
   type Field,
@@ -82,6 +85,20 @@ export const QUESTIONS: Record<
     "Does [your] partner need help or look after someone?",
     "Choose all that apply. Include help they need even if nobody is there to give it.",
     [],
+  ),
+  jointCarers: ask(
+    care,
+    "Carer payments for either partner",
+    "Is anyone paid a benefit for looking after [them] or [your] partner?",
+    "Count Carer Support Payment, Carer’s Allowance and the carer part of Universal Credit. Include money paid to either partner. Leave out awards that pay £0.",
+    Object.values(jointCarers),
+  ),
+  sightLoss: ask(
+    care,
+    "Sight loss in a couple",
+    "Only one of the couple gets a care or daily living payment. Is the other one blind or severely sight impaired?",
+    "This can add £86.05 a week to Pension Credit. Paid to care means Carer Support Payment, Carer’s Allowance or the carer part of Universal Credit.",
+    Object.values(sightLoss),
   ),
   outsideCarer: ask(
     care,
@@ -253,11 +270,17 @@ export const QUESTIONS: Record<
     "Look for a letter from A to H. If the bill shows a lower band because of a disability, use that one.",
     bands,
   ),
+  disabledBand: ask(
+    home,
+    "Disability reduction",
+    "Does the band A bill show a reduction for disability?",
+    "This is a lower charge for a home changed or used to meet a disabled person’s needs. In band A it cuts the council tax by a sixth.",
+  ),
   reduction: ask(
     home,
     "Current reduction",
     "Does the current bill show Council Tax Reduction?",
-    "This is help based on income. It’s separate from the single person discount.",
+    "This is help for people on a low income. Choose Yes for Second Adult Rebate too. The single person discount is separate.",
   ),
   discount: ask(
     home,
@@ -268,10 +291,11 @@ export const QUESTIONS: Record<
     historic,
     "30 November 2026",
     "What applied to [your] main home on 30 November 2026?",
-    "Moved or had a change of band or reduction? Choose Different bill. A £0 bill can mean full Council Tax Reduction or an exemption. Check the letter.",
+    "Choose Different bill if it’s the same home but the band or reduction has changed. A £0 bill can mean full Council Tax Reduction or an exemption. Check the letter.",
     [
       "Same bill and reduction",
       "Different bill",
+      "Moved home",
       "Exempt",
       "Not responsible",
       unsure,
@@ -290,6 +314,13 @@ export const QUESTIONS: Record<
     studentQuestion.title,
     studentQuestion.hint,
     studentQuestion.choices.map(([label]) => label),
+  ),
+  sharedHome: ask(
+    historic,
+    "Shared home",
+    hmoQuestion.title,
+    hmoQuestion.hint,
+    hmoQuestion.choices.map(([label]) => label),
   ),
   oldReason: ask(
     historic,

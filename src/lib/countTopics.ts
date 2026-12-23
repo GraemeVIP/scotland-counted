@@ -18,7 +18,7 @@ export function countHook(path: string) {
     [/school-taxi/, "Want to see how much your council spends getting children to school and how it compares with other areas?"],
     [/crime|shoplifting/, "Want to see which crimes are rising or falling where you live?"],
     [/contact-your|who-is-my|take-action/, "Want to know who can help with a local problem and what to ask them?"],
-    [/100-energy-payment/, "Want to know when your council expects to pay the £100 and what to do if it doesn’t arrive?"],
+    [/100-energy-payment/, "After the £100, want to know when other help with energy bills opens?"],
     [/crisis-grant/, "Would it help to know what your council looks for in a Crisis Grant application and how to challenge a refusal?"],
     [/school-meal|clothing-grant|school-holiday/, "Want a reminder when applications open for school clothing grants and help with meals?"],
     [/council-tax|water-rates/, "Want to know what the next council tax rise could cost you and which discounts to check?"],

@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ScrollProgress } from "@/components/Motion";
-import { ABOUT, EVIDENCE, INVESTIGATIONS_HUB, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
+import { ABOUT, EVIDENCE, INVESTIGATIONS, INVESTIGATIONS_HUB, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
 import { HubPanel, MobileMenu } from "@/components/SiteMenu";
 import { BrandLogo } from "@/components/BrandLogo";
 import styles from "./Header.module.css";
@@ -305,7 +305,7 @@ export function Footer() {
       href: hub.href,
       items: footerByHub[hub.id] ?? hub.groups.flatMap((group) => group.items).slice(0, 5),
     })),
-    { title: "Evidence", color: undefined, href: "/methods", items: EVIDENCE.filter((item) => item.href !== "/methods") },
+    { title: "Evidence", color: undefined, href: "/methods", items: [INVESTIGATIONS, ...EVIDENCE.filter((item) => item.href !== "/methods")] },
   ];
 
   return (

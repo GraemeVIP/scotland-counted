@@ -677,10 +677,21 @@ function Screen({ submit, pensions }: { submit: Submit; pensions: boolean }) {
     </>
   );
 }
+const partnerParts: Record<string, string> = {
+  "Attendance Allowance, Pension Age Disability Payment or Armed Forces Independence Payment":
+    "Yes",
+  "Daily living part of Adult Disability Payment or PIP": "Yes",
+  "Middle or highest care rate of DLA or Scottish Adult DLA": "Yes",
+  "Mobility only or the lowest care rate": "No",
+  "Not sure": "Not sure",
+};
 function PartnerCare({ submit }: { submit: Submit }) {
   const [items, set] = useDraft<string[]>("items", []),
     [award, A] = useDraft("award", ""),
+    [part, setPart] = useDraft("part", ""),
     [amount, N] = useDraft("amount", "");
+  const disabled = items.includes("Gets a disability payment");
+  const partnerComponent = disabled ? partnerParts[part] : undefined;
   const caring = items.includes("Provides care for at least 35 hours a week");
   const paid = caring && award === "Yes, money is paid";
   return (
@@ -700,6 +711,14 @@ function PartnerCare({ submit }: { submit: Submit }) {
         Count Attendance Allowance, Pension Age Disability Payment, Adult
         Disability Payment, PIP, DLA or Scottish Adult DLA.
       </p>
+      {disabled && (
+        <Select
+          label="Which disability payment does the partner get?"
+          v={part}
+          set={setPart}
+          items={Object.keys(partnerParts)}
+        />
+      )}
       {caring && (
         <Select
           label="Does the partner get Carer Support Payment or Carer’s Allowance?"
@@ -739,12 +758,14 @@ function PartnerCare({ submit }: { submit: Submit }) {
       <Next
         ready={
           !!items.length &&
+          (!disabled || !!part) &&
           (!caring || !!award) &&
           (!paid || (valid(amount, 86.45) && +amount > 0))
         }
         run={() =>
           submit(items.join(", "), {
-            partnerDisabled: items.includes("Gets a disability payment"),
+            partnerDisabled: disabled,
+            partnerComponent,
             partnerHelp: items.includes(
               "Needs help with everyday tasks or staying safe",
             ),
@@ -764,7 +785,8 @@ function PartnerCare({ submit }: { submit: Submit }) {
           onClick={() =>
             submit(items.join(", "), {
               partnerCarer: unsure,
-              partnerDisabled: items.includes("Gets a disability payment"),
+              partnerDisabled: disabled,
+              partnerComponent,
               partnerHelp: items.includes(
                 "Needs help with everyday tasks or staying safe",
               ),

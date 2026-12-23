@@ -57,8 +57,16 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     phone: "01546 605511",
   },
   "city-of-edinburgh": {
-    url: "https://www.edinburgh.gov.uk/contactcounciltax",
-    email: "incomeandbenefits@edinburgh.gov.uk",
+    url: "https://www.edinburgh.gov.uk/100-energy-payment",
+    email: "energypayment@edinburgh.gov.uk",
+    timing: "Bank payment or a message from the council by 1 February 2027",
+    note: "Edinburgh pays the £100 into your bank account if it has your details. If it doesn’t, it will ask for them. Not heard by 1 February? Email the council. It plans to publish more in early January.",
+    dd: "If Edinburgh has your bank details, it will pay the £100 straight to you by 1 February 2027.",
+    manual: "If Edinburgh doesn’t have your bank details, it will ask for them by 1 February 2027.",
+    paid: "If you don’t give your bank details, the £100 goes onto your council tax account.",
+    exempt: "Edinburgh will pay you directly by 1 February 2027 if it has your bank details. If not, it will ask for them by then.",
+    direct: true,
+    bandWarning: true,
   },
   "clackmannanshire": {
     url: "https://www.clacks.gov.uk/housing/scottishenergypaymentfaq/",
@@ -157,8 +165,15 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     halls: true,
   },
   "highland": {
-    url: "https://www.highland.gov.uk/council-tax/council-tax-contact-us",
+    url: "https://www.highland.gov.uk/council-tax/Winter-energy-costs-council-tax-credit",
     email: "operations.team@highland.gov.uk",
+    timing: "Credit added in December 2026",
+    note: "Highland has added the £100 to council tax accounts for 2026/27. Check your balance before you change what you pay.",
+    dd: "Highland will take the credit off your final Direct Debit where it can. Leave the Direct Debit in place.",
+    manual: "Once you see the credit, take it off your remaining payments.",
+    paid: "Highland handles any credit left through its normal process. It may move to your 2027/28 bill, which goes out at the end of February 2027.",
+    exempt: "Highland adds the £100 to the council tax account. Ask the council how to get the money if you have no bill to pay.",
+    bandWarning: true,
   },
   "inverclyde": {
     url: "https://www.inverclyde.gov.uk/council-and-government/council-tax/100-energy-support-payment",
@@ -187,6 +202,7 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     note: "Use the bill dated 17 December. The 28 December Direct Debit stays the same.",
     ten: "The January 2027 Direct Debit falls by £100 if that much is due.",
     twelve: "The saving is split across January, February and March 2027.",
+    payroll: "Look for a bill dated 17 December. The council passes the new amount to Payroll, which updates the deductions you have left.",
     dd: "The saving starts in January. The council spreads it across January to March for 12 month plans.",
     manual: "Adjust your payments to match the revised bill. Include your full 13 digit reference on bank transfers and standing orders.",
     paid: "Request a refund of any credit through MyNAC, the council’s online form or by phone.",
@@ -289,7 +305,7 @@ export const creditByCouncil: Record<string, LocalCredit> = {
 
 // Scottish Government finance circular 11/2026, paragraphs 10 to 17.
 type Question = { help?: string; showBand?: boolean; title: string; hint?: string; choices: [string, Step][] };
-export type Result = { kind?: "exempt" | "student" | "shared" | "reduction" | "unknownBill" | "water"; showBand?: boolean; verdict: "yes" | "no" | "check"; reason: string };
+export type Result = { kind?: "exempt" | "student" | "shared" | "reduction" | "unknownBill" | "water" | "moved" | "hmo"; showBand?: boolean; verdict: "yes" | "no" | "check"; reason: string };
 export type Step = Question | Result;
 
 const reduction: Result = { kind: "reduction", verdict: "yes", reason: "Council Tax Reduction counts in every band, even if it covers the whole bill. Second Adult Rebate counts too." };
@@ -315,11 +331,37 @@ export const studentQuestion = {
 
 export function studentResult(result: Result, area?: LocalCredit): Result {
   if (result.kind !== "student" || result.verdict !== "check") return result;
-  if (!area?.halls) return area ? studentCheck : result;
+  if (!area) return result;
+  if (!area.halls)
+    return result === studentRestricted
+      ? { ...studentCheck, reason: "We couldn’t find a rule from this council that leaves out halls or houses in multiple occupation (HMOs). Ask how it classed your home on 30 November 2026 and whether it qualifies." }
+      : studentCheck;
   const reason = "This council excludes houses in multiple occupation (HMOs) and purpose-built student housing.";
   return result === studentRestricted
     ? {kind: "student", verdict: "no", reason}
     : {kind: "student", verdict: "check", reason: reason + " Ask how it classed your home on 30 November 2026."};
+}
+// Some councils leave out every HMO, but national guidance includes homes with
+// these exemptions. Ask, then point out the clash.
+const exemptHome: Result = { ...exempt };
+export const exemptHmo: Result = { kind: "hmo", verdict: "check", reason: "The Scottish Government’s rules include this exemption, but this council says homes classed as houses in multiple occupation (HMOs) don’t qualify. Ask how it classed your home on 30 November 2026. If it was an HMO, ask the council to check your address against paragraph 16 of the national guidance." };
+export const hmoQuestion = {
+  title: "Was the home a house in multiple occupation (HMO)?",
+  hint: "That’s a home shared by three or more people from three or more families. It usually needs a licence from the council.",
+  choices: [["No", exemptHome], ["Yes", exemptHmo], ["I’m not sure", exemptHmo]],
+} satisfies Question;
+/** Drop answers that only make sense for the council chosen before. */
+export const withoutLocalAnswers = (steps: Step[]) =>
+  steps.filter((step) => step !== exemptHome && step !== exemptHmo);
+/** What the chosen council's own rules do to a national answer. */
+export function localStep(result: Result, area?: LocalCredit): Step {
+  return area?.halls && result.kind === "exempt" && result !== exemptHome ? hmoQuestion : studentResult(result, area);
+}
+// These councils leave out some homes that the national band rule would include.
+export function hallsNote(area?: LocalCredit) {
+  return area?.halls
+    ? "This council says houses in multiple occupation (HMOs) and housing built for students don’t qualify. If your home was either, check with the council before you count on the £100."
+    : "";
 }
 const studentExcluded: Result = { verdict: "no", reason: "The student exemption only qualifies in bands A to D." };
 const studentBand: Question = {
@@ -418,7 +460,7 @@ export const creditStart: Question = {
         ["I’m not sure", { verdict: "check", reason: "Ask the council if the home was exempt on 30 November 2026 because the resident was giving or receiving care elsewhere." }],
       ],
     }],
-    ["I moved and don’t know which address counts", { verdict: "check", reason: "Check where you lived on 30 November 2026. Ask the council for that address to check the final bill or closed account and confirm it has your new contact details." }],
+    ["I moved and don’t know which address counts", { kind: "moved", verdict: "check", reason: "Check where you lived on 30 November 2026. Ask the council for that address to check the final bill or closed account and confirm it has your new contact details." }],
     ["I’m not sure", { verdict: "check", reason: "Ask which address the council had as your main home on 30 November 2026. Check whose name was on the bill." }],
   ],
 };
@@ -441,7 +483,7 @@ export function paymentAdvice(area: LocalCredit, method: Method, balance: Balanc
   const wages = method === "payroll" && area.payroll;
   const lines: string[] = [];
   if (exempt) {
-    lines.push(area.exempt ?? "We couldn’t confirm a separate payment date or method for exempt homes. You don’t need to apply. Ask how the council will get in touch to pay you.");
+    lines.push(area.exempt ?? "We couldn’t confirm how or when this council pays exempt homes. Ask if you need to give bank details or request the payment.");
     if (kind === "exempt" && area.bandWarning) {
       lines.push("The council page mentions bands A to D. Paragraph 16 of the Scottish Government guidance covers this exemption in every band. If you’re in E to H, ask the council to check paragraph 16 before ruling you out.");
     }

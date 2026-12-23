@@ -1,6 +1,8 @@
 import {
   creditByCouncil,
+  exemptHmo,
   exemptionReasons,
+  hmoQuestion,
   studentQuestion,
   studentResult,
   type Method,
@@ -66,6 +68,8 @@ export const fields = [
   "household",
   "partnerAge",
   "partnerCare",
+  "jointCarers",
+  "sightLoss",
   "sameCare",
   "outsideCarer",
   "quickCare",
@@ -85,6 +89,7 @@ export const fields = [
   "renting",
   "liable",
   "band",
+  "disabledBand",
   "reduction",
   "discount",
   "november",
@@ -93,6 +98,7 @@ export const fields = [
   "oldReduction",
   "oldReason",
   "studentHome",
+  "sharedHome",
   "creditMethod",
   "creditBalance",
   "workAge",
@@ -145,6 +151,7 @@ export type Answers = Record<Field, string> & {
   childUnknown?: boolean;
   partnerDisabled?: boolean;
   partnerHelp?: boolean;
+  partnerComponent?: string;
   partnerCarer?: string;
   partnerPaid?: string;
   ownSavingsAge?: SavingsAge;
@@ -168,12 +175,67 @@ export const pensionRoute = (a: Answers) =>
   pensioner(a) && (!couple(a) || a.partnerAge === "Yes");
 export const working = (a: Answers) =>
   a.age === AGE.no && (!couple(a) || a.partnerAge === "No");
-export const qualifiesExtra = (a: Answers) =>
-  a.household === "Alone" &&
+export const jointCarers = {
+  none: "No, nobody",
+  one: "Yes, for one of the couple",
+  both: "Yes, for both",
+  unsure: "Not sure",
+};
+// Pension Credit pays the severe disability addition for a couple only when
+// both partners have a qualifying award and no other adult lives with them.
+const bothDisabled = (a: Answers) =>
+  pensionRoute(a) &&
+  couple(a) &&
   !a.sharedAdults &&
   a.disability === "Yes" &&
-  a.component === "Yes" &&
-  a.carerPaid === "No";
+  !!a.partnerDisabled;
+export const asksJointCarers = (a: Answers) =>
+  bothDisabled(a) && a.component === "Yes" && a.partnerComponent === "Yes";
+export const sightLoss = {
+  no: "No",
+  unpaid: "Yes, and nobody is paid to care for the one with the payment",
+  paid: "Yes, and someone is paid to care for the one with the payment",
+  unsure: "Not sure",
+};
+// One award is enough when the other partner is blind or severely sight impaired.
+export const asksSightLoss = (a: Answers) =>
+  pensionRoute(a) &&
+  couple(a) &&
+  !a.sharedAdults &&
+  (a.disability === "Yes" && a.component === "Yes") !==
+    (!!a.partnerDisabled && a.partnerComponent === "Yes") &&
+  !(a.disability === "Yes" && ["", "Not sure"].includes(a.component)) &&
+  !(a.partnerDisabled && a.partnerComponent === "Not sure");
+export function disabilityExtra(a: Answers) {
+  if (asksSightLoss(a))
+    return a.sightLoss === sightLoss.unpaid ? severeDisabilityExtra : 0;
+  if (asksJointCarers(a))
+    return a.jointCarers === jointCarers.none
+      ? pence(severeDisabilityExtra * 2)
+      : a.jointCarers === jointCarers.one
+        ? severeDisabilityExtra
+        : 0;
+  return a.household === "Alone" &&
+    !a.sharedAdults &&
+    a.disability === "Yes" &&
+    a.component === "Yes" &&
+    a.carerPaid === "No"
+    ? severeDisabilityExtra
+    : 0;
+}
+export const qualifiesExtra = (a: Answers) => disabilityExtra(a) > 0;
+// True while a couple's addition is possible but an answer is missing.
+export const extraUnknown = (a: Answers) =>
+  (asksSightLoss(a) && ["", sightLoss.unsure].includes(a.sightLoss)) ||
+  bothDisabled(a) &&
+  a.component !== "No" &&
+  a.partnerComponent !== "No" &&
+  !(
+    asksJointCarers(a) &&
+    [jointCarers.none, jointCarers.one, jointCarers.both].includes(
+      a.jointCarers,
+    )
+  );
 export const moneyFields = [
   "pension",
   "savings",
@@ -186,7 +248,9 @@ export const moneyFields = [
 export const countFields = ["children", "young"];
 export const numeric = (k: string) =>
   moneyFields.includes(k) || countFields.includes(k);
-const pence = (n: number) => Math.round(n * 100 + 1e-7) / 100;
+function pence(n: number) {
+  return Math.round(n * 100 + 1e-7) / 100;
+}
 export function basicCredit(
   pension: number,
   savings: number,
@@ -308,15 +372,19 @@ export function healthStatus(a: Answers) {
   const people = [[a.healthWork, a.healthAmount]];
   if (couple(a)) people.push([a.partnerWork, a.partnerAmount]);
   const amounts = people.map(([state, rate]) => {
-    if (state !== workHealth.decision) return 0;
-    if (a.uc !== "Yes") return null;
+    if (state !== workHealth.decision || a.uc !== "Yes") return 0;
     if (rate === healthRates.high) return 429.8;
     if (rate === healthRates.low) return 217.26;
     return rate === healthRates.lcw ? 0 : null;
   });
   const amount = Math.max(...amounts.map((v) => v ?? 0));
   const pending = people.some(
-    ([state]) => state === workHealth.pending || state === workHealth.unsure,
+    ([state]) =>
+      state === workHealth.pending ||
+      state === workHealth.unsure ||
+      // Without a Universal Credit award there's no health amount to read, so
+      // show the basic estimate and leave the possible extra out of totals.
+      (state === workHealth.decision && a.uc !== "Yes"),
   );
   const status = carerStatus(a);
   const overlap = !!(
@@ -327,12 +395,21 @@ export function healthStatus(a: Answers) {
   const review =
     amounts.includes(null) ||
     (overlap && amounts.length === 2 && amounts.every(Boolean));
+  // Someone with LCWRA can't also have the carer element, but a partner without
+  // it can. Two people caring for the same person still share one element.
+  const own = status.ownUC && !amounts[0],
+    other = status.otherUC && !amounts[1];
+  const carers =
+    own && other && a.sameCare !== "Yes" ? 2 : Number(own || other);
   return {
     amount,
     pending,
     review,
     overlap,
-    limited: people.some(([state]) => state === workHealth.decision),
+    carer: status.review ? 0 : pence(carers * 209.34),
+    limited:
+      a.uc === "Yes" &&
+      people.some(([state]) => state === workHealth.decision),
   };
 }
 export function capExempt(a: Answers) {
@@ -368,6 +445,18 @@ export const sharedRateApplies = (a: Answers) =>
   under35RentRate(a) === "shared";
 export const childcarePlaces = (a: Answers) =>
   a.childcareCount ?? Number(a.children);
+// Band A homes with the disability reduction pay five ninths of band D.
+// The reduction follows the adapted home, so nobody needs a disability award.
+export const asksDisabledBand = (a: Answers) => a.band === "A";
+export function bandChargeFor(
+  a: Answers,
+  rates?: Partial<Record<string, number>>,
+) {
+  if (!asksDisabledBand(a) || a.disabledBand === "No") return rates?.[a.band];
+  return a.disabledBand === "Yes" && rates?.D
+    ? pence((rates.D * 5) / 9)
+    : undefined;
+}
 export function questionsFor(a: Answers): Field[] {
   const q: Field[] = ["council", "age"];
   if (!pensioner(a) && a.age !== AGE.no) return q;
@@ -382,10 +471,12 @@ export function questionsFor(a: Answers): Field[] {
     !a.awardName &&
     a.disability === "Yes" &&
     pensioner(a) &&
-    a.household === "Alone"
+    (a.household === "Alone" || (pensionRoute(a) && couple(a) && !a.sharedAdults))
   ) {
     q.push("component");
   }
+  if (asksJointCarers(a)) q.push("jointCarers");
+  if (asksSightLoss(a)) q.push("sightLoss");
   if (
     a.household === "Alone" &&
     !a.sharedAdults &&
@@ -468,7 +559,7 @@ export function questionsFor(a: Answers): Field[] {
         q.push("workSimple");
         if (a.workSimple === "Yes") {
           q.push("pay");
-          if (a.healthWork === workHealth.no && a.pay === "0")
+          if (a.healthWork === workHealth.no && a.pay !== "" && Number(a.pay) === 0)
             q.push("jobSearch");
           if (+a.children) {
             if (!a.childSummary) q.push("first");
@@ -484,7 +575,9 @@ export function questionsFor(a: Answers): Field[] {
 
   q.push("liable");
   if (a.liable === "Yes") {
-    q.push("band", "reduction");
+    q.push("band");
+    if (asksDisabledBand(a)) q.push("disabledBand");
+    q.push("reduction");
     if (a.household === "Alone") q.push("discount");
   }
   return q;
@@ -497,7 +590,7 @@ export function jobSearchApplies(a: Answers) {
     a.workAge !== "Under 18" &&
     a.healthWork === workHealth.no &&
     (a.circumstance === "Lost a job or stopped work" ||
-      (a.pay !== "" && Number(a.pay) === 0 && !a.estimatedPay))
+      (a.pay !== "" && Number(a.pay) === 0))
   );
 }
 
@@ -509,7 +602,7 @@ export function optionalFields(a: Answers): Field[] {
   if (
     a.circumstance === "Lost a job or stopped work" &&
     jobSearchApplies(a) &&
-    a.pay !== "0"
+    (a.pay === "" || Number(a.pay) !== 0)
   )
     fields.push("jobSearch");
   if (a.age === AGE.no && !a.ownBand) fields.push("access");
@@ -526,6 +619,7 @@ export function clean(a: Answers) {
   if (!couple(next) || !next.partnerCare) {
     delete next.partnerDisabled;
     delete next.partnerHelp;
+    delete next.partnerComponent;
     delete next.partnerCarer;
     delete next.partnerPaid;
   }
@@ -612,14 +706,19 @@ export function clean(a: Answers) {
     );
   return next;
 }
+// "Different bill" is the same home with a new band or reduction. Only people
+// who moved get an old council's rules for homes people have left.
+export const movedHome = (a: Answers) => a.november === "Moved home";
+export const billChanged = (a: Answers) =>
+  movedHome(a) || a.november === "Different bill";
 export function energyRoute(a: Answers) {
   if (
     a.november === "Exempt" ||
-    (a.november === "Different bill" && a.oldBand === "Exempt")
+    (billChanged(a) && a.oldBand === "Exempt")
   )
     return "exempt";
   const same = a.november === "Same bill and reduction";
-  if (!same && a.november !== "Different bill") return "check";
+  if (!same && !billChanged(a)) return "check";
   if (same && a.liable !== "Yes") return "check";
   const band = same ? a.band : a.oldBand;
   return ["A", "B", "C", "D"].includes(band) ||
@@ -631,7 +730,7 @@ export function energyRoute(a: Answers) {
 // council for the November payment just because it was selected earlier.
 export function energyFacts(a: Answers) {
   const route = energyRoute(a);
-  const slug = a.november === "Different bill" ? a.oldCouncil : a.council;
+  const slug = movedHome(a) ? a.oldCouncil : a.council;
   const exemption =
     route === "exempt" ? exemptionReasons.get(a.oldReason) : undefined;
   const reason =
@@ -642,7 +741,10 @@ export function energyFacts(a: Answers) {
           )?.[1] ?? exemption,
           creditByCouncil[slug],
         )
-      : exemption;
+      : exemption?.kind === "exempt" && creditByCouncil[slug]?.halls
+        ? (hmoQuestion.choices.find(([label]) => label === a.sharedHome)?.[1] ??
+          exemptHmo)
+        : exemption;
   const eligible = route === "credit" || reason?.verdict === "yes";
   const local = eligible && slug ? creditByCouncil[slug] : undefined;
   const exempt = reason?.kind === "exempt" || reason?.kind === "student";
@@ -665,9 +767,10 @@ export function energyFacts(a: Answers) {
 }
 export function energyQuestions(a: Answers): Field[] {
   const fields: Field[] = ["november"];
-  const { route, local, exempt, bank, payroll } = energyFacts(a);
-  if (a.november === "Different bill") {
-    fields.push("oldCouncil", "oldBand");
+  const { route, slug, local, exempt, bank, payroll } = energyFacts(a);
+  if (billChanged(a)) {
+    if (movedHome(a)) fields.push("oldCouncil");
+    fields.push("oldBand");
     if (a.oldBand && !["A", "B", "C", "D", "Exempt"].includes(a.oldBand))
       fields.push("oldReduction");
   }
@@ -675,6 +778,11 @@ export function energyQuestions(a: Answers): Field[] {
     fields.push("oldReason");
     if (exemptionReasons.get(a.oldReason)?.kind === "student")
       fields.push("studentHome");
+    if (
+      exemptionReasons.get(a.oldReason)?.kind === "exempt" &&
+      creditByCouncil[slug]?.halls
+    )
+      fields.push("sharedHome");
   }
   if (local && !exempt && !local.contactOnly && local.note) {
     if (local.dd || local.manual || local.ten || local.twelve || local.payroll)
@@ -703,17 +811,21 @@ export function creditEstimate(a: Answers) {
     +a.pension,
     +a.savings,
     a.frequency,
-    (qualifiesExtra(a) ? severeDisabilityExtra : 0) + carer.pcExtra,
+    disabilityExtra(a) + carer.pcExtra,
     couple(a),
   );
+  const pendingExtra = extraUnknown(a);
   const guarantee = Math.max(0, pence(base.amount - carer.weekly));
   const income = pence(base.weekly + base.deemed + carer.weekly);
   const savings =
     savingsAge(a) === "before"
       ? savingsCredit(income, income, base.minimum, couple(a))
       : 0;
+  // A possible disability addition could turn £0 into an award.
+  if (pendingExtra && !guarantee && !savings) return null;
   return {
     ...base,
+    pendingExtra,
     guarantee,
     savings,
     income,
@@ -785,9 +897,7 @@ export function universal(a: Answers, net = +a.pay) {
   const { standard, children, disability } = parts;
   const rent = tenant(a) ? +a.housing : 0;
   const status = carerStatus(a),
-    carer = health.overlap
-      ? Math.max(0, pence(status.ucExtra - 209.34))
-      : status.ucExtra;
+    carer = health.carer;
   const care =
     childcarePlaces(a) > 0
       ? Math.min(
@@ -817,10 +927,11 @@ export function universal(a: Answers, net = +a.pay) {
     ),
   );
   const limit = couple(a) || +a.children ? 1835 : 1229.42;
+  // Universal Credit Regulations 2013, reg. 81: the cap can't take the childcare part.
   const capRisk =
     !capExempt(a) &&
     net < 881 &&
-    amount + (childBenefitWeekly(+a.children) * 52) / 12 > limit;
+    amount - care + (childBenefitWeekly(+a.children) * 52) / 12 > limit;
   return {
     standard,
     rent,
@@ -1058,7 +1169,13 @@ export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
   const future = pcAfter && withPossibleCarerAward(scenario);
   if (future && pcAfter) {
     const withCare = creditEstimate(future);
-    if (withCare && withCare.amount > pcAfter.amount) {
+    // Money paid for looking after either partner can cut a couple's addition.
+    const cutsExtra =
+      couple(scenario) &&
+      qualifiesExtra(scenario) &&
+      !!withCare &&
+      withCare.carer.weekly > pcAfter.carer.weekly;
+    if (withCare && !cutsExtra && withCare.amount > pcAfter.amount) {
       const extra = pence(withCare.amount - pcAfter.amount);
       const combined = scenario !== a;
       const payment = pence(withCare.carer.weekly - pcAfter.carer.weekly);
@@ -1089,26 +1206,36 @@ export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
   const hasOrUnlocksGuarantee =
     (a.credit === "Yes" && a.guarantee === "Yes") ||
     Boolean(pcAfter?.guarantee);
+  const pair = couple(a) && !a.sharedAdults && pensionRoute(a);
   if (
-    alone &&
-    pensioner(a) &&
+    (pair || (alone && pensioner(a))) &&
     a.liable === "Yes" &&
     a.reduction === "No" &&
     bandCharge &&
     hasOrUnlocksGuarantee
   ) {
     // Round the discount first so the two amounts never exceed the bill by a penny.
-    const netBill = pence(bandCharge - pence(bandCharge / 4));
+    const netBill = pair
+      ? bandCharge
+      : pence(bandCharge - pence(bandCharge / 4));
     steps.push({
       key: "ctr",
-      title: "Council Tax Reduction after the single person discount",
+      title: pair
+        ? "Council Tax Reduction"
+        : "Council Tax Reduction after the single person discount",
       weekly: null,
       yearly: netBill,
       opensAfter: condition ? "Guarantee Credit after " + condition : null,
       note:
-        "Ask the council now, even if a Pension Credit claim is pending. This example assumes a 25% discount and full help with the balance. Water charges are separate." +
+        "Ask the council now, even if a Pension Credit claim is pending. " +
+        (pair
+          ? "This example assumes full help with the bill."
+          : "This example assumes a 25% discount and full help with the balance.") +
+        " Water charges are separate." +
         (condition
-          ? " We’ve shown the full balance here only if " +
+          ? (pair
+              ? " We’ve shown the full bill here only if "
+              : " We’ve shown the full balance here only if ") +
             condition +
             (condition.startsWith("both") ? " lead" : " leads") +
             " to Guarantee Credit."
@@ -1220,7 +1347,7 @@ export function revised(a: Answers, k: Field, value: string) {
         "oldReduction",
       ].includes(k)
     ) {
-      next.studentHome = "";
+      next.studentHome = next.sharedHome = "";
       next.creditMethod = "";
       next.creditBalance = "";
     }
@@ -1270,6 +1397,8 @@ export function revised(a: Answers, k: Field, value: string) {
     if (k === "children" || k === "household" || k === "age") {
       if (a.rentEstimate && a.renting === HOME.private) next.housing = "";
     }
+    if (["disability", "component", "partnerCare", "caring"].includes(k))
+      next.jointCarers = next.sightLoss = "";
     if (["caring", "partnerCare", "carerAward", "carerQualifies"].includes(k)) {
       next.sameCare = "";
       next.outsideCarer = "";
@@ -1294,7 +1423,7 @@ export function revised(a: Answers, k: Field, value: string) {
       next.scp = "";
     }
     if (
-      ["liable", "band", "reduction"].includes(k) &&
+      ["liable", "band", "disabledBand", "reduction"].includes(k) &&
       next.november === "Same bill and reduction"
     )
       next.november = "";
@@ -1322,6 +1451,8 @@ const stages: Field[][] = [
     "outsideCarer",
     "sameCare",
     "partnerCare",
+    "jointCarers",
+    "sightLoss",
     "carerQualifies",
     "carerPay",
   ],
@@ -1348,7 +1479,7 @@ const stages: Field[][] = [
     "jobSearch",
     "savings",
   ],
-  ["liable", "band", "reduction", "discount"],
+  ["liable", "band", "disabledBand", "reduction", "discount"],
 ];
 
 export const stageNames = [

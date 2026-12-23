@@ -3,6 +3,10 @@ import {
   healthStatus,
   workHealth,
   creditEstimate,
+  asksJointCarers,
+  asksSightLoss,
+  couple,
+  extraUnknown,
   moneyFor,
   pensioner,
   pensionRoute,
@@ -98,6 +102,23 @@ export function calculationGap(
         name +
         " figure until the carer payments are clear. Check the award letter or call for advice.",
     };
+  if (pension && couple(a) && extraUnknown(a) && !+a.children) {
+    const estimate = creditEstimate(a);
+    if (estimate || (a.simple === "Yes" && +a.pension >= 0 && a.pension))
+      return {
+        message:
+          asksSightLoss(a)
+            ? "Pension Credit could be £86.05 a week higher if the partner without a disability payment is blind or severely sight impaired."
+            : "Pension Credit could be up to £172.10 a week higher if both partners get a qualifying disability payment. Check both letters and whether anyone is paid a carer benefit for either partner.",
+        edit: asksSightLoss(a)
+          ? "sightLoss"
+          : asksJointCarers(a)
+          ? "jointCarers"
+          : a.component === "Yes"
+            ? "partnerCare"
+            : "disability",
+      };
+  }
   if (pension && a.credit === "Not sure" && !a.compareCredit)
     return {
       message:

@@ -231,6 +231,28 @@ export function componentFor(name: string, part: string) {
         : "Not sure";
   return name === "No disability payment" ? "No" : "Not sure";
 }
+// Childcare can count when one partner works and the other can't look after the
+// children. Universal Credit Regulations 2013, reg. 32.
+export const childcareWork = {
+  yes: "Yes",
+  one: "One partner works and the other can’t look after the children",
+  no: "No",
+  unsure: "Not sure",
+};
+export const childcareReasons = {
+  health: "The DWP has decided they have limited capability for work",
+  carer: "They care for a severely disabled person for at least 35 hours a week",
+  away: "They’re away from home for now, such as in hospital",
+  other: "Another reason or not sure",
+};
+export const childcareCounts = (work: string, reason: string) =>
+  work === childcareWork.yes ||
+  (work === childcareWork.one &&
+    [
+      childcareReasons.health,
+      childcareReasons.carer,
+      childcareReasons.away,
+    ].includes(reason));
 export function careHours(days: string, hours: string) {
   if (!/^[1-7]$/.test(days) || !valid(hours, 24)) return null;
   return round(+days * +hours);

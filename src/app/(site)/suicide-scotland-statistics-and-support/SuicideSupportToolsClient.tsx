@@ -429,7 +429,7 @@ const SITUATIONS: { id: SituationId; label: string; intro: string; cards: Suppor
         tag: "Refused claim?",
         name: "Challenge a benefit or grant no",
         icon: "clipboard",
-        body: "Around half of challenged Crisis Grants and ADP claims get changed. Build a free review note.",
+        body: "A first no can be changed. Check the deadline and build a free review note.",
         phoneNote: "Free SPSO checks: 0800 014 7299",
         ctaLabel: "Open free refusal builder",
         href: "/benefit-or-crisis-grant-rejected-scotland",

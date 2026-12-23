@@ -192,6 +192,7 @@ export default function Post() {
         Give your claim number and the date. Say which part you think is wrong, what staff missed
         and what you need now. Include any proof you have. A different officer should look at it
         within two working days. You can <Link href="/benefit-or-crisis-grant-rejected-scotland">write your review request here</Link>.
+        It’s worth doing. Councils changed <Link href="/blog/crisis-grant-refused-review-scotland">more than 1 in 3 decisions</Link> when people asked last year.
       </P>
       <P>
         Still unhappy? Ask the <a href="https://swf.spso.org.uk/information-leaflet">Scottish Public Services Ombudsman</a> to

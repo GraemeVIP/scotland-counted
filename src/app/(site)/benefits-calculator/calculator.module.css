@@ -229,7 +229,7 @@
   font-weight: 680;
   color: var(--ink);
 }
-.proofGrid dd {
+.proofGrid dd:first-of-type {
   order: 1;
   margin: 0;
   font-size: clamp(28px, 3vw, 34px);
@@ -238,6 +238,13 @@
   letter-spacing: -0.03em;
   color: var(--action-text);
   font-variant-numeric: tabular-nums;
+}
+.proofGrid dd + dd {
+  order: 3;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink-2);
 }
 .trustFoot {
   margin-top: 30px;
@@ -289,6 +296,8 @@
   .trustHead p:last-child { font-size: 16px; }
   .proofGrid { gap: 8px; margin-top: 16px; }
   .proofGrid > div { padding: 12px; }
+  .proofGrid dd + dd { font-size: 15px; }
+  .proofGrid { overflow-wrap: anywhere; }
   .trustFoot { margin-top: 16px; padding-top: 14px; }
   .trustLink { white-space: normal; }
 }
@@ -1413,11 +1422,6 @@
   }
 }
 
-.checkEvidence { margin-top: 16px; }
-.checkEvidence summary { cursor: pointer; color: var(--action-text); font-weight: 650; padding-block: 12px; font-size: 17px; }
-.checkEvidence > div { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); }
-.checkEvidence p { background: var(--surface-2); padding: 16px; border-radius: 12px; color: var(--ink-2); font-size: 16px; }
-.checkEvidence strong { color: var(--ink); }
 .answers .optional + .optional, .answers .optional + .note { margin-top: 20px; }
 .shell [data-placement="result"] a { color: #fff; }
 .shell [data-placement="result"] a:hover { color: #ffdb82; }
