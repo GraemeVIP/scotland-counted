@@ -171,7 +171,7 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
 
   it("enforces zero duplicate editorial images across ALL articles in posts.ts and verifies every file exists", () => {
     const postsSource = fs.readFileSync(path.join(ROOT, "src/lib/data/posts.ts"), "utf8");
-    const blocks = postsSource.split(/\n  \{\n    slug: /).slice(1);
+    const blocks = postsSource.split("export const posts: Post[] = [")[1].split(/\n  \{\n    slug: /).slice(1);
     const seen = new Map<string, string>();
     const hubImages = new Set([
       "/images/editorial/mp-expenses-scotland-hub.webp",
@@ -182,9 +182,15 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
     for (const block of blocks) {
       const slugMatch = block.match(/^"([^"]+)"/);
       const imgMatch = block.match(/image:\s*\{[\s\S]*?src:\s*"([^"]+)"/);
-      if (!slugMatch || !imgMatch) continue;
+      if (!slugMatch) continue;
+      assert.ok(imgMatch, `Missing editorial photograph for ${slugMatch[1]}`);
       const slug = slugMatch[1];
       const img = imgMatch[1];
+
+      assert.match(img, /^\/images\/editorial\//);
+      const share = block.match(/shareImage:\s*\{\s*src:\s*"([^"]+)"/)?.[1] ?? `/images/share/${slug}.jpg`;
+      assert.match(share, /\.(jpe?g|png)$/i);
+      assert.ok(fs.existsSync(path.join(ROOT, "public", share)), `Missing share photo for ${slug}: ${share}`);
 
       const diskPath = path.join(ROOT, "public", img);
       assert.ok(fs.existsSync(diskPath), `Missing image file on disk for ${slug}: ${diskPath}`);

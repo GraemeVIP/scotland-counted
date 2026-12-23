@@ -444,8 +444,8 @@ export const HUBS: Hub[] = [
 export const INVESTIGATIONS: NavItem = { href: "/blog/category/politics-explained", label: "Investigations" };
 
 /**
- * The red Investigations menu in the header. It opens a panel like the six
- * sections, with a featured investigation. Kept out of HUBS so the
+ * The topic links for Investigations. The header adds the newest stories
+ * from the article catalogue. Kept out of HUBS so the
  * seven sections (and the footer columns built from them) stay as they are.
  */
 export const INVESTIGATIONS_HUB: Hub = {
@@ -465,11 +465,13 @@ export const INVESTIGATIONS_HUB: Hub = {
     {
       heading: "Health, housing and councils",
       items: [
-        { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths", tag: "New" },
+        { href: "/blog/how-to-cut-homelessness-in-scotland", label: "How to cut homelessness in Scotland" },
+        { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths" },
+        { href: "/blog/rough-sleeping-scotland-christmas", label: "Rough sleeping in Scotland" },
         { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short" },
         { href: "/blog/scottish-councils-school-taxi-spending", label: "£94 million on school taxis" },
         { href: "/blog/crisis-grant-acceptance-rates-scotland-councils", label: "Who gets a Crisis Grant?" },
-        { href: "/blog/crisis-grant-refused-review-scotland", label: "Refused a Crisis Grant?", tag: "New" },
+        { href: "/blog/crisis-grant-refused-review-scotland", label: "Refused a Crisis Grant?" },
         { href: "/blog/north-ayrshire-crime-fell-scotland", label: "Where did crime fall?" },
       ],
     },
@@ -500,6 +502,28 @@ export const INVESTIGATIONS_HUB: Hub = {
     { href: "/mp-expenses-scotland#all-stories", label: "All expenses stories" },
   ],
 };
+
+/** One dated list for both menus. Keep the shorter link titles where available. */
+export function investigationsMenu(articles: NavItem[]): Hub {
+  const latest = articles.slice(0, 6);
+  // Leave lookup tools first, then use publication order within each topic too.
+  const order = new Map(articles.map((item, index) => [item.href, index]));
+  const { groups } = INVESTIGATIONS_HUB;
+  const titles = new Map(groups.flatMap(group => group.items.map(item => [item.href, item.label] as const)));
+  const recent = new Set(latest.map(item => item.href));
+  return {
+    ...INVESTIGATIONS_HUB,
+    groups: [
+      { heading: "Latest investigations", items: latest.map(item => ({ ...item, label: titles.get(item.href) ?? item.label })) },
+      ...groups.map(group => ({
+        ...group,
+        items: group.items
+          .filter(item => !recent.has(item.href))
+          .sort((a, b) => (order.get(a.href) ?? -1) - (order.get(b.href) ?? -1)),
+      })),
+    ].filter(group => group.items.length > 0),
+  };
+}
 
 /** Every post: explainers, guides and investigations. Phone menu, 404 and /browse. */
 export const EXPLAINERS: NavItem = { href: "/blog", label: "Explainers" };

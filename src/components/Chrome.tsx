@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ScrollProgress } from "@/components/Motion";
-import { ABOUT, EVIDENCE, INVESTIGATIONS, INVESTIGATIONS_HUB, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
+import { ABOUT, EVIDENCE, INVESTIGATIONS, type Hub, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
 import { HubPanel, MobileMenu } from "@/components/SiteMenu";
 import { BrandLogo } from "@/components/BrandLogo";
 import styles from "./Header.module.css";
@@ -71,7 +71,8 @@ function ThemeToggle() {
   );
 }
 
-export function Header() {
+export function Header({ investigations }: { investigations: Hub }) {
+  const hubs = [...HUBS, investigations];
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -149,7 +150,7 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className={styles.navigation}>
-          {[...HUBS, INVESTIGATIONS_HUB].map(hub => {
+          {hubs.map(hub => {
             const expanded = openHub === hub.id;
             return (
               <button
@@ -217,7 +218,7 @@ export function Header() {
         <>
           <div aria-hidden="true" onClick={closePanel} className="hidden xl:block fixed inset-0 -z-10 bg-[rgba(4,17,47,0.42)]" />
           <div className="absolute inset-x-0 top-full px-3 sm:px-5">
-            <HubPanel hubId={openHub} onNavigate={closePanel} />
+            <HubPanel hub={hubs.find(hub => hub.id === openHub)!} onNavigate={closePanel} />
           </div>
         </>
       )}
@@ -244,7 +245,7 @@ export function Header() {
       whatever the header is doing.
     */}
     {open && (
-      <MobileMenu pathname={pathname} onNavigate={() => setMenuPath(null)} onClose={() => setMenuPath(null)} />
+      <MobileMenu hubs={hubs} pathname={pathname} onNavigate={() => setMenuPath(null)} onClose={() => setMenuPath(null)} />
     )}
     </>
   );

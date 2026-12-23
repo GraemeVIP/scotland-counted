@@ -98,7 +98,7 @@ export default async function BlogCategory(props: { params: Promise<{ category: 
       <Page>
         <CompactHeader eyebrow="Explained" title={seo.h1} lede={seo.description} />
         <ContentFrame>
-          <SectionStarters section={category.slug} className="mb-8" />
+          {category.slug !== "politics-explained" && <SectionStarters section={category.slug} className="mb-8" />}
           <BlogList
             posts={categoryPosts}
             activeCategory={category.slug as PostCategorySlug}

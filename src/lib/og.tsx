@@ -472,7 +472,7 @@ export function ogInvestigationCard({
                     color: MUTED,
                   }}
                 >
-                  {subtitle.length > 135 ? `${subtitle.slice(0, 132)}...` : subtitle}
+                  {subtitle.length > 160 ? `${subtitle.slice(0, 160).replace(/\s+\S*$/, "")}…` : subtitle}
                 </div>
               ) : null}
             </div>
