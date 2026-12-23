@@ -50,8 +50,8 @@ const range = bandDRange();
  * quietly lost.
  */
 
-// One tab per topic, the topic with the newest article first. Six cards each:
-// the full shelf is one tap away on /blog.
+// One tab per topic, the topic with the newest article first. Every article is
+// included, so each one keeps a direct link from the homepage.
 const homeTopics: RailTopic[] = groupByTopic(postsByDate())
   .sort((a, b) => b.items[0].date.localeCompare(a.items[0].date))
   .map(({ topic, items }) => ({
@@ -59,7 +59,7 @@ const homeTopics: RailTopic[] = groupByTopic(postsByDate())
     name: topic.name,
     color: topicColor(topic),
     total: items.length,
-    cards: items.slice(0, 6).map((post) => ({
+    cards: items.map((post) => ({
       href: postPath(post.slug),
       title: post.title,
       standfirst: post.standfirst,

@@ -138,7 +138,10 @@ function Shelf({ topic, posts }: { topic: Topic; posts: Post[] }) {
         <h2 id={headingId} className="h2">
           {topic.name}
         </h2>
-        <p className="mt-1.5 text-[16.5px] leading-[1.5] text-[var(--ink-2)]">{topic.line}</p>
+        {/* The line describes the whole topic, so leave it off when a section page shows only part of it. */}
+        {posts.length === topic.slugs.length && (
+          <p className="mt-1.5 text-[16.5px] leading-[1.5] text-[var(--ink-2)]">{topic.line}</p>
+        )}
       </div>
 
       <div className={`grid gap-3 md:gap-5 ${COLUMNS[cards.length]}`}>

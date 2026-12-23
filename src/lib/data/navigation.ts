@@ -470,6 +470,7 @@ export const INVESTIGATIONS_HUB: Hub = {
         { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "£67,519 on London hotels" },
         { href: "/blog/kilmarnock-mp-23437-electricity-bill", label: "£23,437 energy bill" },
         { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights" },
+        { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
       ],
     },
     {

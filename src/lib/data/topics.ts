@@ -142,7 +142,7 @@ export const topics: Topic[] = [
   {
     id: "mp-expenses",
     name: "MP expenses",
-    line: "What Scotland’s MPs claimed and what taxpayers paid for.",
+    line: "What Scotland’s MPs claimed, what taxpayers paid and who gave MPs gifts.",
     hue: "reps",
     slugs: [
       "scottish-mps-flights-climate-expenses",
