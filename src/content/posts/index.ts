@@ -1,6 +1,9 @@
 import HomelessnessScotland from "./how-to-cut-homelessness-in-scotland";
 import RoughSleepingChristmas from "./rough-sleeping-scotland-christmas";
 import GrampianCancerSurgery from "./nhs-grampian-cancer-surgery";
+import MareeToddMiami from "./maree-todd-miami-car-hire";
+import ScammedBankRefund from "./scammed-bank-refund-scotland";
+import ScotlandAeWaits from "./scotland-ae-waiting-times";
 import MinisterialCars from "./snp-ministerial-cars-scotland";
 import RentInvestigation from "./scotland-rent-gap-investigation";
 import UniversityEntry from "./simd-university-entry-scotland";
@@ -95,6 +98,9 @@ export const postBodies: Record<string, ComponentType> = {
   "how-to-cut-homelessness-in-scotland": HomelessnessScotland,
   "rough-sleeping-scotland-christmas": RoughSleepingChristmas,
   "nhs-grampian-cancer-surgery": GrampianCancerSurgery,
+  "maree-todd-miami-car-hire": MareeToddMiami,
+  "scammed-bank-refund-scotland": ScammedBankRefund,
+  "scotland-ae-waiting-times": ScotlandAeWaits,
   "snp-ministerial-cars-scotland": MinisterialCars,
   "scotland-rent-gap-investigation": RentInvestigation,
   "christmas-suicide-myth-new-years-day-scotland": ChristmasSuicideMythNewYearsDayScotland,

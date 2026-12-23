@@ -489,6 +489,7 @@ export const INVESTIGATIONS_HUB: Hub = {
       heading: "Scottish politics",
       items: [
         { href: "/blog/snp-ministerial-cars-scotland", label: "Scottish ministers’ car journeys" },
+        { href: "/blog/maree-todd-miami-car-hire", label: "£5,458 on World Cup car hire" },
         { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
         { href: "/blog/msp-edinburgh-flats-commuter-belt", label: "£623,696 on MSPs’ Edinburgh flats" },
         { href: "/blog/msp-expenses-scotland-investigation", label: "MSP expenses by party" },
