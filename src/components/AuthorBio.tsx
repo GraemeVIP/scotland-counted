@@ -5,7 +5,7 @@ import { ExplainText } from "@/components/ExplainServer";
  * Editorial standard note shown at the end of articles so readers can verify
  * where figures come from, how they are checked, and how errors are handled.
  */
-export default function AuthorBio({ className = "" }: { className?: string }) {
+export default function AuthorBio({ className = "", paymentGuide = false }: { className?: string; paymentGuide?: boolean }) {
   return (
     <aside
       className={`rounded-[var(--r-m)] bg-[var(--surface-2)] border border-[var(--rule)] p-6 sm:p-7 ${className}`}
@@ -13,13 +13,16 @@ export default function AuthorBio({ className = "" }: { className?: string }) {
       <p className="ui text-[15px] font-[600] text-[var(--ink-2)] mb-3">How this page was checked</p>
 
       <p className="text-[16.5px] leading-[1.6] text-[var(--ink-2)] max-w-[60ch]">
-        <ExplainText>
+        {paymentGuide ? <>
+          We used the Scottish Government rules to check who gets the £100. We checked each council’s own site for dates and refunds.
+          Where we couldn’t find a date, we say so. You can open the council link in your result.
+        </> : <ExplainText>
           Scotland Counted is an independent record of poverty, work and living costs in Scotland. It is
           not a newspaper and not a campaign group. Every figure on it is taken from the original
           publisher, such as the Scottish Government, the ONS, DWP records, IPSA (the body that pays
           MPs&apos; expenses), the UK and Scottish Parliaments or named academic work, never from
           someone else&apos;s write up of them.
-        </ExplainText>
+        </ExplainText>}
       </p>
 
       <p className="text-[16.5px] leading-[1.6] text-[var(--ink-2)] mt-3 max-w-[60ch]">

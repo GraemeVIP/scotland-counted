@@ -114,6 +114,7 @@ export function renderPostOg(slug: string) {
     title: post.title,
     subtitle: post.description,
     photoPath: post.shareImage?.src ?? null,
+    widePhoto: slug === "100-energy-payment-scotland",
   });
 }
 

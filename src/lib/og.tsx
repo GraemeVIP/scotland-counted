@@ -373,6 +373,7 @@ export function ogInvestigationCard({
   stat,
   statTone = "bad",
   photoPath,
+  widePhoto = false,
   person,
 }: {
   eyebrow: string;
@@ -382,11 +383,14 @@ export function ogInvestigationCard({
   stat?: string;
   statTone?: "accent" | "bad" | "good" | "amber" | "white";
   photoPath?: string | null;
+  widePhoto?: boolean;
   person?: { name: string; place: string; photoPath?: string | null };
 }) {
   const photo = loadPublicImage(photoPath);
   const avatar = loadPublicImage(person?.photoPath);
   const hasRightPhoto = Boolean(photo);
+  const photoWidth = widePhoto ? 520 : 390;
+  const photoHeight = widePhoto ? 285 : 390;
 
   const titleSize = hasRightPhoto
     ? title.length > 72
@@ -516,8 +520,8 @@ export function ogInvestigationCard({
             <div
               style={{
                 display: "flex",
-                width: 390,
-                height: 390,
+                width: photoWidth,
+                height: photoHeight,
                 borderRadius: 20,
                 overflow: "hidden",
                 border: `2px solid ${BORDER}`,
@@ -528,8 +532,8 @@ export function ogInvestigationCard({
               <img
                 src={photo}
                 alt=""
-                width={390}
-                height={390}
+                width={photoWidth}
+                height={photoHeight}
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
               />
             </div>

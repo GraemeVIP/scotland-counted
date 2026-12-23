@@ -1,4 +1,5 @@
 import { countHook } from "@/lib/countTopics";
+import CreditTracker from "@/components/winter/CreditTracker";
 import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
@@ -65,7 +66,9 @@ export function postMetadata(slug: string) {
     type: "article",
     published: post.date,
     modified: post.updated ?? post.date,
-    image: `/og?path=${encodeURIComponent(path)}`,
+    // Refresh the cached card when either the council update or its photo changes.
+    image: `/og?path=${encodeURIComponent(path)}` +
+      (slug === "100-energy-payment-scotland" ? "&v=" + (post.updated ?? post.date).replaceAll("-", "") + "-family" : ""),
     imageAlt: post.title,
     imageWidth: 1200,
     imageHeight: 630,
@@ -105,6 +108,12 @@ export function PostView({ slug }: { slug: string }) {
     .map((id) => sourcesById[id])
     .filter((source): source is Source => Boolean(source));
 
+  const energyGuide = slug === "100-energy-payment-scotland";
+  const paymentNotes: Record<string, string> = {
+    "energy-payment-extension-scotland": "No need to apply. How councils use the tax bill.",
+    "lothian-vjb-council-tax": "The values for bands A to H in April 1991.",
+    "moray-valuation-bands": "Where to find the band on your bill.",
+  };
   const grantGuide = slug === "crisis-grant-scotland-how-to-apply";
   const publication = (
     <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
@@ -141,8 +150,8 @@ export function PostView({ slug }: { slug: string }) {
       objectPosition={post.image.objectPosition}
       creditLabel={post.image.creditLabel}
       loading="eager"
-      className={grantGuide ? "min-w-0" : "mt-9 sm:mt-11 max-w-[1240px] mx-auto"}
-      sizes={grantGuide ? "(min-width: 1232px) 485px, (min-width: 900px) 42vw, 94vw" : "(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"}
+      className={grantGuide || energyGuide ? "min-w-0" : "mt-9 sm:mt-11 max-w-[1240px] mx-auto"}
+      sizes={energyGuide ? "(min-width: 1024px) 430px, 94vw" : grantGuide ? "(min-width: 1232px) 485px, (min-width: 900px) 42vw, 94vw" : "(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"}
     />
   );
 
@@ -171,7 +180,39 @@ export function PostView({ slug }: { slug: string }) {
 
       <Page>
         <article className={`max-w-[1240px] mx-auto ${grantGuide ? grantStyles.page : ""}`}>
-          {grantGuide ? (
+          {energyGuide ? (
+            <div className="mx-auto max-w-[1120px]">
+              <header className="mt-6 sm:mt-9">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link href={`/blog/category/${post.category}`} className="chip no-underline">{category?.name}</Link>
+                  <span className="ui text-[15px] font-semibold text-[var(--ink-2)]">Checked {fmtDate(post.checked ?? post.date)}</span>
+                </div>
+                <h1 className="h1 mt-4 max-w-[30ch] text-[clamp(34px,4.6vw,62px)]">{post.title}</h1>
+                <p className="mt-4 max-w-[64ch] text-[clamp(18px,2vw,21px)] leading-[1.5] text-[var(--ink-2)]">{post.standfirst}</p>
+                <nav aria-label="Payment checks" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[17px] font-semibold">
+                  <a href="#eligibility" className="btn btn-primary">Check if I qualify <span aria-hidden="true">→</span></a>
+                  <a href="#council-check" className="py-2 text-[var(--action-text)] underline underline-offset-4">Check my council’s dates</a>
+                </nav>
+              </header>
+              <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
+                <div className="min-w-0"><CreditTracker /></div>
+                <aside className="grid min-w-0 gap-5 lg:mt-7" aria-label="Quick answer">
+                  {photo}
+                  {post.quickAnswer && <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
+                    <h2 className="text-[22px] font-semibold">£100 per home</h2>
+                    <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">{post.quickAnswer.detail}</p>
+                    <dl className="my-3 divide-y divide-[var(--rule)]">
+                      {post.quickAnswer.rows?.map(({label,value}) => <div key={label} className="py-3 text-base">
+                        <dt className="font-semibold">{label}</dt><dd className="mt-1 text-[var(--ink-2)]">{value}</dd>
+                      </div>)}
+                    </dl>
+                    <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#eligibility">Check if you qualify</a>
+                  </div>}
+                </aside>
+              </div>
+              {publication}
+            </div>
+          ) : grantGuide ? (
             <>
               <header className="mt-6 grid items-center gap-6 sm:mt-9 min-[900px]:grid-cols-[1.2fr_1fr] min-[900px]:gap-10">
                 <div>
@@ -227,11 +268,6 @@ export function PostView({ slug }: { slug: string }) {
                   {post.title}
                 </h1>
                 <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
-                {post.slug === "100-energy-payment-scotland" && (
-                  <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
-                    Check my council’s £100 payment date
-                  </a>
-                )}
                 {post.quickTake && (
                   <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
                     <QuickTake
@@ -254,11 +290,11 @@ export function PostView({ slug }: { slug: string }) {
             <a className="font-semibold text-[var(--action-text)] underline underline-offset-4" href="#the-count">Register your interest in The Count</a>
           </p>
 
-          {!grantGuide && post.quickAnswer && (
+          {!energyGuide && !grantGuide && post.quickAnswer && (
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
 
-          {!grantGuide && photo}
+          {!energyGuide && !grantGuide && photo}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
             {grantGuide ? (
@@ -358,8 +394,7 @@ export function PostView({ slug }: { slug: string }) {
                     <span className="tnum text-[var(--muted)] mr-2">{String(index + 1).padStart(2, "0")}</span>
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-[580] text-[var(--ink)]">
                       {source.title}
-                    </a>{" "}
-, {source.publisher}. {source.used}
+                    </a>, {source.publisher}. {energyGuide ? paymentNotes[source.id] ?? source.used : source.used}
                     {source.derivation && (
                       <span className="block mt-1 text-[15px] text-[var(--muted)]">
                         How we used it: {source.derivation}
@@ -372,7 +407,7 @@ export function PostView({ slug }: { slug: string }) {
           </section>
         )}
 
-        <AuthorBio className="mt-14 max-w-[1040px] mx-auto" />
+        <AuthorBio className="mt-14 max-w-[1040px] mx-auto" paymentGuide={energyGuide} />
 
         {related.length > 0 && (
           <section className="pt-14 max-w-[1120px] mx-auto" aria-labelledby="read-next-heading">
