@@ -1,4 +1,3 @@
-import { countHook } from "@/lib/countTopics";
 import CreditTracker from "@/components/winter/CreditTracker";
 import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
@@ -285,16 +284,15 @@ export function PostView({ slug }: { slug: string }) {
             </>
           )}
 
-          <p className="mx-auto mt-5 max-w-[1120px] border-l-4 border-[var(--action)] pl-4 text-[17px] leading-relaxed">
-            {countHook(post.slug)}{" "}
-            <a className="font-semibold text-[var(--action-text)] underline underline-offset-4" href="#the-count">Register your interest in The Count</a>
-          </p>
-
           {!energyGuide && !grantGuide && post.quickAnswer && (
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
 
           {!energyGuide && !grantGuide && photo}
+
+          {!energyGuide && !grantGuide && <div className="mx-auto mt-8 max-w-[1120px]">
+            <WinterDigest key={`${post.slug}-top`} title={post.title} path={postPath(post.slug)} compact />
+          </div>}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
             {grantGuide ? (
@@ -323,9 +321,9 @@ export function PostView({ slug }: { slug: string }) {
               {publication}
             </>
           )}
-          <div className="mx-auto max-w-[1120px]">
-            <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />
-          </div>
+          {(energyGuide || grantGuide) && <div className="mx-auto max-w-[1120px]">
+            <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+          </div>}
         </article>
 
         {council && local?.seat && (

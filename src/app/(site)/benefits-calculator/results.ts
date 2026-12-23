@@ -3,6 +3,7 @@ import {
   couple,
   carerStatus,
   healthStatus,
+  jobSearchApplies,
   workHealth,
   savingsAge,
   careRate,
@@ -335,15 +336,7 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
       "Contact the Pension Service",
       { phone: PENSION_SERVICE },
     );
-  if (
-    a.age === AGE.no &&
-    a.ownBand !== "Under 18" &&
-    a.workAge !== "Under 18" &&
-    a.healthWork === workHealth.no &&
-    a.jobSearch === "Yes" &&
-    (a.circumstance === "Lost a job or stopped work" ||
-      (a.pay !== "" && Number(a.pay) === 0 && !a.estimatedPay))
-  )
+  if (jobSearchApplies(a) && a.jobSearch === "Yes")
     add(
       "jsa",
       "pound",

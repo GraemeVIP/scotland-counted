@@ -1412,3 +1412,13 @@
     grid-column: 1/-1;
   }
 }
+
+.checkEvidence { margin-top: 16px; }
+.checkEvidence summary { cursor: pointer; color: var(--action-text); font-weight: 650; padding-block: 12px; font-size: 17px; }
+.checkEvidence > div { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); }
+.checkEvidence p { background: var(--surface-2); padding: 16px; border-radius: 12px; color: var(--ink-2); font-size: 16px; }
+.checkEvidence strong { color: var(--ink); }
+.answers .optional + .optional, .answers .optional + .note { margin-top: 20px; }
+.shell [data-placement="result"] a { color: #fff; }
+.shell [data-placement="result"] a:hover { color: #ffdb82; }
+.shell [data-placement="result"] button[type="submit"] { justify-content: center; }

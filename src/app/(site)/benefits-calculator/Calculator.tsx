@@ -455,12 +455,17 @@ export default function Calculator({ areas }: { areas: Area[] }) {
               <dd>None</dd>
             </div>
           </dl>
+          <details className={s.checkEvidence}>
+            <summary>How we check the figures</summary>
+            <div>
+              <p><strong>32 councils.</strong> We check each council’s band charges and list local contacts for help with bills.</p>
+              <p><strong>18 rental areas.</strong> We suggest the local rent limit when we can match the postcode. You can change the area.</p>
+              <p><strong>1,024 test cases.</strong> We test 256 council and band combinations in four scenarios each. We also check published DWP examples.</p>
+              <p><strong>Private by design.</strong> The sums run on your device. The postcode lookup requests the first part only. No account is needed.</p>
+            </div>
+          </details>
           <div className={s.trustFoot}>
-            <p>
-              We check 256 council and band combinations under four scenarios
-              each. Scotland Counted is independent. These estimates haven’t had
-              an independent welfare rights review.
-            </p>
+            <p>Scotland Counted is independent. These estimates haven’t had an independent welfare rights review.</p>
             <Link href="/benefits-calculator/rules" className={s.trustLink}>
               See the rules and sources <Icon name="arrow" />
             </Link>
@@ -1195,8 +1200,24 @@ export default function Calculator({ areas }: { areas: Area[] }) {
               : "Recent changes and extra help"}
           </summary>
           {optionalFields(a)
-            .filter((key) => ["access", "circumstance"].includes(key))
+            .filter((key) =>
+              ["access", "circumstance", "jobSearch"].includes(key),
+            )
             .map(optionalQuestion)}
+          {a.circumstance === "Lost a job or stopped work" &&
+            checks.some((c) => c.key === "jsa") && (
+              <p role="status" className={s.note}>
+                New Style Jobseeker’s Allowance is worth checking. Final wages
+                alone don’t rule it out.{" "}
+                <button
+                  type="button"
+                  className="font-semibold underline"
+                  onClick={() => focusCard("jsa")}
+                >
+                  See the checks
+                </button>
+              </p>
+            )}
         </details>
         <div id="checklist" className={s.taskProgress}>
           <div>

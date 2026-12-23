@@ -490,9 +490,28 @@ export function questionsFor(a: Answers): Field[] {
   return q;
 }
 
+export function jobSearchApplies(a: Answers) {
+  return (
+    working(a) &&
+    a.ownBand !== "Under 18" &&
+    a.workAge !== "Under 18" &&
+    a.healthWork === workHealth.no &&
+    (a.circumstance === "Lost a job or stopped work" ||
+      (a.pay !== "" && Number(a.pay) === 0 && !a.estimatedPay))
+  );
+}
+
 // These answers refine the plan without blocking the first result.
 export function optionalFields(a: Answers): Field[] {
   const fields: Field[] = ["circumstance"];
+  // Final wages can arrive after a job ends. Ask on the results screen so
+  // selecting the change doesn't restart the main questionnaire.
+  if (
+    a.circumstance === "Lost a job or stopped work" &&
+    jobSearchApplies(a) &&
+    a.pay !== "0"
+  )
+    fields.push("jobSearch");
   if (a.age === AGE.no && !a.ownBand) fields.push("access");
   fields.push(...energyQuestions(a));
   return fields;
