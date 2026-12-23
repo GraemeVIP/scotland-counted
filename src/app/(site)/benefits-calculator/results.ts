@@ -29,6 +29,9 @@ import {
   working,
   type Answers,
   type Link,
+  type Reduction,
+  type UnlockStep,
+  reductionNote,
 } from "./check.ts";
 import { councilHelp } from "./councilHelp.ts";
 import { hallsNote, paymentAdvice } from "../../../lib/data/energyCredit.ts";
@@ -232,8 +235,17 @@ export function claimCards(a: Answers, other: boolean, links: Link[]): Card[] {
     };
   });
 }
-export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
+export function checkCards(
+  a: Answers,
+  other: boolean,
+  links: Link[],
+  reduction?: Reduction | null,
+  steps: UnlockStep[] = [],
+): Card[] {
   const cards: Card[] = [];
+  // Full help that waits on Guarantee Credit, when it differs from today's.
+  const full = steps.find((s) => s.key === "ctr" && s.opensAfter);
+  const later = full && full.yearly !== reduction?.yearly ? full : undefined;
   const has = (key: string) => links.some((l) => l.key === key);
   const add = (
     key: string,
@@ -523,8 +535,40 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
       "ctr",
       "home",
       "Council Tax Reduction",
-      "Ask for a check",
-      "If money is tight, apply straight away, even while waiting for Pension Credit or Universal Credit. Guarantee Credit can cover the full Council Tax charge. Other adults can affect this and water charges are separate.",
+      reduction?.yearly
+        ? (reduction.firm ? "About " : "Rough estimate ") +
+            money(reduction.yearly) +
+            " a year" +
+            (later
+              ? " now"
+              : reduction.route === "guarantee" && reduction.before
+                ? " with Guarantee Credit"
+                : "")
+        : later
+          ? money(later.yearly) + " a year with Guarantee Credit"
+          : reduction?.before?.yearly
+            ? (reduction.firm ? "About " : "Rough estimate ") +
+              money(reduction.before.yearly) +
+              " a year until " +
+              reduction.before.benefit +
+              " starts"
+            : "Ask for a check",
+      reduction
+        ? reductionNote(reduction, !!later) +
+            (later
+              ? " It could cover " +
+                money(later.yearly) +
+                " a year. That depends on " +
+                later.opensAfter +
+                "."
+              : "") +
+            (reduction.yearly || reduction.before?.yearly
+              ? " Apply straight away, even while waiting for Pension Credit or Universal Credit."
+              : "")
+        : (a.savings === "Above limit" || +a.savings > 16000) &&
+            !(a.credit === "Yes" && a.guarantee === "Yes")
+          ? "Savings above £16,000 rule this out unless Guarantee Credit is paid. If another adult lives there, ask about Second Adult Rebate, which ignores those savings."
+          : "If money is tight, apply straight away, even while waiting for Pension Credit or Universal Credit. Guarantee Credit can cover the full Council Tax charge. Other adults can affect this and water charges are separate.",
       route.url,
       route.action,
       {
@@ -894,13 +938,13 @@ export function paidCards(a: Answers, other: boolean): Card[] {
           : moved
             ? moved
             : local.note
-            ? [
-                local.timing && local.timing.replace(/\.$/, "") + ".",
-                local.note,
-              ]
-                .filter(Boolean)
-                .join(" ")
-            : "We couldn’t confirm a local date. Check with the council before changing what you pay.",
+              ? [
+                  local.timing && local.timing.replace(/\.$/, "") + ".",
+                  local.note,
+                ]
+                  .filter(Boolean)
+                  .join(" ")
+              : "We couldn’t confirm a local date. Check with the council before changing what you pay.",
       ...lines,
     ]
       .filter(Boolean)

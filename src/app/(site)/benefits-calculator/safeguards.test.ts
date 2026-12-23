@@ -222,7 +222,10 @@ test("A future disability award is a condition of the full Council Tax figure, n
   assert.equal(ctr.yearly, 983.41);
   assert.match(ctr.opensAfter!, /Guarantee Credit after a disability award/);
   assert.match(ctr.note, /council now/);
-  assert.equal(step({ ...a, carerPaid: "Not sure" }, "ctr"), undefined);
+  assert.match(ctr.note, /Without that we work out £524\.55 a year/);
+  const unsure = step({ ...a, carerPaid: "Not sure" }, "ctr")!;
+  assert.equal(unsure.yearly, 524.55);
+  assert.equal(unsure.opensAfter, null);
   assert.equal(
     step({ ...a, credit: "Yes", guarantee: "Yes" }, "ctr")?.opensAfter,
     null,
@@ -277,7 +280,8 @@ test("£250 State Pension and no award gives only a conditional £36.15 a week, 
   assert.deepEqual(moneyFor(pensioner), []);
   assert.equal(step(pensioner, "carer")?.weekly, 36.15);
   assert.equal(step(pensioner, "carer")?.yearly, 1879.8);
-  assert.match(step(pensioner, "ctr")!.opensAfter!, /after a carer award/);
+  // £250 is under the £256 council tax level, so full help doesn't need the award.
+  assert.equal(step(pensioner, "ctr")!.opensAfter, null);
   const awarded = { ...pensioner, carerAward: unpaidCarer };
   assert.equal(creditEstimate(awarded)?.amount, 36.15);
   assert.equal(step(awarded, "carer"), undefined);
@@ -330,7 +334,7 @@ test("Only State Pension offsets a new carer payment. No duplicate Pension Credi
   assert.equal(step(both, "sda")?.weekly, 74.05);
   assert.equal(step(both, "carer")?.weekly, 48.15);
   assert.match(step(both, "carer")!.opensAfter!, /both/);
-  assert.match(step(both, "ctr")!.opensAfter!, /disability/);
+  assert.equal(step(both, "ctr")!.opensAfter, null);
 });
 test("A partner's State Pension cannot be used to assume a £0 award for the other partner", () => {
   const couple: Answers = {

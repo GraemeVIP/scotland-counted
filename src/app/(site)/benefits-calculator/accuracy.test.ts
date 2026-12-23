@@ -88,7 +88,10 @@ test("Savings Credit alone never grants Council Tax or NHS passporting", () => {
   const pc = creditEstimate(single)!;
   assert.equal(pc.amount, 16.64);
   assert.equal(pc.guarantee, 0);
-  assert.equal(unlockableFor(single, 1200).length, 0);
+  const [partial, ...rest] = unlockableFor(single, 1200);
+  assert.equal(partial.key, "ctr");
+  assert.ok(partial.yearly > 0 && partial.yearly < 900);
+  assert.equal(rest.length, 0);
   assert.ok(
     !checkCards(single, false, moneyFor(single)).some((c) => c.key === "nhs"),
   );
@@ -108,10 +111,10 @@ test("disability can increase Savings Credit without opening full Council Tax he
   };
   for (const pension of ["324.05", "324.06", "330"]) {
     const steps = unlockableFor({ ...a, pension }, 1200);
-    assert.equal(
-      steps.some((step) => step.key === "ctr"),
-      false,
-    );
+    // Income over the £256 level still leaves part of the bill covered.
+    const ctr = steps.find((step) => step.key === "ctr")!;
+    assert.ok(ctr.yearly > 0 && ctr.yearly < 200);
+    assert.equal(ctr.opensAfter, null);
     assert.match(
       steps.find((step) => step.key === "sda")!.note,
       /Savings Credit only/,

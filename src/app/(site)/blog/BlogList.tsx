@@ -32,9 +32,7 @@ export default function BlogList({
   // the newest one. There is deliberately no manual featured flag that can
   // leave an older article pinned above a newer one.
   //
-  // Quick answer guides have no photograph. Mixed into the grid by date, a
-  // batch of them pushes every photographed piece below the fold, so they get
-  // their own compact list underneath instead.
+  // Keep quick answer guides in their own list below the news and investigations.
   const stories = posts.filter((post) => post.image && !post.guideImage);
   const guides = posts.filter((post) => !post.image || post.guideImage);
   const featured = showFeatured ? stories[0] : undefined;
@@ -116,8 +114,8 @@ export default function BlogList({
                   {featured.title}
                 </h2>
                 <p className="mt-3 line-clamp-2 text-[16px] leading-[1.55] opacity-80">{featured.standfirst}</p>
-                <p className="ui mt-4 text-[14px] opacity-65">
-                  {fmtDate(featured.updated ?? featured.date)} · {featured.readingMinutes} min read
+                <p className="ui mt-4 text-[15px] opacity-85">
+                  {fmtDate(featured.date)} · {featured.readingMinutes} min read
                 </p>
               </div>
             </Link>
@@ -146,8 +144,8 @@ export default function BlogList({
                         )}
                       </div>
                       <div className="min-w-0">
-                        <p className="ui text-[12.5px] font-[620]" style={{ color: category?.color }}>
-                          {category?.name}
+                        <p className="ui text-[15px] font-[620]" style={{ color: category?.color }}>
+                          {activeCategory ? <time dateTime={post.date}>{fmtDate(post.date)}</time> : category?.name}
                         </p>
                         <p className="mt-0.5 line-clamp-4 text-[15.5px] font-[620] leading-[1.3] text-[var(--ink)] group-hover:text-[var(--action-text)] transition-colors">
                           {post.title}

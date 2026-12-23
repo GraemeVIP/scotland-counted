@@ -55,7 +55,7 @@ export default function ArticleCard({
             <ExplainText>{post.standfirst}</ExplainText>
           </p>
           <p className="text-[15px] text-[var(--muted)] mt-4">
-            {fmtDate(post.updated ?? post.date)} · {post.readingMinutes} min read
+            {fmtDate(post.date)} · {post.readingMinutes} min read
           </p>
         </div>
       </Link>

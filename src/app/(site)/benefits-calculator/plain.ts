@@ -211,6 +211,27 @@ export const awards = [
   "No disability payment",
   "Not sure",
 ];
+// Council Tax Reduction for people under State Pension age pays more at the
+// enhanced daily living or highest care rate, so ask for the rate there.
+export const ratedParts = {
+  living: [
+    "Enhanced daily living (with or without mobility)",
+    "Standard daily living (with or without mobility)",
+    "Daily living, not sure of the rate",
+  ],
+  care: [
+    "Highest care rate",
+    "Middle care rate",
+    "Middle or highest care, not sure which",
+  ],
+};
+export function enhancedFor(name: string, part: string) {
+  if (name === "Armed Forces Independence Payment") return "Yes";
+  if ([ratedParts.living[0], ratedParts.care[0]].includes(part)) return "Yes";
+  return [ratedParts.living[2], ratedParts.care[2], "Not sure"].includes(part)
+    ? "Not sure"
+    : "No";
+}
 export function componentFor(name: string, part: string) {
   if (
     name === "Armed Forces Independence Payment" ||
@@ -218,13 +239,15 @@ export function componentFor(name: string, part: string) {
   )
     return "Yes";
   if (awards.slice(2, 4).includes(name))
-    return part === "Daily living (with or without mobility)"
+    return part === "Daily living (with or without mobility)" ||
+      ratedParts.living.includes(part)
       ? "Yes"
       : part === "Mobility only"
         ? "No"
         : "Not sure";
   if (awards.slice(4, 7).includes(name))
-    return part === "Middle or highest care rate"
+    return part === "Middle or highest care rate" ||
+      ratedParts.care.includes(part)
       ? "Yes"
       : ["Lowest care rate", "Mobility only"].includes(part)
         ? "No"
@@ -241,7 +264,8 @@ export const childcareWork = {
 };
 export const childcareReasons = {
   health: "The DWP has decided they have limited capability for work",
-  carer: "They care for a severely disabled person for at least 35 hours a week",
+  carer:
+    "They care for a severely disabled person for at least 35 hours a week",
   away: "They’re away from home for now, such as in hospital",
   other: "Another reason or not sure",
 };

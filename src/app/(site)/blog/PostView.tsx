@@ -54,6 +54,10 @@ const COMPARE_POSTS: Record<string, string | null> = {
   "east-vs-west-dunbartonshire": "west-dunbartonshire",
 };
 
+function articleCard(path: string, date: string) {
+  return `/og?path=${encodeURIComponent(path)}&v=photo-${date}`;
+}
+
 export function postMetadata(slug: string) {
   const post = getPost(slug);
   if (!post) return {};
@@ -65,9 +69,8 @@ export function postMetadata(slug: string) {
     type: "article",
     published: post.date,
     modified: post.updated ?? post.date,
-    // Refresh the cached card when either the council update or its photo changes.
-    image: `/og?path=${encodeURIComponent(path)}` +
-      (slug === "100-energy-payment-scotland" ? "&v=" + (post.updated ?? post.date).replaceAll("-", "") + "-family" : ""),
+    // Refresh cached cards when the photograph or article changes.
+    image: articleCard(path, post.updated ?? post.date),
     imageAlt: post.title,
     imageWidth: 1200,
     imageHeight: 630,
@@ -114,8 +117,17 @@ export function PostView({ slug }: { slug: string }) {
     "moray-valuation-bands": "Where to find the band on your bill.",
   };
   const grantGuide = slug === "crisis-grant-scotland-how-to-apply";
+  const path = postPath(post.slug);
+  const share = (
+    <SharePage
+      title={post.title}
+      text={post.title}
+      path={path}
+      articleImage={articleCard(path, post.updated ?? post.date)}
+    />
+  );
   const publication = (
-    <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
+    <div className="flex flex-wrap items-start justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
       <div className="grid gap-2">
         <p className="text-[15px] text-[var(--muted)]">
           <span className="whitespace-nowrap">Scotland Counted</span>{" "}
@@ -137,7 +149,7 @@ export function PostView({ slug }: { slug: string }) {
           )}
         </p>
       </div>
-      <SharePage title={post.title} text={post.description} />
+      <div className="w-[334px] max-w-full">{share}</div>
     </div>
   );
   const photo = post.image && (
@@ -192,6 +204,7 @@ export function PostView({ slug }: { slug: string }) {
                   <a href="#eligibility" className="btn btn-primary">Check if I qualify <span aria-hidden="true">→</span></a>
                   <a href="#council-check" className="py-2 text-[var(--action-text)] underline underline-offset-4">Check my council’s dates</a>
                 </nav>
+                <div className="mt-5">{share}</div>
               </header>
               <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
                 <div className="min-w-0">
@@ -212,7 +225,6 @@ export function PostView({ slug }: { slug: string }) {
                   </div>}
                 </aside>
               </div>
-              {publication}
             </div>
           ) : grantGuide ? (
             <>
@@ -236,6 +248,7 @@ export function PostView({ slug }: { slug: string }) {
                     <a className="btn btn-ghost justify-center max-sm:w-full" href="#numbers">Council phone numbers <span aria-hidden="true">↓</span></a>
                     <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#what-it-is">Read the guide</a>
                   </div>
+                  <div className="mt-5">{share}</div>
                 </div>
                 {photo}
               </header>
@@ -326,9 +339,13 @@ export function PostView({ slug }: { slug: string }) {
                 <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">Find your council, check your chances and write an editable letter as you answer.</p>
               </div>
               <CrisisGrantCheck guide />
-              {publication}
             </>
           )}
+          <div className="mx-auto max-w-[1120px]">
+            {grantGuide || energyGuide ? publication : (
+              <div className="no-print mt-8 border-t border-[var(--rule)] pt-5">{share}</div>
+            )}
+          </div>
           {!energyGuide && (
             <div className="mx-auto max-w-[1120px]">
               <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />

@@ -14,8 +14,6 @@ import {
   ABOUT,
   EVIDENCE,
   EXPLAINERS,
-  INVESTIGATIONS_HUB,
-  HUBS,
   hubColor,
   helpItems,
   menuGroups,
@@ -269,8 +267,7 @@ function HelpBand({ hub, onNavigate, compact = false }: { hub: Hub; onNavigate: 
 }
 
 /** Desktop: the panel for one section, under the header bar. */
-export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () => void }) {
-  const hub = [...HUBS, INVESTIGATIONS_HUB].find((h) => h.id === hubId)!;
+export function HubPanel({ hub, onNavigate }: { hub: Hub; onNavigate: () => void }) {
   const color = hubColor(hub.id);
   const groups = menuGroups(hub);
   return (
@@ -298,10 +295,12 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className="grid grid-cols-[270px_repeat(3,minmax(0,1fr))] gap-x-7 gap-y-4 px-7 py-5">
-          <div className={hub.help ? "row-span-2" : undefined}>
-            <Feature hub={hub} onNavigate={onNavigate} />
-          </div>
+        <div className={`grid gap-x-7 gap-y-4 px-7 py-5 ${hub.id === "investigations" ? "grid-cols-[1.35fr_repeat(3,minmax(0,1fr))]" : "grid-cols-[270px_repeat(3,minmax(0,1fr))]"}`}>
+          {hub.id !== "investigations" && (
+            <div className={hub.help ? "row-span-2" : undefined}>
+              <Feature hub={hub} onNavigate={onNavigate} />
+            </div>
+          )}
           {groups.map((group) => (
             <div key={group.heading} className="min-w-0">
               <p
@@ -312,7 +311,7 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
                 {group.heading}
               </p>
               <ul>
-                {group.items.filter((item) => hub.id !== "investigations" || item.href !== hub.feature.href).map((item) => (
+                {group.items.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
@@ -381,10 +380,12 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
 
 /** Phone and tablet: a full height sheet with the sections as an accordion. */
 export function MobileMenu({
+  hubs,
   pathname,
   onNavigate,
   onClose,
 }: {
+  hubs: Hub[];
   pathname: string;
   onNavigate: () => void;
   onClose: () => void;
@@ -489,7 +490,7 @@ export function MobileMenu({
           </Link>
 
           <div className="space-y-2">
-            {[...HUBS, INVESTIGATIONS_HUB].map((hub) => {
+            {hubs.map((hub) => {
               const isOpen = open === hub.id;
               const color = hubColor(hub.id);
               const panelId = `mobile-hub-${hub.id}`;

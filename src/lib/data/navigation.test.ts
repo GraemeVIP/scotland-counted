@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { topLevelSegments } from "../routeMap.ts";
 import { guides } from "../lbtt/guides.ts";
 import { checkerPath, funding } from "../funding/guides.ts";
-import { ABOUT, HOMES, EVIDENCE, EXPLAINERS, HUBS, INVESTIGATIONS, PRIMARY, hubForPath } from "./navigation.ts";
+import { ABOUT, HOMES, EVIDENCE, EXPLAINERS, HUBS, INVESTIGATIONS, PRIMARY, hubForPath, investigationsMenu } from "./navigation.ts";
 
 /**
  * The navigation registry feeds the header, both menus, /browse and the 404,
@@ -142,6 +142,20 @@ test("the evidence pages are on every page through the footer", () => {
   for (const required of ["/data", "/methods", "/corrections", "/press", "/accessibility"]) {
     assert.ok(hrefs.has(required), `${required} has dropped out of the footer`);
   }
+});
+
+test("the latest investigations retain publication order without duplicating topic links", () => {
+  const latest = [
+    { href: "/blog/a-new-story", label: "A new story", tag: "24 Dec" },
+    { href: "/blog/how-to-cut-homelessness-in-scotland", label: "The hostel bill", tag: "20 Dec" },
+  ];
+  const { groups } = investigationsMenu(latest);
+  assert.deepEqual(groups[0].items.map(item => item.href), latest.map(item => item.href));
+  assert.equal(groups[0].items[0].label, "A new story");
+  assert.match(groups[0].items[1].label, /homelessness/);
+  const links = groups.flatMap(group => group.items.map(item => item.href));
+  assert.equal(new Set(links).size, links.length);
+  assert.ok(links.includes("/mp-expenses-scotland/search"));
 });
 
 test("Investigations points at the investigations, not the whole blog", () => {
