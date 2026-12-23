@@ -5,16 +5,17 @@ import Link from "@/components/IntentLink";
 import ElectricityPromo from "@/components/ElectricityPromo";
 import styles from "./home.module.css";
 import { JsonLd, articleJsonLd, faqJsonLd, meta } from "@/lib/seo";
-import BlogCarousel from "@/components/BlogCarousel";
+import BlogCarousel, { type RailTopic } from "@/components/BlogCarousel";
+import { groupByTopic, topicColor } from "@/lib/data/topics";
 import AdvertisePrompt from "@/components/AdvertisePrompt";
-import { postsByDate, type Post } from "@/lib/data/posts";
+import { POST_COUNT, postsByDate } from "@/lib/data/posts";
 import { NATIONAL } from "@/lib/data/councilBudgetMechanics";
 import { current as flagship } from "@/lib/data/flagship";
 import Hero from "./Hero";
 import { buildLocalFacts, responsibilitySplit } from "@/lib/localFacts";
 import { site } from "@/lib/site";
 import { MINIMUM_WAGE, REAL_LIVING_WAGE, bandDRange, bandFor, pounds } from "@/lib/data/quickAnswers";
-import { COUNCIL_SEARCH_NAMES, councilTaxBandPath, councilTaxPath } from "@/lib/routeMap";
+import { COUNCIL_SEARCH_NAMES, councilTaxBandPath, councilTaxPath, postPath } from "@/lib/routeMap";
 import AreaComparePicker from "@/components/AreaComparePicker";
 import { POPULAR_PAIRS, compareHref } from "@/components/ComparePromo";
 
@@ -49,9 +50,27 @@ const range = bandDRange();
  * quietly lost.
  */
 
-// The carousel is for the photographed explainers and investigations. The
-// quick answer guides have no photograph and are listed on /blog instead.
-const homeReads = postsByDate().filter((post): post is Post => Boolean(post?.image && !post.guideImage));
+// One tab per topic, the topic with the newest article first. Every article is
+// included, so each one keeps a direct link from the homepage.
+const homeTopics: RailTopic[] = groupByTopic(postsByDate())
+  .sort((a, b) => b.items[0].date.localeCompare(a.items[0].date))
+  .map(({ topic, items }) => ({
+    id: topic.id,
+    name: topic.name,
+    color: topicColor(topic),
+    total: items.length,
+    cards: items.map((post) => ({
+      href: postPath(post.slug),
+      title: post.title,
+      standfirst: post.standfirst,
+      meta: `${new Date(`${post.date}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · ${post.readingMinutes} min read`,
+      image: post.image && {
+        src: post.image.cardSrc ?? post.image.src,
+        alt: post.image.alt,
+        objectPosition: post.image.objectPosition,
+      },
+    })),
+  }));
 
 export const metadata = meta({
   title: "Scotland Counted | Independent Public Data for Scotland",
@@ -331,7 +350,7 @@ export default function Home() {
             </section>
           </div>
         </div>
-        <BlogCarousel posts={homeReads} />
+        <BlogCarousel topics={homeTopics} articleCount={POST_COUNT} />
         <div className={frame}>
           {/* ---------- Parliamentary expenses records ---------- */}
           <section aria-label="MP expenses" className="pt-10 sm:pt-14">

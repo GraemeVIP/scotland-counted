@@ -295,7 +295,7 @@ export function HubPanel({ hub, onNavigate }: { hub: Hub; onNavigate: () => void
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-        <div className={`grid gap-x-7 gap-y-4 px-7 py-5 ${hub.id === "investigations" ? "grid-cols-[1.35fr_repeat(3,minmax(0,1fr))]" : "grid-cols-[270px_repeat(3,minmax(0,1fr))]"}`}>
+        <div className={`grid gap-x-7 gap-y-4 px-7 py-5 ${hub.id === "investigations" ? "grid-cols-3" : "grid-cols-[270px_repeat(3,minmax(0,1fr))]"}`}>
           {hub.id !== "investigations" && (
             <div className={hub.help ? "row-span-2" : undefined}>
               <Feature hub={hub} onNavigate={onNavigate} />

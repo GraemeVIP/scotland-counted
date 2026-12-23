@@ -3,66 +3,55 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getPostCategory, type Post } from "@/lib/data/posts";
-import { postPath } from "@/lib/routeMap";
 
-function fmtDate(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
+/** Only what a card shows. The page builds these, so the browser never downloads the whole articles file. */
+export type RailCard = {
+  href: string;
+  title: string;
+  standfirst: string;
+  meta: string;
+  image?: { src: string; alt: string; objectPosition?: string };
+};
+
+export type RailTopic = {
+  id: string;
+  name: string;
+  color: string;
+  /** Every article on the topic, not just the cards shown here. */
+  total: number;
+  cards: RailCard[];
+};
 
 /**
- * A manually controlled editorial rail. It does not autoplay: the reader owns
- * the pace.
+ * Articles by subject, one topic at a time. It does not autoplay: the reader
+ * owns the pace.
  *
- * The scroll position is the only source of truth. An earlier version kept a
- * React "active card" index, moved it on a button press, and also let an
- * IntersectionObserver write to it, so one press advanced the readout by two,
- * and three quick presses moved two cards instead of three, because each press
- * read an index the observer was still mutating mid-animation. Here the buttons
- * only ever scroll, and everything on screen is derived from where the track
- * actually is. With one writer, nothing can disagree.
+ * It used to be one long rail of every article in date order, which put a
+ * homelessness story beside a bank refund guide beside an MP's expenses.
  *
- * The readout is a range rather than a single number: two or three cards are
- * visible at once on a wide screen, so "1 / 17" was never true.
+ * The scroll position is the only source of truth for the arrows. The buttons
+ * only ever scroll, and what they show is read off the track, so nothing can
+ * disagree. Every topic's cards are in the page from the start (hidden, not
+ * missing), so search engines still see the links and a tab switch is instant.
  */
-export default function BlogCarousel({ posts }: { posts: Post[] }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<Array<HTMLElement | null>>([]);
-  const [range, setRange] = useState({ first: 1, last: 1 });
-  const [progress, setProgress] = useState(0);
+export default function BlogCarousel({ topics, articleCount }: { topics: RailTopic[]; articleCount: number }) {
+  const [active, setActive] = useState(0);
+  const tracks = useRef<Array<HTMLDivElement | null>>([]);
+  const tabs = useRef<Array<HTMLButtonElement | null>>([]);
+  const strip = useRef<HTMLDivElement>(null);
   const [canPrevious, setCanPrevious] = useState(false);
-  const [canNext, setCanNext] = useState(posts.length > 1);
+  const [canNext, setCanNext] = useState(true);
+  const topic = topics[active];
 
-  /** Everything shown is read off the track, never written back to it. */
   const sync = useCallback(() => {
-    const track = trackRef.current;
+    const track = tracks.current[active];
     if (!track) return;
-
-    const max = track.scrollWidth - track.clientWidth;
     setCanPrevious(track.scrollLeft > 8);
-    setCanNext(track.scrollLeft < max - 8);
-    setProgress(max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 1);
-
-    const left = track.scrollLeft;
-    const right = left + track.clientWidth;
-    const seen: number[] = [];
-    cardRefs.current.forEach((card, index) => {
-      if (!card) return;
-      const start = card.offsetLeft;
-      const shown = Math.min(start + card.offsetWidth, right) - Math.max(start, left);
-      // Counted once more than half of it is in view, so the readout matches
-      // what a person would say they can see.
-      if (shown > card.offsetWidth * 0.5) seen.push(index + 1);
-    });
-    if (seen.length) setRange({ first: seen[0], last: seen[seen.length - 1] });
-  }, []);
+    setCanNext(track.scrollLeft < track.scrollWidth - track.clientWidth - 8);
+  }, [active]);
 
   useEffect(() => {
-    const track = trackRef.current;
+    const track = tracks.current[active];
     if (!track) return;
 
     let frame = 0;
@@ -80,83 +69,161 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
       track.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [posts.length, sync]);
+  }, [active, sync]);
 
-  /**
-   * One card per press, relative to wherever the track is right now.
-   *
-   * scrollBy rather than scrollTo: a relative move reads the live position, so
-   * presses during an in-flight animation add up instead of overwriting one
-   * another. Scroll snapping then settles it onto a card edge.
-   */
-  const move = (direction: -1 | 1) => {
-    const track = trackRef.current;
-    const first = cardRefs.current[0];
-    if (!track || !first) return;
+  const behavior = (): ScrollBehavior =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
-    const second = cardRefs.current[1];
-    const step = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
-
-    track.scrollBy({
-      left: direction * step,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth",
-    });
-  };
-
-  const onKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      move(1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      move(-1);
+  const pick = (index: number, focus = false) => {
+    setActive(index);
+    const tab = tabs.current[index];
+    if (focus) tab?.focus({ preventScroll: true });
+    // Slide the tab strip sideways only, so choosing a topic never moves the page.
+    if (tab && strip.current) {
+      strip.current.scrollTo({ left: tab.offsetLeft - (strip.current.clientWidth - tab.offsetWidth) / 2, behavior: behavior() });
     }
   };
 
+  const onTabKey = (event: React.KeyboardEvent) => {
+    const last = topics.length - 1;
+    const to = {
+      ArrowRight: active === last ? 0 : active + 1,
+      ArrowLeft: active === 0 ? last : active - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (to === undefined) return;
+    event.preventDefault();
+    pick(to, true);
+  };
+
+  /** One card per press, relative to wherever the track is right now, so quick presses add up. */
+  const move = (direction: -1 | 1) => {
+    const track = tracks.current[active];
+    const [first, second] = track ? (Array.from(track.children) as HTMLElement[]) : [];
+    if (!track || !first) return;
+    const step = second ? second.offsetLeft - first.offsetLeft : first.offsetWidth;
+    track.scrollBy({ left: direction * step, behavior: behavior() });
+  };
+
   return (
-    <section
-      className="pb-2"
-      aria-labelledby="more-to-explore"
-    >
-      <div className="max-w-[1448px] mx-auto px-4 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-5">
+    <section className="pb-2" aria-labelledby="more-to-explore">
+      <div className="mx-auto max-w-[1448px] px-4 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
           <div className="max-w-[680px]">
             <p className="kicker mb-2 text-[var(--brand)]">Read, check, understand</p>
-            <h2
-              id="more-to-explore"
-              className="h2 text-[clamp(32px,3.8vw,50px)]"
-            >
+            <h2 id="more-to-explore" className="h2 text-[clamp(32px,3.8vw,50px)]">
               Something useful to read
             </h2>
             <p className="mt-3 max-w-[54ch] text-[16px] leading-[1.5] text-[var(--ink-2)]">
-              Plain English explainers, practical guides and sourced investigations.
+              Pick a topic and read what we found.
             </p>
           </div>
+          <Link
+            href="/blog"
+            className="ui inline-flex min-h-11 items-center rounded-full border border-[var(--rule-strong)] bg-[var(--surface)] px-4 text-[15px] font-[620] text-[var(--brand)] no-underline transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-deep)]"
+          >
+            Browse all {articleCount} <span aria-hidden="true" className="ml-1.5">→</span>
+          </Link>
+        </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-3 sm:rounded-full sm:border sm:border-[var(--rule)] sm:bg-[var(--surface)] sm:p-1.5 sm:pl-4 sm:shadow-[var(--shadow-1)]">
-            <Link
-              href="/blog"
-              className="ui inline-flex min-h-11 items-center rounded-full border border-[var(--rule-strong)] bg-[var(--surface)] px-4 text-[15px] font-[620] text-[var(--brand)] no-underline transition-colors hover:border-[var(--brand)] hover:text-[var(--brand-deep)] sm:min-h-0 sm:border-0 sm:bg-transparent sm:px-0"
-            >
-              Browse all {posts.length} <span aria-hidden="true" className="ml-1.5">→</span>
-            </Link>
+        <div
+          ref={strip}
+          role="tablist"
+          aria-label="Article topics"
+          onKeyDown={onTabKey}
+          className="relative -mx-4 mt-6 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
+        >
+          {topics.map((item, index) => {
+            const selected = index === active;
+            return (
+              <button
+                key={item.id}
+                ref={(node) => {
+                  tabs.current[index] = node;
+                }}
+                type="button"
+                role="tab"
+                id={`topic-tab-${item.id}`}
+                aria-controls={`topic-panel-${item.id}`}
+                aria-selected={selected}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => pick(index)}
+                className={`ui inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 text-[15px] font-[580] transition-colors ${
+                  selected
+                    ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)]"
+                    : "border-[var(--rule-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ background: selected ? "currentColor" : item.color }}
+                />
+                {item.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-            {/*
-              Arrows are for pointers. On a phone the rail is swiped, and two
-              44px targets beside "See all" only crowded the header with a third
-              way to do the one thing swiping already does.
-            */}
+      <div className="mx-auto mt-5 max-w-[1448px] px-4 sm:px-6">
+        {topics.map((item, index) => (
+          <div
+            key={item.id}
+            role="tabpanel"
+            id={`topic-panel-${item.id}`}
+            aria-labelledby={`topic-tab-${item.id}`}
+            hidden={index !== active}
+          >
             <div
-              className="hidden items-center gap-2 border-l border-[var(--rule)] pl-3 sm:flex"
-              aria-label="Article carousel controls"
+              ref={(node) => {
+                tracks.current[index] = node;
+              }}
+              className="blog-carousel-track relative flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 sm:gap-5"
             >
-              <span className="ui mr-1 text-[15px] font-[580] text-[var(--ink-3)] tnum">
-                {range.first === range.last
-                  ? `${range.first} of ${posts.length}`
-                  : `${range.first}–${range.last} of ${posts.length}`}
-              </span>
+              {item.cards.map((card, cardIndex) => (
+                <article
+                  key={card.href}
+                  className="group min-w-0 shrink-0 basis-[88%] snap-start overflow-hidden rounded-[22px] border border-[var(--rule)] bg-[var(--surface)] transition-colors hover:border-[var(--action-text)] md:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-40px)/3)]"
+                >
+                  <Link href={card.href} className="flex h-full flex-col no-underline">
+                    <div className="relative aspect-[1.9/1] overflow-hidden bg-[var(--deep)]">
+                      {card.image && (
+                        <Image
+                          src={card.image.src}
+                          alt={card.image.alt}
+                          fill
+                          loading={index === 0 && cardIndex === 0 ? "eager" : "lazy"}
+                          sizes="(min-width: 1280px) 456px, (min-width: 768px) 50vw, 88vw"
+                          className="object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                          style={{ objectPosition: card.image.objectPosition ?? "center" }}
+                        />
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <h3
+                        className={`mb-3 font-[620] leading-[1.16] tracking-[-0.03em] group-hover:text-[var(--action-text)] ${card.title.length > 90 ? "text-[22px]" : "text-[clamp(22px,2vw,27px)]"}`}
+                      >
+                        {card.title}
+                      </h3>
+                      <p className="blog-carousel-excerpt text-[15.5px] leading-[1.5] text-[var(--ink-2)]">{card.standfirst}</p>
+                      <p className="ui mt-auto pt-5 text-[15px] font-[540] text-[var(--ink-3)]">{card.meta}</p>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className="mt-4 flex min-h-11 items-center justify-between gap-4">
+          <Link href={`/blog#${topic.id}`} className="ui inline-flex min-h-11 items-center text-[16px] font-[620]">
+            See all {topic.total} in {topic.name} <span aria-hidden="true" className="ml-1.5">→</span>
+          </Link>
+          {/* Arrows are for pointers. A phone rail is swiped, and the next card peeks in to show it. */}
+          {(canPrevious || canNext) && (
+            <div className="hidden items-center gap-2 md:flex">
               <button
                 type="button"
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--rule-strong)] bg-[var(--paper-2)] text-[22px] leading-none text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--brand-wash)] disabled:cursor-not-allowed disabled:opacity-35"
@@ -168,7 +235,7 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
               </button>
               <button
                 type="button"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--ink)] bg-[var(--ink)] text-[22px] leading-none text-white transition-colors hover:bg-[var(--brand)] hover:border-[var(--brand)] disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--rule-strong)] bg-[var(--paper-2)] text-[22px] leading-none text-[var(--ink)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--brand-wash)] disabled:cursor-not-allowed disabled:opacity-35"
                 onClick={() => move(1)}
                 disabled={!canNext}
                 aria-label="Scroll to more articles"
@@ -176,93 +243,9 @@ export default function BlogCarousel({ posts }: { posts: Post[] }) {
                 <span aria-hidden="true">→</span>
               </button>
             </div>
-          </div>
+          )}
         </div>
-
       </div>
-
-      <div className="mx-auto mt-7 max-w-[1448px] px-4 sm:px-6">
-          <div
-            ref={trackRef}
-            onKeyDown={onKeyDown}
-            className="blog-carousel-track relative flex min-w-0 max-w-full snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand)]"
-            tabIndex={0}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Scotland Counted explainers and investigations"
-          >
-            {posts.map((post, index) => {
-              return (
-                <article
-                  key={post.slug}
-                  ref={(node) => {
-                    cardRefs.current[index] = node;
-                  }}
-                  className="group min-w-0 shrink-0 basis-full snap-start overflow-hidden rounded-[22px] border border-[var(--rule)] bg-[var(--surface)] transition-colors hover:border-[var(--action-text)] md:basis-[calc((100%-20px)/2)] xl:basis-[calc((100%-40px)/3)]"
-                  role="group"
-                  aria-roledescription="slide"
-                  aria-label={`${index + 1} of ${posts.length}: ${post.title}`}
-                >
-                  <Link href={postPath(post.slug)} className="flex h-full flex-col no-underline">
-                    <div className="relative aspect-[1.9/1] overflow-hidden bg-[var(--deep)]">
-                      {post.image ? (
-                        <Image
-                          src={post.image.cardSrc ?? post.image.src}
-                          alt={post.image.alt}
-                          fill
-                          loading={index === 0 ? "eager" : "lazy"}
-                          sizes="(min-width: 1280px) 456px, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                          style={{ objectPosition: post.image.objectPosition ?? "center" }}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 saltire-hero" />
-                      )}
-                    </div>
-                    <div className="flex flex-1 flex-col p-5 sm:p-6">
-                      <p className="ui text-[15px] font-semibold text-[var(--action-text)]">
-                        {getPostCategory(post.category)?.name ?? "Explained"}
-                      </p>
-                      <h3 className={`mt-2 mb-3 font-[620] leading-[1.16] tracking-[-0.03em] group-hover:text-[var(--action-text)] ${post.title.length > 90 ? "text-[22px]" : "text-[clamp(22px,2vw,27px)]"}`}>
-                        {post.title}
-                      </h3>
-                      <p className="blog-carousel-excerpt text-[15.5px] leading-[1.5] text-[var(--ink-2)]">
-                        {post.standfirst}
-                      </p>
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                        <p className="ui text-[15px] font-[540] text-[var(--ink-3)]">
-                          {fmtDate(post.updated ?? post.date)} · {post.readingMinutes} min read
-                        </p>
-                        <span className="ui text-[15px] font-[620] text-[var(--brand)] transition-colors group-hover:text-[var(--action-hover)]">
-                          Read it <span aria-hidden="true">→</span>
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-
-      </div>
-
-        <p className="ui mt-3 flex items-center gap-2 px-5 text-[15px] font-[540] text-[var(--ink-3)] sm:hidden">
-          Swipe to browse <span aria-hidden="true" className="text-[var(--brand)]">→</span>
-        </p>
-
-        {/*
-          Fraction of the rail travelled, not "card N of 17". With several cards
-          on screen the old sum reported a reader who could already see a fifth
-          of the rail as 6% through it.
-        */}
-        <div className="mx-auto max-w-[1448px] px-4 sm:px-6">
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-[var(--rule)]" aria-hidden="true">
-            <div
-              className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-200 ease-[var(--ease)] motion-reduce:transition-none"
-              style={{ width: `${Math.max(6, progress * 100)}%` }}
-            />
-          </div>
-        </div>
     </section>
   );
 }

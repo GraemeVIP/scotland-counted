@@ -463,19 +463,6 @@ export const INVESTIGATIONS_HUB: Hub = {
   },
   groups: [
     {
-      heading: "Health, housing and councils",
-      items: [
-        { href: "/blog/how-to-cut-homelessness-in-scotland", label: "How to cut homelessness in Scotland" },
-        { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths" },
-        { href: "/blog/rough-sleeping-scotland-christmas", label: "Rough sleeping in Scotland" },
-        { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short" },
-        { href: "/blog/scottish-councils-school-taxi-spending", label: "£94 million on school taxis" },
-        { href: "/blog/crisis-grant-acceptance-rates-scotland-councils", label: "Who gets a Crisis Grant?" },
-        { href: "/blog/crisis-grant-refused-review-scotland", label: "Refused a Crisis Grant?" },
-        { href: "/blog/north-ayrshire-crime-fell-scotland", label: "Where did crime fall?" },
-      ],
-    },
-    {
       heading: "MP expenses",
       items: [
         { href: "/mp-expenses-scotland", label: "MP expenses and donations" },
@@ -483,17 +470,42 @@ export const INVESTIGATIONS_HUB: Hub = {
         { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "£67,519 on London hotels" },
         { href: "/blog/kilmarnock-mp-23437-electricity-bill", label: "£23,437 energy bill" },
         { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights" },
+        { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
       ],
     },
     {
-      heading: "Scottish politics",
+      heading: "MSPs and ministers",
       items: [
         { href: "/blog/snp-ministerial-cars-scotland", label: "Scottish ministers’ car journeys" },
         { href: "/blog/maree-todd-miami-car-hire", label: "£5,458 on World Cup car hire" },
         { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
         { href: "/blog/msp-edinburgh-flats-commuter-belt", label: "£623,696 on MSPs’ Edinburgh flats" },
         { href: "/blog/msp-expenses-scotland-investigation", label: "MSP expenses by party" },
-        { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },
+      ],
+    },
+    {
+      heading: "NHS and health",
+      items: [
+        { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths" },
+        { href: "/blog/scotland-ae-waiting-times", label: "The longest A&E waits" },
+        { href: "/nhs-scotland-waiting-times", label: "NHS waiting times" },
+      ],
+    },
+    {
+      heading: "Housing and homelessness",
+      items: [
+        { href: "/blog/how-to-cut-homelessness-in-scotland", label: "How to cut homelessness in Scotland" },
+        { href: "/blog/rough-sleeping-scotland-christmas", label: "Rough sleeping in Scotland" },
+        { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short" },
+      ],
+    },
+    {
+      heading: "Councils and crime",
+      items: [
+        { href: "/blog/crisis-grant-refused-review-scotland", label: "Refused a Crisis Grant?" },
+        { href: "/blog/scottish-councils-school-taxi-spending", label: "£94 million on school taxis" },
+        { href: "/blog/north-ayrshire-crime-fell-scotland", label: "Where did crime fall?" },
+        { href: "/blog/crisis-grant-acceptance-rates-scotland-councils", label: "Who gets a Crisis Grant?" },
       ],
     },
   ],
@@ -506,7 +518,8 @@ export const INVESTIGATIONS_HUB: Hub = {
 
 /** One dated list for both menus. Keep the shorter link titles where available. */
 export function investigationsMenu(articles: NavItem[]): Hub {
-  const latest = articles.slice(0, 6);
+  // Three is enough to show what is new. Any more and unrelated stories pile up together again.
+  const latest = articles.slice(0, 3);
   // Leave lookup tools first, then use publication order within each topic too.
   const order = new Map(articles.map((item, index) => [item.href, index]));
   const { groups } = INVESTIGATIONS_HUB;
