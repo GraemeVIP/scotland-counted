@@ -1,5 +1,6 @@
 import Link from "@/components/IntentLink";
-import { getPostCategory, type Post } from "@/lib/data/posts";
+import type { Post } from "@/lib/data/posts";
+import { articleTopic } from "@/lib/data/topics";
 import type { NudgeBridge, NudgeTool } from "@/lib/data/nudges";
 import { postPath } from "@/lib/routeMap";
 
@@ -39,14 +40,14 @@ export function KeepReading({
       {posts.length > 0 && (
         <ul className="mt-2 divide-y divide-[var(--rule)]">
           {posts.map((post) => {
-            const category = getPostCategory(post.category);
+            const topic = articleTopic(post.slug);
             return (
               <li key={post.slug} className="py-3">
                 <Link href={postPath(post.slug)} className="ui text-[16px] font-[620] leading-[1.4]">
                   {post.title}
                 </Link>
                 <span className="ui mt-0.5 block whitespace-nowrap text-[14px] text-[var(--muted)] sm:ml-2 sm:mt-0 sm:inline">
-                  {category?.name} · {post.readingMinutes} min
+                  {topic?.name} · {post.readingMinutes} min
                 </span>
               </li>
             );

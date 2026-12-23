@@ -15,6 +15,7 @@
  * are not given a topic: they have their own "Read the next one" strip.
  */
 import { featuredInvestigation, getPost, postsByDate, type Post } from "@/lib/data/posts";
+import { articleTopic } from "@/lib/data/topics";
 import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
 import { postPath } from "@/lib/routeMap";
 
@@ -285,6 +286,8 @@ export function readNextFor(slug: string, limit = 5): Post[] {
   if (!current) return [];
   const isStory = EXPENSE_STORY_SLUGS.has(slug);
   const topic = topicFor(slug);
+  const subject = articleTopic(slug);
+  const sameSubject = (p: Post) => articleTopic(p.slug) === subject;
   const tags = new Set(current.tags);
   const shared = (p: Post) => p.tags.filter((t) => tags.has(t)).length;
   // A stable shuffle, so similar pages point at different neighbours.
@@ -294,11 +297,12 @@ export function readNextFor(slug: string, limit = 5): Post[] {
     return h;
   };
   const score = (p: Post) =>
-    (topic && topicFor(p.slug) === topic ? 100 : 0) + (p.category === current.category ? 10 : 0) + shared(p);
+    (sameSubject(p) ? 1000 : 0) + (topic && topicFor(p.slug) === topic ? 100 : 0) + (p.category === current.category ? 10 : 0) + shared(p);
   return postsByDate()
-    .filter((p) => p.slug !== slug && (isStory || !EXPENSE_STORY_SLUGS.has(p.slug)))
+    .filter((p) => p.slug !== slug && (isStory || sameSubject(p) || !EXPENSE_STORY_SLUGS.has(p.slug)))
     .sort((a, b) =>
-      Number(b.slug === featuredInvestigation) - Number(a.slug === featuredInvestigation) ||
+      // The lead investigation goes first, but only for readers already on its subject.
+      Number(sameSubject(b) && b.slug === featuredInvestigation) - Number(sameSubject(a) && a.slug === featuredInvestigation) ||
       score(b) - score(a) || mix(a.slug) - mix(b.slug),
     )
     .slice(0, limit);

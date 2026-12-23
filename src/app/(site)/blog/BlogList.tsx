@@ -1,257 +1,238 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
-import ArticleCard from "@/components/ArticleCard";
-import {
-  getPostCategory,
-  postCategories,
-  posts as allPosts,
-  type Post,
-  type PostCategorySlug,
-} from "@/lib/data/posts";
+import { postCategories, posts as allPosts, type Post, type PostCategorySlug } from "@/lib/data/posts";
+import { articleTopic, groupByTopic, topicColor, topicColorOnDark, type Topic } from "@/lib/data/topics";
 import { postPath } from "@/lib/routeMap";
-import CoverArt from "@/components/CoverArt";
 
-function fmtDate(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+function fmtDate(iso: string, month: "long" | "short" = "short") {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month, year: "numeric" });
 }
 
-export default function BlogList({
-  posts,
-  activeCategory,
-  showFeatured = true,
-}: {
-  posts: Post[];
-  activeCategory?: PostCategorySlug;
-  showFeatured?: boolean;
-}) {
-  // The index passes postsByDate(), so the first photographed post is always
-  // the newest one. There is deliberately no manual featured flag that can
-  // leave an older article pinned above a newer one.
-  //
-  // Keep quick answer guides in their own list below the news and investigations.
-  const stories = posts.filter((post) => post.image && !post.guideImage);
-  const guides = posts.filter((post) => !post.image || post.guideImage);
-  const featured = showFeatured ? stories[0] : undefined;
-  const alsoNew = featured ? stories.slice(1, 4) : [];
-  const shown = new Set([featured?.slug, ...alsoNew.map((post) => post.slug)]);
-  const remaining = stories.filter((post) => !shown.has(post.slug));
-  const featuredCategory = featured ? getPostCategory(featured.category) : undefined;
+/**
+ * Articles sorted by subject. A picker at the top jumps to a topic, the
+ * newest story gets the big slot, then each topic has its own shelf: the
+ * newest three as cards and the rest as a short list that opens on request.
+ *
+ * Pass posts newest first. There is deliberately no manual featured flag that
+ * can leave an older article pinned above a newer one.
+ */
+export default function BlogList({ posts, activeCategory }: { posts: Post[]; activeCategory?: PostCategorySlug }) {
+  const shelves = groupByTopic(posts);
+  // A short section shows every article straight away, so a big slot would only repeat one of them.
+  const latest = posts.length > 8 ? posts.find((post) => post.image) : undefined;
 
   return (
     <>
-      <nav className="-mx-5 flex items-center gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" aria-label="Article categories">
-        <Link
-          href="/blog"
-          aria-current={!activeCategory ? "page" : undefined}
-          className={`ui min-h-10 inline-flex shrink-0 items-center whitespace-nowrap px-3.5 py-1.5 rounded-[var(--r-pill)] text-[14.5px] font-[560] border no-underline transition-colors ${
-            !activeCategory
-              ? "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]"
-              : "bg-[var(--surface)] text-[var(--ink-2)] border-[var(--rule-strong)] hover:border-[var(--brand)]"
-          }`}
-        >
-          All articles <span className="ml-2 tnum opacity-60">{allPosts.length}</span>
-        </Link>
-        {postCategories.map((category) => {
-          const active = activeCategory === category.slug;
-          return (
-            <Link
-              key={category.slug}
-              href={`/blog/category/${category.slug}`}
-              aria-current={active ? "page" : undefined}
-              className={`ui min-h-10 inline-flex shrink-0 items-center whitespace-nowrap px-3.5 py-1.5 rounded-[var(--r-pill)] text-[14.5px] font-[560] border no-underline transition-colors ${
-                active
-                  ? "bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)]"
-                  : "bg-[var(--surface)] text-[var(--ink-2)] border-[var(--rule-strong)] hover:border-[var(--brand)]"
-              }`}
-            >
-              {category.name}
-              <span className="ml-2 tnum opacity-60">
-                {allPosts.filter((post) => post.category === category.slug).length}
-              </span>
-            </Link>
-          );
-        })}
+      <nav aria-labelledby="topic-picker">
+        <h2 id="topic-picker" className="ui mb-3 text-[17px] font-[640] text-[var(--ink)]">
+          Pick a topic
+        </h2>
+        <ul className="grid grid-cols-2 gap-2 sm:gap-2.5 md:grid-cols-3 xl:grid-cols-4">
+          {shelves.map(({ topic, items }) => (
+            <li key={topic.id}>
+              <a
+                href={`#${topic.id}`}
+                className="ui flex h-full min-h-[52px] items-center gap-2.5 rounded-[var(--r-s)] border border-[var(--rule-strong)] bg-[var(--surface)] px-3 py-2 text-[15.5px] font-[580] leading-[1.25] text-[var(--ink)] no-underline transition-colors hover:border-[var(--pick)] sm:px-4"
+                style={{ ["--pick" as string]: topicColor(topic) }}
+              >
+                <span aria-hidden="true" className="h-6 w-1 shrink-0 rounded-full" style={{ background: topicColor(topic) }} />
+                <span className="min-w-0 flex-1">{topic.name}</span>
+                <span className="tnum text-[15px] font-[500] text-[var(--muted)]">
+                  {items.length}
+                  <span className="sr-only"> {items.length === 1 ? "article" : "articles"}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
-      {featured && (
-        <section className="mt-6" aria-labelledby="featured-story">
-          <article className="group overflow-hidden rounded-[var(--r-l)] bg-[var(--deep)] text-[var(--deep-ink)]">
-            <Link
-              href={postPath(featured.slug)}
-              className="grid no-underline lg:h-[clamp(360px,30vw,440px)] lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]"
-            >
-              <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:h-full">
-                {featured.image ? (
-                  <Image
-                    src={featured.image.cardSrc ?? featured.image.src}
-                    alt={featured.image.alt}
-                    fill
-                    priority
-                    sizes="(min-width: 1024px) 640px, 100vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    style={{ objectPosition: featured.image.objectPosition ?? "center" }}
-                  />
-                ) : (
-                  <CoverArt label="Guide" title={featured.title} className="absolute inset-0" />
-                )}
-                <span className="ui absolute left-4 top-4 rounded-[var(--r-pill)] bg-[var(--deep)]/85 px-3 py-1 text-[13px] font-[640] text-white backdrop-blur">
-                  Latest
-                </span>
-              </div>
-              <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10">
-                {/* Sits on --deep, so it uses the dark-background category colour. */}
-                <p className="ui text-[14.5px] font-[620]" style={{ color: featuredCategory?.colorOnDark ?? "#8bb8ff" }}>
-                  {featuredCategory?.name}
-                </p>
-                <h2
-                  id="featured-story"
-                  className="mt-2 text-[clamp(22px,1.85vw,30px)] font-[650] leading-[1.14] tracking-[-0.02em] group-hover:underline decoration-white/40 underline-offset-4"
-                >
-                  {featured.title}
-                </h2>
-                <p className="mt-3 line-clamp-2 text-[16px] leading-[1.55] opacity-80">{featured.standfirst}</p>
-                <p className="ui mt-4 text-[15px] opacity-85">
-                  {fmtDate(featured.date)} · {featured.readingMinutes} min read
-                </p>
-              </div>
-            </Link>
-          </article>
+      {latest && <Latest post={latest} />}
 
-          {alsoNew.length > 0 && (
-            <ul aria-label="Also new" className="mt-4 grid gap-4 md:grid-cols-3">
-              {alsoNew.map((post) => {
-                const category = getPostCategory(post.category);
-                return (
-                  <li key={post.slug} className="min-w-0">
-                    <Link
-                      href={postPath(post.slug)}
-                      className="tile group flex h-full gap-3.5 p-3.5 no-underline"
-                    >
-                      <div className="relative h-[78px] w-[96px] shrink-0 overflow-hidden rounded-[var(--r-s)] bg-[var(--paper-3)]">
-                        {post.image && (
-                          <Image
-                            src={post.image.cardSrc ?? post.image.src}
-                            alt=""
-                            fill
-                            sizes="96px"
-                            className="object-cover"
-                            style={{ objectPosition: post.image.objectPosition ?? "center" }}
-                          />
-                        )}
-                      </div>
-                      <div className="min-w-0">
-                        <p className="ui text-[15px] font-[620]" style={{ color: category?.color }}>
-                          {activeCategory ? <time dateTime={post.date}>{fmtDate(post.date)}</time> : category?.name}
-                        </p>
-                        <p className="mt-0.5 line-clamp-4 text-[15.5px] font-[620] leading-[1.3] text-[var(--ink)] group-hover:text-[var(--action-text)] transition-colors">
-                          {post.title}
-                        </p>
-                      </div>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+      {shelves.map(({ topic, items }) => (
+        <Shelf key={topic.id} topic={topic} posts={items} />
+      ))}
+
+      <nav aria-label="Article sections" className="mt-14 border-t border-[var(--rule)] pt-5">
+        <ul className="ui flex flex-wrap items-center gap-x-6 gap-y-1 text-[16px]">
+          {activeCategory && (
+            <li>
+              <Link href="/blog" className="inline-flex min-h-11 items-center font-[620]">
+                All {allPosts.length} articles
+              </Link>
+            </li>
           )}
-        </section>
-      )}
-
-      <section className="pt-12" aria-labelledby="article-list-heading">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <div>
-            <p className="label mb-2">Read and check</p>
-            <h2 id="article-list-heading" className="h2">
-              {activeCategory ? `More ${getPostCategory(activeCategory)?.name.toLowerCase()}` : "More to read"}
-            </h2>
-          </div>
-          <p className="ui text-[15px] text-[var(--muted)]">
-            {remaining.length} {remaining.length === 1 ? "article" : "articles"}
-          </p>
-        </div>
-
-        {remaining.length > 0 ? (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {remaining.map((post) => (
-              <ArticleCard key={post.slug} post={post} />
+          {postCategories
+            .filter((category) => category.slug !== activeCategory)
+            .map((category) => (
+              <li key={category.slug}>
+                <Link href={`/blog/category/${category.slug}`} className="inline-flex min-h-11 items-center">
+                  {category.name}
+                </Link>
+              </li>
             ))}
-          </div>
-        ) : (
-          guides.length === 0 && (
-            <p className="text-[17px] text-[var(--ink-2)]">More articles are being checked now.</p>
-          )
-        )}
-      </section>
-
-      {guides.length > 0 && <GuideList guides={guides} grouped={!activeCategory} />}
+        </ul>
+      </nav>
     </>
   );
 }
 
-/**
- * The quick answer guides as a compact, scannable list: the question people
- * searched, the answer figure, and a link. Grouped by section on the main
- * index so twenty guides read as a reference shelf rather than a wall.
- */
-function GuideList({ guides, grouped }: { guides: Post[]; grouped: boolean }) {
-  const groups = grouped
-    ? postCategories
-        .map((category) => ({ category, items: guides.filter((post) => post.category === category.slug) }))
-        .filter((group) => group.items.length > 0)
-    : [{ category: undefined, items: guides }];
+function Latest({ post }: { post: Post }) {
+  const topic = articleTopic(post.slug);
+  return (
+    <section className="mt-6" aria-labelledby="featured-story">
+      <article className="group overflow-hidden rounded-[var(--r-l)] bg-[var(--deep)] text-[var(--deep-ink)]">
+        <Link
+          href={postPath(post.slug)}
+          className="grid no-underline lg:h-[clamp(320px,27vw,400px)] lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)]"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden lg:aspect-auto lg:h-full">
+            {post.image && (
+              <Image
+                src={post.image.cardSrc ?? post.image.src}
+                alt={post.image.alt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                style={{ objectPosition: post.image.objectPosition ?? "center" }}
+              />
+            )}
+            <span className="ui absolute left-4 top-4 rounded-[var(--r-pill)] bg-[var(--deep)]/85 px-3 py-1 text-[14px] font-[640] text-white backdrop-blur">
+              Latest
+            </span>
+          </div>
+          <div className="flex min-w-0 flex-col justify-center p-6 sm:p-8 lg:p-10">
+            {topic && (
+              <p className="ui text-[15px] font-[620]" style={{ color: topicColorOnDark(topic) }}>
+                {topic.name}
+              </p>
+            )}
+            <h2
+              id="featured-story"
+              className="mt-2 text-[clamp(22px,1.85vw,30px)] font-[650] leading-[1.14] tracking-[-0.02em] group-hover:underline decoration-white/40 underline-offset-4"
+            >
+              {post.title}
+            </h2>
+            <p className="mt-3 line-clamp-2 text-[16px] leading-[1.55] opacity-80">{post.standfirst}</p>
+            <p className="ui mt-4 text-[15px] opacity-85">
+              {fmtDate(post.date, "long")} · {post.readingMinutes} min read
+            </p>
+          </div>
+        </Link>
+      </article>
+    </section>
+  );
+}
+
+const COLUMNS = ["", "", "md:grid-cols-2", "md:grid-cols-3"];
+
+function Shelf({ topic, posts }: { topic: Topic; posts: Post[] }) {
+  const cards = posts.slice(0, 3);
+  const rest = posts.slice(3);
+  const headingId = `${topic.id}-heading`;
 
   return (
-    <section className="pt-14" aria-labelledby="guide-list-heading">
-      <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-        <div>
-          <p className="label mb-2">Answer first</p>
-          <h2 id="guide-list-heading" className="h2">
-            Quick answer guides
-          </h2>
-        </div>
-        <p className="ui text-[15px] text-[var(--muted)]">
-          {guides.length} {guides.length === 1 ? "guide" : "guides"}
-        </p>
+    <section id={topic.id} aria-labelledby={headingId} className="pt-12 sm:pt-14">
+      <div className="mb-5 border-t-[3px] pt-4" style={{ borderColor: topicColor(topic) }}>
+        <h2 id={headingId} className="h2">
+          {topic.name}
+        </h2>
+        <p className="mt-1.5 text-[16.5px] leading-[1.5] text-[var(--ink-2)]">{topic.line}</p>
       </div>
-      <div className="grid gap-10">
-        {groups.map(({ category, items }) => (
-          <div key={category?.slug ?? "all"}>
-            {category && (
-              <h3 className="ui text-[15px] font-[620] mb-3" style={{ color: category.color }}>
-                {category.name}
-              </h3>
-            )}
-            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {items.map((post) => (
-                <li key={post.slug} className="min-w-0">
-                  <Link
-                    href={postPath(post.slug)}
-                    className="tile group flex h-full flex-col gap-2 p-5 no-underline"
-                  >
-                    {post.image && (
-                      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[var(--r-s)]">
-                        <Image src={post.image.src} alt={post.image.alt} fill sizes="(min-width: 1280px) 360px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                      </div>
-                    )}
-                    <span className="text-[17.5px] font-[600] leading-[1.3] text-[var(--ink)] group-hover:text-[var(--action-text)] transition-colors">
-                      {post.title}
-                    </span>
-                    {post.quickAnswer?.value && (
-                      <span className="ui text-[15px] text-[var(--ink-2)]">
-                        <span className="font-[620] text-[var(--action-text)] tnum">{post.quickAnswer.value}</span>
-                        {post.quickAnswer.unit ? ` ${post.quickAnswer.unit}` : ""}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+
+      <div className={`grid gap-3 md:gap-5 ${COLUMNS[cards.length]}`}>
+        {cards.map((post, index) => (
+          <ShelfCard key={post.slug} post={post} lead={index === 0} wide={cards.length === 1} />
         ))}
       </div>
+
+      {/* One or two left over are simply shown. A button that reveals one link wastes a tap. */}
+      {rest.length > 0 && rest.length < 3 && <Rows posts={rest} className="mt-3" />}
+      {rest.length >= 3 && (
+        <details className="group/more mt-4">
+          <summary className="ui flex min-h-12 w-full cursor-pointer list-none items-center justify-center gap-2 rounded-[var(--r-s)] border border-[var(--rule-strong)] bg-[var(--surface)] px-5 text-[16px] font-[620] text-[var(--action-text)] transition-colors hover:border-[var(--action-text)] md:w-fit [&::-webkit-details-marker]:hidden">
+            <span className="group-open/more:hidden">
+              Show {rest.length} more<span className="sr-only"> on {topic.name}</span>
+            </span>
+            <span className="hidden group-open/more:inline">
+              Show fewer<span className="sr-only"> on {topic.name}</span>
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5 fill-none stroke-current stroke-2 transition-transform group-open/more:rotate-180 motion-reduce:transition-none"
+            >
+              <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <Rows posts={rest} className="mt-3" />
+        </details>
+      )}
     </section>
+  );
+}
+
+/** On a phone only the first card keeps a full width photo. The next two sit in rows so a shelf fits on a screen. */
+function ShelfCard({ post, lead, wide }: { post: Post; lead: boolean; wide: boolean }) {
+  const row = !lead;
+  return (
+    <article className="tile group min-w-0 overflow-hidden">
+      <Link
+        href={postPath(post.slug)}
+        className={`h-full no-underline ${wide ? "grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center" : row ? "flex items-stretch md:block" : "block"}`}
+      >
+        <div
+          className={`relative overflow-hidden bg-[var(--paper-3)] ${row ? "w-[112px] shrink-0 md:aspect-[3/2] md:w-full" : "aspect-[16/9] md:aspect-[3/2]"}`}
+        >
+          {post.image && (
+            <Image
+              src={post.image.cardSrc ?? post.image.src}
+              alt={post.image.alt}
+              fill
+              sizes={row ? "(min-width: 768px) 33vw, 112px" : "(min-width: 768px) 33vw, 100vw"}
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.025]"
+              style={{ objectPosition: post.image.objectPosition ?? "center" }}
+            />
+          )}
+        </div>
+        <div className={`min-w-0 ${row ? "flex-1 p-4 md:p-5" : "p-4 sm:p-5"} ${wide ? "md:p-8" : ""}`}>
+          <h3
+            className={`font-[620] leading-[1.25] text-[var(--ink)] transition-colors group-hover:text-[var(--action-text)] ${row ? "text-[17px] md:text-[20px]" : "text-[20px]"}`}
+          >
+            {post.title}
+          </h3>
+          {(lead || wide) && (
+            <p className={`mt-2 line-clamp-2 text-[16px] leading-[1.5] text-[var(--ink-2)] ${wide ? "" : "md:hidden"}`}>{post.standfirst}</p>
+          )}
+          <Meta post={post} />
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+function Rows({ posts, className }: { posts: Post[]; className: string }) {
+  return (
+    <ul className={`grid gap-x-8 ${posts.length > 1 ? "md:grid-cols-2" : ""} ${className}`}>
+      {posts.map((post) => (
+        <li key={post.slug} className="border-b border-[var(--rule)]">
+          <Link href={postPath(post.slug)} className="group block py-3.5 no-underline">
+            <span className="block text-[17px] font-[580] leading-[1.35] text-[var(--ink)] transition-colors group-hover:text-[var(--action-text)] group-hover:underline">
+              {post.title}
+            </span>
+            <Meta post={post} />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Meta({ post }: { post: Post }) {
+  return (
+    <span className="ui mt-1.5 block text-[15px] text-[var(--muted)]">
+      {fmtDate(post.date)} · {post.readingMinutes} min read
+    </span>
   );
 }
