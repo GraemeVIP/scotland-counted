@@ -239,33 +239,6 @@
   color: var(--action-text);
   font-variant-numeric: tabular-nums;
 }
-.proofGrid span {
-  order: 3;
-  font-size: 14.5px;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-.trustCards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 32px;
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px solid var(--rule);
-}
-.trustCards h3 {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-  margin: 0;
-}
-.trustCards p {
-  margin-top: 8px;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
 .trustFoot {
   margin-top: 30px;
   padding-top: 22px;
@@ -311,10 +284,13 @@
   }
 }
 @media (max-width: 680px) {
-  .proofGrid,
-  .trustCards {
-    grid-template-columns: 1fr;
-  }
+  .trust { margin-top: 24px; padding: 18px; }
+  .trustHead h2 { font-size: 25px; }
+  .trustHead p:last-child { font-size: 16px; }
+  .proofGrid { gap: 8px; margin-top: 16px; }
+  .proofGrid > div { padding: 12px; }
+  .trustFoot { margin-top: 16px; padding-top: 14px; }
+  .trustLink { white-space: normal; }
 }
 .panel {
   max-width: 760px;

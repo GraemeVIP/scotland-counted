@@ -26,11 +26,6 @@ const hub = HUBS.find((h) => h.id === "benefits")!;
 const byPath = new Map(posts.map((post) => [postPath(post.slug), post]));
 const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: string }> = {
   "/benefits-calculator": {value:"Free", unit:"Personal check", standfirst:"Check pensions, wages and Scottish support for yourself or someone else."},
-  "https://www.gov.uk/benefits-calculators": {
-    value: "GOV.UK",
-    unit: "Free calculators",
-    standfirst: "Choose a calculator to check which benefits you might get.",
-  },
   "/home-energy-scotland-grants#check": {
     value: "Home energy",
     unit: "Free funding check",
@@ -56,9 +51,9 @@ const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: s
   },
   "/disability-support-scotland": {
     value: "52% to 54%",
-    unit: "first ADP claims denied",
+    unit: "of first ADP claims under normal rules denied",
     standfirst:
-      "Real ADP approval odds, wait times, 2026/27 rates, free form help and work rights.",
+      "See the figures for claims under normal rules, waiting times and help with the form.",
   },
   "/struggling-right-now-scotland": {
     value: "52% to 89%",
@@ -127,6 +122,25 @@ export default function BenefitsPage() {
           <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
             Unsure what you can claim? <Link href="/advice" className="font-semibold underline underline-offset-4">Ask us for free benefits advice</Link> about your circumstances.
           </p>
+          <section className="pb-10" aria-labelledby="support-by-need">
+            <h2 id="support-by-need" className="text-2xl font-bold">Check what you could get</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {[
+                ["Pension Credit", "Top up a low income at State Pension age", "The basic weekly income level is £238 for a single person or £363.25 for a couple. Income, savings, care and disability can change the amount.", "/benefits-calculator", "Estimate Pension Credit"],
+                ["Council Tax Reduction", "Help with up to 100% of your council tax", "If your income is low, you can apply whether you rent or own your home. Water charges are separate.", "/council-tax-reduction-scotland", "Check the rules and find your council"],
+                ["Child Disability Payment", "Help with care or getting around", "For a child under 16 who needs extra support. The care part pays £30.30, £76.70 or £114.60 a week. Mobility is assessed separately.", "https://www.mygov.scot/child-disability-payment/how-to-apply", "How to claim on mygov.scot"],
+                ["Pension Age Disability Payment", "£76.70 or £114.60 a week", "For people at State Pension age who need help with personal care or staying safe. Income and savings don’t affect the rate.", "https://www.mygov.scot/pension-age-disability-payment/how-to-apply", "How to claim on mygov.scot"],
+              ].map(([name, amount, detail, href, action]) => (
+                <details key={name} className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-5">
+                  <summary className="cursor-pointer text-[18px] font-semibold">
+                    {name}<span className="mt-2 block text-base text-[var(--action-text)]">{amount}</span>
+                  </summary>
+                  <p className="my-3 text-base leading-relaxed">{detail}</p>
+                  <Link href={href} className="text-base font-semibold underline underline-offset-4">{action}</Link>
+                </details>
+              ))}
+            </div>
+          </section>
           {hub.groups.map((group) => (
             <section key={group.heading} className="pb-12">
               <SectionHead eyebrow={hub.label} title={group.heading} />

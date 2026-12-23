@@ -2,6 +2,8 @@ import {
   AGE,
   couple,
   carerStatus,
+  healthStatus,
+  workHealth,
   savingsAge,
   careRate,
   HOME,
@@ -337,6 +339,8 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
     a.age === AGE.no &&
     a.ownBand !== "Under 18" &&
     a.workAge !== "Under 18" &&
+    a.healthWork === workHealth.no &&
+    a.jobSearch === "Yes" &&
     (a.circumstance === "Lost a job or stopped work" ||
       (a.pay !== "" && Number(a.pay) === 0 && !a.estimatedPay))
   )
@@ -348,6 +352,35 @@ export function checkCards(a: Answers, other: boolean, links: Link[]): Card[] {
       "If you’re available for work, looking for a job and working under 16 hours a week on average, check your recent employee National Insurance record. Savings and a partner’s income don’t rule this out. Earnings and pensions can affect it. Any award may reduce Universal Credit.",
       "https://www.gov.uk/guidance/new-style-jobseekers-allowance",
       "Check New Style JSA",
+    );
+  const health = healthStatus(a);
+  if (working(a) && (health.pending || health.limited)) {
+    add(
+      "health-work",
+      "heart",
+      "Universal Credit and health",
+      uc?.health
+        ? money(uc.health) + " a month included in the estimate"
+        : "Check the DWP work capability decision",
+      "In the Universal Credit account, choose Report a change and select health. If work is limited for more than seven days, get a fit note and report its details. Keep reporting fit notes until a decision. A disability payment alone doesn’t qualify. LCWRA means limited capability for work and work-related activity. It usually starts after three monthly assessment periods from the start of medical evidence.",
+      "https://www.gov.uk/guidance/universal-credit-what-you-could-get-if-you-have-a-health-condition-or-disability",
+      "Check the health rules",
+    );
+  }
+  if (
+    working(a) &&
+    [a.healthWork, a.partnerWork].some(
+      (value) => value === workHealth.pending || value === workHealth.decision,
+    )
+  )
+    add(
+      "esa",
+      "heart",
+      "New Style Employment and Support Allowance",
+      "If illness limits work",
+      "Recent National Insurance contributions matter. It can reduce Universal Credit and cannot be paid alongside Statutory Sick Pay.",
+      "https://www.gov.uk/guidance/new-style-employment-and-support-allowance",
+      "Check New Style ESA",
     );
   if (a.childNeeds || a.childUnknown)
     add(

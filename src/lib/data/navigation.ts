@@ -219,7 +219,6 @@ export const HUBS: Hub[] = [
       {
         heading: "Help and applications", jumpLabel: "Apply",
         items: [
-          { href: "https://www.gov.uk/benefits-calculators", label: "Benefits calculators", tag: "GOV.UK" },
           { href: "/advice", label: "Ask for free advice" },
           { href: "/where-to-apply-scotland", label: "Where to apply" },
           { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Challenge a decision" },

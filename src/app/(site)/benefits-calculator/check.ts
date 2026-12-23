@@ -96,6 +96,11 @@ export const fields = [
   "creditMethod",
   "creditBalance",
   "workAge",
+  "healthWork",
+  "partnerWork",
+  "healthAmount",
+  "partnerAmount",
+  "jobSearch",
   "uc",
   "children",
   "first",
@@ -280,12 +285,59 @@ export function carerStatus(a: Answers) {
     pcExtra: carerExtra * (Number(ownAward) + Number(partnerAward)),
     ucExtra: review ? 0 : pence(count * 209.34),
     monthly: pence((weekly * 52) / 12),
+    ownUC,
+    otherUC,
     both: ownUC && otherUC,
     askOutside,
   };
 }
+export const workHealth = {
+  no: "No",
+  pending: "Yes, no decision yet",
+  decision: "Yes, the DWP has made a decision",
+  unsure: "Not sure",
+};
+export const healthRates = {
+  low: "LCWRA · £217.26 a month",
+  high: "LCWRA · £429.80 a month",
+  lcw: "LCW only, no extra payment",
+  waiting: "LCWRA awarded, payments haven’t started",
+  unknown: "Another amount or not sure",
+};
+export function healthStatus(a: Answers) {
+  const people = [[a.healthWork, a.healthAmount]];
+  if (couple(a)) people.push([a.partnerWork, a.partnerAmount]);
+  const amounts = people.map(([state, rate]) => {
+    if (state !== workHealth.decision) return 0;
+    if (a.uc !== "Yes") return null;
+    if (rate === healthRates.high) return 429.8;
+    if (rate === healthRates.low) return 217.26;
+    return rate === healthRates.lcw ? 0 : null;
+  });
+  const amount = Math.max(...amounts.map((v) => v ?? 0));
+  const pending = people.some(
+    ([state]) => state === workHealth.pending || state === workHealth.unsure,
+  );
+  const status = carerStatus(a);
+  const overlap = !!(
+    (amounts[0] && status.ownUC) ||
+    (amounts[1] && status.otherUC)
+  );
+  // A person cannot receive both elements. Different partners can qualify separately.
+  const review =
+    amounts.includes(null) ||
+    (overlap && amounts.length === 2 && amounts.every(Boolean));
+  return {
+    amount,
+    pending,
+    review,
+    overlap,
+    limited: people.some(([state]) => state === workHealth.decision),
+  };
+}
 export function capExempt(a: Answers) {
   return Boolean(
+    healthStatus(a).amount ||
     a.childExempt ||
     a.partnerDisabled ||
     (a.disability === "Yes" &&
@@ -392,7 +444,14 @@ export function questionsFor(a: Answers): Field[] {
         q.push("rentEligible");
     }
   } else if (working(a)) {
-    q.push("uc");
+    q.push("uc", "healthWork");
+    if (a.healthWork === workHealth.decision && a.uc === "Yes")
+      q.push("healthAmount");
+    if (couple(a)) {
+      q.push("partnerWork");
+      if (a.partnerWork === workHealth.decision && a.uc === "Yes")
+        q.push("partnerAmount");
+    }
     if (
       estimate &&
       !carerStatus(a).review &&
@@ -409,6 +468,8 @@ export function questionsFor(a: Answers): Field[] {
         q.push("workSimple");
         if (a.workSimple === "Yes") {
           q.push("pay");
+          if (a.healthWork === workHealth.no && a.pay === "0")
+            q.push("jobSearch");
           if (+a.children) {
             if (!a.childSummary) q.push("first");
             if (childcarePlaces(a) > 0) q.push("childcare");
@@ -552,10 +613,17 @@ export function energyRoute(a: Answers) {
 export function energyFacts(a: Answers) {
   const route = energyRoute(a);
   const slug = a.november === "Different bill" ? a.oldCouncil : a.council;
-  const exemption = route === "exempt" ? exemptionReasons.get(a.oldReason) : undefined;
-  const reason = exemption?.kind === "student"
-    ? studentResult(studentQuestion.choices.find(([label]) => label === a.studentHome)?.[1] ?? exemption, creditByCouncil[slug])
-    : exemption;
+  const exemption =
+    route === "exempt" ? exemptionReasons.get(a.oldReason) : undefined;
+  const reason =
+    exemption?.kind === "student"
+      ? studentResult(
+          studentQuestion.choices.find(
+            ([label]) => label === a.studentHome,
+          )?.[1] ?? exemption,
+          creditByCouncil[slug],
+        )
+      : exemption;
   const eligible = route === "credit" || reason?.verdict === "yes";
   const local = eligible && slug ? creditByCouncil[slug] : undefined;
   const exempt = reason?.kind === "exempt" || reason?.kind === "student";
@@ -586,7 +654,8 @@ export function energyQuestions(a: Answers): Field[] {
   }
   if (route === "exempt") {
     fields.push("oldReason");
-    if (exemptionReasons.get(a.oldReason)?.kind === "student") fields.push("studentHome");
+    if (exemptionReasons.get(a.oldReason)?.kind === "student")
+      fields.push("studentHome");
   }
   if (local && !exempt && !local.contactOnly && local.note) {
     if (local.dd || local.manual || local.ten || local.twelve || local.payroll)
@@ -662,6 +731,8 @@ export function ucStartingAmounts(a: Answers) {
   return { standard, children, disability };
 }
 export function universal(a: Answers, net = +a.pay) {
+  const health = healthStatus(a);
+  if (health.review) return null;
   if (
     !Number.isFinite(
       net + +a.savings + +a.childcare + +a.housing + +a.children,
@@ -695,7 +766,9 @@ export function universal(a: Answers, net = +a.pay) {
   const { standard, children, disability } = parts;
   const rent = tenant(a) ? +a.housing : 0;
   const status = carerStatus(a),
-    carer = status.ucExtra;
+    carer = health.overlap
+      ? Math.max(0, pence(status.ucExtra - 209.34))
+      : status.ucExtra;
   const care =
     childcarePlaces(a) > 0
       ? Math.min(
@@ -703,7 +776,7 @@ export function universal(a: Answers, net = +a.pay) {
           childcarePlaces(a) === 1 || a.careCount === "One" ? 1071.09 : 1836.16,
         )
       : 0;
-  const allowance = +a.children ? (rent ? 427 : 710) : 0;
+  const allowance = +a.children || health.limited ? (rent ? 427 : 710) : 0;
   const earnings = pence(Math.max(0, net - allowance) * 0.55);
   const capital = pence(
     Math.max(0, Math.ceil((Math.round(+a.savings * 100) - 600000) / 25000)) *
@@ -717,7 +790,8 @@ export function universal(a: Answers, net = +a.pay) {
         children +
         care +
         carer +
-        disability -
+        disability +
+        health.amount -
         status.monthly -
         earnings -
         capital,
@@ -735,6 +809,8 @@ export function universal(a: Answers, net = +a.pay) {
     care,
     carer,
     disability,
+    health: health.amount,
+    pendingHealth: health.pending,
     carerDeduction: status.monthly,
     allowance,
     earnings,
@@ -761,6 +837,7 @@ export function moneyFor(a: Answers, bandCharge?: number): Link[] {
   if (
     uc?.amount &&
     !uc.capRisk &&
+    !uc.pendingHealth &&
     !a.childUnknown &&
     !a.estimatedPay &&
     !a.rentEstimate &&
@@ -1030,6 +1107,7 @@ export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
       Boolean(
         uc?.amount &&
         !uc.capRisk &&
+        !uc.pendingHealth &&
         !a.estimatedPay &&
         !a.rentEstimate &&
         !a.childUnknown,
@@ -1071,6 +1149,14 @@ export function revised(a: Answers, k: Field, value: string) {
       next.housing = "";
     next.help = next.disability = next.caring = next.component = "";
     delete next.awardName;
+  }
+  if (a[k] !== value && ["age", "household", "partnerAge", "uc"].includes(k)) {
+    next.healthWork =
+      next.partnerWork =
+      next.healthAmount =
+      next.partnerAmount =
+      next.jobSearch =
+        "";
   }
   if (k === "help") {
     delete next.careEvidence;
@@ -1229,6 +1315,10 @@ const stages: Field[][] = [
     "hb",
     "rentEligible",
     "uc",
+    "healthWork",
+    "healthAmount",
+    "partnerWork",
+    "partnerAmount",
     "workAge",
     "workSimple",
     "first",
@@ -1236,6 +1326,7 @@ const stages: Field[][] = [
     "careCount",
     "housing",
     "pay",
+    "jobSearch",
     "savings",
   ],
   ["liable", "band", "reduction", "discount"],

@@ -257,11 +257,12 @@ test("Only children in the relevant Scottish cohorts or a pregnancy prompt Best 
   assert.equal(family("2023-12-23"), "Best Start Grant");
   assert.match(family("2023-12-24")!, /Foods/);
 });
-test("No wages suggests New Style JSA without an optional question, skipped answers do not", () => {
-  assert.ok(card(renter, "jsa"));
+test("Jobseekers who confirm availability see New Style JSA", () => {
+  const applicant = { ...renter, healthWork: "No", jobSearch: "Yes" };
+  assert.ok(card(applicant, "jsa"));
   assert.ok(
     card(
-      { ...renter, pay: "500", circumstance: "Lost a job or stopped work" },
+      { ...applicant, pay: "500", circumstance: "Lost a job or stopped work" },
       "jsa",
     ),
   );

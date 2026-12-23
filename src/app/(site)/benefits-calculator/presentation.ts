@@ -1,5 +1,7 @@
 import {
   carerStatus,
+  healthStatus,
+  workHealth,
   creditEstimate,
   moneyFor,
   pensioner,
@@ -18,6 +20,7 @@ export function monthlyLines(
 ): Entry[] {
   return [
     { label: "Standard allowance", amount: uc.standard },
+    { label: "Health amount (LCWRA)", amount: uc.health },
     { label: "Housing", amount: uc.rent },
     { label: "Children", amount: uc.children },
     { label: "Disabled child addition", amount: uc.disability },
@@ -81,6 +84,12 @@ export function calculationGap(
         "Ask an adviser to check support for the children. We haven’t assumed a household amount for " +
         name +
         ".",
+    };
+  if (working(a) && healthStatus(a).review)
+    return {
+      message:
+        "We need the current work capability decision and the amount in payment before we can give a reliable total. A waiting period, an older award or overlapping care can change it.",
+      edit: a.healthWork === workHealth.decision ? "healthWork" : "partnerWork",
     };
   if (carerStatus(a).review)
     return {
@@ -164,6 +173,8 @@ export function priorityCards(cards: Card[], keys: string[]) {
     ...keys.map(actionKey),
     "carer-review",
     "shared-care",
+    "health-work",
+    "esa",
     "jsa",
     "letter",
     "pc",

@@ -1,5 +1,17 @@
-import { exemptionReasons, studentQuestion } from "../../../lib/data/energyCredit.ts";
-import { HOME, AGE, HELP, fields, type Answers, type Field } from "./check.ts";
+import {
+  exemptionReasons,
+  studentQuestion,
+} from "../../../lib/data/energyCredit.ts";
+import {
+  workHealth,
+  healthRates,
+  HOME,
+  AGE,
+  HELP,
+  fields,
+  type Answers,
+  type Field,
+} from "./check.ts";
 export const unsure = "Not sure",
   yesNo = ["Yes", "No", unsure];
 const bands = [..."ABCDEFGH", unsure];
@@ -357,6 +369,40 @@ export const QUESTIONS: Record<
     "How many of the children under 16 already get Scottish Child Payment?",
     "If payments have started for some children, we’ll leave the amount out until the remaining claims are checked.",
     ["All", "Some", "None", unsure],
+  ),
+  healthWork: ask(
+    income,
+    "Health and work",
+    "Does an illness or disability limit the work [you] can do?",
+    "Include a condition that stops [them] working. A disability payment by itself is separate from a DWP work capability decision.",
+    Object.values(workHealth),
+  ),
+  partnerWork: ask(
+    income,
+    "Partner’s health and work",
+    "Does an illness or disability limit the work [your] partner can do?",
+    "Use the DWP decision for [your] partner, if there is one.",
+    Object.values(workHealth),
+  ),
+  healthAmount: ask(
+    income,
+    "Health amount",
+    "What does the latest Universal Credit statement show for [them]?",
+    "LCWRA means limited capability for work and work-related activity. LCW means limited capability for work. Check the decision letter. Only choose a rate if it’s on the statement.",
+    Object.values(healthRates),
+  ),
+  partnerAmount: ask(
+    income,
+    "Partner’s health amount",
+    "What does the statement show for [your] partner?",
+    "Only one LCWRA amount is paid per couple. If you can’t tell whose award it is, choose not sure.",
+    Object.values(healthRates),
+  ),
+  jobSearch: ask(
+    income,
+    "Looking for work",
+    "Are [you] looking for work and available to start?",
+    "This helps us check New Style Jobseeker’s Allowance.",
   ),
   workSimple: ask(
     income,

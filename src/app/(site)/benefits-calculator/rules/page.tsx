@@ -24,6 +24,7 @@ export default function Rules() {
 
       <section className="my-8 rounded-2xl border border-[var(--rule-strong)] bg-[var(--surface-2)] p-6">
         <h2 className="text-2xl font-bold">How we test and check accuracy</h2>
+        <p className="mt-3">Our checks are automated. The calculator has not been independently reviewed by a welfare rights adviser.</p>
         <ul className="mt-4 grid gap-3 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
           <li>
             <strong className="text-[var(--ink)]">Official worked examples:</strong>{" "}
@@ -32,8 +33,7 @@ export default function Rules() {
           </li>
           <li>
             <strong className="text-[var(--ink)]">All 32 Scottish councils and 18 rental areas:</strong>{" "}
-            Checked across more than 1,000 council, band and award combinations,
-            using 2026/27 council charges and Rent Service Scotland limits.
+            We test 32 councils across eight bands and four discount and reduction scenarios. That makes 1,024 cases. We also check all 18 rental areas.
           </li>
           <li>
             <strong className="text-[var(--ink)]">Automatic rate safeguard:</strong>{" "}

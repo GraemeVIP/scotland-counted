@@ -426,101 +426,43 @@ export default function Calculator({ areas }: { areas: Area[] }) {
           ))}
         </section>
 
-        <section
-          className={s.trust}
-          aria-labelledby="how-we-calculate-heading"
-        >
+        <section className={s.trust} aria-labelledby="how-we-calculate-heading">
           <div className={s.trustHead}>
             <p className={s.eyebrow}>How we calculate your benefits</p>
             <h2 id="how-we-calculate-heading">
               Built for Scotland. Checked against the official rules.
             </h2>
             <p>
-              Most UK benefits calculators treat Scotland as an afterthought. We
-              built this one from scratch around Scottish payments, Scottish
-              income tax, local council rules and published 2026/27 figures.
+              We use published 2026/27 rates. Open the breakdown to see how pay,
+              savings and rent affect the estimate.
             </p>
           </div>
-
           <dl className={s.proofGrid}>
             <div>
-              <dt>Scottish councils covered</dt>
-              <dd>32 of 32</dd>
-              <span>
-                Every council’s 2026/27 bands, reduction links, Crisis Grant
-                lines and £100 payment rules.
-              </span>
+              <dt>Scottish councils</dt>
+              <dd>32</dd>
             </div>
             <div>
-              <dt>Scottish rental areas</dt>
-              <dd>All 18</dd>
-              <span>
-                Official 2026/27 private rent limits matched locally from your
-                postcode.
-              </span>
+              <dt>Rental areas</dt>
+              <dd>18</dd>
             </div>
             <div>
-              <dt>Automated rule checks</dt>
-              <dd>100+</dd>
-              <span>
-                Checked against official DWP worked examples and over 1,000
-                council and band combinations.
-              </span>
+              <dt>Council test cases</dt>
+              <dd>1,024</dd>
             </div>
             <div>
-              <dt>Calculator answers saved on our servers</dt>
+              <dt>Answers saved on our servers</dt>
               <dd>None</dd>
-              <span>
-                Free to use, no login or email needed, and every calculation
-                runs on your own device.
-              </span>
             </div>
           </dl>
-
-          <div className={s.trustCards}>
-            <div>
-              <h3>Published 2026/27 rules, never guesswork</h3>
-              <p>
-                Every rate comes directly from official DWP, HMRC, Social
-                Security Scotland and council guidance for 2026/27. When rates
-                change in April 2027, estimates pause automatically until the
-                new figures are checked.
-              </p>
-            </div>
-            <div>
-              <h3>Built around Scottish-only support</h3>
-              <p>
-                Includes Scottish Child Payment, Pension Age Disability Payment,
-                Carer Support Payment, Best Start grants, Scottish take home pay
-                rules and local council help that UK-wide tools often miss.
-              </p>
-            </div>
-            <div>
-              <h3>Every figure shows its working</h3>
-              <p>
-                Open any estimate to see the exact allowances, rent limits, work
-                deductions and savings rules used. Already claiming? You can
-                compare our estimate directly against your current award letter.
-              </p>
-            </div>
-            <div>
-              <h3>Honest when a case is complex</h3>
-              <p>
-                We never invent a number where the rules are too complex to
-                estimate safely. Instead, we tell you clearly, explain what
-                could change the result, and give you the free advice number.
-              </p>
-            </div>
-          </div>
-
           <div className={s.trustFoot}>
             <p>
-              <strong>Independent and non-profit.</strong> Scotland Counted is
-              not part of the DWP, HMRC or Social Security Scotland. Official
-              agencies make the final decision on any claim.
+              We check 256 council and band combinations under four scenarios
+              each. Scotland Counted is independent. These estimates haven’t had
+              an independent welfare rights review.
             </p>
             <Link href="/benefits-calculator/rules" className={s.trustLink}>
-              Read every rule and official source <Icon name="arrow" />
+              See the rules and sources <Icon name="arrow" />
             </Link>
           </div>
         </section>
@@ -861,6 +803,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
       [
         (done.includes(c.key) ? "[Done] " : "") + c.title + " · " + c.badge,
         c.note,
+        ["health-work", "esa"].includes(c.key) ? c.why : undefined,
         c.say,
         c.ready,
         c.phone ? c.phone.label + " " + c.phone.number : "",
@@ -1034,6 +977,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
               (uc &&
                 a.uc === "Yes" &&
                 !uc.capRisk &&
+                !uc.pendingHealth &&
                 !a.estimatedPay &&
                 !a.rentEstimate &&
                 !a.childUnknown)) && <AwardComparison lead={lead} />}
@@ -1538,7 +1482,8 @@ export default function Calculator({ areas }: { areas: Area[] }) {
 
   function item(c: Card, step?: number) {
     const outside = c.url.startsWith("http");
-    const inline = c.key === "energy" || c.key === "crisis" || !!step;
+    const inline =
+      ["energy", "crisis", "health-work", "esa"].includes(c.key) || !!step;
     const heading = (
       <div className={s.item}>
         <span className={s.symbol} data-step={!!step}>

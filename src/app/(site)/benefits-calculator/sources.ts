@@ -1,5 +1,6 @@
 import { timetable } from "./pensionAge";
 export const rules = [
+  ["Health and work","We use the LCWRA amount on a current Universal Credit statement. Only one applies per couple. The same person cannot also receive the carer element. We leave unconfirmed rates out of totals. Reporting before 6 April 2026, protected awards, severe lifelong conditions and end of life rules can affect the rate.","https://www.gov.uk/guidance/universal-credit-what-you-could-get-if-you-have-a-health-condition-or-disability"],
   [
     "Quick and full estimates",
     "Both checks use the same rates and income rules. Weekly, two-weekly and four-weekly wages are converted to an average month. Estimates from average wages and uncertain rent stay out of the annual total. A starting allowance on its own does not tell you what you will receive.",
@@ -86,7 +87,7 @@ export const rules = [
   [
     "Care by day and at night",
     "We check frequent personal help or continual supervision to avoid serious danger during the day separately from prolonged or repeated help or watching over at night. A single task or the number of days alone cannot establish a rate. Only Social Security Scotland can decide the award.",
-    "https://www.socialsecurity.gov.scot/asset-storage/production/downloads/Definitions.pdf",
+    "https://www.socialsecurity.gov.scot/publications/2017/03/pension-age-disability-payment-decision-making-guide/pages/definitions/common-definitions",
   ],
   [
     "Rent estimates",
@@ -131,12 +132,12 @@ export const rules = [
   ],
   [
     "Universal Credit",
-    "We use one assessment month. Standard allowances range from £338.58 to £666.97. We allow £303.94 per qualifying child plus £47.94 for a first child born before 6 April 2017. We use eligible housing costs and 85% of eligible childcare up to £1,071.09 for one child or £1,836.16 for more. We exclude transitional protection, health elements, sanctions and debt deductions. Childcare support ends on 31 August after a child turns 16.",
+    "We use one assessment month. Standard allowances range from £338.58 to £666.97. We allow £303.94 per qualifying child plus £47.94 for a first child born before 6 April 2017. We use eligible housing costs and 85% of eligible childcare up to £1,071.09 for one child or £1,836.16 for more. We exclude transitional protection, sanctions and debt deductions. For health payments, see Health and work. Childcare support ends on 31 August after a child turns 16.",
     "https://www.gov.uk/universal-credit/what-youll-get",
   ],
   [
     "Pay and savings",
-    "We deduct 55p per £1 of net earnings after any applicable work allowance. For households in this calculation with children that’s £427 with housing costs or £710 without. We deduct £4.35 for each £250 or part above £6,000 in countable savings. Over £16,000 we refer for advice.",
+    "We deduct 55p per £1 of net earnings after any applicable work allowance. For households with children or a confirmed limited capability for work decision that’s £427 with housing costs or £710 without. We deduct £4.35 for each £250 or part above £6,000 in countable savings. Over £16,000 we refer for advice.",
     "https://www.gov.uk/guidance/universal-credit-money-savings-and-investments",
   ],
   [

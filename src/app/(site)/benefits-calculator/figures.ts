@@ -4,6 +4,8 @@ import {
   type Link,
   type UnlockStep,
   carerStatus,
+  healthStatus,
+  working,
   childBenefitWeekly,
   couple,
   creditEstimate,
@@ -29,6 +31,21 @@ const monthly = (n: number) => money(n) + " a month";
 // They must never flow into the annual total or a claim for arrears.
 export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
   const rows: Figure[] = [];
+  const health = healthStatus(a);
+  if (
+    working(a) &&
+    (health.pending || health.review || (health.amount && !universal(a)))
+  ) {
+    rows.push({
+      label: "Universal Credit health amount (LCWRA)",
+      value:
+        health.amount && !health.review
+          ? monthly(health.amount)
+          : "£217.26 or £429.80 a month",
+      detail:
+        "Only one health amount per couple. The rate depends on when the condition was reported and the DWP decision. Report the condition in the Universal Credit account. If it limits work for more than seven days, get a fit note and report its details there. The extra usually starts after three monthly assessment periods. Don’t add it to the estimate.",
+    });
+  }
   const uc = ucStartingAmounts(a);
   if (
     !universal(a) &&
@@ -57,7 +74,7 @@ export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
           "Based on the disability awards entered. This forms part of Universal Credit.",
       });
     const care = carerStatus(a);
-    if (!care.review && care.ucExtra)
+    if (!care.review && care.ucExtra && !health.overlap && !health.review)
       rows.push({
         label: "Carer amount in Universal Credit",
         value: monthly(care.ucExtra),
@@ -145,27 +162,32 @@ export function mainAmount(
   if (uc) {
     const rough = monthlyEstimate(a, uc, total);
     const note =
-      rough?.note ||
-      [
-        uc.amount === 0
-          ? "The amounts entered leave no Universal Credit for this month. A change in pay, rent or extra allowances can change this."
-          : "Before repayments, sanctions or advances.",
-        a.uc === "Yes"
-          ? "This is the whole award to compare with the statement. It isn’t extra money."
-          : a.uc !== "No"
-            ? "Check if this is already being paid."
-            : "",
-      ]
-        .filter(Boolean)
-        .join(" ");
+      (uc.pendingHealth
+        ? "The DWP decision could change this. See the health amounts below. "
+        : "") +
+      (rough?.note ||
+        [
+          uc.amount === 0
+            ? "The amounts entered leave no Universal Credit for this month. A change in pay, rent or extra allowances can change this."
+            : "Before repayments, sanctions or advances.",
+          a.uc === "Yes"
+            ? "This is the whole award to compare with the statement. It isn’t extra money."
+            : a.uc !== "No"
+              ? "Check if this is already being paid."
+              : "",
+        ]
+          .filter(Boolean)
+          .join(" "));
     return {
-      title: uc.capRisk
-        ? "Universal Credit before the benefit cap"
-        : a.uc === "Yes"
-          ? "Universal Credit to compare"
-          : rough
-            ? "Rough Universal Credit estimate"
-            : "Universal Credit estimate",
+      title: uc.pendingHealth
+        ? "Provisional Universal Credit estimate"
+        : uc.capRisk
+          ? "Universal Credit before the benefit cap"
+          : a.uc === "Yes"
+            ? "Universal Credit to compare"
+            : rough
+              ? "Rough Universal Credit estimate"
+              : "Universal Credit estimate",
       amount: uc.amount,
       period: "a month",
       note,

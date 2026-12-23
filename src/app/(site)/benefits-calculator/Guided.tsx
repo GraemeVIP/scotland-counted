@@ -628,7 +628,6 @@ const exceptions = [
   "Self employment",
   "Studying full time",
   "A pension, maintenance for an adult or other income we haven’t asked about",
-  "A DWP decision that a health condition limits the work I can do",
   "An extra amount because benefits changed to Universal Credit",
   "A visa or residence rule might affect benefits",
   "Another property or money I can’t use",

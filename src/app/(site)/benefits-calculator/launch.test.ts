@@ -227,7 +227,12 @@ test("adult children, job loss and TV licence conditions are explicit", () => {
   );
   assert.ok(
     checkCards(
-      { ...worker, circumstance: "Lost a job or stopped work" },
+      {
+        ...worker,
+        healthWork: "No",
+        jobSearch: "Yes",
+        circumstance: "Lost a job or stopped work",
+      },
       false,
       [],
     ).some((c) => c.key === "jsa"),
