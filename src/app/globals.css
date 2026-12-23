@@ -1104,6 +1104,7 @@ select:not([multiple]):not([size]) {
   padding: 14px 34px 14px 16px;
   box-shadow: var(--shadow-3);
 }
+.maplibregl-ctrl-attrib a { text-decoration: underline !important; }
 .maplibregl-popup:has(.simd-pop) .maplibregl-popup-tip { display: none; }
 .maplibregl-popup:has(.simd-pop) .maplibregl-popup-close-button { width: 32px; height: 32px; font-size: 20px; color: var(--ink-2); }
 .simd-pop { display: grid; gap: 2px; font: 450 16px/1.4 var(--font-sans); }
