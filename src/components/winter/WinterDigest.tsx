@@ -26,7 +26,7 @@ export default function WinterDigest({
   const session = useContext(CountSession);
   const panel = useRef<HTMLElement>(null);
   const isCompact = result || compact;
-  const placement = result ? "result" : compact ? "article_top" : title ? "article" : path === "/" ? "home" : "footer";
+  const placement = result ? "result" : title ? "article" : path === "/" ? "home" : "footer";
   const [visible, setVisible] = useState(false);
   const [started, setStarted] = useState(false);
   const [token, setToken] = useState("");
@@ -118,7 +118,7 @@ export default function WinterDigest({
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="ui text-[15px] font-bold uppercase tracking-[0.14em] text-[#ffdb82]">
-            The Count · Free newsletter
+            The Count · Planned free email
           </p>
           <p className="ui rounded-full bg-white/12 px-3 py-1 text-[15px] font-semibold text-white">
             {countLabel}
@@ -213,7 +213,7 @@ export default function WinterDigest({
     >
       <div>
         <p className="ui text-[15px] font-bold uppercase tracking-[0.14em] text-[#ffdb82]">
-          Our free newsletter
+          Planned free email
         </p>
         <h2 id="winter-email" className="mt-2 scroll-mt-32 text-[clamp(30px,4vw,38px)] font-semibold leading-tight tracking-tight text-white">
           The Count

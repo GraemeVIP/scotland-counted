@@ -1,6 +1,6 @@
 import { timetable } from "./pensionAge";
 export const rules = [
-  ["Health and work","We use the LCWRA amount on a current Universal Credit statement. Only one applies per couple. The same person cannot also receive the carer element. We leave unconfirmed rates out of totals. Reporting before 6 April 2026, protected awards, severe lifelong conditions and end of life rules can affect the rate.","https://www.gov.uk/guidance/universal-credit-what-you-could-get-if-you-have-a-health-condition-or-disability"],
+  ["Health and work","We use the LCWRA amount on a current Universal Credit statement. Only one applies per couple. The same person cannot also receive the carer element. If there’s no Universal Credit award yet, we show the basic estimate and keep the possible health amount separate. We leave unconfirmed rates out of totals. Reporting before 6 April 2026, protected awards, severe lifelong conditions and end of life rules can affect the rate.","https://www.gov.uk/guidance/universal-credit-what-you-could-get-if-you-have-a-health-condition-or-disability"],
   [
     "Quick and full estimates",
     "Both checks use the same rates and income rules. Weekly, two-weekly and four-weekly wages are converted to an average month. Estimates from average wages and uncertain rent stay out of the annual total. A starting allowance on its own does not tell you what you will receive.",
@@ -8,7 +8,7 @@ export const rules = [
   ],
   [
     "Pension Credit and children",
-    "The weekly income level can rise by £69.98 per qualifying child, or £81.07 for the first child born before 6 April 2017. We show the child amount as a reference only and leave the final family award for an individual check.",
+    "The weekly income level can rise by £69.98 per qualifying child, or £81.07 for the first child born before 6 April 2017. A disabled child can add £37.93 or £118.46 more. We show these amounts as a reference only and leave the final family award for an individual check.",
     "https://www.gov.uk/pension-credit/what-youll-get",
   ],
   [
@@ -70,7 +70,7 @@ export const rules = [
   ],
   [
     "Children and carers on Universal Credit",
-    "We check the £209.34 monthly carer element and the £164.79 or £514.71 disabled child amount. Complex cases, including limited capability for work and work related activity, need separate advice.",
+    "We check the £209.34 monthly carer element and the £164.79 or £514.71 disabled child amount. A person can’t get both the carer element and LCWRA. Their partner can still get the carer element.",
     "https://www.gov.uk/universal-credit/what-youll-get",
   ],
   [
@@ -127,12 +127,12 @@ export const rules = [
   ],
   [
     "Disability and caring",
-    "For someone living alone with a confirmed qualifying award and no carer payment we include the £86.05 severe disability addition. A mobility award alone doesn’t qualify. A confirmed carer award can add £48.15 per qualifying person, even if a pension prevents payment. We count actual basic carer payments as income. Future disability awards are shown separately. Couples with disability additions need a full check.",
+    "For someone living alone with a confirmed qualifying award and no carer payment we include the £86.05 severe disability addition. A mobility award alone doesn’t qualify. A confirmed carer award can add £48.15 per qualifying person, even if a pension prevents payment. We count actual basic carer payments as income. Future disability awards are shown separately. For a couple who both have a qualifying award we add £172.10 a week. It’s £86.05 if someone is paid a carer benefit for one of them. If only one has an award, we add £86.05 when the other is blind or severely sight impaired and nobody is paid to care for the one with the award. If an answer is missing we leave the addition out and say so.",
     "https://www.gov.uk/pension-credit/what-youll-get",
   ],
   [
     "Universal Credit",
-    "We use one assessment month. Standard allowances range from £338.58 to £666.97. We allow £303.94 per qualifying child plus £47.94 for a first child born before 6 April 2017. We use eligible housing costs and 85% of eligible childcare up to £1,071.09 for one child or £1,836.16 for more. We exclude transitional protection, sanctions and debt deductions. For health payments, see Health and work. Childcare support ends on 31 August after a child turns 16.",
+    "We use one assessment month. Standard allowances range from £338.58 to £666.97. We allow £303.94 per qualifying child plus £47.94 for a first child born before 6 April 2017. We use eligible housing costs and 85% of eligible childcare up to £1,071.09 for one child or £1,836.16 for more. Couples can usually get childcare help if both work, or if one works and the other has limited capability for work, cares for a severely disabled person or is away for a while. We exclude transitional protection, sanctions and debt deductions. For health payments, see Health and work. Childcare support ends on 31 August after a child turns 16.",
     "https://www.gov.uk/universal-credit/what-youll-get",
   ],
   [
@@ -142,7 +142,7 @@ export const rules = [
   ],
   [
     "Benefit cap",
-    "If the estimated award and Child Benefit could exceed the cap and no exemption is identified, we keep Universal Credit out of the annual total. Ask about exemptions, grace periods and help with rent. Check before claiming if another benefit might stop.",
+    "We leave childcare costs out of the cap. If the rest of the estimated award and Child Benefit could exceed it and no exemption is identified, we keep Universal Credit out of the annual total. Ask about exemptions, grace periods and help with rent. Check before claiming if another benefit might stop.",
     "https://www.gov.uk/benefit-cap",
   ],
   [
@@ -182,7 +182,7 @@ export const rules = [
   ],
   [
     "Council Tax",
-    "We use the council’s 2026/27 band charge for the 25% discount where one adult reports no discount or reduction. We exclude water, sewerage, income based Council Tax Reduction and historic refunds from the estimate.",
+    "We use the council’s 2026/27 band charge. A band A home with a disability reduction pays five ninths of band D. We show the 25% discount where one adult reports no discount or reduction. If Guarantee Credit is paid or likely, we also show what full Council Tax Reduction could be worth. It stays out of the main total. For other incomes the council needs to work it out. We leave out water, sewerage and past refunds.",
     "https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions",
   ],
   [

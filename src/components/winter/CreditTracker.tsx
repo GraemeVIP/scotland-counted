@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { creditByCouncil, studentResult, creditStart, creditMethods, creditBalances, type Step, type Method, type Balance, type Result, creditChecked, creditSource, paymentAdvice, splitCredit } from "@/lib/data/energyCredit";
+import { creditByCouncil, localStep, withoutLocalAnswers, creditStart, creditMethods, creditBalances, type Step, type Method, type Balance, type Result, creditChecked, creditSource, paymentAdvice, splitCredit, hallsNote } from "@/lib/data/energyCredit";
 import { councils } from "@/lib/data/councils";
 import SharePage from "@/components/SharePage";
 import { trackEvent } from "@/lib/analytics";
@@ -49,11 +49,13 @@ function Payment({ area, result }: { area: Area; result?: Result }) {
         {area.paid && <p><b>If the bill was already paid</b><br />{area.paid}</p>}
         <p>Helping a relative? Ask what proof the council needs to discuss their bill with you.</p>
       </>}
-      <p>{result.kind === "student" ? result.reason : area.halls && result.kind === "shared" ? "This council rules out homes classed as houses in multiple occupation (HMOs) and blocks built for students. Sharing a flat alone doesn’t settle this. Ask how the council classed your home." : "Check the question above with the council for the address on 30 November. You can then go back and change your answer."}</p>
+      {result.kind === "moved" && area.move && <p>{area.move}</p>}
+      <p>{result.kind === "student" || result.kind === "hmo" ? result.reason : area.halls && result.kind === "shared" ? "This council rules out homes classed as houses in multiple occupation (HMOs) and blocks built for students. Sharing a flat alone doesn’t settle this. Ask how the council classed your home." : "Check the question above with the council for the address on 30 November. You can then go back and change your answer."}</p>
     </> : <>
       {!result && <p>These arrangements apply if you qualify. <a href="#eligibility">Check if you qualify</a>.</p>}
       {!exempt && area.timing && <p><b>{area.timing}</b></p>}
       {area.note && (!exempt || !area.exempt) && <p>{area.note}</p>}
+      {area.halls && !result?.kind && <p>{hallsNote(area)}</p>}
       {!area.note && <p>We couldn’t confirm a date for this council. The aim across Scotland is to pay by 31 March 2027. Some checks may take longer.</p>}
       {!result && area.exempt && <details><summary>What if the home is exempt?</summary><p>{area.exempt}</p></details>}
       {!exempt && <div className={s.paymentChoices}>
@@ -118,7 +120,7 @@ export default function CreditTracker() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const area = areas.find(a => a.slug === slug);
-  const step = "choices" in current ? current : studentResult(current, area);
+  const step = "choices" in current ? current : localStep(current, area);
   const question = "choices" in step;
   useEffect(() => {
     function loadArea() {
@@ -133,14 +135,20 @@ export default function CreditTracker() {
     window.addEventListener("hashchange", loadArea);
     return () => window.removeEventListener("hashchange", loadArea);
   }, []);
+  // The shared home question depends on the council, so a new council starts
+  // again from the exemption itself.
+  function pickArea(value: string) {
+    setSlug(value);
+    setSteps(all => withoutLocalAnswers(all));
+  }
   function choose(value: string, keepPostcode = false) {
-    setSlug(value); if (!keepPostcode) setPostcode(""); setError("");
+    pickArea(value); if (!keepPostcode) setPostcode(""); setError("");
     if (value) trackEvent("energy_credit_lookup", { council: value });
   }
   async function lookup(event: React.FormEvent) {
     event.preventDefault();
     if (busy) return;
-    setBusy(true); setError(""); setSlug("");
+    setBusy(true); setError(""); pickArea("");
     try {
       const res = await fetch("/api/postcode-area", {
         method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
@@ -180,7 +188,7 @@ export default function CreditTracker() {
         </div>
       </> : <>
         <p>{step.reason}</p>
-        {step.verdict === "yes" && <p>You don’t need to apply. There’s one £100 payment per home, even if you’ve paid your bill in full.</p>}
+        {step.verdict === "yes" && <p>{step.kind === "exempt" || step.kind === "student" ? "There’s one £100 payment per home. Check how your council pays exempt homes. You may need to give bank details or ask for the payment." : "You don’t need to apply. There’s one £100 payment per home, even if you’ve paid your bill in full."}</p>}
         {step.verdict !== "no" && <p><a href="#council-check">{step.verdict === "yes" ? "Check payment dates and refunds" : "Find your council below"}</a></p>}
       </>}
       {step.showBand &&
@@ -196,7 +204,7 @@ export default function CreditTracker() {
       <p>Use the postcode for your home on 30 November 2026. If you’ve moved, use your old one.</p>
     <form onSubmit={lookup} className={s.grid} data-clarity-mask="true">
       <label>Scottish postcode<input autoComplete="postal-code" value={postcode} disabled={busy} required maxLength={10}
-        onChange={e => {setPostcode(e.target.value); setSlug(""); setError("");}} placeholder="For example, G12 8QQ"/></label>
+        onChange={e => {setPostcode(e.target.value); pickArea(""); setError("");}} placeholder="For example, G12 8QQ"/></label>
       <button disabled={busy}>{busy ? "Checking…" : "Find my council"}</button>
     </form>
     {error && <p role="alert">{error}</p>}
@@ -215,6 +223,5 @@ export default function CreditTracker() {
         <CouncilLinks area={a} />
       </li>)}</ul>
     </details>
-    <p><a href="#winter-email" onClick={() => trackEvent("energy_credit_digest_click")}>Interested in email updates about bills and payments?</a></p>
   </section></>;
 }

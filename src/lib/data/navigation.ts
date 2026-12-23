@@ -469,6 +469,7 @@ export const INVESTIGATIONS_HUB: Hub = {
         { href: "/blog/scotland-rent-gap-investigation", label: "Where rent help falls short" },
         { href: "/blog/scottish-councils-school-taxi-spending", label: "£94 million on school taxis" },
         { href: "/blog/crisis-grant-acceptance-rates-scotland-councils", label: "Who gets a Crisis Grant?" },
+        { href: "/blog/crisis-grant-refused-review-scotland", label: "Refused a Crisis Grant?", tag: "New" },
         { href: "/blog/north-ayrshire-crime-fell-scotland", label: "Where did crime fall?" },
       ],
     },

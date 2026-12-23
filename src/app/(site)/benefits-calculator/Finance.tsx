@@ -13,6 +13,9 @@ import type { Submit } from "./Guided";
 import { Choices, Field, Select, Frequency, PayCalculator } from "./inputs";
 import {
   averageMonthlyPay,
+  childcareCounts,
+  childcareReasons,
+  childcareWork,
   assessmentEnd,
   needsStatementEnd,
   validStatementWindow,
@@ -735,7 +738,10 @@ function Childcare({ a, submit }: Props) {
   const [answer, A] = useDraft("answer", ""),
     [registered, R] = useDraft("registered", ""),
     [working, W] = useDraft("working", ""),
+    [reason, setReason] = useDraft("reason", ""),
     [amount, N] = useDraft("amount", "");
+  const counts = childcareCounts(working, reason);
+  const answered = !!working && (working !== childcareWork.one || !!reason);
   return (
     <>
       {a.periodStart && (
@@ -767,10 +773,25 @@ function Childcare({ a, submit }: Props) {
                 : "Is the childcare needed for paid work?"
             }
             v={working}
-            set={W}
-            items={["Yes", "No", unsure]}
+            set={(v) => {
+              W(v);
+              setReason("");
+            }}
+            items={
+              couple(a)
+                ? Object.values(childcareWork)
+                : [childcareWork.yes, childcareWork.no, childcareWork.unsure]
+            }
           />
-          {registered === "Yes" && working === "Yes" ? (
+          {working === childcareWork.one && (
+            <Select
+              label="Why can’t the other partner look after the children?"
+              v={reason}
+              set={setReason}
+              items={Object.values(childcareReasons)}
+            />
+          )}
+          {registered === "Yes" && counts ? (
             <>
               <Field
                 label="Amount paid for care in this month"
@@ -784,7 +805,7 @@ function Childcare({ a, submit }: Props) {
               </p>
               <Continue enabled={valid(amount)} run={() => submit(amount)} />
             </>
-          ) : registered && working ? (
+          ) : registered && answered ? (
             <>
               <p>
                 Some exceptions need a separate check. We won’t guess a

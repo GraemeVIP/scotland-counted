@@ -53,7 +53,7 @@ test("No personal dates on unanswered, unqualified or changed bills", () => {
       november: "Exempt",
       oldReason: "Student exemption in bands E to H",
     },
-    { ...glasgow, november: "Different bill", oldBand: "B" },
+    { ...glasgow, november: "Moved home", oldBand: "B" },
   ]) {
     const c = result(a);
     assert.doesNotMatch(c.why, /January|SGEP|eligible for one|Glasgow/);
@@ -65,6 +65,7 @@ test("Exempt homes get the council's exemption route, never the instalment date"
     ...glasgow,
     november: "Exempt",
     oldReason: "Everyone was a care leaver",
+    sharedHome: "No",
   };
   assert.match(result(a).why, /bank transfer/);
   assert.doesNotMatch(result(a).why, /January|SGEP/);
@@ -83,7 +84,7 @@ test("Exempt homes get the council's exemption route, never the instalment date"
 });
 test("Moving, changing the old council and revising an exemption clear incompatible answers", () => {
   const paid = { ...glasgow, creditMethod: "ten", creditBalance: "standard" };
-  const moved = revised(paid, "november", "Different bill");
+  const moved = revised(paid, "november", "Moved home");
   assert.equal(moved.creditMethod, "");
   const november = clean({
     ...moved,

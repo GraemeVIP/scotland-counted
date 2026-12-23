@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { crisisGrantCouncils } from "@/lib/data/crisisGrants";
+import { daysBetween, lastDay, type Limit } from "@/lib/data/challengeDeadlines";
 import { Icon, type IconName } from "./icons";
 import s from "./challenge.module.css";
 
@@ -23,24 +24,115 @@ const BY_REFUSAL_RATE = [...crisisGrantCouncils].sort(
   (a, b) => a.acceptanceRate - b.acceptanceRate,
 );
 
-const TABS: {
-  id: RefusalType;
-  label: string;
+type Rules = {
+  limit: Limit | null;
   stage1Window: string;
   stage1Reply: string;
   stage2Window: string;
   stage2Body: string;
+  byPhone?: boolean;
+  statTitle?: string;
+  overturnStat?: string;
+  reasons?: string[];
+};
+
+/** Family, funeral and job payments turn on money and family facts, not health. */
+const FAMILY_REASONS = [
+  "I was getting a qualifying benefit on the right date",
+  "The decision used the wrong date, age or family details",
+  "The letter says something was missing, but I sent it",
+  "I have new proof to send",
+];
+
+/** Payments run by the same organisation can still have different time limits. */
+const VARIANTS: Partial<Record<RefusalType, { label: string; rules: Rules }[]>> = {
+  sss: [
+    {
+      label: "Adult, Child or Pension Age Disability Payment, Carer Support Payment, Child Winter Heating Payment or Scottish Adult DLA",
+      rules: {
+        limit: { days: 42, post: 2 },
+        stage1Window: "42 calendar days",
+        stage1Reply: "Social Security Scotland looks at it again",
+        stage2Window: "31 calendar days",
+        stage2Body: "First-tier Tribunal for Scotland (free)",
+      },
+    },
+    {
+      label: "Scottish Child Payment, Best Start Grant or any other payment",
+      rules: {
+        limit: { days: 31, post: 2 },
+        reasons: FAMILY_REASONS,
+        stage1Window: "31 calendar days",
+        stage1Reply: "Social Security Scotland looks at it again",
+        stage2Window: "31 calendar days",
+        stage2Body: "First-tier Tribunal for Scotland (free)",
+      },
+    },
+    {
+      // These two have an internal review by phone, not a redetermination.
+      label: "Best Start Foods or Job Start Payment",
+      rules: {
+        limit: null,
+        stage1Window: "Call straight away",
+        stage1Reply: "Ask Social Security Scotland for a review, free on 0800 182 2222",
+        stage2Window: "If it’s still no",
+        stage2Body: "These two payments don’t go to the benefits tribunal. Citizens Advice can help with what to do next",
+        byPhone: true,
+        reasons: FAMILY_REASONS,
+        statTitle: "Have these ready",
+        overturnStat: "Your National Insurance number, the letter and the facts you think were missed",
+      },
+    },
+  ],
+  council: [
+    {
+      label: "Council Tax Reduction",
+      rules: {
+        limit: { months: 2 },
+        stage1Window: "2 months",
+        stage1Reply: "Ask the council in writing to look again",
+        stage2Window: "42 calendar days",
+        stage2Body: "First-tier Tribunal, Local Taxation Chamber (free)",
+      },
+    },
+    {
+      label: "Housing Benefit",
+      rules: {
+        limit: { months: 1 },
+        stage1Window: "1 calendar month",
+        stage1Reply: "Ask the council in writing to look again",
+        stage2Window: "1 calendar month",
+        stage2Body: "Independent tribunal (free)",
+      },
+    },
+    {
+      label: "Discretionary Housing Payment",
+      rules: {
+        limit: null,
+        stage1Window: "Ask straight away",
+        stage1Reply: "Each council sets its own time limit. Check your letter",
+        stage2Window: "If it’s still no",
+        stage2Body: "Complain to the council, then to the Ombudsman (SPSO)",
+      },
+    },
+  ],
+};
+
+const TABS: (Rules & {
+  id: RefusalType;
+  label: string;
   overturnStat: string;
   reasons: string[];
-}[] = [
+})[] = [
   {
     id: "crisis",
     label: "Crisis Grant (Council)",
+    limit: { workingDays: 20 },
     stage1Window: "20 working days",
     stage1Reply: "Council must reply in 2 working days",
     stage2Window: "1 month to SPSO",
     stage2Body: "SPSO Independent Review (0800 014 7299)",
-    overturnStat: "50% to 60% overturned or changed at SPSO",
+    overturnStat: "Councils changed 36% of decisions when asked to look again. SPSO then changed 21% of the cases it decided (2025/26)",
     reasons: [
       "I face an urgent gap for food, heating, or power",
       "I had a sudden drop in cash or missed payment",
@@ -51,11 +143,8 @@ const TABS: {
   {
     id: "sss",
     label: "ADP / Scottish benefit",
-    stage1Window: "42 calendar days",
-    stage1Reply: "Agency has 56 days (or go straight to appeal)",
-    stage2Window: "31 calendar days",
-    stage2Body: "First-tier Tribunal for Scotland (free)",
-    overturnStat: "45% to 49% win at check; 53% to 54% win at appeal",
+    ...VARIANTS.sss![0].rules,
+    overturnStat: "For ADP, 34% of rechecks (April to October 2026) and 54% of appeals went the claimant’s way",
     reasons: [
       "My bad days were played down or ignored",
       "Tasks take me far longer or leave me in pain",
@@ -66,11 +155,12 @@ const TABS: {
   {
     id: "dwp",
     label: "Universal Credit / DWP",
+    limit: { months: 1 },
     stage1Window: "1 calendar month",
     stage1Reply: "DWP sends a Mandatory Reconsideration Notice",
     stage2Window: "1 calendar month",
     stage2Body: "Independent Tribunal (gov.uk/appeal-benefit-decision)",
-    overturnStat: "Over half of challenged DWP disability claims win at tribunal",
+    overturnStat: "At tribunal hearings, 45% of Universal Credit and 67% of PIP cases were won (July to September 2026)",
     reasons: [
       "The decision used the wrong wage, date, or rent figure",
       "Key notes from my journal or letters were missed",
@@ -81,11 +171,9 @@ const TABS: {
   {
     id: "council",
     label: "Council Tax / Rent help",
-    stage1Window: "Ask straight away",
-    stage1Reply: "Council checks your income and rent figures",
-    stage2Window: "Within 2 months",
-    stage2Body: "Council Tax Reduction Review Panel (free)",
-    overturnStat: "Many errors come from out-of-date wage or Universal Credit feeds",
+    ...VARIANTS.council![0].rules,
+    statTitle: "Check these first",
+    overturnStat: "Check the pay, savings, rent and people in your home that the council used",
     reasons: [
       "My weekly income is lower than the figure used",
       "My household size or disability status changed",
@@ -95,29 +183,6 @@ const TABS: {
   },
 ];
 
-function addWorkingDays(start: Date, workingDays: number): Date {
-  const d = new Date(start.getTime());
-  let added = 0;
-  while (added < workingDays) {
-    d.setDate(d.getDate() + 1);
-    const day = d.getDay();
-    if (day !== 0 && day !== 6) added += 1;
-  }
-  return d;
-}
-
-function addCalendarDays(start: Date, days: number): Date {
-  const d = new Date(start.getTime());
-  d.setDate(d.getDate() + days);
-  return d;
-}
-
-function addOneMonth(start: Date): Date {
-  const d = new Date(start.getTime());
-  d.setMonth(d.getMonth() + 1);
-  return d;
-}
-
 function formatUKDate(d: Date) {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
@@ -126,30 +191,22 @@ export default function ChallengeWizardClient() {
   const [tab, setTab] = useState<RefusalType>("crisis");
   const [councilSlug, setCouncilSlug] = useState("glasgow-city");
   const [letterDate, setLetterDate] = useState("");
+  const [variant, setVariant] = useState(0);
   const [selectedReasons, setSelectedReasons] = useState<Record<string, boolean>>({});
   const [showAllCouncils, setShowAllCouncils] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const activeTab = TABS.find((t) => t.id === tab)!;
+  const baseTab = TABS.find((t) => t.id === tab)!;
+  const variants = VARIANTS[tab];
+  const activeTab = { ...baseTab, ...variants?.[variant]?.rules };
+  // Only the first option on this tab is a disability or carer payment.
+  const disability = tab === "sss" && variant === 0;
   const selectedCouncil =
     SORTED_COUNCILS.find((c) => c.slug === councilSlug) ?? SORTED_COUNCILS[0];
 
-  // Deadline calculation
-  let deadlineDate: Date | null = null;
-  let daysRemaining: number | null = null;
-  if (letterDate) {
-    const parsed = new Date(`${letterDate}T12:00:00`);
-    if (!Number.isNaN(parsed.getTime())) {
-      if (tab === "crisis") deadlineDate = addWorkingDays(parsed, 20);
-      else if (tab === "sss") deadlineDate = addCalendarDays(parsed, 42);
-      else if (tab === "dwp") deadlineDate = addOneMonth(parsed);
-      else deadlineDate = addCalendarDays(parsed, 28);
-
-      const today = new Date();
-      today.setHours(12, 0, 0, 0);
-      daysRemaining = Math.ceil((deadlineDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
-    }
-  }
+  const deadline = activeTab.limit && letterDate ? lastDay(letterDate, activeTab.limit) : null;
+  const deadlineDate = deadline ? new Date(`${deadline}T12:00:00`) : null;
+  const daysRemaining = deadline ? daysBetween(new Date().toLocaleDateString("en-CA"), deadline) : null;
 
   const chosenReasonList = activeTab.reasons.filter((r) => selectedReasons[`${tab}:${r}`]);
   const reasonBullets =
@@ -159,11 +216,13 @@ export default function ChallengeWizardClient() {
 
   const dateText = letterDate
     ? formatUKDate(new Date(`${letterDate}T12:00:00`))
-    : "[DATE ON LETTER]";
+    : tab === "crisis" ? "[DATE YOU WERE TOLD]" : "[DATE ON LETTER]";
 
   const templates: Record<RefusalType, string> = {
-    crisis: `Subject: Tier 1 Review Request - Crisis Grant\n\nDear ${selectedCouncil.council} Scottish Welfare Fund Team,\n\nI am asking for a Tier 1 review of your Crisis Grant refusal dated ${dateText} (Ref: [INSERT REF]).\n\nKey facts about my urgent need:\n${reasonBullets}\n\nPlease review this within the 2 working day target for Crisis Grants and send your written reply to [YOUR EMAIL OR ADDRESS].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
-    sss: `Subject: Redetermination Request - Social Security Scotland\n\nDear Social Security Scotland,\n\nI am asking for a redetermination of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nI have attached / will follow up with supporting notes from [DOCTOR / CLINIC / CARER].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
+    crisis: `Subject: Tier 1 Review Request - Crisis Grant\n\nDear ${selectedCouncil.council} Scottish Welfare Fund Team,\n\nI am asking for a Tier 1 review of your Crisis Grant refusal, which I was told about on ${dateText} (Ref: [INSERT REF]).\n\nKey facts about my urgent need:\n${reasonBullets}\n\nPlease review this within the 2 working day target for Crisis Grants and send your written reply to [YOUR EMAIL OR ADDRESS].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
+    sss: activeTab.byPhone
+      ? `Call Social Security Scotland free on 0800 182 2222 and say:\n\n“I’d like you to review your decision on my [BEST START FOODS OR JOB START PAYMENT]. The letter is dated ${dateText}.”\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nAsk when you’ll hear back, and write down the name of the person you spoke to.`
+      : `Subject: Redetermination Request - Social Security Scotland\n\nDear Social Security Scotland,\n\nI am asking for a redetermination of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nI have attached / will follow up with supporting notes from [DOCTOR / CLINIC / CARER].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
     dwp: `Subject: Mandatory Reconsideration Request\n\nDear Department for Work and Pensions,\n\nI am asking for a Mandatory Reconsideration of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nPlease review my claim and send a Mandatory Reconsideration Notice.\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
     council: `Subject: Review Request - Council Tax Reduction / Rent Help\n\nDear ${selectedCouncil.council} Benefits Team,\n\nI am asking for a written review of your decision dated ${dateText} (Ref: [INSERT REF]).\n\nFacts to check again:\n${reasonBullets}\n\nPlease check my claim and reply in writing.\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
   };
@@ -213,6 +272,8 @@ export default function ChallengeWizardClient() {
                 aria-selected={active}
                 onClick={() => {
                   setTab(t.id);
+                  setVariant(0);
+                  setLetterDate("");
                   setCopied(false);
                 }}
                 className={s.tab}
@@ -224,6 +285,17 @@ export default function ChallengeWizardClient() {
           })}
         </div>
 
+        {variants && (
+          <label className="mb-5 mt-6 block max-w-[640px]">
+            <span className="mb-2 block text-[16px] font-[650]">Which payment is it?</span>
+            <select value={variant} onChange={(e) => setVariant(Number(e.target.value))} className={s.select}>
+              {variants.map((item, index) => (
+                <option key={item.label} value={index}>{item.label}</option>
+              ))}
+            </select>
+          </label>
+        )}
+
         {/* 2-stage timeline strip */}
         <div className={s.timeline}>
           <div className={s.stage}>
@@ -231,7 +303,7 @@ export default function ChallengeWizardClient() {
               <span className={s.stageDot} aria-hidden="true">
                 1
               </span>
-              Stage 1 limit
+              {activeTab.byPhone ? "Step 1" : "Stage 1 limit"}
             </p>
             <p className={s.stageValue}>{activeTab.stage1Window}</p>
             <p className={s.stageBody}>{activeTab.stage1Reply}</p>
@@ -242,7 +314,7 @@ export default function ChallengeWizardClient() {
               <span className={s.stageDot} aria-hidden="true">
                 2
               </span>
-              Stage 2 free review
+              {activeTab.byPhone ? "Step 2" : "Stage 2 free review"}
             </p>
             <p className={s.stageValue}>{activeTab.stage2Window}</p>
             <p className={s.stageBody}>{activeTab.stage2Body}</p>
@@ -251,7 +323,7 @@ export default function ChallengeWizardClient() {
           <div className={`${s.stage} ${s.stageWin}`}>
             <p className={s.stageTag}>
               <Icon name="trending" size={18} />
-              Official track record
+              {activeTab.statTitle ?? "Official track record"}
             </p>
             <p className={s.stageWinText}>{activeTab.overturnStat}</p>
           </div>
@@ -265,7 +337,7 @@ export default function ChallengeWizardClient() {
                 <span className={s.chip}>
                   <Icon name="calendar" size={18} />
                 </span>
-                <span className={s.toolTitle}>Date on your refusal letter (optional)</span>
+                <span className={s.toolTitle}>{tab === "crisis" ? "Day the council told you no (optional)" : "Date on your refusal letter (optional)"}</span>
               </span>
               <input
                 type="date"
@@ -288,14 +360,23 @@ export default function ChallengeWizardClient() {
                     </span>
                   ) : (
                     <span className={`${s.badText} font-[700]`}>
-                      (past normal limit. Late claims can still pass with a good reason).
+                      (past the normal limit. Ask anyway and give a good reason).
                     </span>
-                  )}
+                  )}{" "}
+                  {tab === "crisis"
+                    ? "Counted from the day you were told, without weekends and Scottish bank holidays."
+                    : tab === "sss"
+                      ? "Counted from the date on the letter, plus 2 days for it to reach you."
+                      : "Counted from the date on the letter."}
                 </span>
               </p>
             ) : (
               <p className={s.hint}>
-                Pick the date on your letter to see your cut-off date. Nothing leaves this screen.
+                {activeTab.limit
+                  ? tab === "crisis"
+                    ? "Pick the day you got the decision, not the date printed on the letter. Nothing leaves this screen."
+                    : "Pick the date on your letter to see your last day. Nothing leaves this screen."
+                  : "Check your letter for a time limit and ask as soon as you can."}
               </p>
             )}
           </div>
@@ -345,12 +426,14 @@ export default function ChallengeWizardClient() {
                 <p className={s.toolTitle}>Free expert help first</p>
               </div>
               <p className="m-0 text-[14.5px] leading-[1.5] text-[var(--ink-2)]">
-                {tab === "sss"
+                {disability
                   ? "VoiceAbility is funded by Scotland to help with ADP redeterminations and appeals for free."
-                  : "Citizens Advice Scotland checks DWP letters and writes strong Mandatory Reconsiderations for free."}
+                  : tab === "sss"
+                    ? "Citizens Advice can check your letter and help you ask for a new decision for free."
+                    : "Citizens Advice Scotland checks DWP letters and writes strong Mandatory Reconsiderations for free."}
               </p>
               <p className={s.toolLink}>
-                {tab === "sss" ? (
+                {disability ? (
                   <a
                     href="https://www.voiceability.org/in-scotland"
                     target="_blank"
@@ -454,8 +537,8 @@ export default function ChallengeWizardClient() {
           </button>
         </div>
         <p className={s.tableIntro}>
-          Refusal rates vary by council, from 48% in Midlothian to 11% in Inverclyde. That wide gap
-          is why free SPSO checks work so often.
+          Refusal rates vary by council, from 48% in Midlothian to 11% in Inverclyde. The SPSO
+          check is free wherever you live.
         </p>
 
         <div className={s.tableWrap}>

@@ -24,7 +24,7 @@ export default function Rules() {
 
       <section className="my-8 rounded-2xl border border-[var(--rule-strong)] bg-[var(--surface-2)] p-6">
         <h2 className="text-2xl font-bold">How we test and check accuracy</h2>
-        <p className="mt-3">Our checks are automated. The calculator has not been independently reviewed by a welfare rights adviser.</p>
+        <p className="mt-3">We run automatic tests on the sums each time we change them, using the published rates and rules.</p>
         <ul className="mt-4 grid gap-3 text-[16.5px] leading-relaxed text-[var(--ink-2)]">
           <li>
             <strong className="text-[var(--ink)]">Official worked examples:</strong>{" "}

@@ -196,6 +196,8 @@ test("only evidence-led investigations are filed under the investigations catego
    */
   const INVESTIGATIONS = [
     "snp-ministerial-cars-scotland",
+    "how-to-cut-homelessness-in-scotland",
+    "rough-sleeping-scotland-christmas",
     "nhs-grampian-cancer-surgery",
     "scotland-rent-gap-investigation",
     "north-ayrshire-crime-fell-scotland",
@@ -223,6 +225,7 @@ test("only evidence-led investigations are filed under the investigations catego
     "worst-scottish-mp-expenses",
     "operation-branchform-snp-money-timeline",
     "crisis-grant-acceptance-rates-scotland-councils",
+    "crisis-grant-refused-review-scotland",
     "glasgow-sex-crime-rise-migrants",
     "shoplifting-scotland-record-high",
     "best-performing-councils-scotland",

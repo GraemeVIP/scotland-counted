@@ -260,7 +260,8 @@ export default function Post() {
         Ask for the written reason and request a first tier review from the council. The statutory
         guidance says this should normally be requested within 20 working days of the decision. A
         Crisis Grant review should be decided within two working days, and a review cannot reduce or
-        take away an award already made.
+        take away an award already made. Councils changed 36% of the decisions they reviewed in 2025/26.{" "}
+        <Link href="/blog/crisis-grant-refused-review-scotland">See how often each council changed its mind</Link>.
       </P>
       <P>
         Explain what was misunderstood, supply missing evidence and describe the immediate harm in

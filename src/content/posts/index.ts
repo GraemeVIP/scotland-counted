@@ -24,6 +24,7 @@ import FreeSchoolMealsClothingGrantScotland from "./free-school-meals-clothing-g
 import OperationBranchformSnpMoneyTimeline from "./operation-branchform-snp-money-timeline";
 import DrugDeathsScotlandDeprivation from "./drug-deaths-scotland-deprivation";
 import EastVsWestDunbartonshire from "./east-vs-west-dunbartonshire";
+import CrisisGrantRefusedReview from "./crisis-grant-refused-review-scotland";
 import CrisisGrantAcceptanceRatesScotlandCouncils from "./crisis-grant-acceptance-rates-scotland-councils";
 import ScottishCouncilsSchoolTaxiSpending from "./scottish-councils-school-taxi-spending";
 import NorthAyrshireCrimeFellScotland from "./north-ayrshire-crime-fell-scotland";
@@ -127,6 +128,7 @@ export const postBodies: Record<string, ComponentType> = {
   "operation-branchform-snp-money-timeline": OperationBranchformSnpMoneyTimeline,
   "drug-deaths-scotland-deprivation": DrugDeathsScotlandDeprivation,
   "east-vs-west-dunbartonshire": EastVsWestDunbartonshire,
+  "crisis-grant-refused-review-scotland": CrisisGrantRefusedReview,
   "crisis-grant-acceptance-rates-scotland-councils": CrisisGrantAcceptanceRatesScotlandCouncils,
   "how-council-tax-works-scotland": CouncilTaxInScotlandGuide,
   "council-tax-rises-scotland-2026-27": CouncilTaxRisesScotland202627,

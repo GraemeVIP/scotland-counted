@@ -12,10 +12,9 @@ import {
   jointMinimum,
   pensioner,
   pensionRoute,
-  qualifiesExtra,
+  disabilityExtra,
   questionsFor,
   scpWeekly,
-  severeDisabilityExtra,
   ucStartingAmounts,
   universal,
   weeklyMinimum,
@@ -74,10 +73,10 @@ export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
           "Based on the disability awards entered. This forms part of Universal Credit.",
       });
     const care = carerStatus(a);
-    if (!care.review && care.ucExtra && !health.overlap && !health.review)
+    if (!care.review && health.carer && !health.review)
       rows.push({
         label: "Carer amount in Universal Credit",
-        value: monthly(care.ucExtra),
+        value: monthly(health.carer),
         detail:
           "Carer Support Payment or Carer’s Allowance can reduce the award.",
       });
@@ -86,7 +85,7 @@ export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
     const carer = carerStatus(a);
     const minimum =
       (couple(a) ? jointMinimum : weeklyMinimum) +
-      (qualifiesExtra(a) ? severeDisabilityExtra : 0) +
+      disabilityExtra(a) +
       (carer.review ? 0 : carer.pcExtra);
     rows.push({
       label: "Pension Credit income level",
@@ -102,9 +101,18 @@ export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
         label: "Pension Credit child addition",
         value: weekly(amount),
         detail:
-          "If responsible for these children, this can raise the weekly income level. It isn’t a separate payment. Disability additions and other awards can change it.",
+          "If responsible for these children, this can raise the weekly income level. It isn’t a separate payment.",
       });
     }
+    const disabled =
+      ((a.childDisabled ?? 0) * 3793 + (a.childSevere ?? 0) * 11846) / 100;
+    if (+a.children > 0 && disabled)
+      rows.push({
+        label: "Pension Credit disabled child addition",
+        value: weekly(disabled),
+        detail:
+          "Based on the disability awards entered. This goes on top of the child addition and raises the weekly income level. Tell the Pension Service about each award.",
+      });
   }
   if (+a.children > 0 && !["Yes", "Yes, for all"].includes(a.childBenefit)) {
     const none =
@@ -205,6 +213,7 @@ export function mainAmount(
           : pc.savings
             ? "Includes both Guarantee Credit and Savings Credit."
             : "Estimated Guarantee Credit after counting income and savings.",
+      pc.pendingExtra ? "This leaves out any disability addition." : "",
       !counted && a.credit !== "No"
         ? "Compare this with the whole award on the letter. It isn’t an extra payment."
         : "",

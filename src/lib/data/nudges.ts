@@ -221,6 +221,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
   "shoplifting-scotland-record-high": "area",
   "glasgow-sex-crime-rise-migrants": "area",
   "crisis-grant-acceptance-rates-scotland-councils": "area",
+  "crisis-grant-refused-review-scotland": "area",
 
   "how-to-contact-your-mp-or-msp": "contact",
   "who-is-my-msp": "contact",
@@ -239,6 +240,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
 /** One page can swap its topic's expenses link for a closer one, or drop it (null). */
 const BRIDGE_OVERRIDES: Record<string, NudgeBridge | null> = {
   "crisis-grant-acceptance-rates-scotland-councils": BRIDGES.whatItCouldBuy,
+  "crisis-grant-refused-review-scotland": BRIDGES.whatItCouldBuy,
   "best-performing-councils-scotland": BRIDGES.councilTax,
   "glasgow-sex-crime-rise-migrants": null,
   "drug-deaths-scotland-deprivation": null,

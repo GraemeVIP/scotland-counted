@@ -390,6 +390,9 @@ export function MobileMenu({
   onClose: () => void;
 }) {
   const [open, setOpen] = useState<HubId | null>(null);
+  // The benefits calculator only shows the form with its results.
+  const [countHref] = useState(() =>
+    typeof document === "undefined" || document.getElementById("the-count") ? "#the-count" : "/#the-count");
 
   // Keep the expanded heading in view when a taller section above it closes.
   const expandedRow = useRef<HTMLDivElement>(null);
@@ -598,7 +601,7 @@ export function MobileMenu({
             </Link>
           </div>
 
-          <a href="#the-count" onClick={onNavigate} className="ui block rounded-lg bg-[var(--action-tint)] p-4 text-[17px] font-semibold text-[var(--action-text)]">The Count · Our free newsletter →</a>
+          <a href={countHref} onClick={onNavigate} className="ui block rounded-lg bg-[var(--action-tint)] p-4 text-[17px] font-semibold text-[var(--action-text)]">The Count · Register your interest →</a>
           <div className="flex justify-center">
             <FollowLinks placement="menu" />
           </div>

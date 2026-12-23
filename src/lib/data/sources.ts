@@ -1537,6 +1537,28 @@ export const sources: Source[] = [
     derivation: "Council rankings and differences from the 65% Scotland rate are calculated from the published whole percentage rates. Published council counts are rounded independently to the nearest five, so local rows do not always sum exactly to the Scotland total.",
   },
   {
+    id: "swf-reviews-2025-26",
+    title: "Scottish Welfare Fund statistics: reviews, update to 31 March 2026",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/scottish-welfare-fund-statistics-update-to-31-march-2026/pages/reviews/",
+    used: "How many Crisis Grant decisions each council reviewed, how many it changed and how many it answered late. Tables 57b, 58d, 59b and 60d, plus the update to 30 June 2026 for the Glasgow summer figure.",
+    derivation: "Changed means every review apart from those recorded as not revised. Council shares are worked out from counts rounded to the nearest five and shown only where a council had 100 or more reviews.",
+  },
+  {
+    id: "spso-swf-2025-26",
+    title: "Scottish Welfare Fund reviews: statistics 2025/26",
+    publisher: "Scottish Public Services Ombudsman",
+    url: "https://swf.spso.org.uk/statistics-2025-26",
+    used: "The 460 Crisis Grant cases decided and the 96 changed, by council, with the same yearly figures back to 2017/18.",
+  },
+  {
+    id: "swf-review-2023",
+    title: "Review of the Scottish Welfare Fund: final report",
+    publisher: "Scottish Government",
+    url: "https://www.gov.scot/publications/review-scottish-welfare-fund-final-report/pages/10/",
+    used: "Why people who were refused did not ask for a review, and why the share changed by the Ombudsman fell.",
+  },
+  {
     id: "swf-statutory-guidance-2026",
     title: "Scottish Welfare Fund statutory guidance",
     publisher: "Scottish Government",

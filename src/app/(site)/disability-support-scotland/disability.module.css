@@ -333,11 +333,11 @@
   background: var(--paper-3);
 }
 .splitYes {
-  width: 44%;
+  width: 32%;
   background: var(--hub-benefits);
 }
 .splitNo {
-  width: 53%;
+  width: 67%;
   background: var(--bad);
 }
 .splitKey {

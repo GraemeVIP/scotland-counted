@@ -25,7 +25,7 @@ import {
   payLabel,
   priorityCards,
 } from "./presentation";
-import { carerStatus, energyQuestions } from "./check";
+import { bandChargeFor, carerStatus, energyQuestions } from "./check";
 import { creditMethods, creditBalances } from "@/lib/data/energyCredit";
 import BirthQuestion from "./BirthQuestion";
 import { PayCalculator } from "./inputs";
@@ -441,31 +441,26 @@ export default function Calculator({ areas }: { areas: Area[] }) {
             <div>
               <dt>Scottish councils</dt>
               <dd>32</dd>
+              <dd>We use your council’s band charges and show who to contact for help.</dd>
             </div>
             <div>
               <dt>Rental areas</dt>
               <dd>18</dd>
+              <dd>We use your postcode to suggest a rent limit. You can change the area.</dd>
             </div>
             <div>
               <dt>Council test cases</dt>
               <dd>1,024</dd>
+              <dd>We test 256 council and band combinations under four scenarios each.</dd>
             </div>
             <div>
               <dt>Answers saved on our servers</dt>
               <dd>None</dd>
+              <dd>The sums run on your device. Only the first part of your postcode is sent for lookup.</dd>
             </div>
           </dl>
-          <details className={s.checkEvidence}>
-            <summary>How we check the figures</summary>
-            <div>
-              <p><strong>32 councils.</strong> We check each council’s band charges and list local contacts for help with bills.</p>
-              <p><strong>18 rental areas.</strong> We suggest the local rent limit when we can match the postcode. You can change the area.</p>
-              <p><strong>1,024 test cases.</strong> We test 256 council and band combinations in four scenarios each. We also check published DWP examples.</p>
-              <p><strong>Private by design.</strong> The sums run on your device. The postcode lookup requests the first part only. No account is needed.</p>
-            </div>
-          </details>
           <div className={s.trustFoot}>
-            <p>Scotland Counted is independent. These estimates haven’t had an independent welfare rights review.</p>
+            <p>Scotland Counted is independent. We check our calculations against published DWP examples.</p>
             <Link href="/benefits-calculator/rules" className={s.trustLink}>
               See the rules and sources <Icon name="arrow" />
             </Link>
@@ -687,7 +682,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
   }
 
   function resultsScreen() {
-    const bandCharge = area?.rates?.[a.band];
+    const bandCharge = bandChargeFor(a, area?.rates);
     const links = moneyFor(a, bandCharge);
     const total = yearlyTotal(links);
     const unlocks = unlockableFor(a, bandCharge);
@@ -696,9 +691,10 @@ export default function Calculator({ areas }: { areas: Area[] }) {
     const prior = comparison
       ? moneyFor(
           comparison,
-          areas.find((c) => c.slug === comparison.council)?.rates?.[
-            comparison.band
-          ],
+          bandChargeFor(
+            comparison,
+            areas.find((c) => c.slug === comparison.council)?.rates,
+          ),
         )
       : [];
     const previousUC = comparison ? universal(comparison) : null;
@@ -1133,7 +1129,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
         <div className={s.forPrint}>
           <h1>{planParts[0]}</h1>
           {planParts.slice(1).map((part, i) =>
-            part === "ESTIMATES TO CHECK" || part === "OTHER HELP TO CHECK" ? (
+            part === "HOW TO CLAIM" || part === "OTHER HELP TO CHECK" ? (
               <h2 key={i}>{part}</h2>
             ) : (
               <section key={i}>
@@ -1436,7 +1432,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
   function optionalQuestion(field: Field) {
     const key = field as Ask;
     const question = QUESTIONS[key];
-    if (key === "oldReason" || key === "studentHome") {
+    if (key === "oldReason" || key === "studentHome" || key === "sharedHome") {
       return (
         <fieldset key={key} className="mt-4 min-w-0">
           <legend className="text-[17px] font-semibold">
