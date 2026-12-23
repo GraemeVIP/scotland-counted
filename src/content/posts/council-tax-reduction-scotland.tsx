@@ -53,12 +53,17 @@ export default function Post() {
       <P>You can claim if you:</P>
       <UL>
         <LI>are responsible for paying the council tax on the home you live in</LI>
-        <LI>have savings of less than {pounds(CTR.savingsLimit)}</LI>
+        <LI>have savings of {pounds(CTR.savingsLimit)} or less</LI>
         <LI>have a low income, from benefits, from work, or from self employment</LI>
       </UL>
       <P>
         The savings limit doesn&apos;t apply if you or your partner get the Guarantee Credit part of
         Pension Credit. Most full time students can&apos;t get it.
+      </P>
+      <P>
+        Smaller savings can still trim the help. Under State Pension age, every £250 or part
+        of £250 over £6,000 counts as £1 a week of income. Over State Pension age, it&apos;s £1 a
+        week for every £500 or part of £500 over £10,000.
       </P>
       <P>
         It replaced Council Tax Benefit in 2013, and the rules are the same in every council in
@@ -88,6 +93,14 @@ export default function Post() {
           anyone named on the bill with you.
         </LI>
       </UL>
+      <H3>Homes in bands E to H</H3>
+      <P>
+        There&apos;s a second rule for the higher bands. It can cover the extra charge added to
+        bands E to H in 2017. You get all of that if your income is £321 a week or less and
+        you&apos;re single with no children, or £479 a week or less for everyone else. Above that it
+        tapers off. The council gives you whichever rule pays more, so it&apos;s worth asking even
+        if you think you earn too much.
+      </P>
       <H3>It doesn&apos;t cover water</H3>
       <P>
         Council Tax Reduction only comes off the council tax. The water and waste water charges
@@ -111,8 +124,9 @@ export default function Post() {
       </P>
       <P>
         Universal Credit doesn&apos;t give you a full reduction automatically the way some older
-        benefits did. The council counts it as income and works out the reduction from there. If
-        nobody in your home has any other income, you usually pay no council tax at all.
+        benefits did. The council looks at your wages and other income, but most of the Universal
+        Credit itself doesn&apos;t count. Only the money for children and childcare does. If nobody
+        in your home has any other income, you usually pay no council tax at all.
       </P>
       <P>
         Once you start earning, the reduction tapers away rather than stopping dead. That&apos;s
@@ -169,9 +183,16 @@ export default function Post() {
       </UL>
       <P>
         If you&apos;re self employed, councils often have a separate form for your earnings. The
-        reduction normally starts from when the council gets your claim, and backdating is limited,
-        so claim as soon as your money drops. You usually only claim once. After that the council
-        checks in with you, and you tell it when things change.
+        reduction normally starts from when the council gets your claim, so claim as soon as your
+        money drops. You usually only claim once. After that the council checks in with you, and
+        you tell it when things change.
+      </P>
+      <H3>Getting it backdated</H3>
+      <P>
+        If you&apos;re over State Pension age, your claim can cover the 3 months before you applied
+        and you don&apos;t need to give a reason. Under State Pension age you have to ask. It can go
+        back up to 6 months, but only if you had a good reason for not claiming sooner and it
+        lasted right up until you did.
       </P>
       <P>
         If you&apos;re awarded it, it goes straight onto your council tax account and you get a new
@@ -190,7 +211,7 @@ export default function Post() {
 
       <H2 id="edinburgh">Council tax reduction Edinburgh</H2>
       <P>
-        Edinburgh uses the same rules: savings under {pounds(CTR.savingsLimit)}, responsible for the
+        Edinburgh uses the same rules: savings of {pounds(CTR.savingsLimit)} or less, responsible for the
         bill, and a low income from benefits or work. You claim on the{" "}
         <a href={edinburgh.url} target="_blank" rel="noopener noreferrer">
           council&apos;s Council Tax Reduction page
@@ -222,9 +243,8 @@ export default function Post() {
       <P>
         If you&apos;re of pension age, it backdates your claim by up to{" "}
         {southLan.backdatePensionMonths} months without you asking. If you&apos;re of working age,
-        you can ask for it to be backdated to when your circumstances changed, by up to{" "}
-        {southLan.backdateWorkingMonths} months from when you ask. And if you don&apos;t qualify
-        yourself, it has a separate form for{" "}
+        you can ask for up to {southLan.backdateWorkingMonths} months, with a good reason for the
+        delay. And if you don&apos;t qualify yourself, it has a separate form for{" "}
         <a href={southLan.secondAdultUrl} target="_blank" rel="noopener noreferrer">
           Second Adult Reduction
         </a>

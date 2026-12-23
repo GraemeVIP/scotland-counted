@@ -4245,7 +4245,7 @@ export const posts: Post[] = [
     },
     title: "Council tax reduction Scotland: who qualifies and how much",
     seoTitle: "Council Tax Reduction Scotland: Who Qualifies & Apply",
-    description: `Council Tax Reduction takes up to ${COUNCIL_TAX_REDUCTION.maxPercent}% off council tax if your income is low and savings are under ${pounds(COUNCIL_TAX_REDUCTION.savingsLimit)}. Who qualifies, how much and how to apply.`,
+    description: `Council Tax Reduction takes up to ${COUNCIL_TAX_REDUCTION.maxPercent}% off council tax if your income is low and savings are ${pounds(COUNCIL_TAX_REDUCTION.savingsLimit)} or less. Who qualifies, how much and how to apply.`,
     standfirst:
       "Help from your council when money is tight, whether you work, rent, own or claim Universal Credit. Who gets it, how it's worked out, and how to claim in Edinburgh, South Lanarkshire and North Lanarkshire.",
     date: "2026-10-29",

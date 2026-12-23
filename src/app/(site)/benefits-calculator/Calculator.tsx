@@ -45,6 +45,7 @@ import {
   stageFor,
   stageNames,
   ratesCurrent,
+  reductionEstimate,
   unlockableFor,
   unlockTotal,
   yearlyTotal,
@@ -441,26 +442,41 @@ export default function Calculator({ areas }: { areas: Area[] }) {
             <div>
               <dt>Scottish councils</dt>
               <dd>32</dd>
-              <dd>We use your council’s band charges and show who to contact for help.</dd>
+              <dd>
+                We use your council’s band charges and show who to contact for
+                help.
+              </dd>
             </div>
             <div>
               <dt>Rental areas</dt>
               <dd>18</dd>
-              <dd>We use your postcode to suggest a rent limit. You can change the area.</dd>
+              <dd>
+                We use your postcode to suggest a rent limit. You can change the
+                area.
+              </dd>
             </div>
             <div>
               <dt>Council test cases</dt>
               <dd>1,024</dd>
-              <dd>We test 256 council and band combinations under four scenarios each.</dd>
+              <dd>
+                We test 256 council and band combinations under four scenarios
+                each.
+              </dd>
             </div>
             <div>
               <dt>Answers saved on our servers</dt>
               <dd>None</dd>
-              <dd>The sums run on your device. Only the first part of your postcode is sent for lookup.</dd>
+              <dd>
+                The sums run on your device. Only the first part of your
+                postcode is sent for lookup.
+              </dd>
             </div>
           </dl>
           <div className={s.trustFoot}>
-            <p>Scotland Counted is independent. We check our calculations against published DWP examples.</p>
+            <p>
+              Scotland Counted is independent. We check our calculations against
+              published DWP examples.
+            </p>
             <Link href="/benefits-calculator/rules" className={s.trustLink}>
               See the rules and sources <Icon name="arrow" />
             </Link>
@@ -686,6 +702,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
     const links = moneyFor(a, bandCharge);
     const total = yearlyTotal(links);
     const unlocks = unlockableFor(a, bandCharge);
+    const reduction = reductionEstimate(a, bandCharge);
     const unlockSum = unlockTotal(unlocks);
 
     const prior = comparison
@@ -706,7 +723,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
 
     const claims = claimCards(a, other, links);
     const checks = priorityCards(
-      checkCards(a, other, links),
+      checkCards(a, other, links, reduction, unlocks),
       unlocks.map((u) => u.key),
     );
     const [energy, ...paid] = paidCards(a, other);
@@ -716,7 +733,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
       pc = creditEstimate(a);
     const lead = mainAmount(a, links, total);
     const gap = calculationGap(a);
-    const extras = referenceFigures(a, unlocks);
+    const extras = referenceFigures(a, unlocks, reduction);
     const rentExample = rentIllustration(a);
     if (rentExample) extras.unshift(rentExample);
     const compareCredit = canCompareCredit(a);
@@ -972,7 +989,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
               Work out Pension Credit to compare <Icon name="arrow" />
             </button>
           )}
-          {lead && <Breakdown a={a} />}
+          {lead && <Breakdown a={a} reduction={reduction} />}
           {lead &&
             ((pc && a.credit === "Yes") ||
               (uc &&

@@ -8,6 +8,12 @@ import {
   type Method,
   type Balance,
 } from "../../../lib/data/energyCredit.ts";
+import {
+  ctrRates,
+  monthToWeek,
+  reductionFor,
+  type CtrLine,
+} from "./councilTaxReduction.ts";
 // 2026/27. See research/benefits-engine for source links and supported scenarios.
 export const weeklyMinimum = 238,
   jointMinimum = 363.25,
@@ -146,12 +152,17 @@ export type Answers = Record<Field, string> & {
   summaries?: Partial<Record<Field, string>>;
   childDisabled?: number;
   childSevere?: number;
+  /** Counted in childSevere, but registered blind without a payment. */
+  childSight?: number;
   childExempt?: boolean;
   childNeeds?: boolean;
   childUnknown?: boolean;
   partnerDisabled?: boolean;
   partnerHelp?: boolean;
   partnerComponent?: string;
+  /** Working age only: the enhanced daily living or highest care rate. */
+  enhanced?: string;
+  partnerEnhanced?: string;
   partnerCarer?: string;
   partnerPaid?: string;
   ownSavingsAge?: SavingsAge;
@@ -183,8 +194,9 @@ export const jointCarers = {
 };
 // Pension Credit pays the severe disability addition for a couple only when
 // both partners have a qualifying award and no other adult lives with them.
+// Council Tax Reduction has the same rule for couples under State Pension age.
 const bothDisabled = (a: Answers) =>
-  pensionRoute(a) &&
+  (pensionRoute(a) || working(a)) &&
   couple(a) &&
   !a.sharedAdults &&
   a.disability === "Yes" &&
@@ -227,15 +239,15 @@ export const qualifiesExtra = (a: Answers) => disabilityExtra(a) > 0;
 // True while a couple's addition is possible but an answer is missing.
 export const extraUnknown = (a: Answers) =>
   (asksSightLoss(a) && ["", sightLoss.unsure].includes(a.sightLoss)) ||
-  bothDisabled(a) &&
-  a.component !== "No" &&
-  a.partnerComponent !== "No" &&
-  !(
-    asksJointCarers(a) &&
-    [jointCarers.none, jointCarers.one, jointCarers.both].includes(
-      a.jointCarers,
-    )
-  );
+  (bothDisabled(a) &&
+    a.component !== "No" &&
+    a.partnerComponent !== "No" &&
+    !(
+      asksJointCarers(a) &&
+      [jointCarers.none, jointCarers.one, jointCarers.both].includes(
+        a.jointCarers,
+      )
+    ));
 export const moneyFields = [
   "pension",
   "savings",
@@ -408,8 +420,7 @@ export function healthStatus(a: Answers) {
     overlap,
     carer: status.review ? 0 : pence(carers * 209.34),
     limited:
-      a.uc === "Yes" &&
-      people.some(([state]) => state === workHealth.decision),
+      a.uc === "Yes" && people.some(([state]) => state === workHealth.decision),
   };
 }
 export function capExempt(a: Answers) {
@@ -471,7 +482,8 @@ export function questionsFor(a: Answers): Field[] {
     !a.awardName &&
     a.disability === "Yes" &&
     pensioner(a) &&
-    (a.household === "Alone" || (pensionRoute(a) && couple(a) && !a.sharedAdults))
+    (a.household === "Alone" ||
+      (pensionRoute(a) && couple(a) && !a.sharedAdults))
   ) {
     q.push("component");
   }
@@ -559,7 +571,11 @@ export function questionsFor(a: Answers): Field[] {
         q.push("workSimple");
         if (a.workSimple === "Yes") {
           q.push("pay");
-          if (a.healthWork === workHealth.no && a.pay !== "" && Number(a.pay) === 0)
+          if (
+            a.healthWork === workHealth.no &&
+            a.pay !== "" &&
+            Number(a.pay) === 0
+          )
             q.push("jobSearch");
           if (+a.children) {
             if (!a.childSummary) q.push("first");
@@ -620,6 +636,7 @@ export function clean(a: Answers) {
     delete next.partnerDisabled;
     delete next.partnerHelp;
     delete next.partnerComponent;
+    delete next.partnerEnhanced;
     delete next.partnerCarer;
     delete next.partnerPaid;
   }
@@ -685,6 +702,8 @@ export function clean(a: Answers) {
     delete next.sharedAdults;
   }
   if (!next.disability) delete next.awardName;
+  if (next.disability !== "Yes" || !working(next)) delete next.enhanced;
+  if (!working(next)) delete next.partnerEnhanced;
   if (!next.help || !needsHelp(next)) {
     delete next.careReview;
     delete next.careEvidence;
@@ -696,6 +715,7 @@ export function clean(a: Answers) {
     delete next.bestFoods;
     delete next.childDisabled;
     delete next.childSevere;
+    delete next.childSight;
     delete next.childExempt;
     delete next.childNeeds;
     delete next.childUnknown;
@@ -712,10 +732,7 @@ export const movedHome = (a: Answers) => a.november === "Moved home";
 export const billChanged = (a: Answers) =>
   movedHome(a) || a.november === "Different bill";
 export function energyRoute(a: Answers) {
-  if (
-    a.november === "Exempt" ||
-    (billChanged(a) && a.oldBand === "Exempt")
-  )
+  if (a.november === "Exempt" || (billChanged(a) && a.oldBand === "Exempt"))
     return "exempt";
   const same = a.november === "Same bill and reduction";
   if (!same && !billChanged(a)) return "check";
@@ -948,6 +965,416 @@ export function universal(a: Answers, net = +a.pay) {
     amount,
     capRisk,
   };
+}
+// Earnings the council leaves out each week, SSI 2021/249 sch. 3 paras. 4 to 11.
+function earningsLeftOut(
+  a: Answers,
+  health: boolean,
+  carers: number,
+  ownCare: boolean,
+) {
+  if (!couple(a) && +a.children > 0) return 25;
+  if (health) return 20;
+  if (!carers) return couple(a) ? 10 : 5;
+  if (!couple(a) || carers === 2) return 20;
+  // One carer in a couple: £20 of their own pay, or £10 of their partner's.
+  // We only know the carer's own pay when they told us, so stay cautious.
+  const own = ownCare && +a.carerPay > 0 ? +a.carerPay : 0;
+  return Math.min(20, own + 10);
+}
+const childcareCosts = "childcare costs",
+  healthDecision = "a DWP decision about health and work";
+export type Reduction = ReturnType<typeof reductionFor> & {
+  route: "guarantee" | "pension" | "uc" | "work";
+  /** The bill already has the 25% single person discount taken off. */
+  discounted: boolean;
+  levelLines: CtrLine[];
+  incomeLines: CtrLine[];
+  /** Facts still missing that could raise the amount. */
+  unknown: string[];
+  /** The DWP decision they're waiting for could lower the amount too. */
+  mayFall: boolean;
+  /** False when the estimate rests on rough pay or an unsettled award. */
+  firm: boolean;
+  /** Universal Credit has to include childcare for this figure to hold. */
+  needsChildcare: boolean;
+  /** The yearly help until a benefit we've assumed is paid, if different. */
+  before: {
+    benefit: string;
+    yearly: number;
+    /** Childcare could raise it, but we don't know if the council counts it. */
+    childcare: boolean;
+  } | null;
+};
+/**
+ * Council Tax Reduction for homes where every fact the council needs is known.
+ * Returns null when it isn't, so a missing answer never turns into a figure.
+ *
+ * `now` leaves out benefits they told us they don't get. That's the figure to
+ * hold against a bill that already shows a reduction. Otherwise we assume the
+ * Universal Credit or Pension Credit shown beside it has been claimed.
+ */
+export function reductionEstimate(
+  a: Answers,
+  bandCharge?: number,
+  now = a.reduction === "Yes",
+): Reduction | null {
+  if (
+    a.liable !== "Yes" ||
+    !bandCharge ||
+    a.sharedAdults ||
+    !["Alone", "With a partner"].includes(a.household)
+  )
+    return null;
+  const pair = couple(a);
+  // Round the discount first so the two amounts never exceed the bill by a penny.
+  const bill = pair ? bandCharge : pence(bandCharge - pence(bandCharge / 4));
+  const single = !pair && !+a.children;
+  const unknown: string[] = [],
+    level: CtrLine[] = [],
+    income: CtrLine[] = [];
+  let mayFall = false,
+    splitUnknown = false;
+  const put = (rows: CtrLine[], label: string, amount: number) => {
+    if (amount) rows.push({ label, amount: pence(amount) });
+  };
+  const done = (
+    route: Reduction["route"],
+    firm = true,
+    assumed = "",
+    needsChildcare = false,
+  ): Reduction => {
+    const result = reductionFor({ bill, band: a.band, single, level, income });
+    // Only the savings limit can leave no figure here, and that means no help.
+    const current = assumed ? reductionEstimate(a, bandCharge, true) : null;
+    const today = assumed ? (current?.yearly ?? 0) : result.yearly;
+    const childcare = !!current?.unknown.includes(childcareCosts);
+    return {
+      ...result,
+      route,
+      discounted: !pair,
+      levelLines: level,
+      incomeLines: income,
+      unknown,
+      mayFall,
+      // Knowing the split could only raise it, and full help can't go higher.
+      firm: firm && (!splitUnknown || result.full),
+      needsChildcare,
+      before:
+        childcare || Math.abs(today - result.yearly) >= 1
+          ? { benefit: assumed, yearly: today, childcare }
+          : null,
+    };
+  };
+  const severe = disabilityExtra(a);
+  const severeUnsure =
+    !severe &&
+    (extraUnknown(a) ||
+      (!pair &&
+        a.disability === "Yes" &&
+        a.component !== "No" &&
+        a.carerPaid !== "Yes"));
+  if (a.disability === "Not sure" || (pair && a.partnerCare === "Not sure"))
+    unknown.push("any disability payment");
+
+  if (pensioner(a)) {
+    if (pair && !pensionRoute(a)) return null;
+    if (a.credit === "Yes" && a.guarantee === "Yes") return done("guarantee");
+    const pc = creditEstimate(a);
+    // An award in payment that we work out as £0 means something is missing.
+    if (!pc || (a.credit === "Yes" && !pc.amount)) return null;
+    // The letter wins over our estimate when the two disagree.
+    const unclaimed = now && a.credit !== "Yes";
+    const assumed = !now && a.credit !== "Yes";
+    if (pc.guarantee && !unclaimed)
+      return a.credit === "Yes"
+        ? null
+        : done(
+            "guarantee",
+            // Below the savings limit the answer is the same either way.
+            a.credit === "No" || +a.savings <= ctrRates.savingsLimit,
+            "Guarantee Credit",
+          );
+    if (+a.savings > ctrRates.savingsLimit) return null;
+    put(
+      level,
+      pair ? "Pensioner couple" : "Single pensioner",
+      pair ? ctrRates.pensionCouple : ctrRates.pensionSingle,
+    );
+    put(level, "Severe disability", severe);
+    put(level, "Caring", pc.carer.pcExtra);
+    put(income, "Pensions", pc.weekly);
+    put(income, "Carer payments", pc.carer.weekly);
+    if (!unclaimed) put(income, "Savings Credit", pc.savings);
+    put(income, "Income assumed from savings", pc.deemed);
+    if (pc.pendingExtra || severeUnsure)
+      unknown.push("the severe disability addition");
+    return done(
+      "pension",
+      !pc.savings || ["Yes", "No"].includes(a.credit),
+      assumed && pc.savings ? "Pension Credit" : "",
+    );
+  }
+
+  const uc = universal(a);
+  // An award in payment that we work out as £0 means something is missing.
+  if (!uc || (!uc.amount && a.uc === "Yes")) return null;
+  const onUC = uc.amount > 0 && !(now && a.uc !== "Yes");
+  const health = healthStatus(a),
+    carer = carerStatus(a);
+  const lcwra = health.amount > 0;
+  // Without a Universal Credit statement we can't tell what the DWP decided.
+  const states = [a.healthWork, pair ? a.partnerWork : ""];
+  const decided = states.includes(workHealth.decision);
+  const unread =
+    (decided && a.uc !== "Yes") || states.includes(workHealth.unsure);
+  put(
+    level,
+    pair ? "Couple" : +a.children ? "Lone parent" : "Single person",
+    pair
+      ? ctrRates.couple
+      : !+a.children && a.workAge === "All under 25" && !health.limited
+        ? ctrRates.young
+        : ctrRates.single,
+  );
+  put(level, "Children", +a.children * ctrRates.child);
+  put(
+    level,
+    "Disabled children",
+    ((a.childDisabled ?? 0) + (a.childSevere ?? 0)) * ctrRates.disabledChild +
+      // Sight loss without a payment only counts at the higher rate through
+      // Universal Credit. Sch. 1 paras. 3 and 4.
+      ((a.childSevere ?? 0) - (onUC ? 0 : (a.childSight ?? 0))) *
+        ctrRates.severeChild,
+  );
+  // The premium follows a carer award or the carer part of Universal Credit,
+  // which someone with LCWRA can't have.
+  const gotLcwra = (state: string, rate: string) =>
+    a.uc === "Yes" && state === workHealth.decision && rate !== healthRates.lcw;
+  const ownCare =
+      (a.caring === "Yes" && knownAwards.includes(a.carerAward)) ||
+      (onUC && carer.ownUC && !gotLcwra(a.healthWork, a.healthAmount)),
+    otherCare =
+      pair &&
+      (knownAwards.includes(a.partnerCarer ?? "") ||
+        (onUC && carer.otherUC && !gotLcwra(a.partnerWork, a.partnerAmount)));
+  const carers =
+    ownCare && otherCare && a.sameCare !== "Yes"
+      ? 2
+      : Number(ownCare || otherCare);
+  put(level, "Caring", carers * ctrRates.carer);
+
+  const size = pair ? "couple" : "single";
+  const award =
+    (a.disability === "Yes" && a.awardName !== "Another payment") ||
+    (pair && !!a.partnerDisabled);
+  const premium = award && !decided && !unread;
+  if (premium) put(level, "Disability", ctrRates.disability[size]);
+  // A decision that someone has LCW swaps this for a smaller addition.
+  mayFall = premium && health.pending;
+  if (lcwra) put(level, "Health and work (LCWRA)", ctrRates.support);
+  else if (health.limited)
+    put(level, "Health and work (LCW)", ctrRates.workRelated);
+  // A disability award with a decision we can't read brings one of three
+  // additions. Use the smallest, unless a carer addition already covers it.
+  else if (unread && award && !carers)
+    put(level, "Disability or health, lowest rate", ctrRates.workRelated);
+  const rates = [a.enhanced, pair ? a.partnerEnhanced : ""];
+  if (lcwra || rates.includes("Yes"))
+    put(level, "Higher rate disability", ctrRates.enhanced[size]);
+  else if (rates.includes("Not sure"))
+    unknown.push("the rate of the disability payment");
+  put(level, "Severe disability", severe);
+  if (severeUnsure) unknown.push("the severe disability addition");
+  if (health.pending || unread) unknown.push(healthDecision);
+  if (a.childUnknown) unknown.push("help for a disabled child");
+
+  const leftOut = earningsLeftOut(
+    a,
+    premium || health.limited || severe > 0 || (unread && award),
+    carers,
+    ownCare,
+  );
+  put(
+    income,
+    "Take home pay, less the part the council ignores",
+    Math.max(0, monthToWeek(+a.pay) - leftOut),
+  );
+  // Up to £20 of a carer's own pay is ignored, but only £10 of a partner's.
+  splitUnknown =
+    pair &&
+    carers === 1 &&
+    leftOut < 20 &&
+    monthToWeek(+a.pay) > leftOut &&
+    // "Skipped" isn't an amount.
+    !(ownCare && a.carerPay && Number.isFinite(+a.carerPay));
+  if (splitUnknown) unknown.push("how much of the pay the carer earns");
+  put(income, "Carer payments", carer.weekly);
+  if (onUC) {
+    // Only the money for children and childcare counts, never the rest of the
+    // award. Reg. 57(2)(d).
+    put(
+      income,
+      "Universal Credit for children and childcare",
+      monthToWeek(Math.min(uc.children + uc.disability + uc.care, uc.amount)),
+    );
+    put(income, "Income assumed from savings", monthToWeek(uc.capital));
+    put(
+      income,
+      "Childcare costs",
+      -Math.min(
+        monthToWeek((uc.care / 85) * 100),
+        childcarePlaces(a) === 1 || a.careCount === "One"
+          ? ctrRates.childcare.one
+          : ctrRates.childcare.more,
+      ),
+    );
+  } else {
+    put(
+      income,
+      "Income assumed from savings",
+      Math.max(0, Math.ceil((Math.round(+a.savings * 100) - 600000) / 25000)),
+    );
+    // Reg. 38(2)(c) and (4). We don't ask about hours, so we only say so when
+    // taking the costs off would change the answer.
+    const costs = Math.min(
+      monthToWeek(+a.childcare),
+      childcarePlaces(a) === 1 || a.careCount === "One"
+        ? ctrRates.childcareOutsideUC.one
+        : ctrRates.childcareOutsideUC.more,
+    );
+    const facts = { bill, band: a.band, single, level };
+    if (
+      +a.pay > 0 &&
+      costs > 0 &&
+      reductionFor({
+        ...facts,
+        income: [...income, { label: "Childcare costs", amount: -costs }],
+      }).yearly > reductionFor({ ...facts, income }).yearly
+    )
+      unknown.push(childcareCosts);
+  }
+  // The size of the award only matters when money for children counts.
+  const awardUnsure =
+    onUC && +a.children > 0 && !!(a.rentEstimate || uc.capRisk);
+  return done(
+    onUC ? "uc" : "work",
+    ["Yes", "No"].includes(a.uc) &&
+      !a.estimatedPay &&
+      !a.childUnknown &&
+      !unread &&
+      !uc.pendingHealth &&
+      !awardUnsure &&
+      // They may be paying for childcare that isn't in the award yet.
+      !(onUC && a.uc === "Yes" && uc.care > 0),
+    onUC && a.uc !== "Yes" && !now ? "Universal Credit" : "",
+    onUC && uc.care > 0,
+  );
+}
+const pounds = (n: number) =>
+  "£" +
+  n.toLocaleString("en-GB", {
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  });
+const listed = (items: string[]) =>
+  items.length < 2
+    ? (items[0] ?? "")
+    : items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+/** `later` is true when a bigger figure follows, so £0 isn't the last word. */
+export function reductionNote(r: Reduction, later = false) {
+  const facts =
+    "We count " +
+    pounds(r.income) +
+    " a week of income. The level set for this household is " +
+    pounds(r.level) +
+    ". ";
+  const until = !r.before
+    ? ""
+    : r.before.yearly
+      ? "Until then it’s about " +
+        pounds(r.before.yearly) +
+        " a year" +
+        (r.before.childcare
+          ? ", or more if the council takes off the childcare costs."
+          : ".")
+      : "Until then there’s nothing to pay out" +
+        (r.before.childcare
+          ? ", unless the council takes off the childcare costs."
+          : " on these figures.");
+  const open =
+    r.route === "guarantee"
+      ? []
+      : r.full
+        ? r.unknown.filter((item) => r.mayFall && item === healthDecision)
+        : r.unknown;
+  const some = r.yearly || r.before?.yearly;
+  return [
+    r.route === "guarantee"
+      ? "Guarantee Credit normally covers the whole council tax charge."
+      : facts +
+        (r.byBand
+          ? "Bands E to H have a second rule, and it pays more here. It covers up to " +
+            pounds(r.bandMost) +
+            " a year when income is " +
+            pounds(r.bandLimit) +
+            " a week or less, and tapers off above that."
+          : r.full
+            ? "Income is no higher than that, so this covers the whole charge."
+            : r.yearly
+              ? "Every £1 above it takes 20p a week off the help."
+              : "Help with this bill stops at about " +
+                pounds(r.stopsAt) +
+                " a week, " +
+                (r.before?.yearly
+                  ? "so it would end once " +
+                    r.before.benefit +
+                    " starts. " +
+                    until
+                  : open.length || r.before || later
+                    ? "so these figures come to nothing."
+                    : "so there’s nothing to pay out on these figures. Ask again if income drops.")),
+    r.discounted && some ? "We took off the 25% discount first." : "",
+    r.route === "uc"
+      ? "Most Universal Credit doesn’t count as income here. Only the money for children and childcare does."
+      : "",
+    r.needsChildcare && r.yearly
+      ? "This only holds if Universal Credit includes the childcare costs."
+      : "",
+    r.before && r.yearly
+      ? "This assumes " +
+        r.before.benefit +
+        " is being paid. " +
+        (r.route === "guarantee"
+          ? "Until then savings over £16,000 rule it out."
+          : until)
+      : "",
+    r.before && !r.yearly && !r.before.yearly
+      ? "Until " +
+        r.before.benefit +
+        " starts there could be some help, if the council takes off the childcare costs."
+      : "",
+    open.length
+      ? !r.yearly && r.before && r.before.yearly >= r.bill
+        ? "You could still get help after " +
+          r.before.benefit +
+          " starts, depending on " +
+          listed(open) +
+          "."
+        : (!some
+            ? "There could be help once we know about "
+            : r.mayFall
+              ? "It could change once we know about "
+              : "It could be higher once we know about ") +
+          listed(open) +
+          "."
+      : "",
+    some
+      ? "Water charges are separate. Anyone who gets this can also get up to 35% off them."
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
 export type Link = {
   key: "credit" | "discount" | "uc" | "housing";
@@ -1203,10 +1630,17 @@ export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
       pcAfter = withCare;
     }
   }
+  const reduced =
+    a.reduction === "No" ? reductionEstimate(a, bandCharge) : null;
   const hasOrUnlocksGuarantee =
     (a.credit === "Yes" && a.guarantee === "Yes") ||
     Boolean(pcAfter?.guarantee);
+  // Nothing hangs on a later award when income already brings full help.
+  if (reduced?.full) condition = null;
   const pair = couple(a) && !a.sharedAdults && pensionRoute(a);
+  // Guarantee Credit lifts the £16,000 savings limit, so nothing's due before it.
+  const needsGuarantee =
+    a.credit !== "Yes" && +a.savings > ctrRates.savingsLimit;
   if (
     (pair || (alone && pensioner(a))) &&
     a.liable === "Yes" &&
@@ -1225,21 +1659,49 @@ export function unlockableFor(a: Answers, bandCharge?: number): UnlockStep[] {
         : "Council Tax Reduction after the single person discount",
       weekly: null,
       yearly: netBill,
-      opensAfter: condition ? "Guarantee Credit after " + condition : null,
+      opensAfter: condition
+        ? "Guarantee Credit after " + condition
+        : needsGuarantee
+          ? "Guarantee Credit"
+          : null,
       note:
         "Ask the council now, even if a Pension Credit claim is pending. " +
         (pair
           ? "This example assumes full help with the bill."
           : "This example assumes a 25% discount and full help with the balance.") +
         " Water charges are separate." +
+        (needsGuarantee
+          ? " Savings over £16,000 normally rule this out. Guarantee Credit lifts that limit."
+          : "") +
         (condition
           ? (pair
               ? " We’ve shown the full bill here only if "
               : " We’ve shown the full balance here only if ") +
             condition +
             (condition.startsWith("both") ? " lead" : " leads") +
-            " to Guarantee Credit."
+            " to Guarantee Credit." +
+            (reduced?.yearly
+              ? " Without that we work out " +
+                pounds(reduced.yearly) +
+                " a year from the income entered."
+              : "")
           : ""),
+    });
+  } else if (reduced?.firm && reduced.yearly) {
+    steps.push({
+      key: "ctr",
+      title: reduced.discounted
+        ? "Council Tax Reduction after the single person discount"
+        : "Council Tax Reduction",
+      weekly: null,
+      yearly: reduced.yearly,
+      opensAfter:
+        reduced.before &&
+        !reduced.before.childcare &&
+        reduced.before.yearly < reduced.yearly
+          ? reduced.before.benefit
+          : null,
+      note: reductionNote(reduced),
     });
   }
 
@@ -1295,6 +1757,7 @@ export function revised(a: Answers, k: Field, value: string) {
       next.housing = "";
     next.help = next.disability = next.caring = next.component = "";
     delete next.awardName;
+    delete next.enhanced;
   }
   if (a[k] !== value && ["age", "household", "partnerAge", "uc"].includes(k)) {
     next.healthWork =
@@ -1318,6 +1781,7 @@ export function revised(a: Answers, k: Field, value: string) {
   }
   if (k === "disability") {
     delete next.awardName;
+    delete next.enhanced;
     next.component = "";
   }
   if (k === "housing" || k === "rentEligible") delete next.rentEstimate;

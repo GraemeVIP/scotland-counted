@@ -182,8 +182,23 @@ export const rules = [
   ],
   [
     "Council Tax",
-    "We use the council’s 2026/27 band charge. A band A home with a disability reduction pays five ninths of band D. We show the 25% discount where one adult reports no discount or reduction. If Guarantee Credit is paid or likely, we also show what full Council Tax Reduction could be worth. It stays out of the main total. For other incomes the council needs to work it out. We leave out water, sewerage and past refunds.",
+    "We use the council’s 2026/27 band charge. A band A home with a disability reduction pays five ninths of band D. We show the 25% discount where one adult reports no discount or reduction. We leave out water, sewerage and past refunds.",
     "https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions",
+  ],
+  [
+    "Council Tax Reduction",
+    "We take off the single person discount, then compare weekly income with the level set for the household. At or below the level the whole charge is covered. Above it the help drops by 20p for every £1. We use the 2026/27 amounts for people under and over State Pension age, with the additions for children, disability, caring and health. Guarantee Credit normally covers the whole charge. We keep the figure separate from the main total because it needs its own claim to the council.",
+    "https://www.legislation.gov.uk/ssi/2026/56/contents/made",
+  ],
+  [
+    "Council Tax Reduction and Universal Credit",
+    "The council counts wages after the part it ignores, carer payments, assumed income from savings above £6,000 and the Universal Credit amounts for children and childcare. The rest of the award doesn’t count. We take off childcare costs, up to £290 a week for one child or £497 for more. Someone who doesn’t claim Universal Credit is assessed in a slightly different way.",
+    "https://www.legislation.gov.uk/ssi/2021/249/regulation/57",
+  ],
+  [
+    "Council Tax Reduction in bands E to H",
+    "These homes have a second rule. It can cover the extra charge added to the higher bands in 2017 when weekly income is £321 or less for a single person without children, or £479 or less for everyone else. It tapers off above that. We show whichever rule pays more. Homes with other adults, students and people who work for themselves need a check by the council.",
+    "https://www.legislation.gov.uk/ssi/2021/249/regulation/14",
   ],
   [
     "£100 energy payment",

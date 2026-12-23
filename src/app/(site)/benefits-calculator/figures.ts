@@ -3,6 +3,7 @@ import {
   type Field,
   type Link,
   type UnlockStep,
+  type Reduction,
   carerStatus,
   healthStatus,
   working,
@@ -14,6 +15,7 @@ import {
   pensionRoute,
   disabilityExtra,
   questionsFor,
+  reductionNote,
   scpWeekly,
   ucStartingAmounts,
   universal,
@@ -28,8 +30,36 @@ const monthly = (n: number) => money(n) + " a month";
 
 // Reference amounts explain the rules when an award cannot be calculated.
 // They must never flow into the annual total or a claim for arrears.
-export function referenceFigures(a: Answers, steps: UnlockStep[]): Figure[] {
+export function referenceFigures(
+  a: Answers,
+  steps: UnlockStep[],
+  reduction?: Reduction | null,
+): Figure[] {
   const rows: Figure[] = [];
+  // An award already on the bill, or one that rests on rough details, is for
+  // comparing. It never goes into a total.
+  if (
+    reduction?.yearly &&
+    reduction.route !== "guarantee" &&
+    !steps.some((s) => s.key === "ctr")
+  )
+    rows.push({
+      label:
+        a.reduction === "Yes"
+          ? (reduction.firm ? "" : "Rough ") +
+            "Council Tax Reduction to compare"
+          : reduction.firm
+            ? "Council Tax Reduction"
+            : "Rough Council Tax Reduction estimate",
+      value: "About " + money(reduction.yearly) + " a year",
+      detail:
+        (a.reduction === "Yes"
+          ? "Compare this with the reduction on the bill for a full year. It isn’t extra money. "
+          : a.reduction === "No"
+            ? "This rests on details that could change, so we’ve kept it out of the totals. "
+            : "Check whether the bill already shows it. ") +
+        reductionNote(reduction),
+    });
   const health = healthStatus(a);
   if (
     working(a) &&

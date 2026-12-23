@@ -1064,6 +1064,17 @@
   font-size: 20px;
   font-weight: 700;
 }
+.math h3:not(:first-of-type) {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 16px;
+  padding-top: 18px;
+}
+.math > strong,
+.math > a {
+  display: block;
+  width: fit-content;
+  margin: 8px 0;
+}
 .lines {
   border-block: 1px solid var(--rule);
   margin: 10px 0;

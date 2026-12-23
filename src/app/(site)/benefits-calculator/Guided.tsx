@@ -7,6 +7,7 @@ import {
   HELP,
   type Answers,
   type Field as Key,
+  working,
 } from "./check";
 import { ukToday } from "./pensionAge";
 import { splitPostcode } from "@/lib/simd";
@@ -15,6 +16,8 @@ import {
   awards,
   careHours,
   componentFor,
+  enhancedFor,
+  ratedParts,
   support,
   childInfo,
   valid,
@@ -286,6 +289,12 @@ function Children({ submit }: { submit: Submit }) {
               "Registered blind or severely sight impaired without a payment",
             ].includes(disabilities[i]),
         ).length,
+        childSight: info.filter(
+          (c, i) =>
+            c?.counts &&
+            disabilities[i] ===
+              "Registered blind or severely sight impaired without a payment",
+        ).length,
         childExempt: info.some(
           (c, i) =>
             c &&
@@ -522,19 +531,27 @@ function Care({ submit }: { submit: Submit }) {
 function Disability({
   submit,
   forCarer,
+  rated,
 }: {
   submit: Submit;
   forCarer: boolean;
+  rated: boolean;
 }) {
   const [name, N] = useDraft("name", ""),
     [part, P] = useDraft("part", "");
   const i = awards.indexOf(name),
     parts =
       i === 2 || i === 3
-        ? ["Daily living (with or without mobility)", "Mobility only", unsure]
+        ? [
+            ...(rated
+              ? ratedParts.living
+              : ["Daily living (with or without mobility)"]),
+            "Mobility only",
+            unsure,
+          ]
         : i >= 4 && i <= 6
           ? [
-              "Middle or highest care rate",
+              ...(rated ? ratedParts.care : ["Middle or highest care rate"]),
               "Lowest care rate",
               "Mobility only",
               unsure,
@@ -558,6 +575,9 @@ function Disability({
       {parts.length > 0 && (
         <fieldset>
           <legend>Which part does the letter show?</legend>
+          {rated && (i === 2 || i === 3) && (
+            <p>Go by the daily living rate. The mobility rate is separate.</p>
+          )}
           <Choices items={parts} value={part} set={P} />
         </fieldset>
       )}
@@ -566,7 +586,16 @@ function Disability({
         run={() =>
           submit(
             forCarer ? value : route,
-            forCarer ? {} : { component: value, awardName: name },
+            forCarer
+              ? {}
+              : {
+                  component: value,
+                  awardName: name,
+                  enhanced:
+                    rated && route === "Yes"
+                      ? enhancedFor(name, part)
+                      : undefined,
+                },
             [name, part].filter(Boolean).join(", "),
           )
         }
@@ -685,13 +714,27 @@ const partnerParts: Record<string, string> = {
   "Mobility only or the lowest care rate": "No",
   "Not sure": "Not sure",
 };
-function PartnerCare({ submit }: { submit: Submit }) {
+const partnerRates: Record<string, [string, string]> = {
+  "Enhanced daily living, or highest rate care": ["Yes", "Yes"],
+  "Standard daily living, or middle rate care": ["Yes", "No"],
+  "One of those, not sure which rate": ["Yes", "Not sure"],
+  "Armed Forces Independence Payment": ["Yes", "Yes"],
+  "Mobility only or the lowest care rate": ["No", "No"],
+  "Not sure": ["Not sure", "Not sure"],
+};
+function PartnerCare({ submit, rated }: { submit: Submit; rated: boolean }) {
   const [items, set] = useDraft<string[]>("items", []),
     [award, A] = useDraft("award", ""),
     [part, setPart] = useDraft("part", ""),
     [amount, N] = useDraft("amount", "");
   const disabled = items.includes("Gets a disability payment");
-  const partnerComponent = disabled ? partnerParts[part] : undefined;
+  const partnerComponent = !disabled
+    ? undefined
+    : rated
+      ? partnerRates[part]?.[0]
+      : partnerParts[part];
+  const partnerEnhanced =
+    disabled && rated ? partnerRates[part]?.[1] : undefined;
   const caring = items.includes("Provides care for at least 35 hours a week");
   const paid = caring && award === "Yes, money is paid";
   return (
@@ -716,7 +759,7 @@ function PartnerCare({ submit }: { submit: Submit }) {
           label="Which disability payment does the partner get?"
           v={part}
           set={setPart}
-          items={Object.keys(partnerParts)}
+          items={Object.keys(rated ? partnerRates : partnerParts)}
         />
       )}
       {caring && (
@@ -766,6 +809,7 @@ function PartnerCare({ submit }: { submit: Submit }) {
           submit(items.join(", "), {
             partnerDisabled: disabled,
             partnerComponent,
+            partnerEnhanced,
             partnerHelp: items.includes(
               "Needs help with everyday tasks or staying safe",
             ),
@@ -787,6 +831,7 @@ function PartnerCare({ submit }: { submit: Submit }) {
               partnerCarer: unsure,
               partnerDisabled: disabled,
               partnerComponent,
+              partnerEnhanced,
               partnerHelp: items.includes(
                 "Needs help with everyday tasks or staying safe",
               ),
@@ -818,7 +863,7 @@ export function Guided({
       content = <Location a={a} areas={areas} submit={submit} />;
       break;
     case "partnerCare":
-      content = <PartnerCare submit={submit} />;
+      content = <PartnerCare submit={submit} rated={working(a)} />;
       break;
     case "household":
       content = <People a={a} submit={submit} />;
@@ -832,7 +877,11 @@ export function Guided({
     case "disability":
     case "carerQualifies":
       content = (
-        <Disability submit={submit} forCarer={k === "carerQualifies"} />
+        <Disability
+          submit={submit}
+          forCarer={k === "carerQualifies"}
+          rated={k === "disability" && working(a)}
+        />
       );
       break;
     case "caring":

@@ -1,4 +1,10 @@
-import { creditEstimate, universal, savingsAge, type Answers } from "./check";
+import {
+  creditEstimate,
+  universal,
+  savingsAge,
+  type Answers,
+  type Reduction,
+} from "./check";
 import { money } from "./results";
 import { monthlyLines, weeklyLines, type Entry } from "./presentation";
 import s from "./calculator.module.css";
@@ -18,7 +24,13 @@ function Lines({ rows }: { rows: Entry[] }) {
     </dl>
   );
 }
-export default function Breakdown({ a }: { a: Answers }) {
+export default function Breakdown({
+  a,
+  reduction,
+}: {
+  a: Answers;
+  reduction?: Reduction | null;
+}) {
   const uc = universal(a),
     pc = creditEstimate(a);
   if (!uc && !pc) return null;
@@ -103,6 +115,71 @@ export default function Breakdown({ a }: { a: Answers }) {
             rel="noreferrer"
           >
             Check the rates on GOV.UK
+          </a>
+        </>
+      )}
+      {reduction && reduction.route !== "guarantee" && (
+        <>
+          <h3>Council Tax Reduction</h3>
+          <p>The weekly level set for this household.</p>
+          <Lines
+            rows={[
+              ...reduction.levelLines,
+              { label: "Level for this household", amount: reduction.level },
+            ]}
+          />
+          <p>The weekly income the council counts.</p>
+          <Lines
+            rows={[
+              ...reduction.incomeLines,
+              { label: "Income counted", amount: reduction.income },
+            ]}
+          />
+          <p>The council tax for the year.</p>
+          <Lines
+            rows={
+              reduction.byBand
+                ? [
+                    {
+                      label: "Most the band E to H rule can cover",
+                      amount: reduction.bandMost,
+                    },
+                    {
+                      label: "20% of income over " + money(reduction.bandLimit),
+                      amount: -reduction.taper,
+                    },
+                  ]
+                : [
+                    {
+                      label: reduction.discounted
+                        ? "Bill after the 25% discount"
+                        : "Bill without water",
+                      amount: reduction.bill,
+                    },
+                    {
+                      label: "20% of income over the level",
+                      amount: -reduction.taper,
+                    },
+                  ]
+            }
+          />
+          <strong>
+            {reduction.firm ? "Estimated" : "Rough"} reduction{" "}
+            {money(reduction.yearly)} a year
+          </strong>
+          {reduction.route === "work" && (
+            <p>
+              The council only takes off half of any pension contribution. If a
+              pension comes out of the wages, the reduction could be a little
+              lower.
+            </p>
+          )}
+          <a
+            href="https://www.mygov.scot/council-tax/discounts-exemptions-and-reductions"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Check the rules on mygov.scot
           </a>
         </>
       )}
