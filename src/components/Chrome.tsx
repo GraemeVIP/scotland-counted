@@ -123,7 +123,10 @@ export function Header() {
       if (!headerRef.current?.contains(event.target as Node)) setPanel(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPanel(null);
+      if (event.key === "Escape") {
+        headerRef.current?.querySelector<HTMLButtonElement>('button[aria-controls="hub-panel"][aria-expanded="true"]')?.focus();
+        setPanel(null);
+      }
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -149,22 +152,27 @@ export function Header() {
           {[...HUBS, INVESTIGATIONS_HUB].map(hub => {
             const expanded = openHub === hub.id;
             return (
-              <div key={hub.id} className={styles.hub} data-active={currentHub === hub.id}>
-                <Link href={hub.href} onClick={closePanel} aria-current={pathname === hub.href ? "page" : undefined}>
-                  {hub.label}
-                </Link>
-                <button
-                  type="button"
-                  aria-label={`${hub.label} menu`}
-                  onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
-                  aria-expanded={expanded}
-                  aria-controls={expanded ? "hub-panel" : undefined}
-                >
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="m5 8 7 7 7-7" />
-                  </svg>
-                </button>
-              </div>
+              <button
+                key={hub.id}
+                type="button"
+                className={styles.hub}
+                data-active={currentHub === hub.id}
+                aria-label={`${hub.label} menu`}
+                aria-expanded={expanded}
+                aria-controls="hub-panel"
+                onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowDown") return;
+                  event.preventDefault();
+                  setPanel({ path: pathname, hub: hub.id });
+                  requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#hub-panel a")?.focus());
+                }}
+              >
+                {hub.label}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m5 8 7 7 7-7" />
+                </svg>
+              </button>
             );
           })}
         </nav>
@@ -204,6 +212,7 @@ export function Header() {
         a dimmed backdrop behind it closes it when clicked. Both sit inside the
         header so the click away handler counts the panel as inside.
       */}
+      {!openHub && <div id="hub-panel" hidden />}
       {openHub && (
         <>
           <div aria-hidden="true" onClick={closePanel} className="hidden xl:block fixed inset-0 -z-10 bg-[rgba(4,17,47,0.42)]" />

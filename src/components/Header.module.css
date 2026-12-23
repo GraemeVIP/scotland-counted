@@ -33,10 +33,9 @@
   padding-inline: 7px;
   transition: color .15s, background-color .15s;
 }
-.hub { display: flex; align-items: center; border-radius: 10px; }
-.navigation .hub a { padding-inline: 5px 1px; }
-.navigation .hub button { width: 24px; padding: 0; }
-.hub[data-active="true"], .hub[data-active="true"] a { color: var(--action-text); background: var(--action-tint); }
+.navigation .hub { min-height: 44px; gap: 4px; color: var(--ink-2); cursor: pointer; }
+.navigation .hub[data-active="true"] { color: var(--action-text); background: var(--action-tint); }
+.navigation .hub:focus-visible { outline: 2px solid var(--action-text); outline-offset: 1px; }
 .navigation button svg { opacity: .65; transition: transform .18s; }
 .navigation button[aria-expanded="true"] svg { transform: rotate(180deg); }
 .navigation a, .icon { color: var(--ink-2); }
@@ -68,8 +67,8 @@
 @media (min-width: 1280px) and (max-width: 1379px) {
   .bar { padding-left: 14px; gap: 4px; }
   .navigation button, .navigation a { padding-inline: 5px; gap: 2px; }
-  .navigation .hub a { padding-inline: 2px 0; }
-  .navigation button svg { width: 10px; }
+  .navigation .hub { gap: 2px; padding-inline: 5px; }
+  .navigation button svg { width: 12px; }
   .guides { padding-inline: 12px; margin-left: 4px; gap: 5px; }
   .icon { width: 36px; }
 }

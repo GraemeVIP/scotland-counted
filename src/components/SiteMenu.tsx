@@ -17,7 +17,6 @@ import {
   INVESTIGATIONS_HUB,
   HUBS,
   hubColor,
-  hubForPath,
   helpItems,
   menuGroups,
   type Hub,
@@ -279,7 +278,7 @@ export function HubPanel({ hubId, onNavigate }: { hubId: HubId; onNavigate: () =
       id="hub-panel"
       role="region"
       aria-label={`${hub.label} menu`}
-      className="hidden xl:flex flex-col max-h-[calc(100dvh-var(--header-h)-24px)] max-w-[1400px] mx-auto mt-2.5 overflow-hidden rounded-[var(--r-l)] border border-[var(--rule)] bg-[var(--surface)] shadow-[0_30px_60px_-24px_rgba(2,20,60,0.45)]"
+      className="hidden xl:flex flex-col max-h-[calc(100dvh-var(--header-h)-var(--announce-h,48px)-24px)] max-w-[1400px] mx-auto mt-2.5 overflow-hidden rounded-[var(--r-l)] border border-[var(--rule)] bg-[var(--surface)] shadow-[0_30px_60px_-24px_rgba(2,20,60,0.45)]"
     >
       <div aria-hidden="true" className="h-[3px] shrink-0" style={{ background: `linear-gradient(90deg, ${color}, color-mix(in srgb, ${color} 25%, transparent))` }} />
       <div className="flex items-center gap-3.5 border-b border-[var(--rule)] px-7 py-3.5">
@@ -390,8 +389,7 @@ export function MobileMenu({
   onNavigate: () => void;
   onClose: () => void;
 }) {
-  // Show the current section without scrolling past search and the earlier sections.
-  const [open, setOpen] = useState<HubId | null>(() => hubForPath(pathname));
+  const [open, setOpen] = useState<HubId | null>(null);
 
   // Keep the expanded heading in view when a taller section above it closes.
   const expandedRow = useRef<HTMLDivElement>(null);
@@ -499,34 +497,36 @@ export function MobileMenu({
                   className="overflow-hidden rounded-[var(--r-m)] border bg-[var(--surface)] transition-colors"
                   style={{ borderColor: isOpen ? `color-mix(in srgb, ${color} 35%, var(--rule))` : "var(--rule)" }}
                 >
-                  <div
-                    className="flex items-stretch"
+                  <button
+                    type="button"
+                    aria-label={`${hub.label} menu`}
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? panelId : undefined}
+                    onClick={() => {
+                      openedByTap.current = true;
+                      setOpen(isOpen ? null : hub.id);
+                    }}
+                    className="ui flex min-h-[54px] w-full cursor-pointer items-center gap-2.5 px-3 text-left text-[var(--ink)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--action-text)]"
                     style={isOpen ? { background: `color-mix(in srgb, ${color} 9%, var(--surface))` } : undefined}
                   >
-                    <Link href={hub.href} onClick={onNavigate} className="flex min-h-[54px] min-w-0 flex-1 items-center gap-2.5 pl-3 text-[var(--ink)] no-underline">
-                      <SectionTile name={hub.id} color={color} size={38} solid={isOpen} />
-                      <span className="ui text-[17px] font-[640] leading-tight">{hub.label}</span>
-                    </Link>
-                    <button
-                      type="button"
-                      aria-label={`${hub.label} menu`}
-                      aria-expanded={isOpen}
-                      aria-controls={isOpen ? panelId : undefined}
-                      onClick={() => {
-                        openedByTap.current = true;
-                        setOpen(isOpen ? null : hub.id);
-                      }}
-                      className="ui flex min-w-12 shrink-0 items-center justify-center gap-2 px-3 text-[15px] text-[var(--ink-2)]"
-                    >
-                      <span className="max-[370px]:hidden">{hub.groups.reduce((n, g) => n + g.items.length, 0)} links</span>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"
-                        className={`transition-transform ${isOpen ? "rotate-180" : ""}`}>
-                        <path d="m5 8 7 7 7-7" />
-                      </svg>
-                    </button>
-                  </div>
+                    <SectionTile name={hub.id} color={color} size={38} solid={isOpen} />
+                    <span className="min-w-0 flex-1 text-[17px] font-[640] leading-tight">{hub.label}</span>
+                    <span className="text-[15px] text-[var(--ink-2)] max-[370px]:hidden">{hub.groups.reduce((n, g) => n + g.items.length, 0)} links</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"
+                      className={`shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`}>
+                      <path d="m5 8 7 7 7-7" />
+                    </svg>
+                  </button>
                   {isOpen && (
                     <div id={panelId} className="px-3.5 pt-1 pb-4">
+                      <Link
+                        href={hub.href}
+                        onClick={onNavigate}
+                        className="ui mt-3 flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--r-pill)] text-[15.5px] font-[620] no-underline"
+                        style={{ color: `color-mix(in srgb, ${color} 80%, var(--ink))`, background: `color-mix(in srgb, ${color} 11%, var(--surface))` }}
+                      >
+                        {hub.id === "investigations" ? "All investigations" : `All of ${hub.label}`} <span aria-hidden="true">→</span>
+                      </Link>
                       {hub.help && (
                         <div className="mt-2">
                           <HelpBand hub={hub} onNavigate={onNavigate} compact />
@@ -582,14 +582,6 @@ export function MobileMenu({
                           </ul>
                         </div>
                       ))}
-                      <Link
-                        href={hub.href}
-                        onClick={onNavigate}
-                        className="ui mt-3 flex min-h-11 items-center justify-center gap-1.5 rounded-[var(--r-pill)] text-[15.5px] font-[620] no-underline"
-                        style={{ color: `color-mix(in srgb, ${color} 80%, var(--ink))`, background: `color-mix(in srgb, ${color} 11%, var(--surface))` }}
-                      >
-                        {hub.id === "investigations" ? "All investigations" : `All of ${hub.label}`} <span aria-hidden="true">→</span>
-                      </Link>
                     </div>
                   )}
                 </div>
