@@ -1,295 +1,193 @@
 "use client";
 
-import { CountAfterResult } from "@/components/NewsletterSignup";
-import { useState } from "react";
-import Link from "@/components/IntentLink";
-import { councils } from "@/lib/data/councils";
-import { councilTaxPath } from "@/lib/routeMap";
-import { simdDataZone, simdFromRank, SIMD_TOTAL_DATA_ZONES, type SimdSummary } from "@/lib/simd";
-import { YourMpExpenses } from "@/components/ExpenseNudges";
-import { placeSlug } from "@/lib/expenseNudges";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { rankSentence, simdFromRank, splitPostcode, zoneCode, zoneFromCode, SIMD_TOTAL_DATA_ZONES } from "@/lib/simd";
+import { loadZone, postcodeDetails, zoneForPostcode, type Zone } from "@/lib/simdData";
 
-/** The 57 Scottish MPs, slimmed down on the server so the page stays light. */
-export type MpLite = { name: string; constituency: string; slug: string };
-
-type LookupResult = {
-  postcode: string;
-  neighbourhood: string;
-  dataZoneCode: string | null;
+export type LookupResult = Zone & {
+  /** Null when someone opened an area from the map or a link. */
+  postcode: string | null;
   ward: string | null;
-  councilName: string;
-  councilSlug: string | null;
-  simd: SimdSummary;
-  mp: MpLite | null;
+  seat: string | null;
+  at: [number, number] | null;
+  /** Royal Mail no longer uses it, but the official list still scores it. */
+  retired: boolean;
+  /** Too new for the official list, so matched through postcodes.io. */
+  tooNew: boolean;
+  /** Set when the newer postcode directory puts it in a different area. */
+  otherZone: { name: string; decile: number } | null;
 };
 
-type PostcodesIoPayload = {
-  status: number;
-  result?: {
-    postcode: string;
-    country: string | null;
-    admin_district: string | null;
-    admin_ward: string | null;
-    lsoa11?: string | null;
-    parliamentary_constituency_2024?: string | null;
-    parliamentary_constituency?: string | null;
-    index_of_multiple_deprivation: number | null;
-    codes?: {
-      admin_district?: string | null;
-      lsoa11?: string | null;
-    };
-  };
-};
+type State = { status: "idle" | "loading" | "error"; error: string; result: LookupResult | null };
 
-const EXAMPLES = ["G12 8QQ", "EH1 1YZ", "AB10 1XG", "DD1 4HN"];
+const Checker = createContext<(State & { run: (raw: string) => void; openZone: (zone: number) => void }) | null>(null);
 
-export default function SimdLookup({ mps = [] }: { mps?: MpLite[] }) {
-  const [postcode, setPostcode] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
-  const [error, setError] = useState("");
-  const [result, setResult] = useState<LookupResult | null>(null);
+export function useChecker() {
+  const value = useContext(Checker);
+  if (!value) throw new Error("useChecker needs SimdProvider");
+  return value;
+}
 
-  async function runLookup(raw: string) {
-    const compact = raw.replace(/\s+/g, "").toUpperCase();
+const EXAMPLES = ["G12 8QQ", "EH1 1YZ", "DD1 4HN"];
+const START: State = { status: "idle", error: "", result: null };
+const NO_CONNECTION = "We could not load the SIMD figures. Check your connection and try again.";
+
+async function find(raw: string): Promise<LookupResult | string> {
+  const blank = { ward: null, seat: null, at: null, retired: false, tooNew: false, otherZone: null };
+  const typedZone = zoneFromCode(raw);
+  if (typedZone !== null) return { ...(await loadZone(typedZone)), postcode: null, ...blank };
+
+  const parts = splitPostcode(raw);
+  if (!parts) return "Enter a full Scottish postcode, for example G12 8QQ.";
+  const zone = await zoneForPostcode(parts.text);
+  if (zone !== null) return { ...(await loadZone(zone)), postcode: parts.text, ...blank };
+
+  const details = await postcodeDetails(parts.text);
+  if (details === undefined) return "That postcode is not in the official SIMD list. Check it for typing mistakes and try again.";
+  if (details === null) return "We could not find that postcode. Check it for typing mistakes and try again.";
+  if (details.country !== "Scotland") return "That postcode is outside Scotland. SIMD only covers Scotland.";
+  if (details.zone === null) return "That postcode does not have a SIMD score yet.";
+  return { ...(await loadZone(details.zone)), postcode: parts.text, ...blank, ...details, zone: details.zone, tooNew: true };
+}
+
+export function SimdProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<State>(START);
+  const latest = useRef(0);
+
+  const run = useCallback(async (raw: string) => {
+    const ticket = ++latest.current;
     // Clear the last answer first, so a mistyped postcode never sits above someone else's result.
-    setResult(null);
-    if (compact.length < 5) {
-      setStatus("error");
-      setError("Enter a full Scottish postcode, for example G12 8QQ.");
+    setState({ status: "loading", error: "", result: null });
+    let found: LookupResult | string;
+    try {
+      found = await find(raw);
+    } catch {
+      found = NO_CONNECTION;
+    }
+    if (ticket !== latest.current) return;
+    if (typeof found === "string") {
+      setState({ status: "error", error: found, result: null });
       return;
     }
+    setState({ status: "idle", error: "", result: found });
+    if (!found.postcode || found.tooNew) return;
 
-    setStatus("loading");
-    setError("");
-
-    try {
-      const response = await fetch(
-        `https://api.postcodes.io/postcodes/${encodeURIComponent(compact)}`,
-        { cache: "no-store", headers: { Accept: "application/json" } },
-      );
-
-      if (response.status === 404) {
-        setStatus("error");
-        setError("We could not find that postcode. Check the spelling and try again.");
-        return;
-      }
-      if (!response.ok) {
-        setStatus("error");
-        setError("The postcode service is not responding just now. Please try again shortly.");
-        return;
-      }
-
-      const data = (await response.json()) as PostcodesIoPayload;
-      const r = data.result;
-      if (!r) {
-        setStatus("error");
-        setError("We could not find that postcode.");
-        return;
-      }
-      if (r.country !== "Scotland") {
-        setStatus("error");
-        setError("That postcode is outside Scotland. SIMD only covers Scottish postcodes.");
-        return;
-      }
-
-      const simd = r.index_of_multiple_deprivation != null ? simdFromRank(r.index_of_multiple_deprivation) : null;
-      if (!simd) {
-        setStatus("error");
-        setError("That Scottish postcode does not have an SIMD rank published in the directory.");
-        return;
-      }
-
-      const councilCode = r.codes?.admin_district ?? null;
-      const matched = councilCode ? councils.find((c) => c.code === councilCode) : null;
-
-      const zone = simdDataZone(r);
-      const seat = r.parliamentary_constituency_2024 ?? r.parliamentary_constituency ?? "";
-      const mp = seat ? mps.find((m) => m.slug === placeSlug(seat)) ?? null : null;
-
-      setResult({
-        postcode: r.postcode,
-        mp,
-        neighbourhood: zone.name,
-        dataZoneCode: zone.code,
-        ward: r.admin_ward ?? null,
-        councilName: matched?.name ?? r.admin_district ?? "Scotland",
-        councilSlug: matched?.slug ?? null,
-        simd,
-      });
-      setStatus("idle");
-    } catch {
-      setStatus("error");
-      setError("Could not reach the postcode lookup service. Please try again.");
+    // The score is already on screen. This only adds the MP, ward and map pin.
+    const details = await postcodeDetails(found.postcode);
+    if (details === undefined || ticket !== latest.current) return;
+    let otherZone: LookupResult["otherZone"] = null;
+    if (details?.zone != null && details.zone !== found.zone) {
+      const other = await loadZone(details.zone).catch(() => null);
+      if (other) otherZone = { name: other.row[0], decile: simdFromRank(other.row[1])!.decile };
     }
-  }
+    if (ticket !== latest.current) return;
+    setState((s) => (s.result ? {
+      ...s,
+      result: {
+        ...s.result,
+        ward: details?.ward ?? null,
+        seat: details?.seat ?? null,
+        at: details?.at ?? null,
+        retired: details === null,
+        otherZone,
+      },
+    } : s));
+  }, []);
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    void runLookup(postcode);
-  }
+  // A shared link carries the area's code, never anyone's postcode.
+  useEffect(() => {
+    const open = () => {
+      const code = window.location.hash.slice(1);
+      if (zoneFromCode(code) !== null) void run(code);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, [run]);
+
+  return (
+    <Checker.Provider value={{ ...state, run: (raw) => void run(raw), openZone: (zone) => void run(zoneCode(zone)) }}>
+      {children}
+    </Checker.Provider>
+  );
+}
+
+export default function SimdLookup() {
+  const { status, error, result, run } = useChecker();
+  const [postcode, setPostcode] = useState("");
+  const summary = result && simdFromRank(result.row[1]);
 
   return (
     <section
       id="checker"
-      className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface-2)] p-5 sm:p-7"
+      className="rounded-[var(--r-l)] border border-[var(--rule)] bg-[var(--surface)] p-5 shadow-[var(--shadow-3)] sm:p-8"
       aria-label="SIMD postcode checker"
     >
-      <h2 className="h3 mb-2">Check a Scottish postcode</h2>
-      <p className="max-w-[60ch] text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
-        Enter any Scottish postcode to see its SIMD 2020v2 decile (1 to 10), quintile (1 to 5), and
-        exact rank out of {SIMD_TOTAL_DATA_ZONES.toLocaleString("en-GB")} data zones. Lookups run in
-        your browser and are not stored.
-      </p>
+      <h2 className="sr-only">Check a Scottish postcode</h2>
 
       <form
-        onSubmit={handleSubmit}
-        className="mt-4 grid gap-2.5 sm:grid-cols-[minmax(0,320px)_auto] sm:justify-start"
+        onSubmit={(event) => {
+          event.preventDefault();
+          run(postcode);
+        }}
       >
-        <label htmlFor="simd-postcode" className="sr-only">
-          Scottish postcode
+        <label htmlFor="simd-postcode" className="ui mb-3 block text-[21px] font-[640] tracking-[-0.01em]">
+          Enter a Scottish postcode
         </label>
-        <input
-          id="simd-postcode"
-          type="text"
-          maxLength={10}
-          value={postcode}
-          onChange={(e) => setPostcode(e.target.value.toUpperCase())}
-          placeholder="Your postcode, e.g. G12 8QQ"
-          data-clarity-mask="true"
-          autoComplete="postal-code"
-          className="ui min-h-12 w-full rounded-[var(--r-s)] border border-[var(--rule-strong)] bg-[var(--paper)] px-4 text-[16px] text-[var(--ink)] outline-none focus:border-[var(--brand)]"
-        />
-        <button
-          type="submit"
-          disabled={status === "loading"}
-          className="btn btn-primary cursor-pointer justify-center whitespace-nowrap"
-        >
-          {status === "loading" ? "Checking…" : "Check SIMD"}
-          {status !== "loading" && <span aria-hidden="true">→</span>}
-        </button>
+        <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_auto]">
+          <input
+            id="simd-postcode"
+            type="text"
+            maxLength={12}
+            value={postcode}
+            onChange={(e) => setPostcode(e.target.value.toUpperCase())}
+            placeholder="G12 8QQ"
+            data-clarity-mask="true"
+            autoComplete="postal-code"
+            autoCapitalize="characters"
+            spellCheck={false}
+            enterKeyHint="search"
+            aria-invalid={status === "error"}
+            aria-describedby="simd-status"
+            className="ui min-h-14 w-full rounded-[var(--r-s)] border-2 border-[var(--rule-strong)] bg-[var(--paper)] px-4 text-[21px] font-[600] tracking-[0.02em] text-[var(--ink)] outline-none placeholder:font-[450] placeholder:text-[var(--muted)] focus:border-[var(--brand)]"
+          />
+          <button
+            type="submit"
+            disabled={status === "loading"}
+            className="btn btn-primary min-h-14 cursor-pointer justify-center whitespace-nowrap"
+          >
+            {status === "loading" ? "Checking…" : "Check SIMD"}
+          </button>
+        </div>
       </form>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px] text-[var(--muted)]">
-        <span>Try an example:</span>
-        {EXAMPLES.map((ex) => (
+      <p id="simd-status" role="status" className={status === "error" ? "mt-3 text-[16px] font-[560] text-[var(--bad-text)]" : "sr-only"}>
+        {status === "error"
+          ? error
+          : result && summary
+            ? `${result.postcode ?? result.row[0]} is in SIMD decile ${summary.decile} of 10. Rank ${summary.rank} of ${SIMD_TOTAL_DATA_ZONES}. ${rankSentence(summary.rank)}`
+            : ""}
+      </p>
+
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-[15px] text-[var(--muted)]">
+        <span>Or try:</span>
+        {EXAMPLES.map((example) => (
           <button
-            key={ex}
+            key={example}
             type="button"
             onClick={() => {
-              setPostcode(ex);
-              void runLookup(ex);
+              setPostcode(example);
+              run(example);
             }}
-            className="ui cursor-pointer rounded-full border border-[var(--rule)] bg-[var(--paper)] px-3 py-1 text-[13.5px] font-[560] text-[var(--ink-2)] hover:border-[var(--brand)]"
+            className="ui min-h-9 cursor-pointer rounded-full border border-[var(--rule-strong)] bg-[var(--paper)] px-3.5 text-[15px] font-[560] text-[var(--ink-2)] hover:border-[var(--brand)] hover:text-[var(--ink)]"
           >
-            {ex}
+            {example}
           </button>
         ))}
       </div>
-
-      <div aria-live="polite">
-        {status === "error" && (
-          <p className="mt-4 text-[15px] font-[560] text-[var(--bad-text)]">{error}</p>
-        )}
-
-        {result && (
-          <div className="mt-6 rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[var(--rule)] pb-4">
-              <div>
-                <p className="kicker text-[var(--brand)]">
-                  {result.postcode} · {result.councilName}
-                </p>
-                <h3 className="mt-1 text-[22px] font-[640] text-[var(--ink)]">
-                  SIMD Decile {result.simd.decile} of 10 (Quintile {result.simd.quintile})
-                </h3>
-                <p className="mt-1 text-[15.5px] text-[var(--ink-2)]">{result.simd.bandLabel}</p>
-              </div>
-              <p className="display-stat text-[28px] tnum text-[var(--brand)]">
-                Rank {result.simd.rank.toLocaleString("en-GB")}
-                <span className="ui block text-right text-[13.5px] font-[500] text-[var(--muted)]">
-                  out of {SIMD_TOTAL_DATA_ZONES.toLocaleString("en-GB")}
-                </span>
-              </p>
-            </div>
-
-            <div className="mt-5" aria-label={`SIMD decile ${result.simd.decile} out of 10`}>
-              <div className="grid grid-cols-10 gap-1.5">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((d) => {
-                  const active = d === result.simd.decile;
-                  return (
-                    <div
-                      key={d}
-                      className={`rounded-[4px] py-2 text-center text-[13px] font-[620] tnum ${
-                        active
-                          ? "bg-[var(--brand)] text-white"
-                          : "bg-[var(--surface-2)] text-[var(--muted)]"
-                      }`}
-                    >
-                      {d}
-                    </div>
-                  );
-                })}
-              </div>
-              <div className="mt-1.5 flex justify-between text-[12.5px] text-[var(--muted)]">
-                <span>1 = Most deprived 10%</span>
-                <span>10 = Least deprived 10%</span>
-              </div>
-            </div>
-
-            <dl className="mt-5 grid gap-3 border-t border-[var(--rule)] pt-4 text-[15px] sm:grid-cols-3">
-              <div>
-                <dt className="text-[13.5px] text-[var(--muted)]">Data zone</dt>
-                <dd className="m-0 font-[580] text-[var(--ink)]">
-                  {result.neighbourhood}
-                  {result.dataZoneCode ? ` (${result.dataZoneCode})` : ""}
-                </dd>
-              </div>
-              {result.ward && (
-                <div>
-                  <dt className="text-[13.5px] text-[var(--muted)]">Council ward</dt>
-                  <dd className="m-0 font-[580] text-[var(--ink)]">{result.ward}</dd>
-                </div>
-              )}
-              <div>
-                <dt className="text-[13.5px] text-[var(--muted)]">Council area</dt>
-                <dd className="m-0 font-[580] text-[var(--ink)]">{result.councilName}</dd>
-              </div>
-            </dl>
-            <p className="mt-4 text-[16px] leading-relaxed">
-              {result.simd.decile <= 2 ? "This area is in SIMD20 and SIMD40." : result.simd.decile <= 4 ? "This area is in SIMD40, outside SIMD20." : "Other routes into university may still apply."}{" "}
-              <Link href="/blog/simd-university-entry-scotland#choices">Check the rules for your university</Link>.
-            </p>
-
-            <p className="mt-4 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
-              {result.simd.explanation}
-            </p>
-
-            {result.councilSlug && (
-              <div className="mt-5 flex flex-wrap gap-3 border-t border-[var(--rule)] pt-4 text-[15px] font-[580]">
-                <Link href={`/areas/${result.councilSlug}`}>
-                  See {result.councilName} area facts →
-                </Link>
-                <Link href={`/councils/${result.councilSlug}`}>
-                  {result.councilName} council record →
-                </Link>
-                <Link href={councilTaxPath(result.councilSlug)}>
-                  {result.councilName} council tax →
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-      {result && <CountAfterResult />}
-      <div>
-        {result?.mp && (
-          <YourMpExpenses
-            name={result.mp.name}
-            constituency={result.mp.constituency}
-            constituencySlug={result.mp.slug}
-            className="mt-4"
-          />
-        )}
-      </div>
+      <p className="mt-5 border-t border-[var(--rule)] pt-4 text-[16px] leading-[1.5] text-[var(--ink-2)]">
+        Checked against the Scottish Government&apos;s own list of 227,066 postcodes, old ones included. Got lots to check? <a href="#list" className="font-[580] text-[var(--action-text)]">Paste in a whole list</a>.
+      </p>
     </section>
   );
 }

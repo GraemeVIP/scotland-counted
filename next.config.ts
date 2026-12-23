@@ -72,7 +72,7 @@ const securityHeaders = [
       "base-uri 'self'",
       "form-action 'self' https://api.web3forms.com",
       `connect-src ${join(
-        ["'self'", "https://api.postcodes.io", "https://api.web3forms.com"],
+        ["'self'", "https://api.postcodes.io", "https://api.web3forms.com", "https://tiles.openfreemap.org"],
         [...analyticsConnect, ...captchaHosts]
       )}`,
       "font-src 'self' data:",
