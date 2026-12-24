@@ -97,8 +97,8 @@ export const sources: Source[] = [
     title: "Who was left without an offer?",
     publisher: "Scottish Government",
     url: "https://www.gov.scot/publications/homelessness-in-scotland-2025-26/pages/temporary-accommodation/",
-    used: "Stays can cover several placements. The two cities recorded 7,465 and 13,730 failures to offer a place.",
-    derivation: "21,195 divided by 21,800 is 97.2%. One household can appear more than once.",
+    used: "Failures to offer a place rose from 16,460 to 21,800. Glasgow went from 12,780 to 13,730 and Edinburgh from 3,245 to 7,465. The page also gives the average time in temporary homes. Stays can cover several placements.",
+    derivation: "13,730 plus 7,465 is 21,195. Divided by 21,800 that’s 97.2%. The other councils are what’s left over in each year. One household can appear more than once.",
   },
   {
     id: "homes-housing-first",
@@ -127,7 +127,7 @@ export const sources: Source[] = [
     title: "What councils paid for hostels and B&Bs",
     publisher: "STV News and PA Media",
     url: "https://news.stv.tv/scotland/councils-spend-100m-on-hostels-and-bbs-for-homeless-in-2024-25-figures-show",
-    used: "Figures obtained from councils by Scottish Labour and reported by PA. The two financial years cover the same categories in the report.",
+    used: "Scottish Labour got the figures from councils through freedom of information and PA reported them. We’ve relied on that report and haven’t seen the council replies. The two financial years cover the same categories in it.",
     derivation: "£100,393,775.14 less £44,048,374.94 is £56,345,400.20 more in cash terms. This is a reported bill before any estimate of costs we could avoid.",
   },
   {
