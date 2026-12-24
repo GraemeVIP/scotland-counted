@@ -18,10 +18,10 @@ export default function AuthorBio({ className = "", paymentGuide = false }: { cl
           Where we couldn’t find a date, we say so. You can open the council link in your result.
         </> : <ExplainText>
           Scotland Counted is an independent record of poverty, work and living costs in Scotland. It is
-          not a newspaper and not a campaign group. Every figure on it is taken from the original
-          publisher, such as the Scottish Government, the ONS, DWP records, IPSA (the body that pays
-          MPs&apos; expenses), the UK and Scottish Parliaments or named academic work, never from
-          someone else&apos;s write up of them.
+          not a newspaper. We take figures from the original publisher, such as the Scottish Government,
+          the ONS, DWP records, IPSA (the body that pays MPs&apos; expenses), the UK and Scottish
+          Parliaments or named academic work. If we can only get a figure from a news report, we say so.
+          Where the figures point to a fix, we suggest one and show how we got there.
         </ExplainText>}
       </p>
 

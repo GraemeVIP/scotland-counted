@@ -1,6 +1,6 @@
 import Link from "@/components/IntentLink";
 import { H2, H3, Lead, P, PostCTA, Prose } from "@/components/Prose";
-import { CouncilHousing, PreventionTest } from "@/components/HomelessnessPlan";
+import { CouncilHousing } from "@/components/HomelessnessPlan";
 import { sourcesById } from "@/lib/data/sources";
 
 const link = "font-semibold text-[var(--action-text)] underline underline-offset-4";
@@ -102,12 +102,8 @@ export default function HomelessnessScotland() {
 
       <Lead>Your sister splits up with her partner. You tell her she can stay for a few weeks. Six months later she’s still in your son’s room. You need it back on Friday.</Lead>
       <P>Who do you phone on Monday to make sure she has somewhere safe to go?</P>
-      <P>We’d put that question on the front of every council’s housing page. The person who knows first that a place to stay is about to fall through might be the one who offered it.</P>
-
-      <H2 id="bill">What did Scotland spend?</H2>
-      <P>In 2024/25 councils <Source id="hostel-bill">spent £100.4 million on hostels and B&amp;Bs</Source>. Four years earlier it was £44 million.</P>
-      <P>In 2023, <Source id="promise">ministers pledged to cut the use of temporary homes</Source>. From March 2023 to March 2026 the number of households in them rose by 26%, from 15,039 to <strong>19,004</strong>. There were <strong>10,715 children</strong> in temporary homes at the last count.</P>
-      <P>In 2025/26 councils <Source id="stays">failed to offer a place when they should have</Source> on <strong>21,800 occasions</strong>. The same person can be turned away more than once.</P>
+      <P>Most plans to cut homelessness start with building homes. We need them, but they take years and your sister has until Friday. So we looked at who knows first that a place to stay is about to fall through. It might be the person who offered it.</P>
+      <P>We’d put that question on the front of every council’s housing page.</P>
 
       <aside className={box}>
         <strong className="block text-lg">Need help tonight?</strong>
@@ -157,7 +153,31 @@ export default function HomelessnessScotland() {
       <P>In parts of Glasgow, <Source id="field">GP staff could book a money adviser</Source> at the surgery. We’d use the same idea elsewhere. “Can I book you in for Tuesday on your lunch break?” is a lot more use than a number to ring when you’re at work.</P>
       <P>If someone needs a home and long term help, keep that route open too. Scotland’s <Source id="housing-first">Housing First figures</Source> put the share still housed after a year at 84%.</P>
 
-      <H2 id="cities">Three cities account for about 93% of the rise</H2>
+      <H2 id="bill">What happens when help comes too late?</H2>
+      <P>Councils have to offer homeless people somewhere to stay while they look for a settled home. In 2025/26 they <Source id="stays">failed to do that 21,800 times</Source>. The year before it was 16,460. The Scottish Government says a council is acting unlawfully when this happens.</P>
+      <P><strong>Glasgow and Edinburgh made up 97% of those failures.</strong> In Edinburgh the number more than doubled in a year.</P>
+      <figure className={dark}>
+        <figcaption className="text-xl font-bold">How often councils failed to offer a place</figcaption>
+        <p className="mt-2 text-[#d4e4f9]">Times in 2025/26, with the year before underneath. One household can be counted more than once.</p>
+        <dl className="mt-5 space-y-4">
+          {([["Glasgow", 13730, 12780], ["Edinburgh", 7465, 3245], ["The other 30 councils", 605, 435]] as const).map(([area, now, before]) => (
+            <div key={area}>
+              <div className="flex justify-between gap-2"><dt>{area}</dt><dd className="font-bold tabular-nums">{count(now)}</dd></div>
+              <dd className="mt-1 h-3 rounded-sm bg-white/15" aria-hidden="true"><div className="h-full rounded-sm bg-[#8ac4ff]" style={{ width: `${now / 13730 * 100}%` }} /></dd>
+              <dd className="mt-1 text-[15px] text-[#cfdef4]">Up from {count(before)}</dd>
+            </div>
+          ))}
+        </dl>
+      </figure>
+      <P>It costs a lot of money too. Scottish Labour used freedom of information requests to find out what councils spend on hostels and B&amp;Bs. <Source id="hostel-bill">STV reported the total</Source> as <strong>£100.4 million</strong> in 2024/25. Four years earlier it was £44 million. We haven’t seen the replies from each council ourselves.</P>
+      <P>In 2023, <Source id="promise">ministers pledged to cut the use of temporary homes</Source>. From March 2023 to March 2026 the number of households in them rose by 26%, from 15,039 to <strong>19,004</strong>. There were <strong>10,715 children</strong> in temporary homes at the last count.</P>
+
+      <H2 id="homes">Don’t we just need more homes?</H2>
+      <P>We do. An early call can’t give someone a flat that doesn’t exist.</P>
+      <P>When cases closed in 2025/26, households who’d been in temporary homes had <Source id="stays">spent 237 days there on average</Source>. In Edinburgh it was 517 days, or about 17 months.</P>
+      <P>So build the homes. But if a call on Monday means your sister can stay somewhere safe until her own place is ready, that’s one fewer household waiting in a B&amp;B. We can start on that now.</P>
+
+      <H2 id="cities">Where more people reported sleeping rough</H2>
       <P>Scotland logged 2,949 claims where someone slept rough the night before. That’s 485 more in one year, even though all claims rose by just 197.</P>
       <figure className={dark}>
         <figcaption className="text-xl font-bold">About 450 of the 485 extra reports came from three cities</figcaption>
@@ -197,33 +217,15 @@ export default function HomelessnessScotland() {
       <P>Give Glasgow, Edinburgh and Aberdeen 30 days. In each city, look at 30 cases where someone slept rough and 30 where someone faced a similar problem but had a safe place to stay. Ask street teams to speak to people who never applied too.</P>
       <P>Work back from the last safe night. Who knew first? What did they do? Where did it go wrong? When it worked, what made the difference?</P>
       <P>Try the most useful changes with ten households in each city. If a £60 train fare took three days to approve, give the duty worker the power to decide. Test that before hiring anyone.</P>
-      <H3>What would £900,000 buy?</H3>
-      <P>If the first checks show a need, we’d invite 3,000 households at risk across the three cities to take part over a year. All get the usual help. If extra places are scarce, draw lots within each city and type of risk. Offer half a named worker who can chase up help and agree small payments.</P>
-      <P>Joining is a choice. Anyone who needs a bed tonight, urgent care or help they’re due by law gets it straight away.</P>
-      <dl className={`${box} divide-y divide-[var(--rule)]`}>
-        {[
-          ["Nine staff for a year at £60,000 each, including employer costs", "£540,000"],
-          ["300 payments averaging £800 to fix a specific problem", "£240,000"],
-          ["Travel, interpreters, safe contact and specialist help", "£60,000"],
-          ["Independent checks, paid input from people who’ve been homeless and follow up", "£60,000"],
-          ["Proposed limit including the review", "£900,000"],
-        ].map(([item, sum]) => (
-          <div key={item} className="flex flex-wrap justify-between gap-x-4 py-3 first:pt-0 last:pb-0 last:font-bold">
-            <dt className="min-w-[50%] flex-1">{item}</dt>
-            <dd className="ml-auto font-bold tabular-nums">{sum}</dd>
-          </div>
-        ))}
-      </dl>
-      <P>That’s our estimate. Use teams already in place where we can. Take any work already paid for off the bill.</P>
-      <PreventionTest />
-      <P>In the example, 180 households report a night outside with the usual help. With the extra offer it’s 120. That’s 60 fewer, or a third down. At the full cost that works out at £15,000 each.</P>
-      <H3>When would we expand it?</H3>
-      <P>Set the rules before we start. Ask both groups where they slept after 30 and 90 days. Count everyone in the group they were offered, even if they turned the help down.</P>
-      <ul className={`${box} list-disc space-y-3 pl-10 sm:pl-12`}>
-        <li><strong>Expand</strong> only if at least four fewer households in every 100 report a night outside over 90 days and more have safe homes at six months. Check again at a year.</li>
-        <li><strong>Hold off</strong> if chance or missing answers could explain the gap. If one group has 60 fewer reports but 100 more missing replies, we can’t be sure it worked.</li>
-        <li><strong>Stop any unsafe step at once.</strong> Check for harm to others waiting too. A move from the street to a dangerous sofa is a failure.</li>
-      </ul>
+      <H3>What would a proper trial cost?</H3>
+      <P>If those checks show it’s worth trying, offer the extra help to 1,500 households at risk. Compare them with 1,500 who get the usual help. We’d cap it at <strong>£900,000</strong> for the year, which is £600 for each household offered the extra help.</P>
+      <P>Most of that pays for nine workers who can chase things up and agree small payments. Joining is a choice. Anyone who needs a bed tonight, urgent care or help they’re due by law gets it straight away.</P>
+      <H3>How would we know it worked?</H3>
+      <P>Ask both groups where they slept over the next 90 days. We’d want to see <strong>at least a third fewer</strong> households with a night outside in the group offered extra help. We’d also want more of them in safe homes six months later.</P>
+      <P>Here’s a made up example. Say 9 in every 100 households getting the usual help spend a night outside. With the extra help it’s 6. That’s 45 fewer households, at £20,000 for each one. We don’t know the real numbers yet, so check those before deciding how many households to include.</P>
+      <P>Why a third? That’s our choice. It’s a big enough change to matter to people, and in our example a trial this size would have a good chance of picking it up. A much smaller drop could be missed.</P>
+      <P>If the gap could be down to chance or missing answers, don’t expand it. And if someone moves from the street to a dangerous sofa, that’s a failure.</P>
+      <P><a href={brief} className={link} download>The costs and rules are in our plan (PDF)</a>.</P>
 
       <H2 id="action">Who can make the first move?</H2>
       <P>The <Source id="statute">new law</Source> gives public bodies duties to ask about housing risks and act. They’re <Source id="duty">due to start by November 2028</Source>. The three cities can review their cases now.</P>
