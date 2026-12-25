@@ -150,6 +150,7 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
       "src/content/posts/snp-ministerial-cars-scotland.tsx",
       "src/content/posts/maree-todd-miami-car-hire.tsx",
       "src/content/posts/scammed-bank-refund-scotland.tsx",
+      "src/content/posts/scotland-drug-deaths-worst-in-europe.tsx",
       "src/content/posts/scotland-ae-waiting-times.tsx",
       "src/content/posts/scottish-mp-msp-expenses-what-it-could-buy.tsx",
       "src/content/posts/kilmarnock-mp-23437-electricity-bill.tsx",
@@ -169,6 +170,29 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
         age <= 10.5,
         `${rel} prose reading age is ${age.toFixed(1)} (must be <= 10.5 for Age 8 to 10 target)`,
       );
+    }
+  });
+
+  it("keeps the drug deaths summary box and tap through story as easy to read as the article", () => {
+    const entry = fs.readFileSync(path.join(ROOT, "src/lib/data/posts.ts"), "utf8")
+      .split('slug: "scotland-drug-deaths-worst-in-europe"')[1].split("toc: [")[0];
+    const summary = [...entry.matchAll(/(?:standfirst|detail|caption): "([^"]+)"/g)].map((m) => m[1]);
+    const widgets = fs.readFileSync(path.join(ROOT, "src/components/DrugDeathsPlan.tsx"), "utf8");
+    const world = fs.readFileSync(path.join(ROOT, "src/components/DrugDeathsWorld.tsx"), "utf8");
+    const abroad = [...world.matchAll(/(?:did|found|sureWhy|here|should|poverty|gap|income|jobs|medicine|answer|more): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(abroad.length >= 50);
+    const story = [...widgets.matchAll(/(?:what|now|next|say|why): "([^"]+)"/g)].map((m) => m[1]);
+    const supply = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsSupply.ts"), "utf8").matchAll(/(?:from|lately|stop|today|build|trick|next): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(supply.length >= 35);
+    const letters = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsFlip.ts"), "utf8").matchAll(/(?:msp|mp|local): `([^`]+)`/g)]
+      .flatMap((m) => m[1].split("\n\n").slice(1, -1).map((line) => line.replace(/^\d\. /, "")));
+    assert.ok(letters.length >= 12);
+    assert.ok(summary.length >= 6 && story.length >= 20);
+    const lost = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsLost.ts"), "utf8").matchAll(/(?:get|why|text): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(lost.length >= 16);
+    for (const [name, lines] of [["summary", summary], ["what our changes do", lost], ["story", story], ["other countries", abroad], ["supply", supply], ["letters", letters]] as const) {
+      const age = readingAgeFromProse(lines.map((line) => `<P>${line.replace(/’/g, "'")}</P>`).join("\n"));
+      assert.ok(age <= 10.5, `Drug deaths ${name} reading age is ${age.toFixed(1)} (must be <= 10.5)`);
     }
   });
 

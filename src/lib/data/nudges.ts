@@ -213,6 +213,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
   "do-people-in-poverty-work": "poverty",
   "causes-of-poverty": "poverty",
   "drug-deaths-scotland-deprivation": "poverty",
+  "scotland-drug-deaths-worst-in-europe": "area",
 
   "crime-rate-glasgow": "area",
   "north-ayrshire-crime-fell-scotland": "area",

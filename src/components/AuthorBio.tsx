@@ -17,8 +17,8 @@ export default function AuthorBio({ className = "", paymentGuide = false }: { cl
           We used the Scottish Government rules to check who gets the £100. We checked each council’s own site for dates and refunds.
           Where we couldn’t find a date, we say so. You can open the council link in your result.
         </> : <ExplainText>
-          Scotland Counted is an independent record of poverty, work and living costs in Scotland. It is
-          not a newspaper. We take figures from the original publisher, such as the Scottish Government,
+          Scotland Counted is an independent record of life in Scotland, from money and health to crime
+          and politics. It is not a newspaper. We take figures from the original publisher, such as the Scottish Government,
           the ONS, DWP records, IPSA (the body that pays MPs&apos; expenses), the UK and Scottish
           Parliaments or named academic work. If we can only get a figure from a news report, we say so.
           Where the figures point to a fix, we suggest one and show how we got there.

@@ -120,6 +120,7 @@ export const topics: Topic[] = [
     line: "Hospital waits, patient safety and how long people live.",
     hue: "investigations",
     slugs: [
+      "scotland-drug-deaths-worst-in-europe",
       "scotland-ae-waiting-times",
       "nhs-grampian-cancer-surgery",
       "christmas-suicide-myth-new-years-day-scotland",
