@@ -211,6 +211,7 @@ test("only evidence-led investigations are filed under the investigations catego
   const INVESTIGATIONS = [
     "snp-ministerial-cars-scotland",
     "maree-todd-miami-car-hire",
+    "scotland-drug-deaths-worst-in-europe",
     "scotland-ae-waiting-times",
     "how-to-cut-homelessness-in-scotland",
     "rough-sleeping-scotland-christmas",

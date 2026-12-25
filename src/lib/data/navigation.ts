@@ -481,6 +481,7 @@ export const INVESTIGATIONS_HUB: Hub = {
     {
       heading: "NHS and health",
       items: [
+        { href: "/blog/scotland-drug-deaths-worst-in-europe", label: "Scotland’s drug deaths crisis" },
         { href: "/blog/nhs-grampian-cancer-surgery", label: "NHS Grampian surgery deaths" },
         { href: "/blog/scotland-ae-waiting-times", label: "The longest A&E waits" },
         { href: "/nhs-scotland-waiting-times", label: "NHS waiting times" },

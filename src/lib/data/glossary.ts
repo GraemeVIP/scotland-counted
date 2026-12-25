@@ -1445,6 +1445,94 @@ export const terms: Term[] = [
     tech: "One small study can be a fluke. Meta-analyses combine data from many independent clinical trials into one large check, separating hard proof from opinion.",
   },
   {
+    id: "overdose",
+    term: "overdose",
+    def: "When someone takes more of a drug than their body can cope with. They can pass out or stop breathing.",
+    tech: "It can happen by accident. Phone 999 straight away.",
+  },
+  {
+    id: "drug-treatment",
+    term: "drug treatment",
+    def: "Help to cut down or stop taking drugs. It can be medicine, talking to someone or both.",
+    tech: "You can ask your GP or go straight to a local drug service.",
+  },
+  {
+    id: "in-custody",
+    term: "custody",
+    def: "Being held in a police cell or in prison.",
+  },
+  {
+    id: "rehab",
+    term: "rehab",
+    def: "A place where you stay for a while to get help to stop taking drugs or drinking.",
+  },
+  {
+    id: "outreach-team",
+    term: "outreach team",
+    def: "Workers who go out and find people who need help. They don’t wait for them to come in.",
+  },
+  {
+    id: "home-office",
+    term: "Home Office",
+    def: "The part of the UK Government in charge of drug laws, police and borders.",
+  },
+  {
+    id: "chest-compressions",
+    term: "chest compressions",
+    def: "Pushing hard and fast on the middle of someone’s chest to keep blood moving. It’s part of CPR.",
+  },
+  {
+    id: "audit-scotland",
+    term: "Audit Scotland",
+    def: "The team that checks how public money gets spent in Scotland.",
+  },
+  {
+    id: "per-capita",
+    term: "per capita",
+    def: "For each person. It lets you compare a small country with a big one fairly.",
+  },
+  {
+    id: "buprenorphine",
+    term: "buprenorphine",
+    def: "A medicine that stops heroin cravings and sickness. It’s harder to overdose on than methadone.",
+    tech: "Taken as a tablet, or as an injection that lasts a week or a month.",
+  },
+  {
+    id: "opioid-problem",
+    term: "opioid problem",
+    def: "When someone can’t easily stop using heroin or drugs like it.",
+    tech: "Public Health Scotland calls this opioid dependence. The European agency counts high risk opioid use. The two aren’t exactly the same.",
+  },
+  {
+    id: "drug-death-rate",
+    term: "drug death rate",
+    def: "How many people die from drugs out of the same number of people in each place. It makes big and small countries fair to compare.",
+  },
+  {
+    id: "naloxone",
+    term: "naloxone",
+    def: "A medicine that can bring someone back from an overdose of heroin or a drug like it.",
+    tech: "It comes as a nose spray or an injection. It wears off, so always phone 999 too. It’s free in Scotland.",
+  },
+  {
+    id: "opioid",
+    term: "opioids",
+    def: "Drugs like heroin, methadone and morphine. They dull pain and can slow your breathing until it stops.",
+    tech: "Some are medicines and some are sold on the street. Taking them with other drugs or alcohol makes them more dangerous.",
+  },
+  {
+    id: "methadone",
+    term: "methadone",
+    def: "A medicine that stops the cravings and sickness when someone is dependent on heroin.",
+    tech: "Taken as a drink, usually every day. It can be dangerous in the wrong dose, so a chemist or clinic keeps an eye on it.",
+  },
+  {
+    id: "nitazenes",
+    term: "nitazenes",
+    def: "Very strong drugs made in a lab. A tiny amount can kill.",
+    tech: "They’ve been found mixed into other drugs, so people often don’t know they’ve taken them. Naloxone works on them but more than one dose may be needed.",
+  },
+  {
     id: "cbt",
     term: "CBT",
     def: "Cognitive Behavioural Therapy. A practical talking therapy that helps spot unhelpful thought loops and change daily habits.",
@@ -1495,7 +1583,7 @@ export const terms: Term[] = [
   {
     id: "public-health-scotland",
     term: "Public Health Scotland",
-    def: "Scotland's official public health body. It collects and publishes the raw CSV numbers on A&E waits, waiting lists, cancer targets and cancelled operations.",
+    def: "The part of the NHS that keeps Scotland’s health numbers. It counts things like A&E waits, waiting lists and drug deaths.",
     tech: "Open data files are published on opendata.nhs.scot under the Open Government Licence.",
   },
   {
