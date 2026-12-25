@@ -54,6 +54,85 @@ export const motionWords = [
   { word: "Dealers", times: 0 }, { word: "Gangs", times: 0 }, { word: "Police", times: 0 }, { word: "Courts", times: 0 }, { word: "Prison", times: 0 },
 ] as const;
 
+/** Key votes on motion S7M-01766 and its amendments on 29 October 2026. */
+export const holyroodVotes = [
+  {
+    what: "Labour amendment: add “tackling the drug gangs”",
+    catchNote: "Also blamed the SNP for over 7,000 deaths and proposed taking supermarket alcohol profits for rehab.",
+    yes: "Labour (13), Lib Dems (9)",
+    no: "SNP (53), Greens (14), Reform UK (14), Conservatives (9), Independent (1)",
+    abstained: "None",
+    outcome: "Voted down, 91 to 22",
+    source: "drugs-flip-labour",
+  },
+  {
+    what: "Conservative amendment: add “a strong justice response” and targets",
+    catchNote: "Also criticised the SNP record, pushed a legal right to recovery and asked for a methadone review.",
+    yes: "Reform UK (14), Conservatives (9), Lib Dems (9), Independent (1)",
+    no: "SNP (53), Greens (14)",
+    abstained: "Labour (14)",
+    outcome: "Voted down, 67 to 33",
+    source: "drugs-flip-con",
+  },
+  {
+    what: "Green amendment: roll out more safe consumption rooms",
+    catchNote: "Backed spreading Glasgow’s Thistle model to other councils on thin early numbers, with no proof yet that it cuts city deaths.",
+    yes: "SNP (53), Greens (14), Lib Dems (9)",
+    no: "Reform UK (14), Conservatives (9), Independent (1)",
+    abstained: "Labour (14)",
+    outcome: "Passed, 76 to 24",
+    source: "drugs-flip-green",
+  },
+  {
+    what: "Final motion: use “every lever available”",
+    catchNote: "Mentions dealers, gangs, police, courts and prison zero times.",
+    yes: "SNP (53), Greens (14), Lib Dems (9)",
+    no: "Reform UK (14), Conservatives (9), Independent (1)",
+    abstained: "Labour (14)",
+    outcome: "Passed, 76 to 24",
+    source: "drugs-flip-motion",
+  },
+] as const;
+
+/** Every MSP who voted on the final amended motion S7M-01766 on 29 October 2026. */
+export const finalVoteByParty = [
+  {
+    party: "SNP",
+    vote: "53 for",
+    names: "George Adam, Karen Adam, Clare Adamson, Heather Anderson, Tom Arthur, David Barratt, Dawn Black, Gary Bouse, Alan Brown, Siobhian Brown, Kate Campbell, Michelle Campbell, Angela Constance, Martyn Day, Bob Doris, Jackie Dunbar, Jim Fairlie, Stephen Flynn, Stephen Gethins, Zen Ghani, Patricia Gibson, Jenny Gilruth, Hannah Mary Goodlad, Neil Gray, Katie Hagmann, Clare Haughey, Jamie Hepburn, Alex Kerr, Calum Kerr, Simita Kumar, David Linden, Fulton MacGregor, Ben Macpherson, Gillian Martin, Màiri McAllan, Ivan McKee, Paul McLennan, Stuart McMillan, Marie McNair, Lloyd Melville, Colm Merrick, Jack Middleton, Jenni Minto, Laura Mitchell, Kirsten Oswald, Emma Roddick, Alyn Smith, Shirley-Anne Somerville, Pauline Stafford, Collette Stevenson, Alison Thewliss, Maree Todd, David Torrance.",
+  },
+  {
+    party: "Scottish Greens",
+    vote: "14 for",
+    names: "Holly Bruce, Ariane Burgess, Maggie Chapman, Iris Duane, Ross Greer, Patrick Harvie, Kayleigh Kinross-O’Neill, Kristopher Leask, Gillian Mackay, Q Manivannan, Cara McKee, Laura Moodie, Mark Ruskell, Lorna Slater.",
+  },
+  {
+    party: "Scottish Liberal Democrats",
+    vote: "9 for",
+    names: "Yi-pei Chou Turvey, Alex Cole-Hamilton, Sanne Dijkstra-Downie, Duncan Dunlop, David Green, Adam Harley, Morven-May MacCallum, Liam McArthur, Willie Rennie.",
+  },
+  {
+    party: "Scottish Labour",
+    vote: "14 abstained",
+    names: "Irshad Ahmed, Jackie Baillie, Claire Baker, Neil Bibby, Katy Clark, Joe Fagan, Mark Griffin, Joe Long, Donald MacKinnon, Pauline McNeill, Carol Mochan, Katherine Sangster, Paul Sweeney, Jenny Young.",
+  },
+  {
+    party: "Reform UK",
+    vote: "14 against",
+    names: "Senga Beresford, Victor Currie, Thomas Kerr, David Kirkwood, Jamie Langan, Amanda Lindsay, Julie MacDougall, Duncan Massey, Helen McDade, Malcolm Offord, Angela Ross, Kim Schmulian, Graham Simpson, Mark Simpson.",
+  },
+  {
+    party: "Scottish Conservatives",
+    vote: "9 against",
+    names: "James Adams, Miles Briggs, Alexander Burnett, Finlay Carson, Tim Eagle, Murdo Fraser, Craig Hoy, Liam Kerr, Stephen Kerr.",
+  },
+  {
+    party: "Independent",
+    vote: "1 against",
+    names: "Amanda Bland.",
+  },
+] as const;
+
 export const letters = {
   msp: `Dear [their name],
 

@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { countsDifferently, dealerCourts, flipRanked, jailedAndDied, letters, motionWords } from "@/lib/data/drugDeathsFlip";
+import { ExplainText } from "@/components/Glossary";
+import { countsDifferently, dealerCourts, finalVoteByParty, flipRanked, holyroodVotes, jailedAndDied, letters, motionWords } from "@/lib/data/drugDeathsFlip";
+import { sourcesById } from "@/lib/data/sources";
 
 const dark = "ui min-w-0 rounded-xl bg-[#071b3b] p-5 text-base leading-relaxed text-white sm:p-7";
 const title = "text-xl font-bold leading-snug sm:text-2xl";
@@ -97,6 +99,46 @@ export function WordsMsps() {
         ))}
       </dl>
     </figure>
+  );
+}
+
+/** How the parties split on the 29 October 2026 drug deaths motion and its amendments, plus every MSP by party. */
+export function HolyroodVoteSplit() {
+  return (
+    <section aria-label="How the parties voted on 29 October 2026" className="ui min-w-0 rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-5 text-base leading-relaxed sm:p-7">
+      <h3 className={title}>How the parties split on 29 October 2026</h3>
+      <p className="mt-2 text-[17px] text-[var(--ink-2)]"><ExplainText>Every vote below is on the official Scottish Parliament record. Both amendments that mentioned gangs or justice were voted down before the final motion passed.</ExplainText></p>
+      <div className="mt-5 space-y-3">
+        {holyroodVotes.map((v) => (
+          <div key={v.what} className="rounded-xl border border-[var(--rule)] bg-[var(--paper)] p-4 sm:p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="text-[18px] font-bold leading-snug"><ExplainText>{v.what}</ExplainText></p>
+              <a href={sourcesById[v.source].url} target="_blank" rel="noopener noreferrer" className="text-[15px] font-bold text-[var(--action-text)] underline underline-offset-4">{v.outcome}</a>
+            </div>
+            <p className="mt-1 text-[16px] text-[var(--ink-2)]"><ExplainText>{v.catchNote}</ExplainText></p>
+            <dl className="mt-3 grid gap-2 text-[16px] sm:grid-cols-3">
+              <div><dt className="font-bold text-[var(--ink)]">Voted for</dt><dd className="text-[var(--ink-2)]">{v.yes}</dd></div>
+              <div><dt className="font-bold text-[var(--ink)]">Voted against</dt><dd className="text-[var(--ink-2)]">{v.no}</dd></div>
+              <div><dt className="font-bold text-[var(--ink)]"><ExplainText>Abstained</ExplainText></dt><dd className="text-[var(--ink-2)]">{v.abstained}</dd></div>
+            </dl>
+          </div>
+        ))}
+      </div>
+      <details className="group mt-5 rounded-xl border border-[var(--rule)] bg-[var(--paper)] open:border-[var(--action)]">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-[17px] font-bold text-[var(--action-text)] sm:p-5 [&::-webkit-details-marker]:hidden">
+          <span>See how every MSP voted on the final motion</span>
+          <span aria-hidden="true" className="text-2xl leading-none transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <div className="space-y-4 border-t border-[var(--rule)] p-4 text-[16px] leading-relaxed sm:p-5">
+          {finalVoteByParty.map((row) => (
+            <div key={row.party}>
+              <p className="font-bold text-[var(--ink)]">{row.party}: <ExplainText>{row.vote}</ExplainText></p>
+              <p className="mt-1 text-[var(--ink-2)]">{row.names}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+    </section>
   );
 }
 

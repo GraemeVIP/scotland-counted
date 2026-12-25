@@ -408,6 +408,12 @@ export const terms: Term[] = [
     tech: "At Holyrood, parties often put forward amendments to the main motion in a debate. If an amendment passes, its words are added to the motion before the final vote on the whole motion.",
   },
   {
+    id: "amendments",
+    term: "Amendments",
+    def: "Changes someone wants to make to a motion or a new law. Members vote on each change before the final vote.",
+    tech: "At Holyrood, parties often put forward amendments to the main motion in a debate. If an amendment passes, its words are added to the motion before the final vote on the whole motion.",
+  },
+  {
     id: "decision-time",
     term: "Decision Time",
     def: "The time on most sitting days, usually around 5pm, when MSPs vote on everything they debated that day.",
@@ -417,6 +423,12 @@ export const terms: Term[] = [
     id: "abstain",
     term: "Abstain",
     def: "To take part in a vote without saying yes or no.",
+    tech: "At Holyrood an abstention is recorded by name. It does not count towards the yes or the no total, so it cannot change whether a vote passes.",
+  },
+  {
+    id: "abstained",
+    term: "Abstained",
+    def: "Took part in a vote without saying yes or no.",
     tech: "At Holyrood an abstention is recorded by name. It does not count towards the yes or the no total, so it cannot change whether a vote passes.",
   },
   {
