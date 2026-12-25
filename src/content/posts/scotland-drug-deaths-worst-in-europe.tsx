@@ -4,7 +4,7 @@ import { H2, H3, Lead, P, PostCTA, Prose } from "@/components/Prose";
 import { DeathsByYear, DrugDeathsByCouncil, EuropeCompare, FridayToMonday, LastSixMonths, WorksOrNot } from "@/components/DrugDeathsPlan";
 import { OpioidCompare, RehabPlaces, UkCompare, WhyChain, WorkedAbroad } from "@/components/DrugDeathsWorld";
 import { ReportTracker, TraceDrug, WhyQuiet } from "@/components/DrugDeathsSupply";
-import { AskThem, DealerCourts, OnlyScotland, TheFlip, WordsMsps } from "@/components/DrugDeathsFlip";
+import { AskThem, DealerCourts, HolyroodVoteSplit, OnlyScotland, TheFlip, WordsMsps } from "@/components/DrugDeathsFlip";
 import { HiddenDropouts, LivesSlider, WhatItDoes } from "@/components/DrugDeathsLost";
 import { ExplainText } from "@/components/ExplainServer";
 import ShareFact from "@/components/ShareFact";
@@ -174,12 +174,29 @@ export default function DrugDeathsInvestigation() {
       <LivesSlider />
       <ShareFact label="Share this" path="/blog/scotland-drug-deaths-worst-in-europe#gone" text="In one year, drugs like heroin killed 201 people whose NHS treatment had stopped. Yet Scotland’s test can give full marks when every new patient drops out." />
 
-      <H2 id="vote">MSPs promised everything, and left out dealers</H2>
-      <P>On 29 October 2026, MSPs voted 76 to 24 for a <Source id="drugs-flip-motion">motion on stopping alcohol and drug deaths</Source>. They agreed the government should use “every lever available”. It is 391 words long. We counted the words.</P>
+      <H2 id="vote">How party games kept dealers out of Holyrood’s vote</H2>
+      <aside className={`ui ${box} border-l-4 border-l-[var(--action)] bg-[var(--action-tint)]`}>
+        <ExplainText>
+          <strong className="block text-xl">Why buckets are not enough</strong>
+          <p className="mt-2 text-[17px]">Picture a burst pipe flooding your kitchen. You grab towels and help anyone who slips on the wet floor. You do not leave people to drown.</p>
+          <p className="mt-2 text-[17px]">Yet nobody sane leaves the water running for seven years while arguing over buckets. You turn the water off at the source.</p>
+          <p className="mt-2 text-[17px]">Naloxone, methadone and rehab are the towels and buckets, and we need them to save lives today. Turning off the tap means shutting down dealers, pill presses and imports, and helping children before they ever get pulled in.</p>
+        </ExplainText>
+      </aside>
+      <P>On 29 October 2026, MSPs voted on a <Source id="drugs-flip-motion">motion on stopping alcohol and drug deaths</Source>. They agreed to use “every lever available”. Yet the text they passed does not mention dealers, gangs, police, courts or prison once.</P>
       <WordsMsps />
-      <Detail label="The full detail: the October debate and Northern Ireland">
-        <p>In the debate, <Link className={link} href="/representatives/msps/regions/mid-scotland-and-fife/stephen-kerr">Stephen Kerr</Link> told drugs minister <Link className={link} href="/representatives/msps/regions/highlands-and-islands/maree-todd">Maree Todd</Link> she <Source id="drugs-flip-debate">“did not mention organised crime gangs”</Source>. Todd said “we need to tackle the criminals who are wreaking death and destruction on our streets”.</p>
-        <p>Yet none of it went into the motion. Labour’s amendment asking to work on <Source id="drugs-flip-labour">“tackling the drug gangs”</Source> lost 91 to 22, though it bundled other ideas too.</p>
+      <P>Drugs minister <Link className={link} href="/representatives/msps/regions/highlands-and-islands/maree-todd">Maree Todd</Link> even agreed in the debate that we must <Source id="drugs-flip-debate">“tackle the criminals who are wreaking death and destruction on our streets”</Source>. So how did dealers vanish from the final vote?</P>
+      <P>Party point scoring. The SNP and Greens left dealers out of the first motion. Then they voted down <Source id="drugs-flip-labour">Labour’s drug gangs amendment</Source> and the <Source id="drugs-flip-con">Tory justice amendment</Source>. Both rivals had bolted party digs onto their amendments.</P>
+      <P>Other parties played the same game. Tories and Reform UK voted down Labour’s drug gangs amendment. Labour abstained on the Tory justice and targets amendment.</P>
+      <P>In the end, the SNP, Greens and Lib Dems voted 76 to 24 for a <Source id="drugs-flip-green">Green amendment</Source> to spread safe drug rooms across Scotland. Backers cited around 200 Thistle call outs, yet the site’s own data counts closer watching too, not just lives saved. Every line on dealers, gangs and targets went in the bin.</P>
+      <HolyroodVoteSplit />
+      <H3>Why MSPs rubbish each other’s ideas, and how to fix it</H3>
+      <P>Holyrood does not reward parties for fixing a crisis together. It rewards headlines, attacks on rivals and winning power at the next vote. Back a rival’s amendment and they take the credit, so parties block it or turn it into a trap.</P>
+      <P>Grown ups would split big votes into clean single choices, with no party digs bolted on. Put dealers on one vote, a death target on the next, and safe drug rooms on a third. Make every MSP put their name on each real choice.</P>
+      <P>Scotland should also take big crises out of the five year party fight. Set one public death target checked every three months by a watchdog like Audit Scotland, with clear rules on who answers when numbers rise.</P>
+      <Detail label="The full detail: what MSPs said in the debate, and Northern Ireland">
+        <p>In the debate, <Link className={link} href="/representatives/msps/regions/mid-scotland-and-fife/stephen-kerr">Stephen Kerr</Link> told Maree Todd she <Source id="drugs-flip-debate">“did not mention organised crime gangs”</Source>. Reform UK MSPs raised Calton residents’ worries near the Thistle and backed tougher dealer sentences, while Conservative MSPs pushed for a legal right to recovery and a methadone review.</p>
+        <p>Reform UK’s amendment noting higher death rates in poor areas passed 36 to 18 (with 59 abstentions). Once the Green consumption rooms amendment passed, Reform UK (14), Conservatives (9) and Independent Amanda Bland voted against the final motion, and Labour (14) abstained.</p>
         <p>Northern Ireland has a similar prison gap, with 81 drug prisoners and <Source id="drugs-flip-ni">219 drug misuse deaths in 2024</Source>. It isn’t on the European list below.</p>
       </Detail>
       <H3>Only in Scotland: more deaths than drug prisoners</H3>
@@ -189,7 +206,7 @@ export default function DrugDeathsInvestigation() {
       <P>Court sentences show the same shift. In 2014/15, Scottish courts handed out <Source id="drugs-supply-courts">752 prison sentences</Source> for dealing, more than the 614 <Source id="nrs-drug-deaths-2025">drug deaths in 2014</Source>. By 2023/24, nearly three people died for every prison sentence given to a dealer.</P>
       <TheFlip />
       <P>In 2014/15, 40 in 100 guilty dealers went to prison. By 2023/24 it was 28. Prison alone won’t stop deaths, yet dealers profit while fewer pay. We want the <a className={link} href="#report">28 day rule</a>, and you can <a className={link} href="#act">ask your MSP</a>.</P>
-      <ShareFact label="Share this" path="/blog/scotland-drug-deaths-worst-in-europe#vote" text="MSPs agreed 391 words on stopping drug deaths without mentioning dealers, gangs or police once. Out of 30 countries, Scotland is the only one where drugs kill more people in a year than are in prison for drug crimes." />
+      <ShareFact label="Share this" path="/blog/scotland-drug-deaths-worst-in-europe#vote" text="MSPs voted to use every lever available to stop drug deaths, yet voted down every amendment on drug gangs, justice and death targets. Out of 30 countries, Scotland is the only one where drugs kill more people in a year than are in prison for drug crimes." />
 
       <H2 id="supply">Dealers, cocaine and why fewer get jailed</H2>
       <P><strong>If there’s no dealer, there are no street drugs to overdose on.</strong> Street tablets played a part in <Source id="nrs-drug-deaths-2025">879 deaths in 2020</Source> and 300 in 2025. Cocaine now leads at 589, then heroin (468), methadone (338) and nitazenes (247).</P>
@@ -289,9 +306,11 @@ export default function DrugDeathsInvestigation() {
       <WorkedAbroad />
 
       <H2 id="rehab">The Thistle, NHS rehab and leaving early</H2>
-      <P>Glasgow’s Thistle lets people inject their own drugs with nurses nearby, with no smoking allowed. Over <Source id="drugs-rooms-world">150 rooms run in 18 countries</Source>. Staff have stepped in <Source id="drugs-thistle">231 times</Source>, and its study runs to 2029.</P>
-      <P><strong>Lots of people are angry about it.</strong> Some neighbours report <Source id="drugs-thistle-neighbours">more needles and crime</Source>. The council reported <Source id="drugs-thistle-needles">79% fewer needles</Source> at the worst spots. Its study isn’t finished, so nobody can say if it helps people get off drugs or keeps them on.</P>
-      <P>Scotland has <Source id="drugs-rehab-beds">619 rehab beds</Source> (target 650), and the NHS runs up to 33. We shouldn’t copy the US, where only <Source id="drugs-us-rehab">8 in 100 places</Source> are government owned and the <Source id="drugs-us-deaths">overdose rate</Source> was about as high as ours in 2024.</P>
+      <P>Glasgow’s Thistle lets people inject their own drugs with nurses nearby, with no smoking allowed. Over <Source id="drugs-rooms-world">150 rooms run in 18 countries</Source>, so we already know a lot without waiting until 2029.</P>
+      <P>Nobody has died inside the Thistle, which logged <Source id="drugs-thistle">231 call outs</Source> (from closer watching to revival). Yet <Source id="drugs-rooms-rand">RAND’s review</Source> found city death proof is weak. A Vancouver study saw no change in quitting, and Glasgow deaths rose to 196 in 2025.</P>
+      <P><strong>People living and working nearby matter too.</strong> Police studies abroad did not find lasting crime spikes, and Calton hotspot needles <Source id="drugs-thistle-needles">fell 79%</Source> after extra clean ups. Yet <Source id="drugs-thistle-neighbours">locals</Source> and <Source id="drugs-thistle-business">shops putting up gates</Source> report crowds, dealing and needles nearby. MSPs brushed that aside in October.</P>
+      <P>Four years until 2029 is far too slow for basic answers. Publish yearly checks on treatment entry, lives saved and street impact before opening any new room.</P>
+      <P>Scotland has <Source id="drugs-rehab-beds">619 rehab beds</Source> (up to 33 NHS). We shouldn’t copy the US, where only <Source id="drugs-us-rehab">8 in 100 places</Source> are public and the <Source id="drugs-us-deaths">overdose rate</Source> matched ours in 2024.</P>
       <P>Instead, fund places for 200 more people a year in NHS rehab and let people stay on methadone inside. Publish one list of empty NHS and council buildings with fix up costs.</P>
       <RehabPlaces />
       <Detail label="The full detail: the Thistle, Vancouver, Edinburgh rehab and leaving early">
@@ -319,7 +338,7 @@ export default function DrugDeathsInvestigation() {
       <ShareFact label="Share this" path="/blog/scotland-drug-deaths-worst-in-europe#rehab" text="Scotland has 619 rehab beds, and the NHS runs up to 33 of them. See how many places the Thistle’s money might pay for." />
 
       <H2 id="plan">Our five point plan, what it costs and what it could do</H2>
-      <P>Scotland spends <Source id="drugs-next">more than £160 million a year</Source> on alcohol and drugs. Keep naloxone, methadone, drug checking and the Thistle while it’s tested. Then test five linked changes covering dealers, care, rehab and prevention.</P>
+      <P>Scotland spends <Source id="drugs-next">more than £160 million a year</Source> on alcohol and drugs. Save the people hurt today, and turn the tap off at the source. Keep naloxone, methadone, drug checking and the Thistle while it’s tested, then test five linked changes.</P>
       <Plan />
       <P>Closing problem houses is <Source id="drugs-supply-close">already in Scots law</Source>, and a review of 26 studies found <Source id="drugs-supply-street">street policing cut drug crime</Source>. We’d test every part against similar areas and keep only what saves lives.</P>
       <div className={`ui ${box} bg-[var(--action-tint)]`}>
@@ -340,7 +359,7 @@ export default function DrugDeathsInvestigation() {
       <div className={`ui ${box} border-l-4 border-l-[var(--action)]`}>
         <p className="text-lg font-bold">Seven years after calling it an emergency</p>
         <p className="mt-2 text-[17px]">In 2019, Scotland’s public health minister <Source id="drugs-emergency-2019">called drug deaths an emergency</Source>. Years on, over a thousand people still died in 2025. The NHS already knew hundreds of their names, and neighbours know the dealers’ doors.</p>
-        <p className="mt-2 text-[17px]">We don’t need another ten year plan with no target. We need to find people who vanish from treatment, act on the 15,000 tips people send in, and publish the results.</p>
+        <p className="mt-2 text-[17px]">Stop arguing over buckets and stop playing party games. We need to find people who vanish from treatment, turn off the dealers’ tap by acting on the 15,000 tips people send in, and publish the results.</p>
       </div>
       <H3 id="help">Who can I talk to today?</H3>
       <P>You don’t need to wait until things get really bad. You can ring about someone else. Hours can change over Christmas and New Year.</P>

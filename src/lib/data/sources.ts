@@ -137,6 +137,13 @@ export const sources: Source[] = [
     used: "More than 150 rooms in 18 countries in 2024. The first legal one opened in Bern in 1986. This group campaigns for services like these.",
   },
   {
+    id: "drugs-rooms-rand",
+    title: "Supervised drug consumption sites: a critical assessment of the evidence",
+    publisher: "RAND Corporation",
+    url: "https://www.rand.org/pubs/external_publications/EP67931.html",
+    used: "Finds no reported overdose deaths inside sites and little evidence of lasting crime spikes nearby, while noting causal proof on wider city death rates remains limited.",
+  },
+  {
     id: "drugs-rooms-use",
     title: "Impact of a medically supervised safer injection facility on community drug use patterns",
     publisher: "BMJ (found through PubMed)",
@@ -156,6 +163,13 @@ export const sources: Source[] = [
     publisher: "STV News",
     url: "https://news.stv.tv/west-central/people-in-glasgow-say-safe-drug-consumption-room-has-caused-rise-in-crime",
     used: "What people living near the Thistle told STV about needles and crime. These are their accounts, not official crime figures.",
+  },
+  {
+    id: "drugs-thistle-business",
+    title: "Glasgow businesses near Thistle see increase in drugs and crime",
+    publisher: "Glasgow Times",
+    url: "https://www.glasgowtimes.co.uk/news/scottish-news/25751342.glasgow-businesses-near-thistle-see-increase-drugs-crime/",
+    used: "Local businesses near the Thistle in Calton reported congregating, needles in yards and installing new security gates. These are business accounts, not official crime figures.",
   },
   {
     id: "drugs-thistle-needles",
@@ -664,7 +678,21 @@ export const sources: Source[] = [
     title: "Amendment S7M-01766.2 from Jackie Baillie",
     publisher: "Scottish Parliament, 29 October 2026",
     url: "https://www.parliament.scot/chamber-and-committees/votes-and-motions/S7M-01766-2",
-    used: "Asked the Scottish Government to work with the UK Government on drugs policy and “tackling the drug gangs”, and to use money shops make from minimum alcohol pricing to pay for rehab. 22 for and 91 against.",
+    used: "Asked the Scottish Government to work with the UK Government on drugs policy and “tackling the drug gangs”, blamed the government for over 7,000 deaths since 2019, and called to use money shops make from minimum alcohol pricing to pay for rehab. 22 for (13 Labour, 9 Lib Dems) and 91 against (53 SNP, 14 Greens, 14 Reform UK, 9 Conservatives, 1 Independent).",
+  },
+  {
+    id: "drugs-flip-con",
+    title: "Amendment S7M-01766.3 from Miles Briggs",
+    publisher: "Scottish Parliament, 29 October 2026",
+    url: "https://www.parliament.scot/chamber-and-committees/votes-and-motions/S7M-01766-3",
+    used: "Called for “a strong justice response”, published targets, a methadone review, and a legal right to recovery while criticising the government’s record. 33 for (14 Reform UK, 9 Conservatives, 9 Lib Dems, 1 Independent), 67 against (53 SNP, 14 Greens), 14 abstained (Labour).",
+  },
+  {
+    id: "drugs-flip-green",
+    title: "Amendment S7M-01766.5 from Gillian Mackay",
+    publisher: "Scottish Parliament, 29 October 2026",
+    url: "https://www.parliament.scot/chamber-and-committees/votes-and-motions/S7M-01766-5",
+    used: "Added support for rolling out safe consumption rooms to other council areas. 76 for (53 SNP, 14 Greens, 9 Lib Dems), 24 against (14 Reform UK, 9 Conservatives, 1 Independent), 14 abstained (Labour).",
   },
   {
     id: "drugs-flip-courts",
