@@ -1,3 +1,4 @@
+import { binPath } from "@/lib/routeMap";
 import { BudgetLink } from "@/components/property/BudgetLink";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
@@ -155,6 +156,9 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
           }
         />
 
+        <p className="mb-6">
+          <Link href={binPath(c.slug)} className="font-semibold underline">{c.name} bin collection dates →</Link>
+        </p>
         <div className="mt-2 mb-10">
           <InShort>
             <p>

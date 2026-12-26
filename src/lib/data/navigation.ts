@@ -309,6 +309,8 @@ export const HUBS: Hub[] = [
         items: [
           { href: "/compare-areas", label: "Compare two areas", tag: "New" },
           { href: "/areas", label: "All 32 council areas" },
+          { href: "/councils#bin-days", label: "Bin collection days", tag: "New" },
+          { href: "/local-guides", label: "Free local guides", tag: "New" },
           { href: "/best-place-to-live-in-scotland", label: "Best places to live", tag: "New" },
           { href: "/where-can-i-afford-to-live-in-scotland", label: "Where can I afford to live?", tag: "Tool" },
           { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live" },

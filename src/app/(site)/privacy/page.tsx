@@ -68,7 +68,7 @@ export default function Privacy() {
             postcode only until the email tool reads it. Sum tools run inside your browser.
           </p>
           <p>
-            We have no login accounts. Registering your interest in The Count is optional. Sending a question does not add you to the list.
+            We have no login accounts. Signing up for The Count is optional. Sending a question does not add you to the list.
           </p>
         </InShort>
 
@@ -94,12 +94,21 @@ export default function Privacy() {
                 b: "Sums run on your own device. Pay and pension figures stay out of visit stats. Council tax lookups only send the postcode to find your council.",
               },
               {
-                t: "Registering interest in The Count",
-                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it and whether you register. We leave your email address and topic choices out of those reports." : ""),
+                t: "Checking bin days",
+                b: "We use your postcode, street or address choice to check your council’s public bin calendar. Where a direct check is available, we send the search to your council or its collection service. East Ayrshire and Stirling use ReCollect. We don’t keep your address or postcode. Shared links only include the council or a public street reference. When you open a guide from the results, this tab holds your collection dates briefly so you don’t have to search again.",
+              },
+              {
+                t: "Making a local guide",
+                b: "You can download guides without an email address. Your own images, contact details and QR code stay on your device. If you ask us to find a logo, we use the public website or social profile you give us to fetch the picture. Your browser remembers if you close the email invitation for this visit.",
+              },
+              {
+                t: "The Count and weekly emails",
+                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep requests in our inbox. Registering interest only asks us to let you know if The Count launches. If you sign up after downloading a local guide, you’re asking us to send you a weekly email on your chosen topics when The Count launches. We’ll only use your address for the request you make. We won’t spam you, try to sell you anything or pass your details to others for their own use. You can ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it, what kind of file you download and whether you register. We leave your email address and topic choices out of those reports." : ""),
               },
             ].map((row) => (
               <div
                 key={row.t}
+                id={row.t === "The Count and weekly emails" ? "the-count-privacy" : undefined}
                 className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-6 py-6"
                 style={{ boxShadow: "var(--shadow-1)" }}
               >
@@ -197,7 +206,7 @@ export default function Privacy() {
                   ]
                 : [
                     "No visit stats run. There is no Google Analytics, no pixel and no heatmap.",
-                    "No tracking cookies. This browser only stores light or dark mode choice on your device.",
+                    "No tracking cookies. Your browser remembers your colour scheme and dismissed invitations.",
                   ]),
               "We deal directly with businesses. We never sell your details or use them to target adverts.",
               "No profiling and no automated checks. We never try to guess who you are.",
@@ -243,7 +252,7 @@ export default function Privacy() {
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],
@@ -277,7 +286,7 @@ export default function Privacy() {
                 the <Link href="/contact">contact page</Link>.
               </p>
               <p>
-                You can also use the contact page to ask us to remove your address from the interest list for The Count.
+                You can also use the contact page to ask us to remove your address from The Count.
               </p>
             </div>
             <div className="space-y-4 text-[17px] leading-[1.6] text-[var(--ink-2)]">

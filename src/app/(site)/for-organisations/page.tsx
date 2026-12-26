@@ -39,6 +39,7 @@ export default function Organisations() {
               </ExplainText>
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-[16px] font-semibold">
+              <Link href="/local-guides?for=charity">Make a free local guide with your logo and QR code →</Link>
               <a href="#evidence-briefs">32 council evidence briefs (PDF) →</a>
               <Link href="/data">Browse the data →</Link>
               <Link href="/press">Charts and press files →</Link>

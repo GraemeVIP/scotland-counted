@@ -158,8 +158,49 @@ export function exactMatchRedirects() {
   ];
 }
 
+// Primary local bin search terms in Catchment, Scotland, Dec 2025 to Nov 2026.
+export const BIN_PATHS: Record<string, string> = {
+  "aberdeen-city": "/aberdeen-bin-collection",
+  "aberdeenshire": "/aberdeenshire-bin-collection",
+  "angus": "/angus-council-bins",
+  "argyll-and-bute": "/argyll-and-bute-bins",
+  "city-of-edinburgh": "/edinburgh-bin-collection",
+  "clackmannanshire": "/clackmannanshire-council-bins",
+  "dumfries-and-galloway": "/dumfries-and-galloway-bin-collection",
+  "dundee-city": "/dundee-bin-collection",
+  "east-ayrshire": "/east-ayrshire-bin-collection",
+  "east-dunbartonshire": "/east-dunbartonshire-bin-collection",
+  "east-lothian": "/east-lothian-bin-collection",
+  "east-renfrewshire": "/east-renfrewshire-bins",
+  "falkirk": "/falkirk-council-bins",
+  "fife": "/fife-bin-calendar",
+  "glasgow-city": "/glasgow-bin-collection",
+  "highland": "/highland-council-bin-collection",
+  "inverclyde": "/inverclyde-bin-collection",
+  "midlothian": "/midlothian-bin-collection",
+  "moray": "/moray-council-bins",
+  "na-h-eileanan-siar": "/western-isles-bin-collection-dates",
+  "north-ayrshire": "/north-ayrshire-bin-collection",
+  "north-lanarkshire": "/north-lanarkshire-bins",
+  "orkney-islands": "/orkney-bin-collection",
+  "perth-and-kinross": "/pkc-bin-collection",
+  "renfrewshire": "/renfrewshire-bin-collection",
+  "scottish-borders": "/sbc-bin-collection",
+  "shetland-islands": "/shetland-refuse-collection",
+  "south-ayrshire": "/south-ayrshire-bins",
+  "south-lanarkshire": "/south-lanarkshire-bin-collection",
+  "stirling": "/stirling-council-bins",
+  "west-dunbartonshire": "/west-dunbartonshire-bin-collection",
+  "west-lothian": "/west-lothian-bin-collection"
+};
+
+export function binPath(slug: string) {
+  return BIN_PATHS[slug];
+}
+
 /** What a top level exact match address resolves to. */
 export type TopLevel =
+  | { kind: "bins"; councilSlug: string }
   | { kind: "council-tax"; councilSlug: string }
   | { kind: "council-tax-band"; letter: string }
   | { kind: "post"; postSlug: string }
@@ -168,6 +209,7 @@ export type TopLevel =
 export function resolveTopLevel(segment: string): TopLevel | null {
   const path = `/${segment}`;
   for (const slug of Object.keys(COUNCIL_SEARCH_NAMES)) {
+    if (binPath(slug) === path) return { kind: "bins", councilSlug: slug };
     if (councilTaxPath(slug) === path) return { kind: "council-tax", councilSlug: slug };
   }
   const band = /^\/council-tax-band-([a-h])-scotland$/.exec(path);
@@ -182,6 +224,8 @@ export function resolveTopLevel(segment: string): TopLevel | null {
 
 export function topLevelSegments() {
   return [
+    // North Ayrshire has its own route for server-rendered street links.
+    ...Object.entries(BIN_PATHS).filter(([slug]) => slug !== "north-ayrshire").map(([, path]) => path.slice(1)),
     ...Object.keys(COUNCIL_SEARCH_NAMES).map((slug) => councilTaxPath(slug).slice(1)),
     ...BAND_KEYS.map((letter) => councilTaxBandPath(letter).slice(1)),
     ...Object.values(POST_PATHS).map((path) => path.slice(1)),

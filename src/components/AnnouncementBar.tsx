@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export default function AnnouncementBar() {
   const pathname = usePathname() || "/";
-  const hidden = skipAdvicePromotion(pathname);
+  const hidden = pathname === "/local-guides" || skipAdvicePromotion(pathname);
 
   useEffect(() => {
     if (hidden) return;

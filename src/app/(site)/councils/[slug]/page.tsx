@@ -1,3 +1,4 @@
+import { binPath } from "@/lib/routeMap";
 import Link from "@/components/IntentLink";
 import { councilTaxPath } from "@/lib/routeMap";
 import { notFound } from "next/navigation";
@@ -569,6 +570,16 @@ export default async function CouncilAccountabilityPage({
             secondaryCta={`See ${council.name} area facts`}
           />
 
+          <Link href={binPath(slug)} className="mt-8 block text-[18px] font-semibold underline underline-offset-4">
+            Check your bin collection dates →
+          </Link>
+          {slug === "north-ayrshire" && (
+            <p className="mt-2 text-[18px]">
+              <Link href="/local-guides" className="font-semibold underline underline-offset-4">
+                Print a North Ayrshire guide for your home, school, workplace or community group →
+              </Link>
+            </p>
+          )}
           <CouncilWatch councilName={record.councilName} />
         </ContentFrame>
       </Page>
