@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { ScrollProgress } from "@/components/Motion";
-import { ABOUT, EVIDENCE, INVESTIGATIONS_HUB, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
+import { ABOUT, EVIDENCE, INVESTIGATIONS, type Hub, HUBS, PRIMARY, hubBarColor, hubForPath, type HubId } from "@/lib/data/navigation";
 import { HubPanel, MobileMenu } from "@/components/SiteMenu";
 import { BrandLogo } from "@/components/BrandLogo";
 import styles from "./Header.module.css";
@@ -71,7 +71,8 @@ function ThemeToggle() {
   );
 }
 
-export function Header() {
+export function Header({ investigations }: { investigations: Hub }) {
+  const hubs = [...HUBS, investigations];
   const pathname = usePathname();
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -123,7 +124,10 @@ export function Header() {
       if (!headerRef.current?.contains(event.target as Node)) setPanel(null);
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPanel(null);
+      if (event.key === "Escape") {
+        headerRef.current?.querySelector<HTMLButtonElement>('button[aria-controls="hub-panel"][aria-expanded="true"]')?.focus();
+        setPanel(null);
+      }
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -146,27 +150,32 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className={styles.navigation}>
-          {[...HUBS, INVESTIGATIONS_HUB].map(hub => {
+          {hubs.map(hub => {
             const expanded = openHub === hub.id;
             return (
               <button
                 key={hub.id}
                 type="button"
-                onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
+                className={styles.hub}
+                data-active={currentHub === hub.id}
+                aria-label={`${hub.label} menu`}
                 aria-expanded={expanded}
                 aria-controls="hub-panel"
-                data-active={currentHub === hub.id}
+                onClick={() => setPanel(expanded ? null : { path: pathname, hub: hub.id })}
+                onKeyDown={(event) => {
+                  if (event.key !== "ArrowDown") return;
+                  event.preventDefault();
+                  setPanel({ path: pathname, hub: hub.id });
+                  requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#hub-panel a")?.focus());
+                }}
               >
                 {hub.label}
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m5 8 7 7 7-7" />
                 </svg>
               </button>
             );
           })}
-          <span className={styles.divider} aria-hidden="true" />
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About</Link>
-          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact</Link>
         </nav>
 
         <div className={styles.actions}>
@@ -196,11 +205,12 @@ export function Header() {
         a dimmed backdrop behind it closes it when clicked. Both sit inside the
         header so the click away handler counts the panel as inside.
       */}
+      {!openHub && <div id="hub-panel" hidden />}
       {openHub && (
         <>
           <div aria-hidden="true" onClick={closePanel} className="hidden xl:block fixed inset-0 -z-10 bg-[rgba(4,17,47,0.42)]" />
           <div className="absolute inset-x-0 top-full px-3 sm:px-5">
-            <HubPanel hubId={openHub} onNavigate={closePanel} />
+            <HubPanel hub={hubs.find(hub => hub.id === openHub)!} onNavigate={closePanel} />
           </div>
         </>
       )}
@@ -227,7 +237,7 @@ export function Header() {
       whatever the header is doing.
     */}
     {open && (
-      <MobileMenu pathname={pathname} onNavigate={() => setMenuPath(null)} onClose={() => setMenuPath(null)} />
+      <MobileMenu hubs={hubs} pathname={pathname} onNavigate={() => setMenuPath(null)} onClose={() => setMenuPath(null)} />
     )}
     </>
   );
@@ -235,39 +245,31 @@ export function Header() {
 
 export function Footer() {
   const home = usePathname() === "/";
-  const tools = [
-    { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
-    { href: "/tax-bands-scotland", label: "Scottish tax bands" },
-    { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator" },
-    { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
-    { href: "/council-tax-bands-scotland", label: "Council tax by band" },
-    { href: "/simd-postcode-checker", label: "SIMD postcode checker" },
-    { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
-  ];
-  /* Curated high-demand destinations per hub so internal authority flows to top money, winter, council, area and school pages. */
   const footerByHub: Record<string, { href: string; label: string }[]> = {
     money: [
+      { href: "/average-salary-scotland", label: "Average salary" },
       { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator" },
       { href: "/tax-bands-scotland", label: "Scottish income tax bands" },
-      { href: "/electricity-cost-calculator-scotland", label: "Electricity cost calculator" },
       { href: "/minimum-wage-scotland", label: "Minimum wage Scotland" },
-      { href: "/real-living-wage-scotland", label: "Real Living Wage" },
-      { href: "/scotland-bank-holidays", label: "Scotland bank holidays" },
+    ],
+    homes: [
+      { href: "/house-purchase-costs-scotland", label: "House buying costs" },
+      { href: "/lbtt-calculator-scotland", label: "LBTT calculator" },
+      { href: "/home-report-cost-scotland", label: "Home Report costs" },
+      { href: "/home-energy-scotland-grants", label: "Home energy grants" },
+      { href: "/warmer-homes-scotland", label: "Warmer Homes Scotland" },
+      { href: "/electricity-cost-calculator-scotland", label: "Electricity costs" },
     ],
     benefits: [
       { href: "/100-energy-payment-scotland", label: "£100 energy payment" },
       { href: "/winter-fuel-payment-scotland", label: "Winter fuel payment" },
-      { href: "/winter-heating-payment", label: "Winter Heating Payment" },
-      { href: "/adult-disability-payment", label: "Adult Disability Payment" },
       { href: "/social-security-scotland-payment-dates", label: "Payment dates" },
       { href: "/crisis-grant-scotland#numbers", label: "Crisis grant phone numbers" },
     ],
     tax: [
-      { href: "/council-tax-bands-scotland", label: "Bands for every council" },
       { href: "/glasgow-council-tax-bands", label: "Glasgow council tax bands" },
       { href: "/edinburgh-council-tax-bands", label: "Edinburgh council tax bands" },
       { href: "/check-council-tax-band", label: "Check your band" },
-      { href: "/single-person-discount-council-tax-scotland", label: "Single person discount" },
       { href: "/council-tax-reduction-scotland", label: "Council tax reduction" },
     ],
     area: [
@@ -276,24 +278,17 @@ export function Footer() {
       { href: "/best-place-to-live-in-scotland", label: "Best places to live" },
       { href: "/safest-place-to-live-in-scotland", label: "Safest places to live" },
       { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live" },
-      { href: "/glasgow-vs-edinburgh", label: "Glasgow vs Edinburgh" },
     ],
     reps: [
       { href: "/who-is-my-msp", label: "Who is my MSP" },
       { href: "/representatives/msps", label: "All 129 MSPs" },
-      { href: "/representatives", label: "All 57 MPs" },
       { href: "/mp-expenses-scotland", label: "MP expenses" },
       { href: "/councils", label: "All 32 council records" },
-      { href: "/who-decides", label: "Who decides what" },
-      { href: "/blog/operation-branchform-snp-money-timeline", label: "Operation Branchform timeline" },
     ],
     schools: [
       { href: "/national-5-modern-studies", label: "National 5 Modern Studies" },
       { href: "/higher-modern-studies", label: "Higher Modern Studies" },
-      { href: "/nat-5-modern-studies-past-papers", label: "Nat 5 past papers" },
-      { href: "/higher-modern-studies-past-papers", label: "Higher past papers" },
       { href: "/modern-studies-teaching-resources", label: "For teachers" },
-      { href: "/poverty-in-scotland-quiz", label: "Poverty quiz" },
     ],
   };
   const columns = [
@@ -303,7 +298,7 @@ export function Footer() {
       href: hub.href,
       items: footerByHub[hub.id] ?? hub.groups.flatMap((group) => group.items).slice(0, 5),
     })),
-    { title: "Evidence", color: undefined, href: "/methods", items: EVIDENCE },
+    { title: "Evidence", color: undefined, href: "/methods", items: [INVESTIGATIONS, ...EVIDENCE.filter((item) => item.href !== "/methods")] },
   ];
 
   return (
@@ -314,34 +309,23 @@ export function Footer() {
       </div>
       <div className={`mx-auto pt-14 pb-10 ${home ? "max-w-[1448px] px-4 sm:px-6" : "max-w-[1232px] px-5 sm:px-8 lg:px-14"}`}>
         <div className="grid gap-10">
-          <div className="grid gap-6 lg:grid-cols-[minmax(360px,1fr)_minmax(0,1.15fr)] lg:items-end">
-            <div className="min-w-0">
-            <Link href="/" className="text-white" aria-label="Scotland Counted home">
+          <div className="flex flex-wrap items-end justify-between gap-5">
+            <div>
+              <Link href="/" className="text-white" aria-label="Scotland Counted home">
               <Wordmark height={34} />
             </Link>
-            <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
-              Scotland Counted is run on a non profit basis for the people of Scotland.
-              Every guide, lesson and tool is free to use, with no paywalls.
-            </p>
-            <div className="mt-5">
+              <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
+                Scotland Counted is run on a non profit basis for the people of Scotland.
+                Every guide, lesson and tool is free to use, with no paywalls or adverts.
+              </p>
+            </div>
+            <div>
               <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>
               <FollowLinks placement="footer" />
             </div>
-            </div>
-            <div className="flex flex-wrap gap-2 lg:justify-end">
-              {tools.map((t) => (
-                <Link
-                  key={t.href}
-                  href={t.href}
-                  className="ui rounded-[var(--r-pill)] border border-white/15 bg-white/5 px-3.5 py-2 text-[14px] font-[500] text-white transition-colors hover:bg-white/12"
-                >
-                  {t.label}
-                </Link>
-              ))}
-            </div>
           </div>
 
-          <nav aria-label="Footer" className="grid gap-x-6 gap-y-9 border-t border-white/10 pt-9 grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
+          <nav aria-label="Footer" className="grid gap-x-6 gap-y-9 border-t border-white/10 pt-9 grid-cols-2 md:grid-cols-4 min-[1440px]:grid-cols-8">
             {columns.map((column) => (
               <div key={column.title}>
                 <Link href={column.href} className="ui inline-flex items-center gap-2 text-[15px] font-[620] text-white no-underline">
@@ -351,7 +335,7 @@ export function Footer() {
                 <ul className="mt-3.5 grid gap-2">
                   {column.items.map((item) => (
                     <li key={item.href + item.label}>
-                      <Link href={item.href} className="ui block text-[14.5px] leading-[1.35] text-white/80 transition-colors hover:text-white">
+                      <Link href={item.href} className="ui block text-[15px] leading-[1.35] text-white/80 transition-colors hover:text-white">
                         {item.label}
                       </Link>
                     </li>

@@ -102,6 +102,12 @@ export default function Post() {
         </p>
       </Aside>
 
+      <P>
+        If your council tax is due before your next payment, check{" "}
+        <Link href="/council-tax-bands-scotland">what your council charges</Link> and whether you could get{" "}
+        <Link href="/council-tax-reduction-scotland">Council Tax Reduction</Link>. You can also{" "}
+        <Link href="/areas">look up your council area</Link>.
+      </P>
       <PostCTA
         title="Short of money before payday?"
         body="If the gap after Christmas leaves you without food or heating, your council can give a crisis grant you don't pay back."

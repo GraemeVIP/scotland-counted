@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/IntentLink";
-import { getPostCategory, type Post } from "@/lib/data/posts";
+import type { Post } from "@/lib/data/posts";
+import { articleTopic, topicTextColor } from "@/lib/data/topics";
 import { ExplainText } from "@/components/ExplainServer";
 import { postPath } from "@/lib/routeMap";
 import CoverArt from "@/components/CoverArt";
@@ -20,7 +21,7 @@ export default function ArticleCard({
   post: Post;
   heading?: "h2" | "h3";
 }) {
-  const category = getPostCategory(post.category);
+  const topic = articleTopic(post.slug);
   const titleClass =
     "text-[22px] font-[620] leading-[1.22] mt-3 text-[var(--ink)] group-hover:text-[var(--action-text)] transition-colors";
   const title = heading === "h3" ? (
@@ -43,19 +44,19 @@ export default function ArticleCard({
               style={{ objectPosition: post.image.objectPosition ?? "center" }}
             />
           ) : (
-            <CoverArt label={category?.name ?? "Guide"} title={post.quickAnswer?.label ?? post.title} />
+            <CoverArt label={topic?.name ?? "Guide"} title={post.quickAnswer?.label ?? post.title} />
           )}
         </div>
         <div className="p-5 sm:p-6">
-          <p className="ui text-[15px] font-[600]" style={{ color: category?.color }}>
-            {category?.name}
+          <p className="ui text-[15px] font-[600]" style={{ color: topic && topicTextColor(topic) }}>
+            {topic?.name}
           </p>
           {title}
           <p className="text-[16px] leading-[1.55] text-[var(--ink-2)] mt-3">
             <ExplainText>{post.standfirst}</ExplainText>
           </p>
           <p className="text-[15px] text-[var(--muted)] mt-4">
-            {fmtDate(post.updated ?? post.date)} · {post.readingMinutes} min read
+            {fmtDate(post.date)} · {post.readingMinutes} min read
           </p>
         </div>
       </Link>

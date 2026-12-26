@@ -148,6 +148,10 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
   it("keeps our MP and MSP investigation articles within UK tabloid Reading Age 8 to 10 (<= 10.5)", () => {
     const articles = [
       "src/content/posts/snp-ministerial-cars-scotland.tsx",
+      "src/content/posts/maree-todd-miami-car-hire.tsx",
+      "src/content/posts/scammed-bank-refund-scotland.tsx",
+      "src/content/posts/scotland-drug-deaths-worst-in-europe.tsx",
+      "src/content/posts/scotland-ae-waiting-times.tsx",
       "src/content/posts/scottish-mp-msp-expenses-what-it-could-buy.tsx",
       "src/content/posts/kilmarnock-mp-23437-electricity-bill.tsx",
       "src/content/posts/zubir-ahmed-mp-london-hotels-glasgow.tsx",
@@ -169,9 +173,32 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
     }
   });
 
+  it("keeps the drug deaths summary box and tap through story as easy to read as the article", () => {
+    const entry = fs.readFileSync(path.join(ROOT, "src/lib/data/posts.ts"), "utf8")
+      .split('slug: "scotland-drug-deaths-worst-in-europe"')[1].split("toc: [")[0];
+    const summary = [...entry.matchAll(/(?:standfirst|detail|caption): "([^"]+)"/g)].map((m) => m[1]);
+    const widgets = fs.readFileSync(path.join(ROOT, "src/components/DrugDeathsPlan.tsx"), "utf8");
+    const world = fs.readFileSync(path.join(ROOT, "src/components/DrugDeathsWorld.tsx"), "utf8");
+    const abroad = [...world.matchAll(/(?:did|found|sureWhy|here|should|poverty|gap|income|jobs|medicine|answer|more): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(abroad.length >= 50);
+    const story = [...widgets.matchAll(/(?:what|now|next|say|why): "([^"]+)"/g)].map((m) => m[1]);
+    const supply = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsSupply.ts"), "utf8").matchAll(/(?:from|lately|stop|today|build|trick|next): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(supply.length >= 35);
+    const letters = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsFlip.ts"), "utf8").matchAll(/(?:msp|mp|local): `([^`]+)`/g)]
+      .flatMap((m) => m[1].split("\n\n").slice(1, -1).map((line) => line.replace(/^\d\. /, "")));
+    assert.ok(letters.length >= 12);
+    assert.ok(summary.length >= 6 && story.length >= 20);
+    const lost = [...fs.readFileSync(path.join(ROOT, "src/lib/data/drugDeathsLost.ts"), "utf8").matchAll(/(?:get|why|text): "([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(lost.length >= 16);
+    for (const [name, lines] of [["summary", summary], ["what our changes do", lost], ["story", story], ["other countries", abroad], ["supply", supply], ["letters", letters]] as const) {
+      const age = readingAgeFromProse(lines.map((line) => `<P>${line.replace(/’/g, "'")}</P>`).join("\n"));
+      assert.ok(age <= 10.5, `Drug deaths ${name} reading age is ${age.toFixed(1)} (must be <= 10.5)`);
+    }
+  });
+
   it("enforces zero duplicate editorial images across ALL articles in posts.ts and verifies every file exists", () => {
     const postsSource = fs.readFileSync(path.join(ROOT, "src/lib/data/posts.ts"), "utf8");
-    const blocks = postsSource.split(/\n  \{\n    slug: /).slice(1);
+    const blocks = postsSource.split("export const posts: Post[] = [")[1].split(/\n  \{\n    slug: /).slice(1);
     const seen = new Map<string, string>();
     const hubImages = new Set([
       "/images/editorial/mp-expenses-scotland-hub.webp",
@@ -182,9 +209,15 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
     for (const block of blocks) {
       const slugMatch = block.match(/^"([^"]+)"/);
       const imgMatch = block.match(/image:\s*\{[\s\S]*?src:\s*"([^"]+)"/);
-      if (!slugMatch || !imgMatch) continue;
+      if (!slugMatch) continue;
+      assert.ok(imgMatch, `Missing editorial photograph for ${slugMatch[1]}`);
       const slug = slugMatch[1];
       const img = imgMatch[1];
+
+      assert.match(img, /^\/images\/editorial\//);
+      const share = block.match(/shareImage:\s*\{\s*src:\s*"([^"]+)"/)?.[1] ?? `/images/share/${slug}.jpg`;
+      assert.match(share, /\.(jpe?g|png)$/i);
+      assert.ok(fs.existsSync(path.join(ROOT, "public", share)), `Missing share photo for ${slug}: ${share}`);
 
       const diskPath = path.join(ROOT, "public", img);
       assert.ok(fs.existsSync(diskPath), `Missing image file on disk for ${slug}: ${diskPath}`);

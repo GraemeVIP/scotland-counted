@@ -8,6 +8,7 @@ import {
   CARER_SUPPORT_PAYMENT as CSP,
   SOCIAL_SECURITY_SCOTLAND as SSS,
 } from "@/lib/data/benefits";
+import { ADP_STATS_URL, adpStats } from "@/lib/data/adpStats";
 import { meta } from "@/lib/seo";
 import { Icon, type IconName } from "./icons";
 import styles from "./disability.module.css";
@@ -63,8 +64,8 @@ const EXTRA_HELP: { title: string; body: string; icon: IconName; color: string; 
 
 export default function DisabilitySupportScotlandPage() {
   const heroFacts = [
-    { value: "52% to 54%", label: "first claims turned down." },
-    { value: "51 to 86", label: "days wait from Part 2." },
+    { value: `${adpStats.claimsRefusedPct}%`, label: "of new claims turned down, April to October 2026." },
+    { value: `${adpStats.waitWorkingDays}`, label: "working days was the usual wait after sending Part 2, in October 2026." },
     { value: `£${ADP.dailyLiving.enhanced.toFixed(2)}`, label: "top weekly care rate in 2026/27." },
   ];
 
@@ -90,8 +91,8 @@ export default function DisabilitySupportScotlandPage() {
             </h1>
             <div className={`lede ${styles.heroLede}`}>
               <ExplainText>
-                Over half of first Adult Disability Payment claims are turned down. See the real
-                odds, what proof counts, and where to get free form help.
+                About 2 in 3 new Adult Disability Payment claims were turned down between April and
+                October 2026. See what proof counts and where to get free help with the form.
               </ExplainText>
             </div>
           </div>
@@ -136,7 +137,7 @@ export default function DisabilitySupportScotlandPage() {
           <section className="pb-14">
             <SectionHead
               eyebrow="What the Scottish data shows"
-              title="Why half of first ADP claims fail, and how to prepare"
+              title="Why most new ADP claims are turned down, and how to prepare"
             />
             <div className={styles.grid3}>
               <div className={styles.card} style={colorVar("var(--hub-benefits)")}>
@@ -144,7 +145,7 @@ export default function DisabilitySupportScotlandPage() {
                   <Icon name="chart" />
                 </span>
                 <p className={styles.cardKicker}>Yes vs no</p>
-                <p className={styles.bigFig}>43% to 45%</p>
+                <p className={styles.bigFig}>{adpStats.claimsAwardedPct}% yes</p>
                 <div aria-hidden="true">
                   <div className={styles.split}>
                     <span className={styles.splitYes} />
@@ -157,9 +158,11 @@ export default function DisabilitySupportScotlandPage() {
                 </div>
                 <p className={styles.cardText}>
                   <ExplainText>
-                    Only 43% to 45% of normal rules ADP claims get a yes first time. Around 52% to
-                    54% get a no.
-                  </ExplainText>
+                    From April to October 2026, 32% of new ADP claims got a yes and 67% got a no.
+                    Across all ADP challenges, 34% of rechecks and 54% of appeal hearings went the
+                    claimant’s way.
+                  </ExplainText>{" "}
+                  <a href={ADP_STATS_URL}>Social Security Scotland figures</a>
                 </p>
               </div>
 
@@ -249,8 +252,8 @@ export default function DisabilitySupportScotlandPage() {
                     2026/27.
                   </p>
                   <p className={styles.cardText}>
-                    For carers who give {CSP.hours}+ hours a week and earn under £
-                    {CSP.earningsLimit} a week after tax.
+                    For people who care for someone for at least {CSP.hours} hours a week and earn £
+                    {CSP.earningsLimit} or less a week after tax and some other costs.
                   </p>
                 </div>
                 <Link href="/carer-support-payment" className={styles.cardLink}>

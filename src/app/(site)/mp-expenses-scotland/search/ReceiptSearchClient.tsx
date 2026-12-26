@@ -1,5 +1,6 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
@@ -1930,6 +1931,8 @@ export default function ReceiptSearchClient() {
               </div>
             )}
           </div>
+
+          {visibleRows.length > 0 && <CountAfterResult />}
 
           {/* Results List */}
           {visibleRows.length === 0 ? (

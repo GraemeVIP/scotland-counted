@@ -74,6 +74,10 @@ export default function Post() {
         postcode temperatures or wait for a cold snap.
       </P>
 
+      <P>
+        If you still struggle to heat your home,{" "}
+        <Link href="/warmer-homes-scotland">see if Warmer Homes Scotland could pay for work on it</Link>.
+      </P>
       <H2 id="allowance">Winter heating allowance and the other winter payments</H2>
       <P>
         People search for winter heating allowance, but there are really three different payments

@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { adviceLink } from "@/lib/adviceAnalytics";
 import { useRouter } from "next/navigation";
+import { pushPage } from "@/lib/pageNavigation";
 import type { Item } from "@/lib/commandRegistry";
 import { HUBS, INVESTIGATIONS_HUB, hubColor, type HubId } from "@/lib/data/navigation";
 import { POSTCODE_SESSION_KEY } from "@/lib/representatives";
@@ -283,7 +284,7 @@ export default function CommandPalette() {
       // The lookup on the page reads the carried postcode and runs it on arrival.
       sessionStorage.setItem(POSTCODE_SESSION_KEY, postcode);
       setOpen(false);
-      router.push(item.href);
+      pushPage(router, item.href);
       return;
     }
     if (item.action === "area" && postcode) {
@@ -298,10 +299,10 @@ export default function CommandPalette() {
         const result = (await response.json()) as { council?: { slug?: string } };
         const slug = result.council?.slug;
         setOpen(false);
-        router.push(response.ok && slug ? `/areas/${slug}` : "/areas");
+        pushPage(router, response.ok && slug ? `/areas/${slug}` : "/areas");
       } catch {
         setOpen(false);
-        router.push("/areas");
+        pushPage(router, "/areas");
       } finally {
         setBusy(false);
       }
@@ -309,7 +310,7 @@ export default function CommandPalette() {
     }
     if (item.href === "/advice") adviceLink("click", "search");
     setOpen(false);
-    router.push(item.href);
+    pushPage(router, item.href);
   }
 
   function pickScope(next: HubId | null) {

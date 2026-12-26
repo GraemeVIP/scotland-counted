@@ -151,7 +151,8 @@ export default function CheapestPlacePage() {
               />
             </div>
             <p className="mt-3 text-[15px] leading-[1.55] text-[var(--ink-2)]">
-              Rents are published for 18 areas rather than 32 councils, so some neighbouring councils share a figure.
+              Rents are published for 18 areas rather than 32 councils, so some neighbouring councils share a figure.{" "}
+              <Link href="/house-purchase-costs-scotland">Work out your deposit, purchase tax and monthly mortgage payments</Link>.
             </p>
           </section>
 

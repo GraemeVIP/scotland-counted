@@ -21,6 +21,7 @@ export default function Analytics() {
   const bootstrap = `(function(){
 var nav=window.navigator;
 var path=window.location.pathname;
+if(path.indexOf('/benefits-calculator')===0)return;
 if(path.indexOf('/private/')===0||path.indexOf('/review-moderation/')===0||path==='/classroom'||path.indexOf('/classroom/')===0)return;
 // Local copies and Vercel previews are testing, not visitors: never count them.
 var host=window.location.hostname;
@@ -29,6 +30,7 @@ var ua=nav.userAgent||'';
 var automated=new RegExp(${JSON.stringify(ANALYTICS_BOT_PATTERN.source)},${JSON.stringify(ANALYTICS_BOT_PATTERN.flags)});
 if(nav.webdriver===true||automated.test(ua))return;
 
+document.documentElement.setAttribute('data-sc-tracked','');
 var ga4=${JSON.stringify(ga4 || "")};
 var clarityId=${JSON.stringify(clarity || "")};
 var storageKey=${JSON.stringify(COOKIE_STORAGE_KEY)};

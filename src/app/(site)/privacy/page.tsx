@@ -95,7 +95,7 @@ export default function Privacy() {
               },
               {
                 t: "Registering interest in The Count",
-                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address and the title and link of the article you used. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time.",
+                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep your request in our inbox to count interest and let you know if we launch The Count. This does not subscribe you to a newsletter. You can ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it and whether you register. We leave your email address and topic choices out of those reports." : ""),
               },
             ].map((row) => (
               <div
@@ -243,10 +243,11 @@ export default function Privacy() {
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, request, article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and expressions of interest in The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],
+                  ["OpenFreeMap", "Draws the street background on the SIMD map, but only after you check a postcode there", "Your IP address and which part of the map you are looking at. Your postcode is not sent to OpenFreeMap"],
                   ["UK Parliament", "Provides the public record of who your MP is", "The constituency found from your postcode. Your postcode is not sent to UK Parliament"],
                   ["Scottish Parliament", "Provides the public record of who your MSPs are", "Usually only an area name. If postcodes.io cannot identify your Scottish Parliament areas, the postcode you entered is sent to the Scottish Parliament postcode finder"],
                   ["YouTube", "Plays the video, but only after you press play", "Nothing until you click. Nothing loads from YouTube on a normal page view"],

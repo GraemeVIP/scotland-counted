@@ -6,39 +6,6 @@ const format = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits:
 const panel = "min-w-0 rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-5 text-base leading-relaxed sm:p-6";
 const link = "font-semibold text-[var(--action-text)] underline underline-offset-4";
 
-export function PreventionTest() {
-  const [usual, setUsual] = useState(12);
-  const [offer, setOffer] = useState(8);
-  const avoided = (usual - offer) * 15;
-  return (
-    <fieldset className={panel}>
-      <legend className="px-2 text-xl font-bold">Would the extra help work?</legend>
-      <p>Try two groups of 1,500 households. Set the share in each that reports at least one night sleeping rough in the next 90 days. These are examples.</p>
-      {([["Usual help", usual, setUsual], ["Usual help plus our offer", offer, setOffer]] as const).map(([label, value, set]) => (
-        <label key={label} className="mt-5 block font-semibold">
-          <span className="flex flex-wrap justify-between gap-x-2">{label}<span className="tabular-nums">{value}%</span></span>
-          <input className="mt-1 block h-9 w-full cursor-pointer accent-[var(--action)]" type="range" min={0} max={40} step={1} value={value} aria-label={label} aria-valuetext={`${value} per cent`} onChange={e => set(+e.target.value)} />
-        </label>
-      ))}
-      <div className="mt-4 rounded-lg bg-[#071b3b] p-4 text-white sm:p-5">
-        <p className="font-bold">Households reporting a night outside</p>
-        {([["Usual help", usual, "#9fc5ff"], ["With our offer", offer, "#72ebcc"]] as const).map(([label, value, colour]) => (
-          <div key={label} className="mt-4">
-            <p className="flex justify-between gap-2"><span>{label}</span><strong className="tabular-nums">{value * 15}</strong></p>
-            <div aria-hidden="true" className="mt-1 h-3 rounded-sm bg-white/15"><div className="h-full rounded-sm" style={{ width: `${value / 40 * 100}%`, backgroundColor: colour }} /></div>
-          </div>
-        ))}
-        <output aria-live="polite" className="mt-5 block border-t border-white/30 pt-3">
-          <strong className="block text-xl">{avoided === 0 ? "No difference between the groups" : `${Math.abs(avoided)} ${avoided > 0 ? "fewer" : "more"} households with our offer`}</strong>
-          <span className="mt-2 block">{avoided > 0 ? `£${format(Math.round(900000 / avoided))} per extra household kept from sleeping rough if the whole difference is down to the offer.` : avoided < 0 ? "The group offered extra help did worse. Pause expansion and investigate possible harm." : "There’s no evidence here of fewer households sleeping rough. Don’t expand on these results."}</span>
-        </output>
-      </div>
-      <p className="mt-4">Each percentage point is 15 households. We divide the full £900,000 by the difference when the result is better. This assumes complete follow up. A real test must allow for missing answers and chance.</p>
-      <button type="button" className={`mt-3 cursor-pointer ${link}`} onClick={() => { setUsual(12); setOffer(8); }}>Reset the example</button>
-    </fieldset>
-  );
-}
-
 // HL1 T1a and T3b (two years), T4b. PREVENT1 T1a, T13a and T15a. Local cells are rounded where indicated in the CSV.
 const councils: [string, number, number, number, number, number, number, number | null, number, number][] = [
   ["Aberdeen City", 1747, 2126, 110, 190, 405, 2737, 735, 3015, 170],

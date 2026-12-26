@@ -1,6 +1,10 @@
+import DrugDeathsInvestigation from "./scotland-drug-deaths-worst-in-europe";
 import HomelessnessScotland from "./how-to-cut-homelessness-in-scotland";
 import RoughSleepingChristmas from "./rough-sleeping-scotland-christmas";
 import GrampianCancerSurgery from "./nhs-grampian-cancer-surgery";
+import MareeToddMiami from "./maree-todd-miami-car-hire";
+import ScammedBankRefund from "./scammed-bank-refund-scotland";
+import ScotlandAeWaits from "./scotland-ae-waiting-times";
 import MinisterialCars from "./snp-ministerial-cars-scotland";
 import RentInvestigation from "./scotland-rent-gap-investigation";
 import UniversityEntry from "./simd-university-entry-scotland";
@@ -24,6 +28,7 @@ import FreeSchoolMealsClothingGrantScotland from "./free-school-meals-clothing-g
 import OperationBranchformSnpMoneyTimeline from "./operation-branchform-snp-money-timeline";
 import DrugDeathsScotlandDeprivation from "./drug-deaths-scotland-deprivation";
 import EastVsWestDunbartonshire from "./east-vs-west-dunbartonshire";
+import CrisisGrantRefusedReview from "./crisis-grant-refused-review-scotland";
 import CrisisGrantAcceptanceRatesScotlandCouncils from "./crisis-grant-acceptance-rates-scotland-councils";
 import ScottishCouncilsSchoolTaxiSpending from "./scottish-councils-school-taxi-spending";
 import NorthAyrshireCrimeFellScotland from "./north-ayrshire-crime-fell-scotland";
@@ -91,9 +96,13 @@ import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-ne
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "scotland-drug-deaths-worst-in-europe": DrugDeathsInvestigation,
   "how-to-cut-homelessness-in-scotland": HomelessnessScotland,
   "rough-sleeping-scotland-christmas": RoughSleepingChristmas,
   "nhs-grampian-cancer-surgery": GrampianCancerSurgery,
+  "maree-todd-miami-car-hire": MareeToddMiami,
+  "scammed-bank-refund-scotland": ScammedBankRefund,
+  "scotland-ae-waiting-times": ScotlandAeWaits,
   "snp-ministerial-cars-scotland": MinisterialCars,
   "scotland-rent-gap-investigation": RentInvestigation,
   "christmas-suicide-myth-new-years-day-scotland": ChristmasSuicideMythNewYearsDayScotland,
@@ -127,6 +136,7 @@ export const postBodies: Record<string, ComponentType> = {
   "operation-branchform-snp-money-timeline": OperationBranchformSnpMoneyTimeline,
   "drug-deaths-scotland-deprivation": DrugDeathsScotlandDeprivation,
   "east-vs-west-dunbartonshire": EastVsWestDunbartonshire,
+  "crisis-grant-refused-review-scotland": CrisisGrantRefusedReview,
   "crisis-grant-acceptance-rates-scotland-councils": CrisisGrantAcceptanceRatesScotlandCouncils,
   "how-council-tax-works-scotland": CouncilTaxInScotlandGuide,
   "council-tax-rises-scotland-2026-27": CouncilTaxRisesScotland202627,

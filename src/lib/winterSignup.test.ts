@@ -33,3 +33,21 @@ test("the notification uses the article metadata and records interest without a 
   assert.equal(result.get("message"), "I’m interested in The Count. Please let me know if it launches.");
   assert.equal(result.has("extra"), false);
 });
+
+test("only offered topics go to the inbox and general pages send no location", () => {
+  const form = new FormData();
+  form.set("email", "reader@example.org");
+  for (const item of ["Energy and bills", "Private text", "Housing and rent", "Housing and rent"]) form.append("topics", item);
+  const data = winterSignupData(form, "token", "", "");
+  assert.equal(data?.get("interests"), "Energy and bills, Housing and rent");
+  assert.equal(data?.has("article_url"), false);
+});
+
+import { countHook } from "./countTopics.ts";
+
+test("article hooks distinguish similar words and prioritise the main subject", () => {
+  assert.match(countHook("glasgow-sex-crime-rise-migrants"), /crimes/);
+  assert.match(countHook("scottish-mps-london-homes-152-sitting-days"), /claim/);
+  assert.match(countHook("how-to-contact-your-mp-or-msp"), /who can help/);
+  assert.match(countHook("100-energy-payment-scotland"), /£100/);
+});

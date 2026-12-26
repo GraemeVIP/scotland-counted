@@ -1,32 +1,95 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import Link from "@/components/IntentLink";
 import dynamic from "next/dynamic";
 import { winterSignupData } from "@/lib/winterSignup";
 import { trackEvent } from "@/lib/analytics";
 import { site } from "@/lib/site";
-import s from "./tools.module.css";
+import { countHook, topics } from "@/lib/countTopics";
+
+// Remember a successful request while navigating, without storing the address.
+export const CountSession = createContext<{ registered: boolean; markRegistered: () => void } | null>(null);
 
 const HCaptcha = dynamic(() => import("@hcaptcha/react-hcaptcha"), { ssr: false });
-export default function WinterDigest({ title, path }: { title: string; path: string }) {
+export default function WinterDigest({
+  title,
+  path,
+  result = false,
+  compact = false,
+}: {
+  title: string;
+  path: string;
+  result?: boolean;
+  compact?: boolean;
+}) {
+  const session = useContext(CountSession);
+  const panel = useRef<HTMLElement>(null);
+  const isCompact = result || compact;
+  const placement = result ? "result" : title ? "article" : path === "/" ? "home" : "footer";
+  const [visible, setVisible] = useState(false);
   const [started, setStarted] = useState(false);
   const [token, setToken] = useState("");
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<"idle" | "pending" | "sent" | "error" | "preview" | "check" | "unavailable">("idle");
+  const [count, setCount] = useState<number | null>(null);
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    let seen = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      setVisible(entry.isIntersecting);
+      if (seen || !entry.isIntersecting) return;
+      seen = true;
+      trackEvent("count_invitation_view", { placement });
+    });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+    };
+  }, [placement]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const controller = new AbortController();
+    async function refresh() {
+      if (document.hidden) return;
+      try {
+        const res = await fetch("/api/count-interest", { signal: controller.signal });
+        if (res.ok) {
+          const result = await res.json();
+          if (Number.isSafeInteger(result.count)) setCount(result.count);
+        }
+      } catch { /* Keep the last known total if offline. */ }
+    }
+    void refresh();
+    const timer = setInterval(refresh, 60000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      controller.abort();
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [visible]);
   async function request(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (state === "pending") return;
     setStarted(true);
     if (window.location.origin !== site.url) { setState("preview"); return; }
-    const data = winterSignupData(new FormData(event.currentTarget), token, title, site.url + path);
+    const data = winterSignupData(new FormData(event.currentTarget), token, title, title ? site.url + path : "");
     if (!data) { setState("check"); return; }
     setState("pending");
     try {
       const response = await fetch("https://api.web3forms.com/submit", {method:"POST", body:data});
       if (response.ok && (await response.json()).success === true) {
         setState("sent");
-        trackEvent("winter_email_request", { article_path: path });
+        session?.markRegistered();
+        trackEvent("winter_email_request", { article_path: title ? path : "site", placement });
+        // Delivery succeeded. A counter outage must never prompt a second email.
+        void fetch("/api/count-interest", { method: "POST", body: String(data.get("email")), keepalive: true })
+          .then(res => res.ok ? res.json() : null)
+          .then(result => { if (Number.isSafeInteger(result?.count)) setCount(result.count); })
+          .catch(() => {});
         return;
       }
     } catch { /* Show the same retry option for network and provider errors. */ }
@@ -34,31 +97,217 @@ export default function WinterDigest({ title, path }: { title: string; path: str
     setAttempt(n => n + 1);
     setState("error");
   }
-  return <section className={s.panel} aria-labelledby="winter-email" data-clarity-mask="true">
-    <h2 id="winter-email">Interested in The Count?</h2>
-    <p>We’re considering an email about changes to bills and payments in Scotland. Leave your email address to hear from us if we launch it.</p>
-    {state !== "sent" && <form onSubmit={request}>
-      <label className="mt-4">Your email address
-        <input type="email" name="email" required autoComplete="email" maxLength={254}
-          disabled={state === "pending"} onFocus={() => setStarted(true)} onChange={() => setStarted(true)} />
-      </label>
-      <input type="checkbox" name="botcheck" hidden aria-hidden="true" tabIndex={-1}/>
-      <div className={s.grid}>
-        {started && <HCaptcha key={attempt} sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
-          reCaptchaCompat={false} size="compact" sentry={false}
-          onVerify={value => { setToken(value); setState("idle"); }}
-          onExpire={() => { setToken(""); setState("check"); }}
-          onError={() => { setToken(""); setState("unavailable"); }} />}
-        <button type="submit" disabled={state === "pending"}>{state === "pending" ? "Sending…" : "Register my interest"}</button>
+  const registered = state === "sent" || session?.registered;
+  const countLabel =
+    count === null
+      ? "Target: 100 people"
+      : count >= 100
+        ? `Target reached: ${count} interested`
+        : `${count} of 100 interested`;
+  const progressWidth = count === null ? 0 : Math.max(count > 0 ? 4 : 0, Math.min(count, 100));
+
+  if (isCompact) {
+    return (
+      <section
+        ref={panel}
+        id="the-count"
+        data-placement={placement}
+        aria-labelledby="winter-email"
+        data-clarity-mask="true"
+        className="@container no-print min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-[#244a84] bg-[#092650] text-white my-6 p-5 shadow-[0_12px_28px_rgba(9,38,80,0.16)] @lg:p-6"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="ui text-[15px] font-bold uppercase tracking-[0.14em] text-[#ffdb82]">
+            The Count · Planned free email
+          </p>
+          <p className="ui rounded-full bg-white/12 px-3 py-1 text-[15px] font-semibold text-white">
+            {countLabel}
+          </p>
+        </div>
+        <h2 id="winter-email" className="mt-2 scroll-mt-32 text-[22px] font-semibold leading-snug text-white">
+          {registered ? "You’ve registered your interest in The Count" : countHook(path)}
+        </h2>
+        <p className="mt-2 text-[15.5px] leading-relaxed text-[#dbe7ff]">
+          When 100 people register their interest, we’ll review whether to start The Count.
+        </p>
+        {!registered && (
+          <form onSubmit={request} className="mt-4">
+            <fieldset disabled={state === "pending"}>
+              <div className="grid gap-3 @xl:grid-cols-[minmax(0,1fr)_auto] @xl:items-end">
+                <label className="block text-[15px] font-semibold text-white">
+                  Your email address
+                  <input
+                    type="email"
+                    name="email"
+                    required
+                    autoComplete="email"
+                    maxLength={254}
+                    placeholder="your@email.com"
+                    className="mt-1.5 block min-h-12 w-full rounded-lg bg-white px-3.5 text-[16px] font-normal text-[#092650] placeholder:text-[#556580]"
+                    onFocus={() => setStarted(true)}
+                    onChange={() => setStarted(true)}
+                  />
+                </label>
+                <button
+                  className="min-h-12 shrink-0 cursor-pointer rounded-lg bg-[#ffdb82] px-5 py-3 text-[16px] font-bold text-[#092650] transition-colors hover:bg-white disabled:opacity-70"
+                  type="submit"
+                  disabled={state === "pending"}
+                >
+                  {state === "pending" ? "Sending…" : "Register my interest"}
+                </button>
+              </div>
+              <details className="mt-2">
+                <summary className="cursor-pointer py-2 text-[15px] font-semibold text-[#ffdb82] underline underline-offset-4">
+                  Choose your topics (optional)
+                </summary>
+                <div className="mt-1 grid gap-x-4 @lg:grid-cols-2">
+                  {topics.map(topic => (
+                    <label key={topic} className="flex min-h-10 cursor-pointer items-center gap-2.5 py-1 text-[15px] leading-snug text-white">
+                      <input type="checkbox" className="size-4.5 shrink-0 accent-[#ffdb82]" name="topics" value={topic} />
+                      {topic}
+                    </label>
+                  ))}
+                </div>
+              </details>
+              <input type="checkbox" name="botcheck" hidden aria-hidden="true" tabIndex={-1} />
+            </fieldset>
+            {started && window.location.origin === site.url && (
+              <div className="mt-3">
+                <HCaptcha
+                  key={attempt}
+                  sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                  reCaptchaCompat={false}
+                  size="compact"
+                  sentry={false}
+                  onVerify={value => { setToken(value); setState("idle"); }}
+                  onExpire={() => { setToken(""); setState("check"); }}
+                  onError={() => { setToken(""); setState("unavailable"); }}
+                />
+              </div>
+            )}
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#d9e6ff]">
+              This only records your interest. It doesn’t subscribe you to emails.{" "}
+              <Link className="underline underline-offset-4 hover:text-[#ffdb82]" href="/privacy">How we use your details</Link>
+            </p>
+          </form>
+        )}
+        <div role="status" className="mt-3 text-[16px] font-medium">
+          {state === "check" && <p className="text-[#ffdb82]">Please complete the security check before sending your request.</p>}
+          {state === "unavailable" && <p>The security check couldn’t load. <button type="button" className="underline underline-offset-4" onClick={() => { setAttempt(n => n + 1); setState("idle"); }}>Try again</button></p>}
+          {registered && <p className="text-[#ffdb82]">Thanks for letting us know. You haven’t been subscribed to emails.</p>}
+          {state === "preview" && <p className="text-[#ffdb82]">This preview does not send email or save your address.</p>}
+          {state === "error" && <p className="text-[#ffdb82]">We couldn’t send your request. Please try again later.</p>}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      ref={panel}
+      id="the-count"
+      data-placement={placement}
+      aria-labelledby="winter-email"
+      data-clarity-mask="true"
+      className="@container no-print my-8 min-w-0 scroll-mt-28 overflow-hidden rounded-2xl border border-[#244a84] bg-[#092650] p-5 text-white shadow-[0_14px_34px_rgba(9,38,80,0.16)] @lg:p-8 @4xl:grid @4xl:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] @4xl:gap-10"
+    >
+      <div>
+        <p className="ui text-[15px] font-bold uppercase tracking-[0.14em] text-[#ffdb82]">
+          Planned free email
+        </p>
+        <h2 id="winter-email" className="mt-2 scroll-mt-32 text-[clamp(30px,4vw,38px)] font-semibold leading-tight tracking-tight text-white">
+          The Count
+        </h2>
+        <p className="mt-3 text-[19px] font-medium leading-snug text-white">
+          {registered ? "Thanks, we’ve recorded your interest." : countHook(path)}
+        </p>
+        <p className="mt-3 text-[16.5px] leading-relaxed text-[#dbe7ff]">
+          When 100 people register their interest, we’ll review whether to start The Count. Tell us what you’d like us to cover.
+        </p>
+        <div className="my-5">
+          <p className="ui mb-2 text-[16.5px] font-semibold text-white">
+            {count === null ? "Our target is 100 people" : count >= 100 ? `Target reached! ${count} people interested` : `${count} of 100 interested`}
+          </p>
+          {count !== null && (
+            <div role="progressbar" aria-label="Interest in The Count" aria-valuenow={Math.min(count, 100)} aria-valuemax={100} className="h-3 overflow-hidden rounded-full bg-white/25">
+              <div className="h-full rounded-full bg-[#ffdb82] transition-[width] duration-300" style={{ width: `${progressWidth}%` }} />
+            </div>
+          )}
+        </div>
+        <p className="text-[15.5px] leading-relaxed text-[#d9e6ff]">
+          In the meantime, follow us on{" "}
+          <a className="font-semibold text-white underline underline-offset-4 hover:text-[#ffdb82]" href={site.social.facebook}>Facebook</a>{" "}
+          or{" "}
+          <a className="font-semibold text-white underline underline-offset-4 hover:text-[#ffdb82]" href={`https://x.com/${site.social.x}`}>X</a>{" "}
+          for updates.
+        </p>
       </div>
-    </form>}
-    <div role="status">
-      {state === "check" && <p>Please complete the security check before sending your request.</p>}
-      {state === "unavailable" && <p>The security check couldn’t load. <button type="button" onClick={() => { setAttempt(n => n + 1); setState("idle"); }}>Try again</button></p>}
-      {state === "sent" && <p>Thanks. We’ve recorded your interest. You haven’t been subscribed to a newsletter.</p>}
-      {state === "preview" && <p>This preview does not send email or save your address.</p>}
-      {state === "error" && <p>We couldn’t send your request. Please try again later.</p>}
-    </div>
-    <p>We’ll see which article you used. Registering your interest doesn’t subscribe you. <Link href="/privacy">How we use your address</Link>.</p>
-  </section>;
+      <div className="mt-6 min-w-0 border-t border-white/25 pt-6 @4xl:mt-0 @4xl:border-t-0 @4xl:pt-0">
+        {!registered && (
+          <form onSubmit={request}>
+            <fieldset disabled={state === "pending"}>
+              <label className="block text-[16px] font-semibold text-white">
+                Your email address
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  autoComplete="email"
+                  maxLength={254}
+                  placeholder="your@email.com"
+                  className="mt-2 block min-h-12 w-full rounded-lg bg-white px-3.5 text-[17px] font-normal text-[#092650] placeholder:text-[#556580]"
+                  onFocus={() => setStarted(true)}
+                  onChange={() => setStarted(true)}
+                />
+              </label>
+              <p className="mt-4 text-[16px] font-semibold text-white">
+                What would you like to hear about? <span className="font-normal text-[#d9e6ff]">(optional)</span>
+              </p>
+              <div className="mt-2 grid gap-x-4 @lg:grid-cols-2">
+                {topics.map(topic => (
+                  <label key={topic} className="flex min-h-10 cursor-pointer items-center gap-2.5 py-1 text-[15px] leading-snug text-white">
+                    <input type="checkbox" className="size-4.5 shrink-0 accent-[#ffdb82]" name="topics" value={topic} />
+                    {topic}
+                  </label>
+                ))}
+              </div>
+              <input type="checkbox" name="botcheck" hidden aria-hidden="true" tabIndex={-1} />
+            </fieldset>
+            <p className="my-3 text-[15px] leading-relaxed text-[#d9e6ff]">
+              This only records your interest. It doesn’t subscribe you to emails.{" "}
+              <Link className="underline underline-offset-4 hover:text-[#ffdb82]" href="/privacy">How we use your details</Link>
+            </p>
+            {started && window.location.origin === site.url && (
+              <div className="mb-3">
+                <HCaptcha
+                  key={attempt}
+                  sitekey="50b2fe65-b00b-4b9e-ad62-3ba471098be2"
+                  reCaptchaCompat={false}
+                  size="compact"
+                  sentry={false}
+                  onVerify={value => { setToken(value); setState("idle"); }}
+                  onExpire={() => { setToken(""); setState("check"); }}
+                  onError={() => { setToken(""); setState("unavailable"); }}
+                />
+              </div>
+            )}
+            <button
+              className="min-h-12 cursor-pointer rounded-lg bg-[#ffdb82] px-6 py-3 text-[17px] font-bold text-[#092650] transition-colors hover:bg-white disabled:opacity-70"
+              type="submit"
+              disabled={state === "pending"}
+            >
+              {state === "pending" ? "Sending…" : "Register my interest"}
+            </button>
+          </form>
+        )}
+        <div role="status" className="mt-3 text-[17px] font-medium">
+          {state === "check" && <p className="text-[#ffdb82]">Please complete the security check before sending your request.</p>}
+          {state === "unavailable" && <p>The security check couldn’t load. <button type="button" className="underline underline-offset-4" onClick={() => { setAttempt(n => n + 1); setState("idle"); }}>Try again</button></p>}
+          {registered && <p className="text-[#ffdb82]">Thanks for letting us know. You haven’t been subscribed to emails.</p>}
+          {state === "preview" && <p className="text-[#ffdb82]">This preview does not send email or save your address.</p>}
+          {state === "error" && <p className="text-[#ffdb82]">We couldn’t send your request. Please try again later.</p>}
+        </div>
+      </div>
+    </section>
+  );
 }

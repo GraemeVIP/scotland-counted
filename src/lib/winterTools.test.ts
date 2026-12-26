@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { paymentGap, paymentDate } from "./paymentGap.ts";
 import { compareElectricity } from "./winterCosts.ts";
-import { creditByCouncil, creditCheck } from "./data/energyCredit.ts";
+import { creditByCouncil, studentQuestion, studentResult, creditStart, type Step, paymentAdvice, splitCredit, type Balance, type Method, type Result } from "./data/energyCredit.ts";
 import { councils } from "./data/councils.ts";
 import { calculate } from "./tax/engine.ts";
 import { universityEntry } from "./data/universityEntry.ts";
@@ -21,12 +21,42 @@ test("the tracker covers each council once and does not infer a band from a post
   assert.deepEqual(Object.keys(creditByCouncil).sort(),councils.map(c=>c.slug).sort());
   assert.equal(Object.keys(creditByCouncil).length,32);
   for (const c of Object.values(creditByCouncil)) assert.equal(new URL(c.url).protocol,"https:");
-  assert.match(creditCheck("D","","main"),/covered/);
-  assert.match(creditCheck("E","yes","main"),/covered/);
-  assert.match(creditCheck("E","no","main"),/only covers/);
-  assert.match(creditCheck("H","","main"),/Check your bill/);
-  assert.match(creditCheck("A","","other"),/Check with/);
-  assert.match(creditCheck("","","main"),/Choose/);
+});
+test("£100 decisions distinguish exempt homes, reductions and unknown answers", () => {
+  function follow(...answers: string[]) {
+    let step: Step = creditStart;
+    for (const answer of answers) {
+      assert.ok("choices" in step);
+      const choice: [string, Step] | undefined = step.choices.find(([label]) => label.startsWith(answer));
+      assert.ok(choice, answer);
+      step = choice[1];
+    }
+    assert.ok("verdict" in step);
+    return step.verdict;
+  }
+  const bill = ["Main", "There"];
+  const exempt = ["Main", "Exempt"];
+  assert.equal(follow(...bill, "Band A"), "yes");
+  assert.equal(follow(...bill, "Band E", "Yes"), "yes");
+  assert.equal(follow(...bill, "Band E", "No"), "no");
+  assert.equal(follow(...bill, "Band E", "I’m"), "check");
+  assert.equal(follow(...bill, "I don’t", "Yes"), "yes");
+  assert.equal(follow(...bill, "I don’t", "No"), "check");
+  for (const why of ["Council", "Everyone was under", "Everyone was a care", "Everyone qualified"])
+    assert.equal(follow(...exempt, why), "yes");
+  assert.equal(follow(...exempt, "Another"), "check");
+  assert.equal(follow(...exempt, "Only water", "Yes"), "yes");
+  assert.equal(follow(...exempt, "Only water", "No"), "check");
+  assert.equal(follow(...exempt, "The home", "Band A", "Neither"), "yes");
+  assert.equal(follow(...exempt, "The home", "Band E"), "no");
+  assert.equal(follow(...exempt, "The home", "Halls"), "check");
+  assert.equal(follow("Second"), "no");
+  assert.equal(follow("Empty", "It was exempt"), "yes");
+  assert.equal(follow("Empty", "It was empty"), "no");
+  assert.equal(follow("Main", "I’m"), "check");
+  assert.equal(follow("Main", "Included"), "check");
+  assert.equal(follow("Main", "A charge"), "no");
+  assert.equal(follow("I moved"), "check");
 });
 test("electricity includes 31 daily charges only for a home", () => {
   const heater = compareElectricity(124,"south","debit",false);
@@ -47,4 +77,85 @@ test("draft thresholds leave current calculations intact", () => {
 test("university guide links to distinct sources", () => {
   assert.equal(new Set(universityEntry.map(u=>u.name)).size,18);
   for (const u of universityEntry) assert.match(new URL(u.url).hostname,/\.ac\.uk$/);
+});
+
+test("the council, method and total balance determine payment advice", () => {
+  const advice = (slug: string, method: Method, balance: Balance, kind?: Result["kind"]) =>
+    paymentAdvice(creditByCouncil[slug], method, balance, kind).join(" ");
+  assert.match(advice("east-ayrshire", "", "", "student"), /31 March 2027/);
+  assert.match(advice("east-ayrshire", "ten", "paid", "reduction"), /April 2027/);
+  assert.match(advice("east-ayrshire", "ten", "standard"), /January 2027/);
+  assert.match(advice("east-ayrshire", "twelve", "standard"), /March 2027/);
+  assert.match(advice("north-ayrshire", "twelve", "standard"), /split across/);
+  assert.match(advice("south-lanarkshire", "ten", "low"), /bank account/);
+  assert.match(advice("south-lanarkshire", "manual", "paid"), /write separately/);
+  assert.match(advice("north-lanarkshire", "ten", "paid"), /directly into/);
+  assert.match(advice("north-lanarkshire", "payroll", "standard"), /February or March/);
+  assert.match(advice("north-lanarkshire", "manual", "low"), /31 July/);
+  assert.match(advice("west-lothian", "", "standard"), /17 December/);
+  assert.match(advice("west-lothian", "", "paid"), /5 January/);
+  assert.match(advice("west-dunbartonshire", "", "", "exempt"), /01389 737444/);
+  assert.match(advice("dundee-city", "", "", "exempt"), /paragraph 16/);
+  assert.doesNotMatch(advice("dundee-city", "", "", "student"), /paragraph 16/);
+  assert.match(advice("perth-and-kinross", "", "paid"), /January 2027/);
+  assert.match(advice("fife", "", "water", "reduction"), /water and sewerage/);
+  assert.match(advice("midlothian", "", "paid"), /couldn’t confirm/);
+  for (const area of Object.values(creditByCouncil)) {
+    assert.ok(area.note || area.phone || area.email);
+    assert.ok(paymentAdvice(area, "", "", "exempt").length);
+    assert.ok(paymentAdvice(area, "", "paid").length);
+  }
+});
+
+test("remaining account credit uses whole pennies", () => {
+  assert.deepEqual(splitCredit("60"), {cleared:60, credit:40});
+  assert.deepEqual(splitCredit("99.99"), {cleared:99.99, credit:0.01});
+  for (const invalid of ["", "0", "100", "1.234", "-1", "1e1", "NaN"]) assert.equal(splitCredit(invalid), null);
+});
+
+test("the latest notices replace early press dates and distinguish credits from refunds", () => {
+  const glasgow = creditByCouncil["glasgow-city"];
+  assert.match(glasgow.timing!, /31 January 2027/);
+  assert.match(glasgow.note!, /SGEP/);
+  assert.match(paymentAdvice(glasgow, "", "", "exempt").join(" "), /bank transfer/);
+  assert.match(paymentAdvice(glasgow, "ten", "paid").join(" "), /2027\/28/);
+  const east = creditByCouncil["east-renfrewshire"];
+  assert.match(east.url, /article\/8251/);
+  assert.match(east.timing!, /Credit added/);
+  assert.match(paymentAdvice(east, "twelve", "standard").join(" "), /last Direct Debit/);
+  assert.match(paymentAdvice(east, "", "low").join(" "), /2027\/28/);
+  assert.match(paymentAdvice(east, "", "", "student").join(" "), /letter/);
+  assert.match(creditByCouncil["dundee-city"].timing!, /Credit added/);
+  assert.match(creditByCouncil.angus.url, /angus.gov.uk\/news/);
+  for(const area of Object.values(creditByCouncil)) {
+    assert.equal("report" in area, false);
+    assert.doesNotMatch(JSON.stringify(area), /before Christmas/i);
+  }
+});
+
+test("West Lothian water balances explain both dates without sending people round in circles", () => {
+  const west = creditByCouncil["west-lothian"];
+  const advice = paymentAdvice(west, "", "water", "water").join(" ");
+  assert.match(advice, /17 December 2026/);
+  assert.match(advice, /5 January 2027/);
+  assert.doesNotMatch(advice, /choose|select/i);
+  assert.match(paymentAdvice(west,"","low","water").join(" "), /5 January/);
+  assert.match(paymentAdvice(west,"","standard","water").join(" "), /17 December/);
+  assert.doesNotMatch(paymentAdvice(creditByCouncil["east-ayrshire"], "", "", "exempt").join(" "), /15 January/);
+});
+
+test("Student flats require a property check and council-specific exclusions", () => {
+  const [[, restricted], [, ordinary], [, unsure]] = studentQuestion.choices;
+  assert.equal(studentResult(restricted).verdict, "check");
+  for (const [slug, area] of Object.entries(creditByCouncil)) {
+    const excluded = ["glasgow-city","stirling","west-dunbartonshire"].includes(slug);
+    assert.equal(studentResult(restricted,area).verdict, excluded ? "no" : "check", slug);
+    assert.equal(studentResult(ordinary,area).verdict,"yes");
+    assert.equal(studentResult(unsure,area).verdict,"check");
+    assert.match(studentResult(unsure,area).reason,/HMO/);
+  }
+});
+test("A typed pound sign is optional and invalid balances stay invalid", () => {
+  for (const s of ["60", "£60", " £ 60.00 "]) assert.deepEqual(splitCredit(s),{cleared:60, credit:40});
+  for (const s of ["£", "££60", "£0", "£100", "£1.256", "6£0"]) assert.equal(splitCredit(s),null);
 });

@@ -25,6 +25,21 @@ export const metadata = meta({
 const hub = HUBS.find((h) => h.id === "benefits")!;
 const byPath = new Map(posts.map((post) => [postPath(post.slug), post]));
 const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: string }> = {
+  "/benefits-calculator": {
+    value: "Free",
+    unit: "personal check",
+    standfirst: "Check pensions, wages and Scottish support for yourself or someone else.",
+  },
+  "/advice": {
+    value: "Free",
+    unit: "private reply",
+    standfirst: "Tell us what’s happened and we’ll explain what you can claim and who to call.",
+  },
+  "/home-energy-scotland-grants#check": {
+    value: "Home energy",
+    unit: "Free funding check",
+    standfirst: "See what help you can get for heating, windows and insulation. Find local help too.",
+  },
   "/where-to-apply-scotland": {
     value: "24",
     unit: "direct official forms",
@@ -32,10 +47,10 @@ const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: s
       "Search and jump straight to the real official form for benefits, sight loss, bus passes, grants, and free help.",
   },
   "/benefit-or-crisis-grant-rejected-scotland": {
-    value: "50% to 60%",
-    unit: "SPSO reviews overturned",
+    value: "36%",
+    unit: "of Crisis Grant decisions changed when councils looked again",
     standfirst:
-      "Exact deadlines, overturn rates, SPSO and VoiceAbility phone numbers, and copyable review wording.",
+      "Check your deadline, find free help by phone and copy the wording for your review.",
   },
   "/sight-loss-scotland": {
     value: "£3,250",
@@ -44,10 +59,10 @@ const STATIC_GUIDES: Record<string, { value: string; unit: string; standfirst: s
       "Sight loss data, large text dark mode, 2026/27 tax savings, bus pass rules and phone numbers.",
   },
   "/disability-support-scotland": {
-    value: "52% to 54%",
-    unit: "first ADP claims denied",
+    value: "67%",
+    unit: "of new ADP claims turned down, April to October 2026",
     standfirst:
-      "Real ADP approval odds, wait times, 2026/27 rates, free form help and work rights.",
+      "See how many claims get a yes, how long it takes and who can help with the form.",
   },
   "/struggling-right-now-scotland": {
     value: "52% to 89%",
@@ -110,9 +125,42 @@ export default function BenefitsPage() {
               Check who can get a Crisis Grant and how to apply.
             </Link>
           </p>
+          <section className="mb-8 grid items-center gap-5 rounded-2xl bg-[#092650] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10" aria-labelledby="benefits-check">
+            <div>
+              <h2 id="benefits-check" className="text-[26px] font-semibold leading-tight sm:text-[30px]">Find out what you could get</h2>
+              <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-[#dbe7ff]">
+                Answer a few questions about your home, pay and health. We’ll estimate Universal Credit or Pension Credit and list other help to claim. You don’t need an account.
+              </p>
+            </div>
+            <Link href="/benefits-calculator" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#ffdb82] px-6 py-3 text-[18px] font-bold text-[#092650] no-underline hover:bg-white">
+              Check my benefits <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+          <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
+            Need a warmer home? <Link className="font-semibold underline underline-offset-4" href="/home-energy-scotland-grants#check">Check home energy grants</Link> or <Link className="font-semibold underline underline-offset-4" href="/homes-and-energy">see all Homes &amp; Energy guides</Link>.
+          </p>
           <p className="mb-7 max-w-[68ch] text-[17px] leading-relaxed">
             Unsure what you can claim? <Link href="/advice" className="font-semibold underline underline-offset-4">Ask us for free benefits advice</Link> about your circumstances.
           </p>
+          <section className="pb-10" aria-labelledby="support-by-need">
+            <h2 id="support-by-need" className="text-2xl font-bold">Check what you could get</h2>
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              {[
+                ["Pension Credit", "Top up a low income at State Pension age", "The basic weekly income level is £238 for a single person or £363.25 for a couple. Income, savings, care and disability can change the amount.", "/benefits-calculator", "Estimate Pension Credit"],
+                ["Council Tax Reduction", "Help with up to 100% of your council tax", "If your income is low, you can apply whether you rent or own your home. Water charges are separate.", "/council-tax-reduction-scotland", "Check the rules and find your council"],
+                ["Child Disability Payment", "Help with care or getting around", "For a child under 16 who needs extra support. The care part pays £30.30, £76.70 or £114.60 a week. Mobility is assessed separately.", "https://www.mygov.scot/child-disability-payment/how-to-apply", "How to claim on mygov.scot"],
+                ["Pension Age Disability Payment", "£76.70 or £114.60 a week", "For people at State Pension age who need help with personal care or staying safe. Income and savings don’t affect the rate.", "https://www.mygov.scot/pension-age-disability-payment/how-to-apply", "How to claim on mygov.scot"],
+              ].map(([name, amount, detail, href, action]) => (
+                <details key={name} className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-5">
+                  <summary className="cursor-pointer text-[18px] font-semibold">
+                    {name}<span className="mt-2 block text-base text-[var(--action-text)]">{amount}</span>
+                  </summary>
+                  <p className="my-3 text-base leading-relaxed">{detail}</p>
+                  <Link href={href} className="text-base font-semibold underline underline-offset-4">{action}</Link>
+                </details>
+              ))}
+            </div>
+          </section>
           {hub.groups.map((group) => (
             <section key={group.heading} className="pb-12">
               <SectionHead eyebrow={hub.label} title={group.heading} />

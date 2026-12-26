@@ -1,5 +1,7 @@
 "use client";
 
+import { CountAfterResult } from "@/components/NewsletterSignup";
+import { BudgetLink } from "@/components/property/BudgetLink";
 import { useState } from "react";
 import { calculateLbtt, LBTT_DATA, type BuyerType } from "@/lib/lbtt/engine";
 
@@ -9,7 +11,7 @@ const money = new Intl.NumberFormat("en-GB", {
   maximumFractionDigits: 0,
 });
 
-const PRESETS = [150_000, 200_000, 250_000, 325_000, 400_000, 500_000];
+const PRESETS = [145_000, 175_000, 200_000, 250_000, 325_000, 400_000, 500_000];
 
 const BUYER_OPTIONS: Array<{ id: BuyerType; label: string; hint: string }> = [
   { id: "standard", label: "Moving home", hint: "0% up to £145,000" },
@@ -21,8 +23,9 @@ export default function LbttCalculator() {
   const [priceInput, setPriceInput] = useState("250000");
   const [buyerType, setBuyerType] = useState<BuyerType>("standard");
 
-  const parsed = Number(priceInput.replace(/[^0-9.]/g, ""));
-  const result = calculateLbtt(Number.isFinite(parsed) ? parsed : 0, buyerType);
+  const parsed = Number(priceInput);
+  const valid = /^\d+$/.test(priceInput) && parsed > 0 && parsed <= 99999999;
+  const result = calculateLbtt(valid ? parsed : 0, buyerType);
 
   return (
     <section
@@ -40,19 +43,24 @@ export default function LbttCalculator() {
               type="text"
               inputMode="numeric"
               value={priceInput}
-              onChange={(e) => setPriceInput(e.target.value.replace(/[^0-9]/g, ""))}
+              aria-invalid={!valid}
+              onChange={(e) => {
+                const raw = e.target.value.trim().replace(/^£/, "");
+                setPriceInput(/^\d{1,3}(,\d{3})+$/.test(raw) ? raw.replaceAll(",", "") : raw);
+              }}
               placeholder="250000"
               className="ui min-h-12 w-full max-w-[280px] rounded-[var(--r-s)] border border-[var(--rule-strong)] bg-[var(--paper)] px-4 text-[18px] font-[600] tnum text-[var(--ink)] outline-none focus:border-[var(--brand)]"
             />
           </div>
 
+          {!valid && <p className="mt-2 text-[var(--bad-text)]">Enter a whole price between £1 and £99,999,999.</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {PRESETS.map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => setPriceInput(String(preset))}
-                className={`ui cursor-pointer rounded-full border px-3 py-1 text-[13.5px] font-[560] tnum transition-colors ${
+                className={`ui cursor-pointer rounded-full border px-3 py-1 text-[15px] font-[560] tnum transition-colors ${
                   result.price === preset
                     ? "border-[var(--brand)] bg-[var(--brand)] text-white"
                     : "border-[var(--rule)] bg-[var(--paper)] text-[var(--ink-2)] hover:border-[var(--brand)]"
@@ -81,15 +89,15 @@ export default function LbttCalculator() {
                     }`}
                   >
                     <span className="block text-[15px] font-[620] text-[var(--ink)]">{opt.label}</span>
-                    <span className="mt-1 block text-[13px] leading-[1.35] text-[var(--muted)]">{opt.hint}</span>
+                    <span className="mt-1 block text-[15px] leading-[1.35] text-[var(--muted)]">{opt.hint}</span>
                   </button>
                 );
               })}
             </div>
           </fieldset>
 
-          <div className="mt-7 overflow-x-auto">
-            <table className="w-full min-w-[400px] text-[14.5px]">
+          {valid && <div className="mt-7 overflow-x-auto">
+            <table className="w-full min-w-[400px] text-[15px]">
               <thead>
                 <tr className="border-b border-[var(--rule)] text-left text-[var(--muted)]">
                   <th className="py-2.5 pr-4 font-[560]">Band</th>
@@ -125,12 +133,12 @@ export default function LbttCalculator() {
                 )}
               </tbody>
             </table>
-          </div>
+          </div>}
         </div>
 
-        <aside className="rounded-[var(--r-m)] bg-[var(--deep)] p-6 text-[var(--deep-ink)]">
+        {valid && <aside aria-live="polite" className="rounded-[var(--r-m)] bg-[var(--deep)] p-6 text-[var(--deep-ink)]">
           <p className="kicker text-[var(--hero-muted)]">Estimated LBTT to pay</p>
-          <p className="display-stat mt-2 text-[clamp(38px,5vw,56px)] tnum text-white">
+          <p className="display-stat mt-2 break-words text-[clamp(28px,4vw,46px)] tnum text-white">
             {money.format(result.totalTax)}
           </p>
           <p className="mt-2 text-[15px] text-[var(--hero-muted)]">
@@ -140,7 +148,7 @@ export default function LbttCalculator() {
 
           <dl className="mt-5 space-y-2.5 border-t border-white/15 pt-4 text-[15px]">
             <div className="flex justify-between gap-4">
-              <dt className="text-[var(--hero-muted)]">Standard LBTT</dt>
+              <dt className="text-[var(--hero-muted)]">{buyerType === "first-time" ? "LBTT after relief" : "Standard LBTT"}</dt>
               <dd className="m-0 font-[600] tnum text-white">{money.format(result.baseTax)}</dd>
             </div>
             {buyerType === "first-time" && (
@@ -157,12 +165,16 @@ export default function LbttCalculator() {
             )}
           </dl>
 
-          <p className="mt-5 border-t border-white/15 pt-4 text-[13.5px] leading-[1.5] text-[var(--hero-muted)]">
+          <p className="mt-5 border-t border-white/15 pt-4 text-[15px] leading-[1.5] text-[var(--hero-muted)]">
             Calculated in your browser using Revenue Scotland residential LBTT bands and the 8% ADS rate
             effective from {LBTT_DATA.adsEffectiveFrom}.
           </p>
-        </aside>
+          <BudgetLink start={{ price: result.price, buyer: buyerType }} className="mt-5 block rounded-lg bg-white p-3 text-center font-semibold !text-[var(--deep)]">
+            Add your deposit, fees and bills →
+          </BudgetLink>
+        </aside>}
       </div>
+      {valid && <CountAfterResult />}
     </section>
   );
 }

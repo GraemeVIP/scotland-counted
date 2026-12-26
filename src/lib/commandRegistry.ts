@@ -10,6 +10,8 @@
  * Command.tsx imports the Item type with `import type`, which is erased at
  * compile time and does not pull this module back into the main bundle.
  */
+import { funding } from "./funding/guides.ts";
+import { guides } from "./lbtt/guides.ts";
 import { councils } from "@/lib/data/councils";
 import { constituencies } from "@/lib/data/constituencies";
 import { indicators, lifeExpectancy, deprivation } from "@/lib/data/indicators";
@@ -40,6 +42,7 @@ export type Item = {
  * alone is short, and people search in their own words ("no money", "appeal").
  */
 const NAV_KEYWORDS: Record<string, string> = {
+  "/homes-and-energy": "buying house moving property heating energy bills grants home costs",
   "/advice": "free confidential advice Scotland ask a question email help with money benefits debt rent housing energy bills work employment family consumer rights complaints",
   "/struggling-right-now-scotland": "urgent help emergency cash no money food bank today crisis bills skint",
   "/suicide-scotland-statistics-and-support": "suicide mental health samaritans breathing space helpline crisis cope suicidal statistics",
@@ -153,6 +156,24 @@ const CORE: Item[] = [
     group: "Main pages",
     keywords: "mansion tax scotland council tax band i band j high value dwellings bill dementia exemption",
   },
+  ...Object.entries(funding).map(([key, page]) => ({
+    label: page.title,
+    href: page.href,
+    group: key === "funding" ? ("Free tools" as const) : ("Main pages" as const),
+    keywords: `${page.label} ${page.intro} ${key === "funding" ? "funding checker help heating grants" : ""}`,
+  })),
+  {
+    label: "Home Report cost Scotland",
+    href: guides.report.href,
+    group: "Free tools",
+    keywords: "survey VAT home value report fees seller",
+  },
+  ...[guides.costs, guides.fees, guides.first, guides.second].map(({ href, label, detail }) => ({
+    href,
+    label,
+    group: "Free tools" as const,
+    keywords: `${detail} buying property conveyancing Scotland mortgage stamp duty LBTT ADS`,
+  })),
   {
     label: "LBTT calculator Scotland (Stamp Duty)",
     href: "/lbtt-calculator-scotland",
@@ -202,8 +223,12 @@ function menuIndex() {
       if (!index.has(href)) index.set(href, { label, section: hub.id, group: hub.label });
     };
     add(hub.href, `${hub.label}: every page`);
-    for (const group of hub.groups) for (const item of group.items) add(item.href, item.label);
-    add(hub.feature.href, hub.feature.title);
+    for (const group of hub.groups) {
+      for (const item of group.items) {
+        if (!item.secondary && item.href.startsWith("/")) add(item.href, item.label);
+      }
+    }
+    if (!hub.feature.href.includes("#")) add(hub.feature.href, hub.feature.title);
   }
   return index;
 }

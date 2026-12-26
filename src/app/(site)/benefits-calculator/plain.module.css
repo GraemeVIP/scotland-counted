@@ -1,0 +1,178 @@
+.wrapper,
+.group,
+.stack,
+.pair,
+.field {
+  min-width: 0;
+}
+.wrapper p,
+.group p {
+  line-height: 1.5;
+  font-size: 17px;
+  margin: 10px 0 16px;
+  color: var(--ink-2);
+}
+.group {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid var(--control-border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.group legend,
+.wrapper legend {
+  font-weight: 700;
+  padding: 0 6px;
+}
+.wrapper fieldset {
+  min-width: 0;
+  margin: 18px 0;
+}
+.field,
+.group label {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  margin: 14px 0;
+  color: var(--ink);
+}
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 54px;
+  border: 1.5px solid var(--control-border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 12px;
+  text-align: left;
+  padding: 11px 12px;
+  margin-top: 6px;
+  font: inherit;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.field span {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.stack {
+  display: grid;
+  gap: 9px;
+  margin: 14px 0;
+}
+.stack label,
+.stack button,
+.group button.secondary,
+.wrapper .secondary,
+.next,
+.link {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: 52px;
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 17px;
+  font-weight: 580;
+  line-height: 1.35;
+  border: 1.5px solid var(--control-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+.stack label:has(input:checked),
+.stack button[aria-pressed="true"] {
+  background: var(--action-tint);
+  border-color: var(--action-text);
+  color: var(--action-text);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.stack input {
+  flex: none;
+  accent-color: var(--action);
+  width: 22px;
+  height: 22px;
+}
+.wrapper .next,
+.group .next,
+.wrapper .secondary,
+.link {
+  justify-content: center;
+  text-align: center;
+  margin-top: 14px;
+  min-height: 54px;
+  color: var(--action-text);
+}
+.wrapper .next,
+.group .next {
+  background: var(--action);
+  color: var(--action-ink);
+  border-color: var(--action);
+  font-weight: 700;
+}
+.wrapper button:disabled {
+  background: var(--paper-3);
+  color: var(--ink-2);
+  border-color: var(--rule);
+  cursor: default;
+}
+.link {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 6px;
+}
+.wrapper .summary,
+.group .summary {
+  background: var(--action-tint);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 16px 0;
+}
+.summary p:last-child {
+  margin-bottom: 0;
+}
+.wrapper summary {
+  cursor: pointer;
+  color: var(--action-text);
+  font-weight: 650;
+  padding: 14px 0;
+  min-height: 48px;
+}
+.wrapper details {
+  font-size: 17px;
+}
+@media (max-width: 550px) {
+  .group {
+    padding: 12px;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .pair .field {
+    margin: 8px 0;
+  }
+  .stack label,
+  .stack button {
+    padding: 12px;
+  }
+}

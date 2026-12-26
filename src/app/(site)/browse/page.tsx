@@ -4,7 +4,8 @@ import { meta } from "@/lib/seo";
 import { ABOUT, EVIDENCE, HUBS, hubColor } from "@/lib/data/navigation";
 import { councilsByLevel } from "@/lib/data/councils";
 import { constituencies } from "@/lib/data/constituencies";
-import { posts } from "@/lib/data/posts";
+import { postsByDate } from "@/lib/data/posts";
+import { groupByTopic, topicColor } from "@/lib/data/topics";
 import { indicators } from "@/lib/data/indicators";
 import { mps } from "@/lib/data/mps";
 import { holyroodConstituencies, holyroodRegions } from "@/lib/data/holyrood";
@@ -195,7 +196,7 @@ export default function Browse() {
                     {group.items.map((item) => (
                       <li key={item.href}>
                         <Link href={item.href} className="text-[16.5px]">
-                          {item.label}
+                          {item.label}{item.tag === "GOV.UK" && " (GOV.UK)"}
                         </Link>
                       </li>
                     ))}
@@ -227,15 +228,22 @@ export default function Browse() {
           <p className="text-[17px] text-[var(--ink-2)] leading-[1.6] max-w-[62ch] mb-5">
             Short, plain English answers to the questions people ask most.
           </p>
-          <ul className="space-y-2.5 max-w-[760px]">
-            {posts.map((p) => (
-              <li key={p.slug}>
-                <Link href={postPath(p.slug)} className="text-[17px]">
-                  {p.title}
-                </Link>
-              </li>
+          <div className="gap-x-12 md:columns-2">
+            {groupByTopic(postsByDate()).map(({ topic, items }) => (
+              <div key={topic.id} className="mb-8 break-inside-avoid border-t-[3px] pt-3" style={{ borderColor: topicColor(topic) }}>
+                <h3 className="mb-3 text-[20px] font-[640] leading-[1.25]">{topic.name}</h3>
+                <ul className="space-y-2.5">
+                  {items.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={postPath(p.slug)} className="text-[17px]">
+                        {p.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section className="pt-12">

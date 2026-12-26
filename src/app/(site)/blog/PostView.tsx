@@ -1,3 +1,4 @@
+import CreditTracker from "@/components/winter/CreditTracker";
 import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
@@ -16,7 +17,7 @@ import { postBodies } from "@/content/posts";
 import Faq from "@/components/Faq";
 import QuickAnswer from "@/components/QuickAnswer";
 import { QuickTake } from "@/components/ExpenseKit";
-import { postPath } from "@/lib/routeMap";
+import { COUNCIL_SEARCH_NAMES, councilTaxPath, postPath } from "@/lib/routeMap";
 import ComparePromo from "@/components/ComparePromo";
 import ElectricityPromo from "@/components/ElectricityPromo";
 import CrisisGrantCheck from "@/components/CrisisGrantCheck";
@@ -24,7 +25,7 @@ import CrisisGrantNav from "@/components/CrisisGrantNav";
 import grantStyles from "@/components/CrisisGrantCheck.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ExpenseStoryRail } from "@/components/ExpenseStoryRail";
-import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
+import { EXPENSE_STORY_SLUGS, getExpenseStory } from "@/lib/data/expenseStories";
 import { nudgesFor, readNextFor } from "@/lib/data/nudges";
 import { KeepReading } from "@/components/KeepReading";
 
@@ -53,6 +54,10 @@ const COMPARE_POSTS: Record<string, string | null> = {
   "east-vs-west-dunbartonshire": "west-dunbartonshire",
 };
 
+function articleCard(path: string, date: string) {
+  return `/og?path=${encodeURIComponent(path)}&v=photo-${date}`;
+}
+
 export function postMetadata(slug: string) {
   const post = getPost(slug);
   if (!post) return {};
@@ -64,7 +69,8 @@ export function postMetadata(slug: string) {
     type: "article",
     published: post.date,
     modified: post.updated ?? post.date,
-    image: `/og?path=${encodeURIComponent(path)}`,
+    // Refresh cached cards when the photograph or article changes.
+    image: articleCard(path, post.updated ?? post.date),
     imageAlt: post.title,
     imageWidth: 1200,
     imageHeight: 630,
@@ -86,7 +92,10 @@ export function PostView({ slug }: { slug: string }) {
   if (!post || !Body) notFound();
 
   const category = getPostCategory(post.category);
-  const isExpenseStory = EXPENSE_STORY_SLUGS.has(post.slug);
+  const story = getExpenseStory(post.slug);
+  const isExpenseStory = Boolean(story);
+  const local = story?.person;
+  const council = local?.councilSlug;
   const showCompare = COMPARE_POSTS[post.slug] !== undefined || post.category === "poverty-explained";
   // The compare box already sits below these pages, so their tool is a different one.
   const { tool, bridge } = nudgesFor(post.slug, showCompare ? ["/compare-areas"] : []);
@@ -101,9 +110,24 @@ export function PostView({ slug }: { slug: string }) {
     .map((id) => sourcesById[id])
     .filter((source): source is Source => Boolean(source));
 
+  const energyGuide = slug === "100-energy-payment-scotland";
+  const paymentNotes: Record<string, string> = {
+    "energy-payment-extension-scotland": "How councils use the tax bill to pay the £100.",
+    "lothian-vjb-council-tax": "The values for bands A to H in April 1991.",
+    "moray-valuation-bands": "Where to find the band on your bill.",
+  };
   const grantGuide = slug === "crisis-grant-scotland-how-to-apply";
+  const path = postPath(post.slug);
+  const share = (
+    <SharePage
+      title={post.title}
+      text={post.title}
+      path={path}
+      articleImage={articleCard(path, post.updated ?? post.date)}
+    />
+  );
   const publication = (
-    <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
+    <div className="flex flex-wrap items-start justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
       <div className="grid gap-2">
         <p className="text-[15px] text-[var(--muted)]">
           <span className="whitespace-nowrap">Scotland Counted</span>{" "}
@@ -125,7 +149,7 @@ export function PostView({ slug }: { slug: string }) {
           )}
         </p>
       </div>
-      <SharePage title={post.title} text={post.description} />
+      <div className="w-[334px] max-w-full">{share}</div>
     </div>
   );
   const photo = post.image && (
@@ -137,8 +161,8 @@ export function PostView({ slug }: { slug: string }) {
       objectPosition={post.image.objectPosition}
       creditLabel={post.image.creditLabel}
       loading="eager"
-      className={grantGuide ? "min-w-0" : "mt-9 sm:mt-11 max-w-[1240px] mx-auto"}
-      sizes={grantGuide ? "(min-width: 1232px) 485px, (min-width: 900px) 42vw, 94vw" : "(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"}
+      className={grantGuide || energyGuide ? "min-w-0" : "mt-9 sm:mt-11 max-w-[1240px] mx-auto"}
+      sizes={energyGuide ? "(min-width: 1024px) 430px, 94vw" : grantGuide ? "(min-width: 1232px) 485px, (min-width: 900px) 42vw, 94vw" : "(min-width: 1536px) 1240px, (min-width: 1024px) calc(100vw - 112px), calc(100vw - 40px)"}
     />
   );
 
@@ -167,7 +191,42 @@ export function PostView({ slug }: { slug: string }) {
 
       <Page>
         <article className={`max-w-[1240px] mx-auto ${grantGuide ? grantStyles.page : ""}`}>
-          {grantGuide ? (
+          {energyGuide ? (
+            <div className="mx-auto max-w-[1120px]">
+              <header className="mt-6 sm:mt-9">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link href={`/blog/category/${post.category}`} className="chip no-underline">{category?.name}</Link>
+                  <span className="ui text-[15px] font-semibold text-[var(--ink-2)]">Checked {fmtDate(post.checked ?? post.date)}</span>
+                </div>
+                <h1 className="h1 mt-4 max-w-[30ch] text-[clamp(34px,4.6vw,62px)]">{post.title}</h1>
+                <p className="mt-4 max-w-[64ch] text-[clamp(18px,2vw,21px)] leading-[1.5] text-[var(--ink-2)]">{post.standfirst}</p>
+                <nav aria-label="Payment checks" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[17px] font-semibold">
+                  <a href="#eligibility" className="btn btn-primary">Check if I qualify <span aria-hidden="true">→</span></a>
+                  <a href="#council-check" className="py-2 text-[var(--action-text)] underline underline-offset-4">Check my council’s dates</a>
+                </nav>
+                <div className="mt-5">{share}</div>
+              </header>
+              <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
+                <div className="min-w-0">
+                  <CreditTracker />
+                  <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+                </div>
+                <aside className="grid min-w-0 gap-5 lg:mt-7" aria-label="Quick answer">
+                  {photo}
+                  {post.quickAnswer && <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
+                    <h2 className="text-[22px] font-semibold">£100 per home</h2>
+                    <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">{post.quickAnswer.detail}</p>
+                    <dl className="my-3 divide-y divide-[var(--rule)]">
+                      {post.quickAnswer.rows?.map(({label,value}) => <div key={label} className="py-3 text-base">
+                        <dt className="font-semibold">{label}</dt><dd className="mt-1 text-[var(--ink-2)]">{value}</dd>
+                      </div>)}
+                    </dl>
+                    <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#eligibility">Check if you qualify</a>
+                  </div>}
+                </aside>
+              </div>
+            </div>
+          ) : grantGuide ? (
             <>
               <header className="mt-6 grid items-center gap-6 sm:mt-9 min-[900px]:grid-cols-[1.2fr_1fr] min-[900px]:gap-10">
                 <div>
@@ -189,6 +248,7 @@ export function PostView({ slug }: { slug: string }) {
                     <a className="btn btn-ghost justify-center max-sm:w-full" href="#numbers">Council phone numbers <span aria-hidden="true">↓</span></a>
                     <a className="text-base font-semibold text-[var(--action-text)] underline underline-offset-4" href="#what-it-is">Read the guide</a>
                   </div>
+                  <div className="mt-5">{share}</div>
                 </div>
                 {photo}
               </header>
@@ -223,11 +283,6 @@ export function PostView({ slug }: { slug: string }) {
                   {post.title}
                 </h1>
                 <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
-                {post.slug === "100-energy-payment-scotland" && (
-                  <a href="#council-check" className="mt-5 inline-block rounded-[var(--r-s)] bg-[var(--action)] px-5 py-3 text-[17px] font-semibold text-[var(--action-ink)]">
-                    Check my council’s £100 payment date
-                  </a>
-                )}
                 {post.quickTake && (
                   <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
                     <QuickTake
@@ -245,11 +300,20 @@ export function PostView({ slug }: { slug: string }) {
             </>
           )}
 
-          {!grantGuide && post.quickAnswer && (
+          {!energyGuide && !grantGuide && post.quickAnswer && (
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
 
-          {!grantGuide && photo}
+          {!energyGuide && !grantGuide && photo}
+
+          {!energyGuide && !grantGuide && (
+            <p className="mx-auto mt-4 max-w-[1120px] text-base">
+              Would you read a free email from us?{" "}
+              <a href="#the-count" className="font-semibold text-[var(--action-text)] underline underline-offset-4">
+                Register your interest in The Count
+              </a>
+            </p>
+          )}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
             {grantGuide ? (
@@ -266,7 +330,6 @@ export function PostView({ slug }: { slug: string }) {
             ) : <ArticleToc items={post.toc} />}
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
-              {!grantGuide && post.category === "money-and-bills" && <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />}
             </div>
           </div>
           {grantGuide && (
@@ -276,11 +339,33 @@ export function PostView({ slug }: { slug: string }) {
                 <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">Find your council, check your chances and write an editable letter as you answer.</p>
               </div>
               <CrisisGrantCheck guide />
-              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} />
-              {publication}
             </>
           )}
+          <div className="mx-auto max-w-[1120px]">
+            {grantGuide || energyGuide ? publication : (
+              <div className="no-print mt-8 border-t border-[var(--rule)] pt-5">{share}</div>
+            )}
+          </div>
+          {!energyGuide && (
+            <div className="mx-auto max-w-[1120px]">
+              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+            </div>
+          )}
         </article>
+
+        {council && local?.seat && (
+          <nav aria-label="Local guides and expenses" className="mx-auto my-8 max-w-[940px] border-y border-[var(--rule)] py-5">
+            <h2 className="text-[22px] font-semibold">More about {COUNCIL_SEARCH_NAMES[council]}</h2>
+            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-3 text-[16px] font-medium text-[var(--action-text)] underline-offset-4">
+              <Link className="underline" href={`/areas/${council}`}>{COUNCIL_SEARCH_NAMES[council]} area guide</Link>
+              <Link className="underline" href={councilTaxPath(council)}>{COUNCIL_SEARCH_NAMES[council]} council tax bands</Link>
+              <Link className="underline" href={`/mp-expenses-scotland/search?mp=${local.seat}`}>Search expenses for {local.name}</Link>
+              {post.slug === "kilmarnock-mp-23437-electricity-bill" && (
+                <Link className="underline" href="/electricity-cost-calculator-scotland">Work out your electricity costs</Link>
+              )}
+            </div>
+          </nav>
+        )}
 
         <AdvicePromotion inline />
 
@@ -334,8 +419,7 @@ export function PostView({ slug }: { slug: string }) {
                     <span className="tnum text-[var(--muted)] mr-2">{String(index + 1).padStart(2, "0")}</span>
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-[580] text-[var(--ink)]">
                       {source.title}
-                    </a>{" "}
-, {source.publisher}. {source.used}
+                    </a>, {source.publisher}. {energyGuide ? paymentNotes[source.id] ?? source.used : source.used}
                     {source.derivation && (
                       <span className="block mt-1 text-[15px] text-[var(--muted)]">
                         How we used it: {source.derivation}
@@ -348,7 +432,7 @@ export function PostView({ slug }: { slug: string }) {
           </section>
         )}
 
-        <AuthorBio className="mt-14 max-w-[1040px] mx-auto" />
+        <AuthorBio className="mt-14 max-w-[1040px] mx-auto" paymentGuide={energyGuide} />
 
         {related.length > 0 && (
           <section className="pt-14 max-w-[1120px] mx-auto" aria-labelledby="read-next-heading">

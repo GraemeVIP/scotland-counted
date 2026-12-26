@@ -83,6 +83,8 @@ export function renderPostOg(slug: string) {
 
   const category = getPostCategory(post.category);
   const expenseStory = getExpenseStory(slug);
+  // The share renderer needs JPEG or PNG. Keep a JPEG of each WebP lead by slug.
+  const photoPath = post.shareImage?.src ?? `/images/share/${post.slug}.jpg`;
 
   if (expenseStory) {
     return ogInvestigationCard({
@@ -97,7 +99,8 @@ export function renderPostOg(slug: string) {
       title: expenseStory.cardTitle ?? post.title,
       stat: expenseStory.stat,
       statTone: expenseStory.slug === "meghan-gallacher-msp-low-expenses" ? "good" : "bad",
-      photoPath: post.shareImage?.src ?? null,
+      photoPath,
+      widePhoto: slug === "energy-minister-michael-shanks-flights-rutherglen",
       person: expenseStory.person
         ? {
             name: expenseStory.person.name,
@@ -113,7 +116,8 @@ export function renderPostOg(slug: string) {
     eyebrowColor: category?.colorOnDark ?? "#6db5fc",
     title: post.title,
     subtitle: post.description,
-    photoPath: post.shareImage?.src ?? null,
+    photoPath,
+    widePhoto: !post.shareImage || slug === "100-energy-payment-scotland",
   });
 }
 
@@ -312,6 +316,15 @@ function renderStaticRouteOg(path: string) {
         stat: "70,946",
         statTone: "accent",
         photoPath: "/images/share/mp-msp-receipt-finder-scotland.jpg",
+      });
+
+    case "/benefits-calculator":
+      return ogInvestigationCard({
+        eyebrow: "Money and benefits",
+        eyebrowColor: "#6db5fc",
+        title: "Scottish benefits calculator",
+        subtitle: "Check what your household could get, from help with rent and childcare to Pension Credit.",
+        photoPath: "/images/share/benefits-check-glasgow.jpg",
       });
 
     case "/warm-home-discount-scotland":

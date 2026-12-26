@@ -10,6 +10,8 @@ const PATHS: Record<HubId | "explainers" | "search" | "pin" | "person" | "book" 
   money: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm2.4 5.6A2.4 2.4 0 0 0 10.2 10v5.2c0 .7-.3 1.3-.9 1.8h5.8M8.8 12.6h4.4",
   // A heart.
   benefits: "M12 20s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z",
+  // A roof and a lightning bolt.
+  homes: "M2 11 12 3l10 8M5 9v11h14V9M13 9l-4 5h4l-2 4 5-6h-4l1-3",
   // A house.
   tax: "M4 10.5 12 4l8 6.5M6 9v10h12V9M10 19v-5h4v5",
   // A map pin.

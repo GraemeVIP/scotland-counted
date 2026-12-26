@@ -15,6 +15,20 @@ export type Term = {
 };
 
 export const terms: Term[] = [
+  { id: "lbtt", term: "LBTT", def: "Land and Buildings Transaction Tax. This is the tax you may pay when you buy a home or land in Scotland." },
+  { id: "ads", term: "Additional Dwelling Supplement", def: "An extra tax you may owe when you buy a home and still own another one. You may see it called ADS." },
+  { id: "valuation", term: "Valuation", def: "An estimate of what a home is worth. A bank uses its own figure to decide how much it will lend." },
+  { id: "conveyancing", term: "Conveyancing", def: "The legal work to move a home from the name of the seller into the name of the buyer." },
+  { id: "outlays", term: "Outlays", def: "Bills your solicitor pays for you and adds to your bill, such as the fee to put your name on the land register." },
+  { id: "buyer-relief", term: "First time buyer relief", def: "A cut in Scottish property tax for people who qualify when they buy their first home." },
+  { id: "vat", term: "VAT", def: "Value Added Tax. A firm may include this tax in its price or add it to the bill at the end." },
+  { id: "epc", term: "Energy Performance Certificate", def: "A report, often called an EPC, that rates how well a home uses energy and lists ways to cut waste." },
+  { id: "eco4", term: "ECO4", def: "The fourth Energy Company Obligation scheme. It puts a duty on large energy firms to help some homes use less heat and power." },
+  { id: "solar-pv", term: "Solar PV", def: "Panels that turn light into electricity. PV stands for photovoltaic. Other solar panels heat water instead." },
+  { id: "rural-uplift", term: "Rural uplift", def: "Extra help with the cost of work in some rural or island homes. The scheme checks the address." },
+  { id: "cavity-wall", term: "Cavity wall", def: "A wall built in two layers with a gap between them. A firm can check if it is safe to fill the gap to keep heat in." },
+  { id: "secondary-glazing", term: "Secondary glazing", def: "An extra pane of glass fitted inside your window. You keep the old window in place." },
+  { id: "warmworks", term: "Warmworks", def: "The team that runs Warmer Homes Scotland. It checks your home and arranges work through firms it approves." },
   {
     id: "ahc",
     term: "After housing costs",
@@ -394,6 +408,12 @@ export const terms: Term[] = [
     tech: "At Holyrood, parties often put forward amendments to the main motion in a debate. If an amendment passes, its words are added to the motion before the final vote on the whole motion.",
   },
   {
+    id: "amendments",
+    term: "Amendments",
+    def: "Changes someone wants to make to a motion or a new law. Members vote on each change before the final vote.",
+    tech: "At Holyrood, parties often put forward amendments to the main motion in a debate. If an amendment passes, its words are added to the motion before the final vote on the whole motion.",
+  },
+  {
     id: "decision-time",
     term: "Decision Time",
     def: "The time on most sitting days, usually around 5pm, when MSPs vote on everything they debated that day.",
@@ -403,6 +423,12 @@ export const terms: Term[] = [
     id: "abstain",
     term: "Abstain",
     def: "To take part in a vote without saying yes or no.",
+    tech: "At Holyrood an abstention is recorded by name. It does not count towards the yes or the no total, so it cannot change whether a vote passes.",
+  },
+  {
+    id: "abstained",
+    term: "Abstained",
+    def: "Took part in a vote without saying yes or no.",
     tech: "At Holyrood an abstention is recorded by name. It does not count towards the yes or the no total, so it cannot change whether a vote passes.",
   },
   {
@@ -1431,6 +1457,94 @@ export const terms: Term[] = [
     tech: "One small study can be a fluke. Meta-analyses combine data from many independent clinical trials into one large check, separating hard proof from opinion.",
   },
   {
+    id: "overdose",
+    term: "overdose",
+    def: "When someone takes more of a drug than their body can cope with. They can pass out or stop breathing.",
+    tech: "It can happen by accident. Phone 999 straight away.",
+  },
+  {
+    id: "drug-treatment",
+    term: "drug treatment",
+    def: "Help to cut down or stop taking drugs. It can be medicine, talking to someone or both.",
+    tech: "You can ask your GP or go straight to a local drug service.",
+  },
+  {
+    id: "in-custody",
+    term: "custody",
+    def: "Being held in a police cell or in prison.",
+  },
+  {
+    id: "rehab",
+    term: "rehab",
+    def: "A place where you stay for a while to get help to stop taking drugs or drinking.",
+  },
+  {
+    id: "outreach-team",
+    term: "outreach team",
+    def: "Workers who go out and find people who need help. They don’t wait for them to come in.",
+  },
+  {
+    id: "home-office",
+    term: "Home Office",
+    def: "The part of the UK Government in charge of drug laws, police and borders.",
+  },
+  {
+    id: "chest-compressions",
+    term: "chest compressions",
+    def: "Pushing hard and fast on the middle of someone’s chest to keep blood moving. It’s part of CPR.",
+  },
+  {
+    id: "audit-scotland",
+    term: "Audit Scotland",
+    def: "The team that checks how public money gets spent in Scotland.",
+  },
+  {
+    id: "per-capita",
+    term: "per capita",
+    def: "For each person. It lets you compare a small country with a big one fairly.",
+  },
+  {
+    id: "buprenorphine",
+    term: "buprenorphine",
+    def: "A medicine that stops heroin cravings and sickness. It’s harder to overdose on than methadone.",
+    tech: "Taken as a tablet, or as an injection that lasts a week or a month.",
+  },
+  {
+    id: "opioid-problem",
+    term: "opioid problem",
+    def: "When someone can’t easily stop using heroin or drugs like it.",
+    tech: "Public Health Scotland calls this opioid dependence. The European agency counts high risk opioid use. The two aren’t exactly the same.",
+  },
+  {
+    id: "drug-death-rate",
+    term: "drug death rate",
+    def: "How many people die from drugs out of the same number of people in each place. It makes big and small countries fair to compare.",
+  },
+  {
+    id: "naloxone",
+    term: "naloxone",
+    def: "A medicine that can bring someone back from an overdose of heroin or a drug like it.",
+    tech: "It comes as a nose spray or an injection. It wears off, so always phone 999 too. It’s free in Scotland.",
+  },
+  {
+    id: "opioid",
+    term: "opioids",
+    def: "Drugs like heroin, methadone and morphine. They dull pain and can slow your breathing until it stops.",
+    tech: "Some are medicines and some are sold on the street. Taking them with other drugs or alcohol makes them more dangerous.",
+  },
+  {
+    id: "methadone",
+    term: "methadone",
+    def: "A medicine that stops the cravings and sickness when someone is dependent on heroin.",
+    tech: "Taken as a drink, usually every day. It can be dangerous in the wrong dose, so a chemist or clinic keeps an eye on it.",
+  },
+  {
+    id: "nitazenes",
+    term: "nitazenes",
+    def: "Very strong drugs made in a lab. A tiny amount can kill.",
+    tech: "They’ve been found mixed into other drugs, so people often don’t know they’ve taken them. Naloxone works on them but more than one dose may be needed.",
+  },
+  {
     id: "cbt",
     term: "CBT",
     def: "Cognitive Behavioural Therapy. A practical talking therapy that helps spot unhelpful thought loops and change daily habits.",
@@ -1481,7 +1595,7 @@ export const terms: Term[] = [
   {
     id: "public-health-scotland",
     term: "Public Health Scotland",
-    def: "Scotland's official public health body. It collects and publishes the raw CSV numbers on A&E waits, waiting lists, cancer targets and cancelled operations.",
+    def: "The part of the NHS that keeps Scotland’s health numbers. It counts things like A&E waits, waiting lists and drug deaths.",
     tech: "Open data files are published on opendata.nhs.scot under the Open Government Licence.",
   },
   {
@@ -1540,6 +1654,42 @@ export const terms: Term[] = [
     term: "Probable suicide",
     def: "How National Records of Scotland counts suicides. It includes deaths ruled as intentional self-harm plus deaths where intent could not be proved for sure.",
     tech: "NRS groups intentional self-harm and events of undetermined intent together to give a consistent Scottish yearly total.",
+  },
+  {
+    id: "standing-charges",
+    term: "Standing charges",
+    def: "Daily energy fees charged just for staying connected to the power or gas grid, even when you use no energy at all.",
+    tech: "Separate from the unit price paid for each kWh used. Business out of contract standing charges can be far higher than home rates.",
+  },
+  {
+    id: "energy-ombudsman",
+    term: "Energy Ombudsman",
+    def: "The free, independent referee that settles energy bill disputes between customers and suppliers when talks break down.",
+    tech: "Covers homes, microbusinesses and small businesses. Its rulings are binding on the energy firm if the customer accepts them.",
+  },
+  {
+    id: "business-questions",
+    term: "Business Questions",
+    def: "A weekly House of Commons session where MPs ask the Leader of the House to make time for a debate on an issue.",
+    tech: "Recorded in Hansard under Business of the House, usually every Thursday morning when the Commons sits.",
+  },
+  {
+    id: "early-day-motions",
+    term: "Early Day Motions",
+    def: "Short formal proposals tabled by MPs in the House of Commons to put an issue on the public record and gather backing from other MPs.",
+    tech: "Few Early Day Motions are debated, but MPs use them to highlight local campaigns or call for action.",
+  },
+  {
+    id: "half-hourly-meter",
+    term: "Half hourly meter",
+    def: "A commercial power meter that sends usage readings every 30 minutes, normally fitted in bigger business sites with heavier power loads.",
+    tech: "Classified separately from standard non half hourly meters. Out of contract standing charges on half hourly meters can exceed £30 a day.",
+  },
+  {
+    id: "deemed-contract",
+    term: "Deemed contract",
+    def: "A costly default energy plan that kicks in automatically when a firm moves into a building and uses power without signing a fixed contract.",
+    tech: "Deemed business rates are usually far higher than fixed deals, though Ofgem rules normally let deemed customers switch supplier at any time.",
   },
 ];
 

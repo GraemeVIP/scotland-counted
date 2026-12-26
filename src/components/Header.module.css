@@ -33,22 +33,18 @@
   padding-inline: 7px;
   transition: color .15s, background-color .15s;
 }
-.navigation button { gap: 4px; }
+.navigation .hub { min-height: 44px; gap: 4px; color: var(--ink-2); cursor: pointer; }
+.navigation .hub[data-active="true"] { color: var(--action-text); background: var(--action-tint); }
+.navigation .hub:focus-visible { outline: 2px solid var(--action-text); outline-offset: 1px; }
 .navigation button svg { opacity: .65; transition: transform .18s; }
 .navigation button[aria-expanded="true"] svg { transform: rotate(180deg); }
 .navigation a, .icon { color: var(--ink-2); }
 .navigation :is(a,button):hover,
 .actions :is(.advertise,.icon):hover,
-.navigation button:is([aria-expanded="true"],[data-active="true"]),
+.navigation button[aria-expanded="true"],
 .bar [aria-current="page"] {
   background: var(--action-tint);
   color: var(--action-text);
-}
-.divider {
-  height: 18px;
-  width: 1px;
-  background: var(--rule-strong);
-  margin-inline: 8px;
 }
 .icon { width: 40px; padding: 0; }
 .advertise { margin-right: 4px; color: var(--action-text); font-weight: 600; }
@@ -71,10 +67,15 @@
 @media (min-width: 1280px) and (max-width: 1379px) {
   .bar { padding-left: 14px; gap: 4px; }
   .navigation button, .navigation a { padding-inline: 5px; gap: 2px; }
-  .navigation button svg { width: 10px; }
-  .divider { margin-inline: 4px; }
+  .navigation .hub { gap: 2px; padding-inline: 5px; }
+  .navigation button svg { width: 12px; }
   .guides { padding-inline: 12px; margin-left: 4px; gap: 5px; }
   .icon { width: 36px; }
+}
+@media (min-width: 1280px) and (max-width: 1320px) {
+  .guides span { display: none; }
+  .guides { padding-inline: 10px; }
+  .advertise { padding-inline: 4px; }
 }
 @media (min-width: 1440px) {
   .navigation button, .navigation a { padding-inline: 8px; }

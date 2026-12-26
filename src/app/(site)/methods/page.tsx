@@ -14,7 +14,7 @@ export const metadata = meta({
 const PRINCIPLES = [
   {
     title: "Go to the original source",
-    body: "Every figure comes from the organisation that published it, not a newspaper story repeating the number.",
+    body: "We take figures from the organisation that published them. If we can only get one from a news report, we say so.",
   },
   {
     title: "Say when we did the maths",

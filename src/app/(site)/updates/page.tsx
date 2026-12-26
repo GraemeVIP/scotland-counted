@@ -1,3 +1,4 @@
+import { FollowLinks } from "@/components/SocialFollow";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, Col, PageHeader } from "@/components/Blocks";
 import { meta } from "@/lib/seo";
@@ -41,7 +42,8 @@ export default function Updates() {
           title="What changed"
           lede="Every new figure, new page and correction is dated here. Out of work benefit figures change monthly. Child poverty and pay normally change once a year."
         >
-          <div className="mt-6">
+          <div className="mt-6 space-y-4">
+            <FollowLinks placement="updates" />
             <a
               href="/feed.xml"
               className="ui inline-flex items-center gap-2 text-[15px] font-[540] text-[var(--brand)] underline decoration-[var(--rule-strong)] underline-offset-3 hover:decoration-current pb-1"

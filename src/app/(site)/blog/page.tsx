@@ -54,10 +54,9 @@ export default function Blog() {
         />
 
         <ContentFrame>
-          <SectionStarters section="all" className="mb-8" />
           <BlogList posts={all} />
-
-        <AuthorBio className="mt-16" />
+          <SectionStarters section="all" className="mt-12" />
+          <AuthorBio className="mt-16" />
         </ContentFrame>
       </Page>
     </>

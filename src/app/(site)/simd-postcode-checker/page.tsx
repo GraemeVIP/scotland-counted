@@ -12,7 +12,10 @@ import { JsonLd, faqJsonLd, imageJsonLd, meta } from "@/lib/seo";
 import { rankAreas } from "@/lib/data/compareAreas";
 import { councils } from "@/lib/data/councils";
 import { SIMD_TOTAL_DATA_ZONES } from "@/lib/simd";
-import SimdLookup from "./SimdLookup";
+import { councilTaxPath } from "@/lib/routeMap";
+import SimdLookup, { SimdProvider } from "./SimdLookup";
+import SimdResult from "./SimdResult";
+import SimdList from "./SimdList";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 const HERO_IMAGE = {
@@ -27,7 +30,7 @@ const HERO_IMAGE = {
 export const metadata = meta({
   title: "SIMD Postcode Checker Scotland: Check Your SIMD Decile",
   description:
-    "Free SIMD postcode checker for Scotland. Enter any Scottish postcode to find its official SIMD 2020 decile (1 to 10), quintile, rank out of 6,976 and council share.",
+    "Free SIMD postcode checker for Scotland. Get the official decile, quintile and rank, a street map and all seven scores. Check a whole list too. New SIMD due 28 January 2027.",
   path: "/simd-postcode-checker",
   type: "website",
 });
@@ -51,12 +54,22 @@ const FAQ = [
   },
   {
     q: "Is SIMD 2020 still the latest version?",
-    a: "Yes. SIMD 2020v2 is the current published Scottish Index of Multiple Deprivation used by the Scottish Government, councils, NHS boards and universities.",
+    a: "Yes, until 28 January 2027. That is the date the Scottish Government has given for the next SIMD. SIMD 2020v2 is the current one until then.",
+  },
+  {
+    q: "Can I check a list of postcodes at once?",
+    a: "Yes. Paste in up to 20,000 postcodes or open a CSV file. You get the decile, quintile, rank and all seven scores for each one, ready to open in Excel. Your list stays on your own device.",
+  },
+  {
+    q: "Why does another SIMD checker give me a different answer?",
+    a: "Some checkers match postcodes using a general UK postcode directory. We use the Scottish Government's own SIMD postcode list first. The two mostly agree, but a small number of postcodes near a boundary come out in different areas. When that happens we show you both.",
   },
 ];
 
 /** Just what the checker needs to name the MP for a postcode. */
 const mpsLite = mps.map((m) => ({ name: m.name, constituency: m.constituency, slug: m.constituencySlug }));
+const councilsLite = councils.map((c) => ({ code: c.code, name: c.name, slug: c.slug, tax: councilTaxPath(c.slug) }));
+const councilNames = Object.fromEntries(councils.map((c) => [c.code, c.name]));
 
 export default function SimdPostcodeCheckerPage() {
   const ranked = rankAreas("simd_most_deprived", "desc");
@@ -81,20 +94,15 @@ export default function SimdPostcodeCheckerPage() {
       />
 
       <Page>
+        <SimdProvider>
         <PageHeader
           eyebrow={`SIMD 2020v2 · ${SIMD_TOTAL_DATA_ZONES.toLocaleString("en-GB")} data zones`}
           title="SIMD postcode checker: check your SIMD decile in Scotland"
-          lede="Enter any Scottish postcode to find its official Scottish Index of Multiple Deprivation (SIMD) rank, decile (1 to 10) and quintile (1 to 5), plus how all 32 Scottish councils compare."
-          panel={<SimdLookup mps={mpsLite} />}
-        >
-          <SharePage
-            title="SIMD postcode checker Scotland"
-            text="Check any Scottish postcode's official SIMD decile (1 to 10), quintile and council deprivation share."
-            path="/simd-postcode-checker"
-            label="Share SIMD checker"
-            className="mt-4"
-          />
-        </PageHeader>
+          lede="Get the official SIMD decile, quintile and rank for any postcode in Scotland, with a street map and all seven scores behind it."
+          panel={<SimdLookup />}
+        />
+        <SimdResult mps={mpsLite} councils={councilsLite} />
+        </SimdProvider>
 
         <ContentFrame>
           <QuickAnswer
@@ -127,7 +135,49 @@ export default function SimdPostcodeCheckerPage() {
           </GuideAdvice>
         </ContentFrame>
 
-        <ContentFrame className="pt-10">
+        <ContentFrame as="section" className="pt-16">
+          <div id="list" className="scroll-mt-[calc(var(--header-h)+24px)]">
+            <SectionHead eyebrow="For schools, charities and researchers" title="Check a whole list of postcodes" />
+          </div>
+          <p className="mb-6 mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
+            Paste in up to 20,000 postcodes and see how many are in SIMD20. Then download the lot
+            as a spreadsheet, with the rank, decile, quintile and all seven scores for each one.
+          </p>
+          <SimdList councils={councilNames} />
+        </ContentFrame>
+
+        <ContentFrame as="section" className="pt-16">
+          <div id="new-simd" className="scroll-mt-[calc(var(--header-h)+24px)]">
+            <SectionHead eyebrow="What happens next" title="The new SIMD comes out on 28 January 2027" />
+          </div>
+          <div className="mt-4 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
+            <p>
+              The current SIMD came out in January 2020 and was corrected that April. The next one
+              was meant to be out by the end of 2026. In November the Scottish Government{" "}
+              <a href="https://blogs.gov.scot/statistics/2026/11/26/update-on-the-scottish-index-of-multiple-deprivation/" target="_blank" rel="noopener noreferrer">
+                moved it to 28 January 2027 ↗
+              </a>{" "}
+              because some of the figures reached it late.
+            </p>
+            <p>
+              The areas themselves are being redrawn to match the 2022 census, so your decile can
+              change even if nothing on your street has. We will add the new scores here once they are out.
+            </p>
+            <p>
+              Applying to university or for funding? Ask which SIMD they will use. Some may stay
+              with the 2020 one for a while.
+            </p>
+          </div>
+        </ContentFrame>
+
+        <ContentFrame className="pt-16">
+          <SharePage
+            title="SIMD postcode checker Scotland"
+            text="Check any Scottish postcode's official SIMD decile, quintile and rank, with a map and all seven scores."
+            path="/simd-postcode-checker"
+            label="Share SIMD checker"
+            className="mb-10"
+          />
           <NextStepStrip
             items={[
               {
@@ -231,6 +281,13 @@ export default function SimdPostcodeCheckerPage() {
             </table>
           </div>
           <p className="mt-4 text-[15px] text-[var(--ink-2)]">
+            Comparing places to live? Check{" "}
+            <Link href="/council-tax-bands-scotland">council tax across all 32 councils</Link> or see how areas compare for{" "}
+            <Link href="/cheapest-place-to-live-in-scotland">living costs</Link> and{" "}
+            <Link href="/safest-place-to-live-in-scotland">recorded crime</Link>.{" "}
+            <Link href="/house-purchase-costs-scotland">Check the cost of buying a home</Link>.
+          </p>
+          <p className="mt-3 text-[15px] text-[var(--ink-2)]">
             Studying this for Modern Studies? See{" "}
             <Link href="/poverty-in-scotland">poverty in Scotland</Link>,{" "}
             <Link href="/indicators/glasgow-deprivation">Glasgow deprivation figures</Link>, or{" "}
@@ -266,6 +323,15 @@ export default function SimdPostcodeCheckerPage() {
                 Official interactive SIMD map
               </a>
               , Scottish Government
+            </li>
+            <li>
+              Postcode matches, ranks and area figures come from the Scottish Government&apos;s SIMD
+              2020v2 lookup and indicator files, last updated in 2025. Boundaries are the 2011 data
+              zones, simplified a little so the map loads quickly. Used under the{" "}
+              <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener noreferrer">
+                Open Government Licence
+              </a>
+              . Contains OS data © Crown copyright and database right 2026.
             </li>
           </ul>
         </ContentFrame>

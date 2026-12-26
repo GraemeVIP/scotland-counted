@@ -3,16 +3,16 @@ import { ExplainText } from "@/components/ExplainServer";
 import { SECTION_STARTERS, isBridge } from "@/lib/data/nudges";
 
 /**
- * Three ways in, at the top of the explainers index and each section page.
- * A list of articles asks the reader to choose; a tool or a big figure gives
- * them something to do in one click. Tools get a plain title, expenses
+ * Three things to do, under the articles on the explainers index and each
+ * section page. A tool or a big figure gives a reader who hasn't found an
+ * article something to do in one click. Tools get a plain title, expenses
  * stories get their headline figure.
  */
 export default function SectionStarters({ section, className = "" }: { section: string; className?: string }) {
   const items = SECTION_STARTERS[section] ?? SECTION_STARTERS.all;
   return (
-    <nav data-nudge="section_starters" aria-label="Start here" className={className}>
-      <p className="ui mb-2.5 text-[14px] font-[620] uppercase tracking-[0.06em] text-[var(--muted)]">Start here</p>
+    <nav data-nudge="section_starters" aria-label="Try these next" className={className}>
+      <p className="ui mb-2.5 text-[14px] font-[620] uppercase tracking-[0.06em] text-[var(--muted)]">Try these next</p>
       <ul className="grid gap-3 sm:grid-cols-3">
         {items.map((item) => (
           <li key={item.href}>

@@ -1,3 +1,4 @@
+import { topics } from "./countTopics.ts";
 import { formKey } from "./webForm.ts";
 
 export function winterSignupData(input: FormData, token: string, title: string, articleUrl: string) {
@@ -11,8 +12,12 @@ export function winterSignupData(input: FormData, token: string, title: string, 
   data.set("subject", "The Count | Registration of interest");
   data.set("from_name", "Scotland Counted");
   data.set("email", email.trim());
-  data.set("article", title);
-  data.set("article_url", articleUrl);
+  const choices = topics.filter(topic => input.getAll("topics").includes(topic));
+  data.set("interests", choices.join(", ") || "No preference");
+  if (title && articleUrl) {
+    data.set("article", title);
+    data.set("article_url", articleUrl);
+  }
   data.set("message", "I’m interested in The Count. Please let me know if it launches.");
   data.set("h-captcha-response", token);
   return data;

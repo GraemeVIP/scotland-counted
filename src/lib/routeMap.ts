@@ -128,6 +128,12 @@ export function salaryHubPath() {
 
 /** Whole pages that moved. */
 export const PAGE_PATHS: Record<string, string> = {
+  "/cost-of-buying-a-house-scotland": "/house-purchase-costs-scotland",
+  "/solicitor-fees-buying-house-scotland": "/solicitor-fees-for-buying-a-house-scotland",
+  "/first-time-buyer-scotland": "/first-time-buyer-stamp-duty-scotland",
+  "/heat-pump-grants-scotland": "/heat-pump-grant-scotland",
+  "/insulation-grants-scotland": "/insulation-grant-scotland",
+  "/boiler-grants-scotland": "/boiler-replacement-grants-scotland",
   "/crisis-grant-phone-number": "/crisis-grant-scotland#numbers",
   "/blog/crisis-grant-phone-number": "/crisis-grant-scotland#numbers",
   "/poverty": "/poverty-in-scotland",

@@ -217,6 +217,11 @@ export default function WarmHomeDiscountScotlandPage() {
           <GuideAdvice question="Unsure if you qualify for the Warm Home Discount?">
             We can help you check whether you need to apply to your supplier. You can ask us about other money worries too.
           </GuideAdvice>
+          <p className="mt-5 max-w-[66ch] text-[17px] leading-[1.6] text-[var(--ink-2)]">
+            Looking for help to cut your heating bills over the long term?{" "}
+            <Link href="/home-energy-scotland-grants#check">Check Home Energy Scotland grants</Link> or see if{" "}
+            <Link href="/warmer-homes-scotland">Warmer Homes Scotland</Link> can fund heating and insulation work.
+          </p>
         </ContentFrame>
 
         <ContentFrame as="section" className="pt-16">

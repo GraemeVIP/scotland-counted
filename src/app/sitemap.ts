@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { funding } from "@/lib/funding/guides";
+import { guides } from "@/lib/lbtt/guides";
 import { councils } from "@/lib/data/councils";
 import { classroomLessonPath, classroomLessons } from "@/lib/data/classroom";
 import { evidenceBriefPath } from "@/lib/data/evidenceBriefs";
@@ -32,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const core: MetadataRoute.Sitemap = [
     { url: site.url, changeFrequency: "monthly", priority: 1, lastModified: seoRefresh },
     { url: `${site.url}/areas`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
+    { url: `${site.url}/homes-and-energy`, changeFrequency: "weekly", priority: 0.95, images: [`${site.url}/images/editorial/homes-and-energy-scotland.webp`] },
     { url: `${site.url}/money`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRefresh },
     { url: `${site.url}/benefits`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/where-to-apply-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
@@ -68,6 +71,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/what-happens-when-you-email-your-mp`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
     { url: `${site.url}/council-tax-bands-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/electricity-cost-calculator-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-14") },
+    { url: `${site.url}/benefits-calculator/rules`, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${site.url}/benefits-calculator`, changeFrequency: "monthly", priority: 0.9 },
     { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: new Date("2026-12-14") },
     {
       url: `${site.url}/tax-bands-scotland`,
@@ -80,14 +85,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/lbtt-calculator-scotland`,
       changeFrequency: "yearly",
       priority: 0.9,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
       images: [`${site.url}/images/editorial/lbtt-calculator-scotland-stamp-duty.webp`],
     },
+    ...Object.entries({ ...funding, report: guides.report }).map(([key, page]) => ({
+      url: `${site.url}${page.href}`,
+      images: [`${site.url}/images/editorial/sc-home-${key}.webp`],
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
+    })),
+    ...[guides.costs, guides.fees, guides.first, guides.second].map(({ href }) => ({
+      url: `${site.url}${href}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      lastModified: new Date("2026-12-21T00:00:00Z"),
+    })),
     {
       url: `${site.url}/simd-postcode-checker`,
-      changeFrequency: "yearly",
+      changeFrequency: "monthly",
       priority: 0.9,
-      lastModified: new Date("2026-12-14"),
+      lastModified: new Date("2026-12-23"),
       images: [`${site.url}/images/editorial/simd-postcode-checker-scotland.webp`],
     },
     {

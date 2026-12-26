@@ -65,6 +65,12 @@ export default function AnnouncementBar() {
           </span>
           <span className="ml-auto shrink-0 font-semibold text-[#ffda80] underline-offset-4 group-hover:underline sm:ml-1">Free advice →</span>
         </Link>
+        <a
+          className="hidden shrink-0 items-center text-[15px] font-semibold text-white underline underline-offset-4 hover:text-[#ffda80] lg:inline-flex"
+          href="#the-count"
+        >
+          The Count: planned free email
+        </a>
         <div className="hidden shrink-0 items-center gap-2 text-[#c6d6f3] xl:flex">
           <FollowLinks placement="banner" />
           <span aria-hidden="true" className="h-4 w-px bg-white/25" />

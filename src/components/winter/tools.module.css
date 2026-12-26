@@ -30,3 +30,83 @@
 
 .panel label:has(select:disabled) { color: var(--ink-2); }
 .payment { grid-column: 1 / -1; }
+
+.flow { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule-strong); }
+.flow h3 { font-size: 20px; scroll-margin-block: 110px 24px; }
+.flow p { margin-top: 8px; }
+.answers { display: grid; gap: 9px; margin-top: 16px; }
+.answers button { display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 12px; color: var(--action-text); background: var(--surface); }
+.answers button:hover { color: var(--action-ink); background: var(--action); }
+.controls { display: flex; justify-content: space-between; margin-top: 8px; }
+.controls button { width: auto; padding-inline: 0; color: var(--action-text); text-decoration: underline; background: transparent; border: 0; }
+
+.paymentChoices { display: grid; gap: 14px; margin-block: 16px; min-width: 0; }
+.paymentChoices select { width: 100%; max-width: 100%; }
+.result details { margin-top: 14px; border-top: 1px solid var(--rule-strong); }
+.result details p { margin-top: 4px; margin-bottom: 10px; }
+.result > [role="status"]:not(:empty) { margin: 14px 0; padding: 12px 14px; border-radius: var(--r-s); background: var(--surface-2); }
+.result > [role="status"] p:first-child { margin-top: 0; }
+
+.result [role="group"] > div { flex-wrap: wrap; }
+.result [role="group"] a { color: white; }
+.result [role="group"] button { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+@media (max-width: 420px) {
+  .paymentChoices select { padding-inline: 8px 22px; }
+  .result:has(.paymentChoices) { padding: 12px; margin-inline: -8px; }
+}
+
+/* A single chevron in the same place across browsers, including forced colours. */
+.select { position: relative; display: block; min-width: 0; }
+.panel .select select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: none;
+  padding-right: 38px;
+}
+.select::after {
+  content: "";
+  position: absolute;
+  right: 17px;
+  top: calc(50% - 7px);
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.flow [data-verdict] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  border-left: 5px solid var(--status);
+  background: var(--surface);
+  padding: 15px;
+  border-radius: var(--r-s);
+  line-height: 1.3;
+}
+.flow [data-verdict="yes"] { --status: #00694b; }
+.flow [data-verdict="no"] { --status: #a02637; }
+.flow [data-verdict="check"] { --status: #834700; }
+.verdict {
+  flex: none;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--status);
+  padding: 5px 10px;
+  font: 700 16px/1.4 var(--font-sans);
+  border-radius: 8px;
+}
+.flow .help summary { color: var(--action-text); text-decoration: underline; text-underline-offset: 3px; }
+.flow .help p { margin-top: 0; }
+.panel .chosen { margin-top: 6px; }
+.panel .answers button { line-height: 1.4; font-weight: 600; }
+.panel .answers button span { font-size: 20px; }
+@media (hover:none) {
+  .panel .answers button:hover { color: var(--action-text); background: var(--surface); }
+}
+
+@media (max-width: 359px) {
+  .flow [data-verdict] { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

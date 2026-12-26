@@ -35,7 +35,7 @@ export function GuideTable({
           Swipe the table sideways to see every column →
         </p>
       )}
-      <div className="mt-4 overflow-x-auto">
+      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={title}>
         <table
           className="w-full border-collapse text-[15.5px] tnum"
           style={{ minWidth: columns.length <= 2 ? undefined : `${Math.max(480, columns.length * 130)}px` }}

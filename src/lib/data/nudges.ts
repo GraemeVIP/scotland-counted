@@ -15,6 +15,7 @@
  * are not given a topic: they have their own "Read the next one" strip.
  */
 import { featuredInvestigation, getPost, postsByDate, type Post } from "@/lib/data/posts";
+import { articleTopic } from "@/lib/data/topics";
 import { EXPENSE_STORY_SLUGS } from "@/lib/data/expenseStories";
 import { postPath } from "@/lib/routeMap";
 
@@ -212,6 +213,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
   "do-people-in-poverty-work": "poverty",
   "causes-of-poverty": "poverty",
   "drug-deaths-scotland-deprivation": "poverty",
+  "scotland-drug-deaths-worst-in-europe": "area",
 
   "crime-rate-glasgow": "area",
   "north-ayrshire-crime-fell-scotland": "area",
@@ -221,6 +223,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
   "shoplifting-scotland-record-high": "area",
   "glasgow-sex-crime-rise-migrants": "area",
   "crisis-grant-acceptance-rates-scotland-councils": "area",
+  "crisis-grant-refused-review-scotland": "area",
 
   "how-to-contact-your-mp-or-msp": "contact",
   "who-is-my-msp": "contact",
@@ -239,6 +242,7 @@ const SLUG_TOPIC: Record<string, NudgeTopic> = {
 /** One page can swap its topic's expenses link for a closer one, or drop it (null). */
 const BRIDGE_OVERRIDES: Record<string, NudgeBridge | null> = {
   "crisis-grant-acceptance-rates-scotland-councils": BRIDGES.whatItCouldBuy,
+  "crisis-grant-refused-review-scotland": BRIDGES.whatItCouldBuy,
   "best-performing-councils-scotland": BRIDGES.councilTax,
   "glasgow-sex-crime-rise-migrants": null,
   "drug-deaths-scotland-deprivation": null,
@@ -283,6 +287,8 @@ export function readNextFor(slug: string, limit = 5): Post[] {
   if (!current) return [];
   const isStory = EXPENSE_STORY_SLUGS.has(slug);
   const topic = topicFor(slug);
+  const subject = articleTopic(slug);
+  const sameSubject = (p: Post) => articleTopic(p.slug) === subject;
   const tags = new Set(current.tags);
   const shared = (p: Post) => p.tags.filter((t) => tags.has(t)).length;
   // A stable shuffle, so similar pages point at different neighbours.
@@ -292,11 +298,12 @@ export function readNextFor(slug: string, limit = 5): Post[] {
     return h;
   };
   const score = (p: Post) =>
-    (topic && topicFor(p.slug) === topic ? 100 : 0) + (p.category === current.category ? 10 : 0) + shared(p);
+    (sameSubject(p) ? 1000 : 0) + (topic && topicFor(p.slug) === topic ? 100 : 0) + (p.category === current.category ? 10 : 0) + shared(p);
   return postsByDate()
-    .filter((p) => p.slug !== slug && (isStory || !EXPENSE_STORY_SLUGS.has(p.slug)))
+    .filter((p) => p.slug !== slug && (isStory || sameSubject(p) || !EXPENSE_STORY_SLUGS.has(p.slug)))
     .sort((a, b) =>
-      Number(b.slug === featuredInvestigation) - Number(a.slug === featuredInvestigation) ||
+      // The lead investigation goes first, but only for readers already on its subject.
+      Number(sameSubject(b) && b.slug === featuredInvestigation) - Number(sameSubject(a) && a.slug === featuredInvestigation) ||
       score(b) - score(a) || mix(a.slug) - mix(b.slug),
     )
     .slice(0, limit);

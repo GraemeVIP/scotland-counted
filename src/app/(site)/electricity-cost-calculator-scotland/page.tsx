@@ -70,7 +70,10 @@ export default function ElectricityPage() {
 
         <p className="mt-3 text-[17px] leading-relaxed">
           Can’t afford to top up your meter today?{" "}
-          <Link href="/crisis-grant-scotland">See how to apply for a Crisis Grant for electricity or heating</Link>.
+          <Link href="/crisis-grant-scotland">See how to apply for a Crisis Grant for electricity or heating</Link>.{" "}
+          For help to cut bills over time,{" "}
+          <Link href="/home-energy-scotland-grants#check">check home energy grants</Link> or see{" "}
+          <Link href="/solar-panel-grants-scotland">what solar panels cost</Link>.
         </p>
 
         <GuideAdvice question="Still unsure why your electricity bill is so high?">
