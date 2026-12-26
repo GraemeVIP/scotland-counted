@@ -51,26 +51,3 @@ test("article hooks distinguish similar words and prioritise the main subject", 
   assert.match(countHook("how-to-contact-your-mp-or-msp"), /who can help/);
   assert.match(countHook("100-energy-payment-scotland"), /£100/);
 });
-
-test("guide alerts record only explicit weekly choices and no information from the guide", () => {
-  const form = new FormData();
-  form.set("email", "reader@example.org");
-  form.append("topics", "Unknown");
-  assert.equal(winterSignupData(form, "challenge", "", "", true), null);
-  form.append("topics", "Energy and bills");
-  form.append("topics", "Energy and bills");
-  form.append("topics", "Schools and education");
-  form.set("qr", "https://private.example.org/");
-  form.set("logo", "private");
-  assert.equal(winterSignupData(form, "", "", "", true), null);
-  const data = winterSignupData(form, "challenge", "Private", url, true);
-  assert.ok(data);
-  assert.equal(data.get("subject"), "The Count | Weekly newsletter sign-up | Local guides");
-  assert.equal(data.get("email"), "reader@example.org");
-  assert.equal(data.get("source"), "Local guides download");
-  assert.equal(data.get("interests"), "Energy and bills, Schools and education");
-  assert.match(String(data.get("message")), /once a week/);
-  assert.deepEqual([...data.keys()].sort(), ["access_key", "email", "from_name", "h-captcha-response", "interests", "message", "source", "subject"]);
-  form.set("botcheck", "on");
-  assert.equal(winterSignupData(form, "challenge", "", "", true), null);
-});

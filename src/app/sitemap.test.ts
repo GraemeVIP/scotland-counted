@@ -4,9 +4,6 @@ import { readdirSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { funding } from "../lib/funding/guides.ts";
-import { BIN_PATHS, resolveTopLevel, topLevelSegments } from "../lib/routeMap.ts";
-import { binCouncils } from "../lib/data/binCouncils.ts";
-import { councils } from "../lib/data/councils.ts";
 import { guides } from "../lib/lbtt/guides.ts";
 
 /**
@@ -48,22 +45,6 @@ const LOOPED = new Set(
   ].map(({ href }) => href),
 );
 
-for (const path of Object.values(BIN_PATHS)) LOOPED.add(path);
-
-test("all 32 bin finders use a unique council URL in the sitemap", () => {
-  assert.match(SITEMAP, /Object\.values\(BIN_PATHS\)\.map/);
-  assert.equal(new Set(Object.values(BIN_PATHS)).size,32);
-  assert.equal(binCouncils.length,32);
-  for (const {slug,code} of councils) {
-    const entry = binCouncils.find(c => c.slug===slug);
-    assert.equal(entry?.code,code);
-    const segment = BIN_PATHS[slug].slice(1);
-    assert.equal(entry?.title.toLowerCase().startsWith(segment.replaceAll("-"," ")),true,slug);
-    assert.equal(topLevelSegments().includes(segment),slug !== "north-ayrshire");
-    assert.deepEqual(resolveTopLevel(segment),{kind:"bins",councilSlug:slug});
-  }
-});
-
 test("the sitemap still loops over the grant and home buying guides", () => {
   assert.match(SITEMAP, /\.\.\.funding, report: guides\.report/);
   assert.match(SITEMAP, /guides\.costs, guides\.fees, guides\.first, guides\.second/);
@@ -74,7 +55,6 @@ test("the sitemap still loops over the grant and home buying guides", () => {
  * leaving something out stays a decision rather than an oversight.
  */
 const DELIBERATELY_ABSENT: Record<string, string> = {
-  "/bin-days/north-ayrshire": "permanently redirects to /north-ayrshire-bin-collection and preserves shared streets",
   "/advertise":
     "advertising and sponsorship closed ahead of SCIO charity application; page is noindexed",
   "/mp-register-of-interests-scotland":

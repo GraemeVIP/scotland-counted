@@ -1,7 +1,5 @@
 "use client";
 
-import { HomeBins } from "@/components/bins/CouncilFinder";
-
 import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -144,8 +142,6 @@ export default function PostcodeStart({
               Everything on {lookup.council.name} <span aria-hidden="true">→</span>
             </Link>
           </div>
-
-          <HomeBins key={lookup.postcode} slug={lookup.council.slug} postcode={lookup.postcode} />
 
           <div className="mt-7 grid gap-x-8 gap-y-9 lg:grid-cols-3">
             {/* The figures the hero promises, in the order it promises them. */}

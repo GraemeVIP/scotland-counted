@@ -1,4 +1,3 @@
-import { BinPicker } from "@/components/bins/BinPicker";
 import Link from "@/components/IntentLink";
 import { CTA, ContentFrame, InShort, Page, PageHeader } from "@/components/Blocks";
 import { councilsByLevel } from "@/lib/data/councils";
@@ -62,7 +61,6 @@ export default function CouncilsPage() {
         />
 
         <ContentFrame>
-          <section id="bin-days" className="mb-7 scroll-mt-32"><BinPicker /></section>
           <InShort expert={false}>
             <p>
               <strong>Nothing here is a guess.</strong> Every number comes from an official

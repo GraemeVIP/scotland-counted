@@ -9,7 +9,6 @@ declare global {
 }
 
 export type ShareMethod =
-  | "messenger"
   | "whatsapp"
   | "facebook"
   | "x"
