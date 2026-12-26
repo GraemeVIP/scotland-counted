@@ -32,7 +32,7 @@ async function councilPage(url: string, signal: AbortSignal, body?: URLSearchPar
     if (!result.ok) throw new Error("Calendar missing");
     return result.text();
   }
-  if (!response.ok) throw new Error("Council unavailable");
+  if (!response.ok) throw new Error("Council returned "+response.status);
   return response.text();
 }
 
@@ -293,5 +293,11 @@ export async function lookupCouncilBins(input: {slug?: unknown;query?: unknown;s
   if (council.provider==="edinburgh" && code) return failure("Edinburgh lists collections by street. Enter your street name.");
   try {
     return await readSource(council,code?.formatted ?? query,selections,AbortSignal.timeout(12500));
-  } catch { return unavailable(); }
+  } catch (error) {
+    // Do not log URLs, request bodies, selected addresses or upstream error text.
+    const reason = error instanceof Error && /^Council returned [0-9]{3}$/.test(error.message)
+      ? error.message : error instanceof Error ? error.name : "Unknown";
+    console.warn("Bin calendar unavailable", council.slug, reason);
+    return unavailable();
+  }
 }

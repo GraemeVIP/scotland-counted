@@ -5,5 +5,12 @@
       "main": true,
       "**": false
     }
+  },
+  "functions": {
+    "src/app/api/council-bins/route.ts": {
+      "regions": [
+        "lhr1"
+      ]
+    }
   }
 }

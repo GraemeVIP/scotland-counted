@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { binCouncil } from "@/lib/data/binCouncils";
+import { parseRepresentativePostcode } from "@/lib/representatives";
 import { binDate } from "@/lib/binSchedule";
 import { localCalendar, type LocalAnswer, type CollectionDay } from "@/lib/councilDates";
 import { BinShare } from "./BinShare";
@@ -134,7 +135,7 @@ export function CouncilFinder({slug, postcode}: {slug:string;postcode?:string}) 
         {compact ? <Link href={different.path}>Check {different.name} dates →</Link> : <HomeBins slug={different.slug} postcode={query}/>}
       </div>}
       {!busy && answer?.kind==="dates" && <Result answer={answer} slug={slug} compact={compact}/>}
-      {!busy && answer?.kind==="error" && <CouncilLink slug={slug} postcode={postcode}/>}
+      {!busy && answer?.kind==="error" && <CouncilLink slug={slug} postcode={parseRepresentativePostcode(query)?.formatted}/>}
       {(busy || (answer && answer.kind!=="error")) && <button className={styles.reset} type="button" onClick={reset}>{busy ? "Cancel" : "New search"}</button>}
     </>}
     {!compact && <BinShare path={c.path} title={c.title}/>}
