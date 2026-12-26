@@ -106,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         {children}
         <Analytics />
-        <VercelAnalytics />
+        {process.env.NODE_ENV === "production" && <VercelAnalytics />}
       </body>
     </html>
   );

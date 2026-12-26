@@ -218,7 +218,7 @@ export default function BlogCarousel({ topics, articleCount }: { topics: RailTop
         ))}
 
         <div className="mt-4 flex min-h-11 items-center justify-between gap-4">
-          <Link href={`/blog#${topic.id}`} className="ui inline-flex min-h-11 items-center text-[16px] font-[620]">
+          <Link href={`/blog#${topic.id}`} className="cta-link">
             See all {topic.total} in {topic.name} <span aria-hidden="true" className="ml-1.5">→</span>
           </Link>
           {/* Arrows are for pointers. A phone rail is swiped, and the next card peeks in to show it. */}

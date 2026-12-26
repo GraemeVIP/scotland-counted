@@ -192,7 +192,7 @@ export default async function RegionalMspPage({
                 <p className="kicker mb-2 text-[var(--brand)]">People who represent the same region</p>
                 <h2 className="h2">The other regional MSPs</h2>
               </div>
-              <Link href={`/representatives/msps/regions/${region.regionSlug}`} className="ui text-[16px] font-[580]">See the region list →</Link>
+              <Link href={`/representatives/msps/regions/${region.regionSlug}`} className="cta-link">See the region list →</Link>
             </div>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {otherMsps.map((other) => (

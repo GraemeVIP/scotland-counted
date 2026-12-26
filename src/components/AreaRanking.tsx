@@ -76,7 +76,7 @@ export function RankedList({
               </Link>
               {row.note && <p className="ui mt-0.5 text-[14px] leading-[1.35] text-[var(--ink-2)]">{row.note}</p>}
               {compareWith && compareWith !== row.slug && (
-                <Link href={compareHref(row.slug, compareWith)} className="ui mt-0.5 inline-block text-[13.5px]">
+                <Link href={compareHref(row.slug, compareWith)} className="cta-link mt-0.5">
                   Compare with {areaName(compareWith)} →
                 </Link>
               )}

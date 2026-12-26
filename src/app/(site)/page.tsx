@@ -4,6 +4,7 @@ import { FollowPanel } from "@/components/SocialFollow";
 import Link from "@/components/IntentLink";
 import ElectricityPromo from "@/components/ElectricityPromo";
 import styles from "./home.module.css";
+import Faq from "@/components/Faq";
 import { JsonLd, articleJsonLd, faqJsonLd, meta } from "@/lib/seo";
 import BlogCarousel, { type RailTopic } from "@/components/BlogCarousel";
 import { groupByTopic, topicColor } from "@/lib/data/topics";
@@ -20,6 +21,7 @@ import AreaComparePicker from "@/components/AreaComparePicker";
 import { POPULAR_PAIRS, compareHref } from "@/components/ComparePromo";
 
 const quickLinks = [
+  ["/quiz", "The Scotland quiz"],
   ["/homes-and-energy", "Homes & Energy"],
   ["/home-energy-scotland-grants", "Home energy grants"],
   ["/house-purchase-costs-scotland", "House buying costs"],
@@ -146,7 +148,7 @@ export default function Home() {
 
       <div className={styles.home}>
         <div className={frame}>
-          <nav aria-label="Popular tools and guides" className="ui grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[var(--rule)] py-3 text-[15px] font-semibold sm:flex sm:flex-wrap sm:justify-between lg:gap-x-5">
+          <nav aria-label="Popular tools and guides" className="ui grid grid-cols-2 gap-x-4 gap-y-1 border-b border-[var(--rule)] py-3 text-[15px] font-semibold sm:flex sm:flex-wrap sm:justify-start sm:gap-x-6 lg:gap-x-8">
             {quickLinks.map(([href, label]) => (
               <Link key={href} href={href} className="inline-flex min-h-11 items-center leading-snug text-[var(--action-text)] underline underline-offset-4">
                 {label}
@@ -311,9 +313,9 @@ export default function Home() {
                     ))}
                   </ul>
                   <p className="ui mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[15.5px]">
-                    <Link href="/best-place-to-live-in-scotland" className="font-[600]">Best places to live →</Link>
-                    <Link href="/cheapest-place-to-live-in-scotland" className="font-[600]">Cheapest →</Link>
-                    <Link href="/safest-place-to-live-in-scotland" className="font-[600]">Safest →</Link>
+                    <Link href="/best-place-to-live-in-scotland" className="cta-link">Best places to live →</Link>
+                    <Link href="/cheapest-place-to-live-in-scotland" className="cta-link">Cheapest →</Link>
+                    <Link href="/safest-place-to-live-in-scotland" className="cta-link">Safest →</Link>
                   </p>
                 </div>
                 <AreaComparePicker a="glasgow-city" b="city-of-edinburgh" />
@@ -362,9 +364,9 @@ export default function Home() {
                   receipts next to council and local data.
                 </p>
                 <p className="ui mt-3 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">
-                  <Link href="/mp-expenses-scotland" className="font-[600] text-white">All 57 MPs compared →</Link>
-                  <Link href="/blog/scottish-mp-msp-expenses-what-it-could-buy" className="font-[600] text-white">Putting costs in context →</Link>
-                  <Link href="/blog/scottish-mps-london-homes-152-sitting-days" className="font-[600] text-white">London travel & accommodation →</Link>
+                  <Link href="/mp-expenses-scotland" className="cta-link cta-on-dark">All 57 MPs compared →</Link>
+                  <Link href="/blog/scottish-mp-msp-expenses-what-it-could-buy" className="cta-link cta-on-dark">Putting costs in context →</Link>
+                  <Link href="/blog/scottish-mps-london-homes-152-sitting-days" className="cta-link cta-on-dark">London travel & accommodation →</Link>
                 </p>
               </div>
               <Link href="/mp-expenses-scotland/search" className="btn bg-white text-[#00336f] shrink-0 self-start lg:self-center">
@@ -420,7 +422,7 @@ export default function Home() {
 
           {/* ---------- Trust ---------- */}
           <section className="mt-12 border-t border-[var(--rule-strong)] pt-12 sm:mt-16 sm:pt-16" aria-labelledby="trust">
-            <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
+            <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(260px,0.7fr)_minmax(0,1.3fr)]">
               <div>
                 <p className="eyebrow">Check the work</p>
                 <h2 id="trust" className="h2 mt-4 max-w-[16ch] text-[clamp(32px,4vw,50px)]">
@@ -453,42 +455,10 @@ export default function Home() {
           </section>
 
           {/* ---------- Questions ---------- */}
-          <section className="pt-12 sm:pt-16" aria-labelledby="questions">
-            <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
-              <div>
-                <p className="eyebrow">Straight answers</p>
-                <h2 id="questions" className="h2 mt-4 text-[clamp(32px,4vw,50px)]">
-                  What people <span className="serif-accent text-[var(--action-text)]">ask first</span>
-                </h2>
-              </div>
-              <div>
-                <div className="divide-y divide-[var(--rule-strong)] border-y border-[var(--rule-strong)]">
-                  {FAQ.map((item) => (
-                    <details
-                      key={item.q}
-                      className="group py-5"
-                    >
-                      <summary className="ui flex cursor-pointer list-none items-start justify-between gap-4 text-[17px] font-[600] leading-[1.35]">
-                        {item.q}
-                        <span
-                          aria-hidden="true"
-                          className="text-[22px] leading-none text-[var(--action-text)] transition-transform group-open:rotate-45"
-                        >
-                          +
-                        </span>
-                      </summary>
-                      <p className="mt-3 max-w-[70ch] text-[17px] leading-[1.6] text-[var(--ink-2)]">
-                        {item.a}
-                      </p>
-                    </details>
-                  ))}
-                </div>
-                <Link href="/faq" className="btn btn-ghost mt-6">
-                  Search all questions <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </div>
-          </section>
+          <Faq items={FAQ} title="What people ask first" className="pt-8 sm:pt-10" />
+          <Link href="/faq" className="btn btn-ghost mt-5">
+            Search all questions <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </>

@@ -153,10 +153,10 @@ export default function ContactPage() {
                   </ExplainText>
                 </p>
                 <div className="mt-4 flex flex-wrap gap-4 border-t border-[var(--rule)] pt-4">
-                  <Link href="/advice" className="ui text-[16px] font-[600] text-[var(--action-text)] hover:underline">
+                  <Link href="/advice" className="cta-link">
                     Ask for free advice →
                   </Link>
-                  <Link href="/privacy" className="ui text-[14.5px] font-[600] text-[var(--action-text)] hover:underline">
+                  <Link href="/privacy" className="cta-link">
                     Privacy policy →
                   </Link>
                 </div>

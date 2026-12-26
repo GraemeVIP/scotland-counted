@@ -30,6 +30,8 @@ export function countHook(path: string) {
     [/modern-studies|university|education|school/, "Would it help to have recent Scottish figures and real examples to use in class or when revising?"],
     [/nhs|health|suicide|drug-deaths|life-expectancy/, "Want to know how local health services compare and where to get support?"],
     [/poverty|simd|deprivation|food-prices|cost-of-living/, "Want to know which costs are rising fastest and how families across Scotland are getting by?"],
+    [/bin-collection|council-bins|bin-calendar|refuse-collection/, "Want one short email when council tax, bin rules or local services change where you live?"],
+    [/^\/quiz/, "Enjoyed testing what you know? Get one short email when new Scottish figures land."],
     [/council|areas|dunbartonshire/, "Want to know what your council plans to spend and which services could change?"],
   ];
   return rules.find(([pattern]) => pattern.test(path))?.[1] ??

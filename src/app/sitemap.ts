@@ -1,3 +1,4 @@
+import { BIN_PATHS } from "@/lib/routeMap";
 import type { MetadataRoute } from "next";
 import { funding } from "@/lib/funding/guides";
 import { guides } from "@/lib/lbtt/guides";
@@ -56,6 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       lastModified: dataChecked,
     })),
+    ...Object.values(BIN_PATHS).map(path => ({ url: site.url + path, changeFrequency: "daily" as const, priority: 0.8 })),
+    { url: `${site.url}/local-guides`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/councils`, changeFrequency: "monthly", priority: 0.85, lastModified: seoRelease },
     { url: `${site.url}/who-decides`, changeFrequency: "monthly", priority: 0.9, lastModified: repositioning },
     { url: `${site.url}/compare-areas`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-10-29") },
@@ -150,7 +153,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: spikeRelease,
       images: [`${site.url}/images/editorial/mp-msp-receipt-finder-scotland.webp`],
     },
-    { url: `${site.url}/poverty-in-scotland-quiz`, changeFrequency: "monthly", priority: 0.85, lastModified: seoRefresh },
+    { url: `${site.url}/quiz`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${site.url}/poverty-in-scotland-quiz`, changeFrequency: "monthly", priority: 0.85, lastModified: new Date("2026-12-26") },
     { url: `${site.url}/browse`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${site.url}/constituencies`, changeFrequency: "yearly", priority: 0.9 },
     {

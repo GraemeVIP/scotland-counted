@@ -463,11 +463,11 @@ export default function UrgentCouncilFinder() {
                         </p>
                         <p className={s.stepLink}>
                           {step.isExternal ? (
-                            <a href={step.contactHref} target="_blank" rel="noopener noreferrer">
+                            <a href={step.contactHref} target="_blank" rel="noopener noreferrer" className="cta-link">
                               {step.contactLabel} →
                             </a>
                           ) : (
-                            <Link href={step.contactHref}>{step.contactLabel} →</Link>
+                            <Link href={step.contactHref} className="cta-link">{step.contactLabel} →</Link>
                           )}
                         </p>
                         {step.phoneNote && (

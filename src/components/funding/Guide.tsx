@@ -89,11 +89,11 @@ export default function Guide({ topic, children, tool }: { topic: Topic; childre
           {report ? <>
             <h2 className="h3">Before you make an offer</h2>
             <p className="my-4">Use the value in the report and the price you want to pay. See what you may need in cash if the bank lends less than you hoped.</p>
-            <Link className="font-semibold text-[var(--action-text)] underline" href={guides.costs.href}>Check your full buying costs →</Link>
+            <Link className="cta-link" href={guides.costs.href}>Check your full buying costs →</Link>
           </> : <>
             <h2 className="h3">Get free advice</h2>
             <p className="my-3">Call Home Energy Scotland on <a className="font-semibold underline" href="tel:08088082282">0808 808 2282</a>. Ask what help you can get before you book work.</p>
-            <a className="font-semibold text-[var(--action-text)] underline" href={sources.contact}>Ask for a call or email →</a>
+            <a className="cta-link" href={sources.contact}>Ask for a call or email →</a>
             <p className="mt-5 border-t border-[var(--rule)] pt-5">Need money for heat today? <Link className="underline" href="/crisis-grant-scotland#numbers">Find your council’s Crisis Grant team</Link>.</p>
           </>}
         </aside>

@@ -123,10 +123,10 @@ export default function FundingCheck() {
       {advice.tips.map(tip => <p className="max-w-[68ch]" key={tip}>{tip}</p>)}
       <p>Call <a className={link} href="tel:08088082282">0808 808 2282</a> free or <a className={link} href={sources.contact}>ask Home Energy Scotland to get in touch</a>.</p>
       <div className="flex flex-wrap gap-4">
-        {advice.showWarmer && <a className={link} href={sources.warmer}>Official Warmer Homes check</a>}
-        <Link className={link} href={funding[answers.job].href}>{funding[answers.job].label} guide →</Link>
+        {advice.showWarmer && <a className="cta-link" href={sources.warmer}>Official Warmer Homes check</a>}
+        <Link className="cta-link" href={funding[answers.job].href}>{funding[answers.job].label} guide →</Link>
         {answers.tenure === "owner" && (answers.job === "solar" || answers.job === "pump") &&
-          <a className={link} href={sources.installer}>Find a certified local firm</a>}
+          <a className="cta-link" href={sources.installer}>Find a certified local firm</a>}
       </div>
     </div>}
   </section>;

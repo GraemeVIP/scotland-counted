@@ -1,3 +1,5 @@
+import FaqList from "@/components/FaqList";
+import FaqRow from "@/components/FaqRow";
 import GuideAdvice from "@/components/GuideAdvice";
 import Image from "next/image";
 import Link from "@/components/IntentLink";
@@ -80,11 +82,9 @@ export default function ElectricityPage() {
           We can help you check your meter readings and rates or find support with the cost.
         </GuideAdvice>
 
-        <section className={s.method}>
-          <h2>About the figures</h2>
-          <ExplainText>
-            <details>
-              <summary>Where do the home item figures come from?</summary>
+        <FaqList id="about-the-figures" title="About the figures" className={s.method}>
+          <FaqRow question="Where do the home item figures come from?">
+            <ExplainText>
               <p>
                 We use typical UK figures for each item. Age, size and settings can change what
                 yours uses. A plug meter gives the best figure for your own home.
@@ -111,10 +111,10 @@ export default function ElectricityPage() {
                   Citizens Advice energy labels
                 </a>
               </p>
-            </details>
-
-            <details>
-              <summary>How do you work out the cost?</summary>
+            </ExplainText>
+          </FaqRow>
+          <FaqRow question="How do you work out the cost?">
+            <ExplainText>
               <p>
                 One kilowatt hour (kWh) is the power a 1,000 watt item uses in one hour. We
                 multiply your kWh by your unit rate in pence. Then we divide by 100 to get pounds.
@@ -128,10 +128,10 @@ export default function ElectricityPage() {
                 winter items, set how many weeks a year you use them. We spread that cost across the
                 full year.
               </p>
-            </details>
-
-            <details>
-              <summary>Will this match my bill?</summary>
+            </ExplainText>
+          </FaqRow>
+          <FaqRow question="Will this match my bill?">
+            <ExplainText>
               <p>
                 You get the closest match when you use your own bill rates and add all your items.
                 This tool assumes you buy all your power from the grid.
@@ -144,9 +144,9 @@ export default function ElectricityPage() {
                 <a href={ofgemUrl}>Ofgem regional rates</a> ·{" "}
                 <Link href="/energy-price-cap-scotland">Scotland’s energy price cap explained</Link>
               </p>
-            </details>
-          </ExplainText>
-        </section>
+            </ExplainText>
+          </FaqRow>
+        </FaqList>
       </div>
     </div>
   );

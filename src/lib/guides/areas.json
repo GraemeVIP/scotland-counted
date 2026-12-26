@@ -1,0 +1,1188 @@
+[
+  {
+    "slug": "aberdeen-city",
+    "phone": "03000 200 292",
+    "contactUrl": "https://www.aberdeencity.gov.uk/Council-Services/online-services/log-in-or-register-for-online-services",
+    "repairPhone": "03000 200 292",
+    "repairUrl": "https://sites.aberdeencity.gov.uk/services/housing/request-a-council-house-repair",
+    "schoolUrl": "https://sites.aberdeencity.gov.uk/Council-Services/education-childcare-and-young-people/school-term-and-holiday-dates",
+    "adviceUrl": "https://sites.aberdeencity.gov.uk/services/benefits-and-advice/get-benefits-and-money-advice",
+    "binUrl": "https://sites.aberdeencity.gov.uk/Council-Services/bins-litter-and-recycling/bin-collections/check-bin-collection-days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-05",
+        "back": "2027-02-11"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-24"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "repairLabel": "Council repairs (not gas)",
+    "schoolNote": "The February break includes staff training on 5, 9 and 10 February."
+  },
+  {
+    "slug": "aberdeenshire",
+    "phone": "03456 08 12 08",
+    "contactUrl": "https://www.aberdeenshire.gov.uk/contact-us",
+    "repairPhone": "03456 08 12 03",
+    "repairUrl": "https://www.aberdeenshire.gov.uk/housing/contact-housing",
+    "schoolUrl": "https://online.aberdeenshire.gov.uk/schooltermdates",
+    "adviceUrl": "https://aberdeenshire.gov.uk/benefits-and-grants/money-and-welfare-advice/",
+    "binUrl": "https://online.aberdeenshire.gov.uk/apps/waste-collections/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-11"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-02",
+        "back": "2027-08-25"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Select your school on the council calendar to check additional local holidays."
+  },
+  {
+    "slug": "angus",
+    "phone": "03452 777 778",
+    "contactUrl": "https://www.angus.gov.uk/contact_the_council",
+    "repairPhone": "03452 777 778",
+    "repairUrl": "https://www.angus.gov.uk/housing/tenants/repairs_and_alterations/housing_repairs_and_maintenance?page_id=1982",
+    "schoolUrl": "https://www.angus.gov.uk/schools_and_young_people/school_holidays",
+    "adviceUrl": "https://www.angus.gov.uk/benefits_and_money_advice/help_with_benefits_andor_debts",
+    "binUrl": "https://www.angus.gov.uk/bins_litter_and_recycling/bin_collection_days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-11",
+        "back": "2027-02-16"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-29",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-02",
+        "back": "2027-08-17"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-04",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "repairLabel": "Council repairs (not gas)",
+    "schoolNote": "Schools also close from 1 to 3 December for staff training and St Andrew’s Day."
+  },
+  {
+    "slug": "argyll-and-bute",
+    "phone": "01546 605522",
+    "contactUrl": "https://www.argyll-bute.gov.uk/my-council/contact-us",
+    "repairPhone": null,
+    "repairUrl": "https://www.argyll-bute.gov.uk/housing/house-repairs-housing-associations",
+    "schoolUrl": "https://www.argyll-bute.gov.uk/education-and-learning/schools/school-holidays",
+    "adviceUrl": "https://www.argyll-bute.gov.uk/social-care-and-health/adults-and-older-people/welfare-rights",
+    "binUrl": "https://www.argyll-bute.gov.uk/rubbish-and-recycling/household-waste/bin-collection",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-17"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-16"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Easter break also runs from 26 to 29 March. Check local holidays."
+  },
+  {
+    "slug": "city-of-edinburgh",
+    "phone": "0131 200 2000",
+    "contactUrl": "https://www.edinburgh.gov.uk/contact-us/contact-telephone-numbers",
+    "repairPhone": "0131 200 2345",
+    "repairUrl": "https://www.edinburgh.gov.uk/council-tenants/council-house-repairs/1",
+    "schoolUrl": "https://www.edinburgh.gov.uk/schools/term-dates",
+    "adviceUrl": "https://www.edinburgh.gov.uk/benefits-grants/advice-shop",
+    "binUrl": "https://www.edinburgh.gov.uk/bin-collection-days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-22"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-20"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-30",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-18",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-21",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "Pupils also have 24 February off for staff training."
+  },
+  {
+    "slug": "clackmannanshire",
+    "phone": "01259 450000",
+    "contactUrl": "https://www.clacks.gov.uk/site/contact/",
+    "repairPhone": "01259 452000",
+    "repairUrl": "https://www.clacks.gov.uk/housing/repaircentre/",
+    "schoolUrl": "https://www.clacks.gov.uk/learning/schooltermdates/",
+    "adviceUrl": "https://www.clacks.gov.uk/community/colincome/",
+    "binUrl": "https://www.clacks.gov.uk/environment/wastecollection/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-15"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-11"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Schools also close for Good Friday on 26 March and Easter Monday on 29 March."
+  },
+  {
+    "slug": "dumfries-and-galloway",
+    "phone": "030 33 33 3000",
+    "contactUrl": "https://www.dumfriesandgalloway.gov.uk/contact-us/touch",
+    "repairPhone": null,
+    "repairUrl": "https://www.dumfriesandgalloway.gov.uk/housing/social-housing",
+    "schoolUrl": "https://www.dumfriesandgalloway.gov.uk/schools-learning/schools/school-term-holiday-dates",
+    "adviceUrl": "https://www.dumfriesandgalloway.gov.uk/benefits-financial-support/benefits-advice",
+    "binUrl": "https://www.dumfriesandgalloway.gov.uk/bins-recycling/waste-collection-schedule",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-18",
+        "back": "2027-02-22"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-23"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "February includes staff training days. Check for local holidays."
+  },
+  {
+    "slug": "dundee-city",
+    "phone": "0300 102 4000",
+    "contactUrl": "https://www.dundeecity.gov.uk/service-area/corporate-services/digital-and-customer-services/contact-us",
+    "repairPhone": "01382 434343",
+    "repairUrl": "https://www.dundeecity.gov.uk/service-area/neighbourhood-services/housing-construction-and-community-services/reporting-a-housing-repair",
+    "schoolUrl": "https://www.dundeecity.gov.uk/service-area/children-and-families-service/education/school-term-dates",
+    "adviceUrl": "https://www.dundeecity.gov.uk/service-area/corporate-services/money-advice-services",
+    "binUrl": "https://www.dundeecity.gov.uk/service-area/neighbourhood-services/environment/collection-schedules-and-reporting-missed-collections",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-17"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-17"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "Tuesday 16 February is an in-service day. Pupils return on Wednesday 17 February."
+  },
+  {
+    "slug": "east-ayrshire",
+    "phone": "01563 554400",
+    "contactUrl": "https://www.east-ayrshire.gov.uk/CouncilAndGovernment/Contact-us/contact-us.aspx",
+    "repairPhone": "01563 555555",
+    "repairUrl": "https://www.east-ayrshire.gov.uk/Housing/CouncilHousing/Repairs/HousingRepairs.aspx",
+    "schoolUrl": "https://www.east-ayrshire.gov.uk/EducationAndLearning/SchoolHolidays.aspx",
+    "adviceUrl": "https://www.east-ayrshire.gov.uk/socialcareandhealth/wellbeing/financial-help/financial-help.aspx",
+    "binUrl": "https://www.east-ayrshire.gov.uk/Housing/RubbishAndRecycling/Collection-days/bin-collection-days.aspx",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-30",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Check local school dates and any extra staff days."
+  },
+  {
+    "slug": "east-dunbartonshire",
+    "phone": "0300 123 4510",
+    "contactUrl": "https://www.eastdunbarton.gov.uk/about/our-council/customer-services/contact-us/",
+    "repairPhone": "0800 052 5574",
+    "repairUrl": "https://www.eastdunbarton.gov.uk/services/a-z-of-services/housing-properties/council-housing-tenants/repairs-and-improvements/",
+    "schoolUrl": "https://www.eastdunbarton.gov.uk/services/a-z-of-services/primary-secondary-and-early-years-education/school-holidays/",
+    "adviceUrl": "https://www.eastdunbarton.gov.uk/services/a-z-of-services/people-communities/cost-of-living-support/",
+    "binUrl": "https://www.eastdunbarton.gov.uk/services/a-z-of-services/bins-waste-and-recycling/bins-and-recycling/collections/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-01",
+        "back": "2027-08-16"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-08",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-10"
+      }
+    ],
+    "schoolNote": "Friday 8 October is an in-service day."
+  },
+  {
+    "slug": "east-lothian",
+    "phone": "01620 827827",
+    "contactUrl": "https://www.eastlothian.gov.uk/council-and-democracy/about-your-council/contact-us",
+    "repairPhone": "01875 824311",
+    "repairUrl": "https://www.eastlothian.gov.uk/housing/council-housing-tenancies-and-repairs/repairs-maintenance-and-improvement-council-housing",
+    "schoolUrl": "https://www.eastlothian.gov.uk/children-families-and-education/schools-and-learning/school-term-dates",
+    "adviceUrl": "https://www.eastlothian.gov.uk/benefits-and-support/cost-living-support/help-if-youre-dealing-debt",
+    "binUrl": "https://www.eastlothian.gov.uk/bins-waste-and-recycling",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-24"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-20"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-30",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-18",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "22 and 23 February are school staff days."
+  },
+  {
+    "slug": "east-renfrewshire",
+    "phone": "0141 577 3001",
+    "contactUrl": "https://www.eastrenfrewshire.gov.uk/contact-us",
+    "repairPhone": "0141 577 3700",
+    "repairUrl": "https://www.eastrenfrewshire.gov.uk/housing",
+    "schoolUrl": "https://www.eastrenfrewshire.gov.uk/school-holidays",
+    "adviceUrl": "https://www.eastrenfrewshire.gov.uk/mart",
+    "binUrl": "https://www.eastrenfrewshire.gov.uk/bin-days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-16"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-08",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Calderwood Lodge has separate dates.",
+    "autumnSource": "https://uktermdates.co.uk/east-renfrewshire"
+  },
+  {
+    "slug": "falkirk",
+    "phone": "01324 506070",
+    "contactUrl": "https://www.falkirk.gov.uk/contact-us",
+    "repairPhone": "01324 506070",
+    "repairUrl": "https://www.falkirk.gov.uk/council-housing/repairs-and-maintenance/request-a-council-housing-repair",
+    "schoolUrl": "https://events.falkirk.gov.uk/schools",
+    "adviceUrl": "https://www.falkirk.gov.uk/benefits/cost-of-living-support/managing-your-money-and-debt",
+    "binUrl": "https://recycling.falkirk.gov.uk/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-11",
+        "back": "2027-02-16"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-11"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Schools also close for Good Friday on 26 March and Easter Monday on 29 March."
+  },
+  {
+    "slug": "fife",
+    "phone": "03451 55 00 00",
+    "contactUrl": "https://www.fife.gov.uk/contact-us/contact-us-3/phone-numbers",
+    "repairPhone": "03451 55 00 11",
+    "repairUrl": "https://www.fife.gov.uk/housing/repairs",
+    "schoolUrl": "https://www.fife.gov.uk/closures/school-holidays%2C-term%2C-and-closure-dates",
+    "adviceUrl": "https://www.fife.gov.uk/benefits-money-advice/get-support",
+    "binUrl": "https://www.fife.gov.uk/bincalendar",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-10",
+        "back": "2027-02-16"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "The February break includes in-service days on Wednesday 10 and Monday 15 February."
+  },
+  {
+    "slug": "glasgow-city",
+    "phone": "0141 287 2000",
+    "contactUrl": "https://www.glasgow.gov.uk/article/1024/How-to-Contact-Us",
+    "repairPhone": null,
+    "repairUrl": "https://www.glasgow.gov.uk/article/3564/Housing-Advice-and-Information",
+    "schoolUrl": "https://www.glasgow.gov.uk/article/4276/School-Term-Dates",
+    "adviceUrl": "https://www.glasgow.gov.uk/article/2202/Welfare-Rights-and-Money-Advice",
+    "binUrl": "https://onlineservices.glasgow.gov.uk/forms/refuseandrecyclingcalendar/AddressSearch.aspx",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-08",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "summerSource": "https://blogs.glowscotland.org.uk/gc/cuthbertsonprimary/category/newsletter/",
+    "schoolNote": "8 October is a staff day. Check local dates with your school.",
+    "autumnSource": "https://termdiary.co.uk/glasgow/"
+  },
+  {
+    "slug": "highland",
+    "phone": "01463 702000",
+    "contactUrl": "https://www.highland.gov.uk/contact-us",
+    "repairPhone": "01349 886602",
+    "repairUrl": "https://www.highland.gov.uk/council-social-housing/repairs-council-home/3",
+    "schoolUrl": "https://www.highland.gov.uk/schools/school-term-dates",
+    "adviceUrl": "https://www.highland.gov.uk/benefits-money-help/welfare-support/2",
+    "binUrl": "https://www.highland.gov.uk/household-bin-collections/find-bin-collection-calendar",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-14"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-02",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Pupils return on 14 April after staff training on 12 and 13 April."
+  },
+  {
+    "slug": "inverclyde",
+    "phone": "01475 717171",
+    "contactUrl": "https://www.inverclyde.gov.uk/council-and-government/contact-us",
+    "repairPhone": null,
+    "repairUrl": "https://www.inverclyde.gov.uk/health-and-social-care/mental-health-addictions-homelessness/homelessness/housing-options",
+    "schoolUrl": "https://www.inverclyde.gov.uk/education-and-learning/schools/schools-holidays",
+    "adviceUrl": "https://www.inverclyde.gov.uk/advice-and-benefits/financial-health-check/struggling-with-debt",
+    "binUrl": "https://www.inverclyde.gov.uk/environment/recycling-and-waste-services/when-are-my-bins-collected",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-01",
+        "back": "2027-08-19"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-19"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "12 February is a staff training day."
+  },
+  {
+    "slug": "midlothian",
+    "phone": "0131 270 7500",
+    "contactUrl": "https://www.midlothian.gov.uk/contact-us",
+    "repairPhone": "0131 663 7211",
+    "repairUrl": "https://www.midlothian.gov.uk/info/925/council_housing/177/council_housing_repairs",
+    "schoolUrl": "https://www.midlothian.gov.uk/holidays",
+    "adviceUrl": "https://www.midlothian.gov.uk/info/200301/cost_of_living/645/cost_of_living_support_in_midlothian/3",
+    "binUrl": "https://www.midlothian.gov.uk/info/1054/bins_and_recycling/343/bin_collections",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-23"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-20"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-30",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-18",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "Pupils have 22 February and 25 May off for additional staff training."
+  },
+  {
+    "slug": "moray",
+    "phone": "01343 543451",
+    "contactUrl": "https://www.moray.gov.uk/contact-us/",
+    "repairPhone": "0300 123 4566",
+    "repairUrl": "https://www.moray.gov.uk/housing-and-homelessness/council-tenants-information/council-house-repairs/",
+    "schoolUrl": "https://www.moray.gov.uk/learning-and-education/schools/school-term-dates-and-holidays/",
+    "adviceUrl": "https://www.moray.gov.uk/benefits-and-grants/money-advice/",
+    "binUrl": "https://bindayfinder.moray.gov.uk/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-11",
+        "back": null
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "February return: 16 Feb for Keith and Speyside, 17 Feb for other groups."
+  },
+  {
+    "slug": "na-h-eileanan-siar",
+    "phone": "01851 600501",
+    "contactUrl": "https://www.cne-siar.gov.uk/council-and-committees/customer-services/contact-us/telephone-numbers",
+    "repairPhone": "0300 123 0773",
+    "repairUrl": "https://www.cne-siar.gov.uk/housing/council-housing",
+    "schoolUrl": "https://www.cne-siar.gov.uk/education-and-learning/schools/school-holiday-and-term-dates",
+    "adviceUrl": "https://www.cne-siar.gov.uk/council-and-committees/outer-hebrides-community-planning-partnership/winter-campaign-cost-living-crisis/financial-inclusion-officers",
+    "binUrl": "https://www.cne-siar.gov.uk/bins-and-recycling",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-11",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-13"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-19"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-08",
+        "back": "2027-10-21"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-05"
+      }
+    ],
+    "repairLabel": "HHP customer service",
+    "schoolNote": "Check local dates with your school."
+  },
+  {
+    "slug": "north-lanarkshire",
+    "phone": "0345 143 0015",
+    "contactUrl": "https://www.northlanarkshire.gov.uk/bins-and-recycling/report-issue/report-issue-bin-or-garden-waste-permit",
+    "repairPhone": "0800 6781 166",
+    "repairUrl": "https://www.northlanarkshire.gov.uk/housing/repairs-and-advice/report-a-housing-repair--request-an-emergency-repair",
+    "schoolUrl": "https://www.northlanarkshire.gov.uk/schools-and-learning/school-holidays-and-term-dates",
+    "adviceUrl": "https://www.northlanarkshire.gov.uk/benefits-and-money/managing-your-money",
+    "binUrl": "https://www.northlanarkshire.gov.uk/bin-collection-dates",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-16"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-20",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Schools close at 1pm on 25 June and 2.30pm on 17 December."
+  },
+  {
+    "slug": "orkney-islands",
+    "phone": "01856 873535",
+    "contactUrl": "https://www.orkney.gov.uk/council-and-democracy/contact-us",
+    "repairPhone": "01856 873535",
+    "repairUrl": "https://www.orkney.gov.uk/housing/council-housing/repairs-improvements-and-adaptations",
+    "schoolUrl": "https://www.orkney.gov.uk/documents/schools-calendar-2027-2030/html",
+    "adviceUrl": "https://www.orkney.gov.uk/documents/dealing-with-debt-leaflet/html",
+    "binUrl": "https://www.orkney.gov.uk/waste-and-recycling/household-waste-and-recycling",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-11",
+        "back": "2027-02-17"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-29",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "The February, summer and October return dates include staff training days."
+  },
+  {
+    "slug": "perth-and-kinross",
+    "phone": "01738 475000",
+    "contactUrl": "https://www.pkc.gov.uk/contactus",
+    "repairPhone": "01738 476000",
+    "repairUrl": "https://www.pkc.gov.uk/reportarepair",
+    "schoolUrl": "https://www.pkc.gov.uk/schoolholiday",
+    "adviceUrl": "https://www.pkc.gov.uk/article/23032/Cost-of-living-advice-money-and-other-debts",
+    "binUrl": "https://www.pkc.gov.uk/bindates",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-09",
+        "back": "2027-02-15"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-13"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-02",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Monday 12 April is an in-service day. Pupils return on Tuesday 13 April."
+  },
+  {
+    "slug": "renfrewshire",
+    "phone": "0300 300 0300",
+    "contactUrl": "https://www.renfrewshire.gov.uk/council-and-elections/contact-renfrewshire-council",
+    "repairPhone": "0300 300 0300",
+    "repairUrl": "https://www.renfrewshire.gov.uk/housing/council-housing/repairs-and-maintenance/report-housing-repair",
+    "schoolUrl": "https://www.renfrewshire.gov.uk/education-schools-and-adult-learning/school-term-dates-and-holidays",
+    "adviceUrl": "https://www.renfrewshire.gov.uk/benefits-and-money/help-money-and-benefits",
+    "binUrl": "https://www.renfrewshire.gov.uk/bins-and-recycling/bin-collection/bin-collection-calendar/check-your-bin-collection-day",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-02",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-01",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-19"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "Friday 2 April and Monday 18 October are in-service days."
+  },
+  {
+    "slug": "scottish-borders",
+    "phone": "0300 100 1800",
+    "contactUrl": "https://www.scotborders.gov.uk/contact",
+    "repairPhone": null,
+    "repairUrl": "https://www.scotborders.gov.uk/housing-homeless/council-housing-housing-associations",
+    "schoolUrl": "https://www.scotborders.gov.uk/schools-learning/term-holiday-closure-dates/2",
+    "adviceUrl": "https://www.scotborders.gov.uk/benefits-grants/cost-living-crisis-support",
+    "binUrl": "https://www.scotborders.gov.uk/bins-rubbish-recycling/bin-collection-days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-16"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-02",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-19"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "School clusters also set local days off, often for a festival."
+  },
+  {
+    "slug": "shetland-islands",
+    "phone": "01595 693535",
+    "contactUrl": "https://www.shetland.gov.uk/contact-us",
+    "repairPhone": "01595 744399",
+    "repairUrl": "https://www.shetland.gov.uk/housing/housing-repairs-maintenance",
+    "schoolUrl": "https://www.shetland.gov.uk/schools/term-dates",
+    "adviceUrl": "https://www.shetland.gov.uk/homepage/211/support-for-households",
+    "binUrl": "https://www.shetland.gov.uk/recycling-rubbish/find-bin-collection-day",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-17"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-25",
+        "back": "2027-04-09"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-05",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-27"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "repairLabel": "Council repairs (office hours)",
+    "schoolNote": "Check with your school for its additional local holiday."
+  },
+  {
+    "slug": "south-ayrshire",
+    "phone": "0300 123 0900",
+    "contactUrl": "https://www.south-ayrshire.gov.uk/article/58857/Contact-Customer-Services",
+    "repairPhone": "0300 123 0900",
+    "repairUrl": "https://south-ayrshire.gov.uk/article/19528/Property-Maintenance-Services",
+    "schoolUrl": "https://www.south-ayrshire.gov.uk/school-holidays/",
+    "adviceUrl": "https://www.south-ayrshire.gov.uk/article/24032/Contact-the-Information-and-Advice-Hub",
+    "binUrl": "https://www.south-ayrshire.gov.uk/article/23931/Bin-collection-days",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-17"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-25",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-01",
+        "back": "2027-08-16"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-06"
+      }
+    ],
+    "schoolNote": "The spring break includes a staff training day on 25 March."
+  },
+  {
+    "slug": "south-lanarkshire",
+    "phone": "0303 123 1015",
+    "contactUrl": "https://www.southlanarkshire.gov.uk/contact-us",
+    "repairPhone": "0303 123 1010",
+    "repairUrl": "https://www.southlanarkshire.gov.uk/housing-repairs",
+    "schoolUrl": "https://www.southlanarkshire.gov.uk/additional-support-needs-schools-information/school-holidays",
+    "adviceUrl": "https://www.southlanarkshire.gov.uk/debt-advice",
+    "binUrl": "https://www.southlanarkshire.gov.uk/bin-collection-calendar",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-12",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-17"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "Schools also close for Easter from 26 to 29 March."
+  },
+  {
+    "slug": "stirling",
+    "phone": "01786 404040",
+    "contactUrl": "https://www.stirling.gov.uk/contact-us/general-enquiries/",
+    "repairPhone": "01786 404040",
+    "repairUrl": "https://www.stirling.gov.uk/housing/council-housing/housing-repairs/",
+    "schoolUrl": "https://www.stirling.gov.uk/schools-and-learning/schools/school-term-dates-and-holidays/",
+    "adviceUrl": "https://www.stirling.gov.uk/community-life-and-leisure/advice-services-and-welfare-reform/",
+    "binUrl": "https://www.stirling.gov.uk/bins-and-recycling/bin-collection-dates-search/",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-15"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-11"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-11",
+        "back": "2027-10-25"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "repairLabel": "Emergency council repairs",
+    "schoolNote": "Schools also close for Good Friday on 26 March and Easter Monday on 29 March."
+  },
+  {
+    "slug": "west-dunbartonshire",
+    "phone": "01389 738282",
+    "contactUrl": "https://www.west-dunbarton.gov.uk/contact-us",
+    "repairPhone": "0800 073 8708",
+    "repairUrl": "https://www.west-dunbarton.gov.uk/housing/maintenance-repairs/repairs-to-council-property",
+    "schoolUrl": "https://www.west-dunbarton.gov.uk/schools-and-learning/schools/term-dates/",
+    "adviceUrl": "https://www.west-dunbarton.gov.uk/benefits-and-grants/cost-of-living",
+    "binUrl": "https://www.west-dunbarton.gov.uk/recycling-and-waste/bin-collection-day",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-15",
+        "back": "2027-02-18"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-04-05",
+        "back": "2027-04-19"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-07-01",
+        "back": "2027-08-17"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-04",
+        "back": "2027-10-18"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-23",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "The October break lasts two weeks."
+  },
+  {
+    "slug": "west-lothian",
+    "phone": "01506 280000",
+    "contactUrl": "https://www.westlothian.gov.uk/contactus",
+    "repairPhone": "01506 280000",
+    "repairUrl": "https://www.westlothian.gov.uk/request-a-repair",
+    "schoolUrl": "https://www.westlothian.gov.uk/school-holidays",
+    "adviceUrl": "https://westlothian.gov.uk/article/44641/Money-and-Debt-Advice",
+    "binUrl": "https://www.westlothian.gov.uk/bin-collections",
+    "holidays": [
+      {
+        "name": "February",
+        "start": "2027-02-08",
+        "back": "2027-02-16"
+      },
+      {
+        "name": "Spring",
+        "start": "2027-03-26",
+        "back": "2027-04-12"
+      },
+      {
+        "name": "Summer",
+        "start": "2027-06-28",
+        "back": "2027-08-18"
+      },
+      {
+        "name": "October",
+        "start": "2027-10-18",
+        "back": "2027-10-26"
+      },
+      {
+        "name": "Christmas",
+        "start": "2027-12-22",
+        "back": "2028-01-05"
+      }
+    ],
+    "schoolNote": "May holidays vary in the Bathgate and Linlithgow areas."
+  }
+]

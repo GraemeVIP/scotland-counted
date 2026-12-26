@@ -250,9 +250,9 @@ export default async function CouncilEvidenceBriefPage({ params }: Props) {
             Need deeper charts, CSV downloads, or tailored charity data help for {brief.name}?
           </span>
           <div className={styles.moreLinks}>
-            <a href={`/councils/${brief.slug}`}>Full council page →</a>
-            <a href={`/areas/${brief.slug}`}>Area trends →</a>
-            <Link prefetch={false} href="/contact?reason=charity-help">Ask for free charity help →</Link>
+            <a href={`/councils/${brief.slug}`} className="cta-link">Full council page →</a>
+            <a href={`/areas/${brief.slug}`} className="cta-link">Area trends →</a>
+            <Link prefetch={false} href="/contact?reason=charity-help" className="cta-link">Ask for free charity help →</Link>
           </div>
         </div>
       </section>
@@ -261,7 +261,7 @@ export default async function CouncilEvidenceBriefPage({ params }: Props) {
         <a href="https://scotlandcounted.org.uk" className={styles.footBrand}>
           <BrandLogo tone="adaptive" height={20} />
         </a>
-        <Link prefetch={false} href="/advice" className="no-print text-[16px] font-semibold underline underline-offset-4">
+        <Link prefetch={false} href="/advice" className="cta-link no-print">
           Free advice for people in {brief.name} →
         </Link>
         <div className={styles.footMeta}>

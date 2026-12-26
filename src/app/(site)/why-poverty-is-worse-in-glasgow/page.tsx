@@ -160,7 +160,7 @@ export default function WhyGlasgow() {
                 2021 to 2025. Across Scotland in 2025, the rate in the most deprived fifth of areas was
                 about 15 times the rate in the least deprived fifth.
               </p>
-              <Link href="/blog/drug-deaths-scotland-deprivation" className="ui mt-4 inline-flex min-h-11 items-center font-[600]">
+              <Link href="/blog/drug-deaths-scotland-deprivation" className="cta-link mt-4">
                 See the full council comparison and what it proves <span aria-hidden="true">→</span>
               </Link>
             </aside>

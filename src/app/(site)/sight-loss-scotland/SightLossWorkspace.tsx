@@ -669,21 +669,21 @@ export default function SightLossWorkspace() {
             </p>
             <ul className={styles.linkList}>
               <li>
-                <Link href="/where-to-apply-scotland">Where to apply: 24 direct links →</Link>
+                <Link href="/where-to-apply-scotland" className="cta-link">Where to apply: 24 direct links →</Link>
               </li>
               <li>
-                <Link href="/benefit-or-crisis-grant-rejected-scotland">
+                <Link href="/benefit-or-crisis-grant-rejected-scotland" className="cta-link">
                   Turned down? How to challenge a refusal →
                 </Link>
               </li>
               <li>
-                <Link href="/disability-support-scotland">Disability rights and ADP data →</Link>
+                <Link href="/disability-support-scotland" className="cta-link">Disability rights and ADP data →</Link>
               </li>
               <li>
-                <Link href="/struggling-right-now-scotland">Urgent cash and bills help →</Link>
+                <Link href="/struggling-right-now-scotland" className="cta-link">Urgent cash and bills help →</Link>
               </li>
               <li>
-                <Link href="/suicide-scotland-statistics-and-support">
+                <Link href="/suicide-scotland-statistics-and-support" className="cta-link">
                   Mental health and suicide support →
                 </Link>
               </li>

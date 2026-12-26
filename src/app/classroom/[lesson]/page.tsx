@@ -188,7 +188,7 @@ export default async function ClassroomWorksheet({ params }: Props) {
               ? "Want to explore more Modern Studies guides and data on this topic?"
               : "Want to explore more Scottish figures on this topic?"}
           </p>
-          <a href={lesson.relatedGuide.href} className={styles.guideLink}>
+          <a href={lesson.relatedGuide.href} className="cta-link">
             {lesson.relatedGuide.label} →
           </a>
         </div>
@@ -200,7 +200,7 @@ export default async function ClassroomWorksheet({ params }: Props) {
         <a href="https://scotlandcounted.org.uk" className={styles.footBrand}>
           <BrandLogo tone="adaptive" height={20} />
         </a>
-        <Link prefetch={false} href="/advice" className="no-print text-[16px] font-semibold underline underline-offset-4">
+        <Link prefetch={false} href="/advice" className="cta-link no-print">
           Free advice for families in Scotland →
         </Link>
         <div className={styles.footMeta}>

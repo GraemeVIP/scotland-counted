@@ -114,11 +114,11 @@ export default async function ConstituencyPage(props: { params: Promise<{ slug: 
               benefits and help with rent. <strong>We already know who they are</strong>. You can
               send them an email from this page without entering anything.
             </p>
-            <p>
-              <Link href={`/representatives/mps/${c.slug}`}>
+            <p className="flex flex-wrap gap-2">
+              <Link href={`/representatives/mps/${c.slug}`} className="cta-link my-1">
                 See the current MP&apos;s name and public contact details →
               </Link>{" "}
-              <Link href={`/representatives/mps/${c.slug}#donations-and-interests`}>
+              <Link href={`/representatives/mps/${c.slug}#donations-and-interests`} className="cta-link my-1">
                 See their expenses →
               </Link>
             </p>

@@ -95,10 +95,10 @@ export default function AreaGrid({ className = "" }: { className?: string }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mt-7">
-        <Link href="/constituencies" className="ui text-[16px] font-[580]">
+        <Link href="/constituencies" className="cta-link">
           Or find it by your MP&apos;s area →
         </Link>
-        <Link href="/browse" className="ui text-[16px] font-[600] text-[var(--ink-2)]">
+        <Link href="/browse" className="cta-link">
           See everything on this site
         </Link>
       </div>

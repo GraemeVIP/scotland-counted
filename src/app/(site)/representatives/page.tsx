@@ -108,11 +108,11 @@ export default function RepresentativesPage() {
         <ContentFrame>
           <RepresentativeLookup />
           <div className="my-6 flex flex-wrap gap-4 text-[16px] font-semibold">
-            <Link href="/representatives/msps">Browse all 129 MSPs →</Link>
-            <Link href="/mp-expenses-scotland">
+            <Link href="/representatives/msps" className="cta-link">Browse all 129 MSPs →</Link>
+            <Link href="/mp-expenses-scotland" className="cta-link">
               See MP donations, foreign trips & gifts (£297k declared) →
             </Link>
-            <Link href="/who-decides">See who decides what →</Link>
+            <Link href="/who-decides" className="cta-link">See who decides what →</Link>
           </div>
           <RepresentativeDirectorySearch entries={directoryEntries} />
 

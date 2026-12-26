@@ -309,6 +309,8 @@ export const HUBS: Hub[] = [
         items: [
           { href: "/compare-areas", label: "Compare two areas", tag: "New" },
           { href: "/areas", label: "All 32 council areas" },
+          { href: "/councils#bin-days", label: "Bin collection days", tag: "New" },
+          { href: "/local-guides", label: "Free local guides", tag: "New" },
           { href: "/best-place-to-live-in-scotland", label: "Best places to live", tag: "New" },
           { href: "/where-can-i-afford-to-live-in-scotland", label: "Where can I afford to live?", tag: "Tool" },
           { href: "/cheapest-place-to-live-in-scotland", label: "Cheapest places to live" },
@@ -426,7 +428,7 @@ export const HUBS: Hub[] = [
         items: [
           { href: "/modern-studies-teaching-resources", label: "For teachers", tag: "Free" },
           { href: "/causes-of-poverty", label: "Causes of poverty" },
-          { href: "/poverty-in-scotland-quiz", label: "Poverty quiz" },
+          { href: "/quiz", label: "The Scotland quiz", tag: "9 topics" },
           { href: "/glossary", label: "Plain English glossary" },
           { href: "/faq", label: "Questions and answers" },
         ],

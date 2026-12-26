@@ -107,7 +107,7 @@ export default function ComparePromo({ slug, className = "" }: { slug?: string; 
           <p className="ui mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px] text-[var(--ink-2)]">
             <span>{slug ? `${name(slug)} ranks:` : "Rankings:"}</span>
             {rankingLinks(slug).map((l) => (
-              <Link key={l.href} href={l.href} className="font-[600]">
+              <Link key={l.href} href={l.href} className="cta-link">
                 {l.label} <span aria-hidden="true">→</span>
               </Link>
             ))}

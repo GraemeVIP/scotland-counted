@@ -21,10 +21,10 @@ import type { LocalFacts, ResponsibilitySplit } from "@/lib/localFacts";
 const TRUST = ["Free, no account", "Every figure sourced", "We never store your postcode"];
 
 const CARD_INCLUDES = [
-  "Council tax and water",
-  "Child poverty and budget",
-  "Your MP and 8 MSPs",
-  "Who decides what",
+  "Council tax, rent & house prices",
+  "NHS A&E & waiting times",
+  "Council rank, crime & poverty",
+  "Bin days, guides & your MPs",
 ];
 
 const HERO_PILLARS = [
@@ -120,12 +120,12 @@ export default function Hero({
             </div>
 
             <div className="home-hero-card on-light scale-in min-w-0 rounded-[24px] bg-[var(--surface)] p-5 text-[var(--ink)] shadow-[0_32px_70px_-32px_rgba(0,8,32,0.85),0_0_0_1px_rgba(255,255,255,0.14)] sm:p-7 lg:p-8 xl:p-9">
-              <p className="eyebrow">Your area in a minute</p>
+              <p className="eyebrow">Your area in seconds</p>
               <h2 className="mt-2.5 text-[24px] sm:text-[30px] font-[620] leading-[1.1] tracking-[-0.035em]">
-                Enter your postcode
+                Check your postcode
               </h2>
               <p className="mt-2 text-[15px] sm:text-[16px] leading-[1.5] text-[var(--ink-2)]">
-                Your council, what your band costs, your MP and MSPs, and who decides what.
+                See council tax, rent, house prices, NHS waiting times, crime, council rankings, bin days and free printable guides for your area.
               </p>
               <div className="mt-5">
                 <PostcodeStart facts={facts} split={split} />
@@ -149,7 +149,7 @@ export default function Hero({
             </p>
             <Link
               href="/about"
-              className="ui inline-flex items-center gap-1.5 text-[13.5px] font-[560] text-white/90 hover:text-white no-underline transition-colors"
+              className="cta-link cta-on-dark"
             >
               About our mission and sources <span aria-hidden="true">→</span>
             </Link>

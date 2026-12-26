@@ -239,7 +239,7 @@ export default function AboutPage() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-[var(--rule)] pt-4 text-[14.5px] font-[560]">
                   {item.links.map((link) => (
-                    <Link key={link.href} href={link.href}>
+                    <Link key={link.href} href={link.href} className="cta-link">
                       {link.label} →
                     </Link>
                   ))}
@@ -249,11 +249,11 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-12 grid gap-4 border-t border-[var(--rule)] pt-8 text-[16px] font-[580] sm:grid-cols-2 lg:grid-cols-5">
-            <Link href="/methods">How we count everything →</Link>
-            <Link href="/data">Download the data →</Link>
-            <Link href="/updates">What changed and when →</Link>
-            <Link href="/corrections">Corrections log →</Link>
-            <Link href="/contact">Contact us →</Link>
+            <Link href="/methods" className="cta-link">How we count everything →</Link>
+            <Link href="/data" className="cta-link">Download the data →</Link>
+            <Link href="/updates" className="cta-link">What changed and when →</Link>
+            <Link href="/corrections" className="cta-link">Corrections log →</Link>
+            <Link href="/contact" className="cta-link">Contact us →</Link>
           </div>
         </ContentFrame>
 
@@ -308,8 +308,8 @@ export default function AboutPage() {
                 </ExplainText>
               </p>
               <div className="mt-4 flex flex-wrap gap-4 border-t border-[var(--rule)] pt-4 text-[14.5px] font-[580]">
-                <Link href="/contact?reason=correction">Raise a concern →</Link>
-                <Link href="/corrections">Corrections log →</Link>
+                <Link href="/contact?reason=correction" className="cta-link">Raise a concern →</Link>
+                <Link href="/corrections" className="cta-link">Corrections log →</Link>
               </div>
             </div>
           </div>

@@ -214,7 +214,7 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
             ])}
             </div>
             <p className={captionClass}>Your answers stay on this page. We leave your age, income and immigration status out of the letter.</p>
-            <a href="#grant-situation" className={styles.continueLink}>Next, tell us what happened <span aria-hidden="true">→</span></a>
+            <a href="#grant-situation" className="cta-link">Next, tell us what happened <span aria-hidden="true">→</span></a>
           </section>
           <section id="grant-situation">
             <SectionTitle number={2}>What’s happened?</SectionTitle>
@@ -232,7 +232,7 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
             {write("event")}
             {pick("harm", "Could going without help put you or your family at serious risk?", yesNo, "Think about what could happen if you go without food, heat or what you need.")}
             {write("risk")}
-            <a href="#grant-money" className={styles.continueLink}>Work out how much you need <span aria-hidden="true">→</span></a>
+            <a href="#grant-money" className="cta-link">Work out how much you need <span aria-hidden="true">→</span></a>
           </section>
           <section id="grant-money">
             <SectionTitle number={3}>Your money</SectionTitle>
@@ -246,7 +246,7 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
             ], "Include savings and any help you can get in time.")
             )}
             {write("support")}
-            <a href="#grant-rules" className={styles.continueLink}>Check the grant rules <span aria-hidden="true">→</span></a>
+            <a href="#grant-rules" className="cta-link">Check the grant rules <span aria-hidden="true">→</span></a>
           </section>
           <section id="grant-rules">
             <SectionTitle number={4}>Check the grant rules</SectionTitle>

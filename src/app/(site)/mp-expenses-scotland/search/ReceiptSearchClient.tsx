@@ -1158,7 +1158,7 @@ export default function ReceiptSearchClient() {
 
         {/* Action bar: two clear actions, the rest under "More" */}
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[14.5px]">
-          <a href={mailto} className="ui font-[640] text-[var(--action-text)] hover:underline">
+          <a href={mailto} className="cta-link">
             Ask {shortName} about this →
           </a>
           <button

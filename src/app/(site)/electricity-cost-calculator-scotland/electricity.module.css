@@ -218,8 +218,7 @@
   color: var(--ink);
   font-family: var(--font-sans);
 }
-.panel h2,
-.method h2 {
+.panel h2 {
   font-size: clamp(26px, 2.65vw, 38px);
   font-weight: 620;
   line-height: 1.08;
@@ -359,15 +358,13 @@
   border-top: 1px solid var(--rule);
   margin: 17px 0 0;
 }
-.help summary,
-.method summary {
+.help summary {
   font-weight: 600;
   color: var(--ink);
   min-height: 46px;
   padding: 12px 0;
 }
-.help p,
-.method details p {
+.help p {
   margin: 5px 0 14px;
   color: var(--ink-2);
 }
@@ -1034,15 +1031,7 @@
   color: var(--brand);
 }
 .method {
-  max-width: 780px;
-  margin: 44px 0 0;
-}
-.method h2 {
-  margin-bottom: 15px;
-  font-size: 28px;
-}
-.method details {
-  border-top: 1px solid var(--rule);
+  margin-top: 32px;
 }
 .columns[data-inventory="true"] {
   grid-template-areas: "panel inventory";

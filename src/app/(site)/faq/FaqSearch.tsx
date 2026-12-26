@@ -1,5 +1,7 @@
 "use client";
 
+import FaqList from "@/components/FaqList";
+import FaqRow from "@/components/FaqRow";
 import Link from "@/components/IntentLink";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { faqItems, faqSections } from "@/lib/data/faqs";
@@ -143,51 +145,25 @@ export default function FaqSearch() {
       {visibleSections.length > 0 ? (
         <div className="mt-4 divide-y-2 divide-[var(--ink)]">
           {visibleSections.map((section) => (
-            <section key={section.id} id={section.id} className="py-10 sm:py-12">
-              <div className="grid gap-x-12 gap-y-7 lg:grid-cols-[280px_minmax(0,1fr)]">
-                <div>
-                  <p className="label mb-3">{section.items.length} answers</p>
-                  <h2 className="h2">{section.title}</h2>
-                  <p className="mt-3 text-[16px] leading-[1.55] text-[var(--ink-2)]">
-                    {section.intro}
-                  </p>
-                </div>
-
-                <div className="grid content-start gap-3">
-                  {section.items.map((item) => (
-                    <details
-                      key={item.id}
-                      id={item.id}
-                      open={deferredQuery ? true : undefined}
-                      className="group rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface)] open:border-[var(--brand)]"
-                    >
-                      <summary className="ui flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 px-5 py-4 text-[17px] font-[600] leading-[1.4] sm:px-6">
-                        <span>{item.q}</span>
-                        <span
-                          aria-hidden="true"
-                          className="shrink-0 text-[25px] font-[450] leading-none text-[var(--action-text)] transition-transform group-open:rotate-45"
-                        >
-                          +
-                        </span>
-                      </summary>
-                      <div className="border-t border-[var(--rule)] px-5 py-5 sm:px-6">
-                        <p className="max-w-[72ch] text-[16.5px] leading-[1.65] text-[var(--ink-2)]">
-                          {item.a}
-                        </p>
-                        {item.href && item.linkLabel && (
-                          <Link
-                            href={item.href}
-                            className="ui mt-4 inline-flex min-h-11 items-center text-[15px] font-[580] text-[var(--brand)]"
-                          >
-                            {item.linkLabel} →
-                          </Link>
-                        )}
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </div>
-            </section>
+            <FaqList
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              kicker={section.items.length === 1 ? "1 answer" : `${section.items.length} answers`}
+              intro={section.intro}
+              className="py-6"
+            >
+              {section.items.map(item => (
+                <FaqRow key={item.id} id={item.id} question={item.q} open={deferredQuery ? true : undefined}>
+                  <p>{item.a}</p>
+                  {item.href && item.linkLabel && (
+                    <Link href={item.href} className="cta-link mt-3">
+                      {item.linkLabel} →
+                    </Link>
+                  )}
+                </FaqRow>
+              ))}
+            </FaqList>
           ))}
         </div>
       ) : (

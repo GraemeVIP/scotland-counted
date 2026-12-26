@@ -439,7 +439,7 @@ function renderSpotlightCard(card: SpotlightEntry) {
         </a>
         <Link
           href={`/representatives/mps/${mp.constituencySlug}#donations-and-interests`}
-          className="ui text-center text-[13.5px] font-[600] text-[var(--action-text)] no-underline hover:underline"
+          className="cta-link"
         >
           Full receipts & voting record →
         </Link>
@@ -511,7 +511,7 @@ function renderLocalStory(s: LocalStory) {
       </p>
       <Link
         href={s.story}
-        className="ui mt-4 text-[14.5px] font-[660] text-[var(--action-text)] no-underline hover:underline"
+        className="cta-link mt-4"
       >
         Read the full story →
       </Link>
@@ -1095,7 +1095,7 @@ export default function MpRegisterOfInterestsScotlandPage() {
                 ]}
               >
                 <p>Speaking is the job. Taxpayers paid £3,000 for lessons in how to do it.</p>
-                <p><Link href="/blog/angus-macdonald-mp-speech-coach-drains-expenses" className="font-[660] text-[var(--action-text)] underline underline-offset-4">Read the full story →</Link></p>
+                <p><Link href="/blog/angus-macdonald-mp-speech-coach-drains-expenses" className="cta-link">Read the full story →</Link></p>
               </Spotlight>
               <Spotlight
                 person={{ name: "John Lamont", href: "/representatives/mps/berwickshire-roxburgh-and-selkirk", p: "Conservative", place: "Berwickshire, Roxburgh and Selkirk" }}
@@ -1108,7 +1108,7 @@ export default function MpRegisterOfInterestsScotlandPage() {
                 ]}
               >
                 <p>Two iPhones in under three years, £2,346 in all. Taxpayers paid for both.</p>
-                <p><Link href="/blog/john-lamont-mp-iphone-expenses-borders" className="font-[660] text-[var(--action-text)] underline underline-offset-4">Read the full story →</Link></p>
+                <p><Link href="/blog/john-lamont-mp-iphone-expenses-borders" className="cta-link">Read the full story →</Link></p>
               </Spotlight>
               <Spotlight
                 person={{ name: "Graeme Downie", href: "/representatives/mps/dunfermline-and-dollar", p: "Labour", place: "Dunfermline and Dollar" }}
@@ -1120,7 +1120,7 @@ export default function MpRegisterOfInterestsScotlandPage() {
                 ]}
               >
                 <p>One dinner, nearly £1,000 of public money.</p>
-                <p><Link href="/blog/graeme-downie-mp-dinner-expenses-dunfermline" className="font-[660] text-[var(--action-text)] underline underline-offset-4">Read the full story →</Link></p>
+                <p><Link href="/blog/graeme-downie-mp-dinner-expenses-dunfermline" className="cta-link">Read the full story →</Link></p>
               </Spotlight>
             </div>
             <div className="grid gap-6">
@@ -1139,7 +1139,7 @@ export default function MpRegisterOfInterestsScotlandPage() {
                 ]}
               >
                 <p>Seven bills in the last seven days of the budget year. Taxpayers paid.</p>
-                <p><Link href="/blog/pamela-nash-mp-furniture-expenses-motherwell" className="font-[660] text-[var(--action-text)] underline underline-offset-4">Read the full story →</Link></p>
+                <p><Link href="/blog/pamela-nash-mp-furniture-expenses-motherwell" className="cta-link">Read the full story →</Link></p>
               </Spotlight>
             <div className="tile p-5 sm:p-6">
               <h3 className="ui text-[19px] font-[680] leading-[1.3] text-[var(--ink)]">

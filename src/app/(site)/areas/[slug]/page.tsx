@@ -1,3 +1,4 @@
+import { binPath } from "@/lib/routeMap";
 import { BudgetLink } from "@/components/property/BudgetLink";
 import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
@@ -155,6 +156,9 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
           }
         />
 
+        <p className="mb-6">
+          <Link href={binPath(c.slug)} className="cta-link">{c.name} bin collection dates →</Link>
+        </p>
         <div className="mt-2 mb-10">
           <InShort>
             <p>
@@ -470,7 +474,7 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
           </p>
           <Link
             href={councilTaxPath(c.slug)}
-            className="ui inline-flex mt-4 font-[580] text-[var(--ink)] underline decoration-[var(--brand)] decoration-2 underline-offset-4"
+            className="cta-link mt-4"
           >
             See {placeName} council tax bands and increases →
           </Link>

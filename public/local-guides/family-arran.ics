@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Scotland Counted//North Ayrshire 2027//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:na-family-arran-20261221@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20270105
+SUMMARY:School closed: Christmas
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20270212@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20270212
+DTEND;VALUE=DATE:20270216
+SUMMARY:School closed: February
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20270326@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270413
+SUMMARY:School closed: Spring
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20270531@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:School closed: Late May
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20270702@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270816
+SUMMARY:School closed: Summer
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20271004@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20271004
+DTEND;VALUE=DATE:20271018
+SUMMARY:School closed: October
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20271119@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271124
+SUMMARY:School closed: November
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+BEGIN:VEVENT
+UID:na-family-arran-20271223@scotlandcounted.org.uk
+DTSTAMP:20261226T043000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20280106
+SUMMARY:School closed: Christmas
+TRANSP:TRANSPARENT
+URL:https://www.north-ayrshire.gov.uk/education-and-learning/school-term-dates
+END:VEVENT
+END:VCALENDAR

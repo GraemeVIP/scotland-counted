@@ -1021,21 +1021,49 @@
 :root[data-theme="dark"] .logo-light-theme { display: none !important; }
 :root[data-theme="dark"] .logo-dark-theme { display: block !important; }
 
-/*
- * Every dropdown gets the same arrow, set in from the rounded corner. The
- * browser's own arrow sat hard against the edge, which looked cramped inside
- * the large radius. Unlayered on purpose: it has to win over the px-* padding
- * utilities, or the label would run underneath the arrow.
- */
+/* The control owns the indicator. A background chevron duplicates the
+   native one on some browsers, especially in dark mode. */
 select:not([multiple]):not([size]) {
-  appearance: none;
-  -webkit-appearance: none;
-  background-image: var(--select-chevron);
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 1.125rem;
-  padding-right: 2.875rem;
+  -webkit-appearance: menulist;
+  appearance: auto;
+  background-image: none;
+  line-height: normal;
+  padding-right: 0.875rem;
+  min-height: 44px;
+  vertical-align: middle;
 }
+
+/* The visible council label and icon share a baseline. The native control
+   still handles keyboard navigation, screen readers and mobile pickers. */
+.council-choice {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  max-width:100%;
+  min-width:0;
+  height:46px;
+  padding:0 14px;
+  border-radius:12px;
+  border:1px solid var(--rule-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font:600 16px/1.25 var(--font-sans);
+}
+.council-choice:hover{border-color:var(--action-text)}
+.council-choice:focus-within{outline:3px solid var(--action-text);outline-offset:3px}
+.council-choice>span{min-width:0;flex:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.council-choice>svg{flex:none;width:18px;height:18px}
+.council-choice>select:not([multiple]):not([size]){
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:0;
+  cursor:pointer;
+  font-size:16px;
+}
+.council-choice option{background:var(--surface);color:var(--ink)}
 
 /* Site-wide announcement strip at the top of every page (AnnouncementBar.tsx). */
 :root {
@@ -1110,3 +1138,39 @@ select:not([multiple]):not([size]) {
 .simd-pop { display: grid; gap: 2px; font: 450 16px/1.4 var(--font-sans); }
 .simd-pop strong { font-size: 18px; font-weight: 640; }
 .simd-pop button { margin-top: 6px; min-height: 36px; text-align: left; font: inherit; font-weight: 600; color: var(--action-text); text-decoration: underline; cursor: pointer; }
+
+/* Standalone actions only. Inline references keep the surrounding text style. */
+:root a.cta-link {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  max-width:100%;
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:12px;
+  border:1px solid color-mix(in srgb,var(--action-text) 28%,var(--rule));
+  background:var(--surface);
+  box-shadow:0 2px 4px #071b380a;
+  font:650 16px/1.35 var(--font-sans);
+  letter-spacing:-.012em;
+  color:var(--action-text);
+  text-decoration:none;
+  text-align:center;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  transition:background-color .15s,border-color .15s,box-shadow .15s;
+}
+:root a.cta-link:hover {
+  background:var(--action-tint);
+  border-color:var(--action-text);
+  box-shadow:0 3px 9px #052b6812;
+  text-decoration:none;
+}
+:root a.cta-link:focus-visible {outline:3px solid var(--action-text);outline-offset:3px}
+:root a.cta-link.cta-on-dark {background:#ffffff12;border-color:#ffffff70;color:white}
+:root a.cta-link.cta-on-dark:hover {background:#ffffff25;border-color:#fff}
+:root a.cta-link.cta-on-dark:focus-visible {outline-color:#ffda61}
+@media(max-width:540px){
+  :root a.cta-link{font-size:15px;padding:10px 13px}
+}

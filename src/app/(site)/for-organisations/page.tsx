@@ -38,10 +38,11 @@ export default function Organisations() {
                 credit on anything you reuse.
               </ExplainText>
             </p>
-            <div className="mt-5 flex flex-wrap gap-4 text-[16px] font-semibold">
-              <a href="#evidence-briefs">32 council evidence briefs (PDF) →</a>
-              <Link href="/data">Browse the data →</Link>
-              <Link href="/press">Charts and press files →</Link>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <Link href="/local-guides?for=charity" className="cta-link sm:col-span-2">Make a free local guide with your logo and QR code →</Link>
+              <a href="#evidence-briefs" className="cta-link sm:col-span-2">32 council evidence briefs (PDF) →</a>
+              <Link href="/data" className="cta-link">Browse the data →</Link>
+              <Link href="/press" className="cta-link">Charts and press files →</Link>
             </div>
           </section>
           <section className="rounded-[var(--r-m)] border-2 border-[var(--brand)] p-6 sm:p-8">
@@ -58,7 +59,7 @@ export default function Organisations() {
               <Link href="/contact?reason=charity-help" className="btn btn-primary">
                 Ask for data help →
               </Link>
-              <Link href="/methods" className="ui text-[15.5px] font-[600]">
+              <Link href="/methods" className="cta-link">
                 See how we check facts →
               </Link>
             </div>

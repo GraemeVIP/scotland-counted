@@ -199,7 +199,13 @@ const CORE: Item[] = [
     keywords: "council tax band a b c d e f g h water charges how much bill",
   },
   {
-    label: "Guess the figure",
+    label: "The Scotland quiz",
+    href: "/quiz",
+    group: "Free tools",
+    keywords: "quiz quizzes questions trivia pay politics energy council tax census NHS housing rent MP MSP expenses mixed round",
+  },
+  {
+    label: "Poverty in Scotland quiz",
     href: "/poverty-in-scotland-quiz",
     group: "Free tools",
     keywords: "quiz test questions how much do you know",

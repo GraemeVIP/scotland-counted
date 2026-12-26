@@ -240,7 +240,7 @@ export default function CouncilTaxLookup() {
                         </p>
                         <Link
                           href={`${councilTaxPath(result.slug)}#band-${c.band.toLowerCase()}`}
-                          className="ui text-[14.5px] font-[600] text-[var(--brand)]"
+                          className="cta-link"
                         >
                           Full {result.councilName} Band {c.band} page →
                         </Link>

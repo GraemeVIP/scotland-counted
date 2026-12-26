@@ -574,20 +574,7 @@
   color: var(--ink-2);
 }
 
-.guideLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--action-text);
-  text-decoration: none;
-}
 
-.guideLink:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
 
 /* Interactive pupil workspace */
 .modeBar {

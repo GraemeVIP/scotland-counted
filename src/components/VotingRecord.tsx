@@ -181,7 +181,7 @@ export default function VotingRecord({
                     href={`https://votes.parliament.uk/Votes/Commons/Division/${division.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ui text-[15px] font-[540] inline-block mt-4"
+                    className="cta-link mt-4"
                   >
                     Check this vote on the official record →
                   </a>

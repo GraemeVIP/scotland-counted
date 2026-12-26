@@ -143,7 +143,7 @@ export default function MpInterestsCard({
           )}
           <Link
             href="/mp-expenses-scotland"
-            className="ui mt-3.5 inline-block text-[14px] font-[600] text-[var(--action-text)] no-underline hover:underline"
+            className="cta-link mt-3.5"
           >
             Compare all 57 Scottish MPs →
           </Link>
@@ -564,11 +564,11 @@ export default function MpInterestsCard({
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rule)] pt-4 text-[15px]">
           <Link
             href={`/mp-expenses-scotland/search?mp=${interests.constituencySlug}`}
-            className="font-[620] text-[var(--action-text)]"
+            className="cta-link"
           >
             Search every line-by-line receipt for {interests.name} (2022 to 2026) →
           </Link>
-          <Link href="/mp-expenses-scotland" className="font-[600]">
+          <Link href="/mp-expenses-scotland" className="cta-link">
             Compare all 57 Scottish MPs →
           </Link>
         </div>

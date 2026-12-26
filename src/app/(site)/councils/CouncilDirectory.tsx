@@ -116,7 +116,7 @@ export default function CouncilDirectory({ councils, publishedSlugs }: CouncilDi
                 </p>
                 <Link
                   href={hasRecord ? `/councils/${council.slug}` : `/areas/${council.slug}`}
-                  className="ui mt-4 inline-block text-[15px] font-[580] text-[var(--brand)]"
+                  className="cta-link mt-4"
                 >
                   {hasRecord ? "Read the council record →" : "See the area figures →"}
                 </Link>

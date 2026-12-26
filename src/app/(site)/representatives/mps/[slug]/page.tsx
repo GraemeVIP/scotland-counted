@@ -239,7 +239,7 @@ export default async function MpPage({ params }: { params: Promise<{ slug: strin
                 </p>
                 <Link
                   href={`/constituencies/${mp.constituencySlug}`}
-                  className="ui mt-6 inline-block text-[16px] font-[580]"
+                  className="cta-link mt-6"
                 >
                   See the full local evidence →
                 </Link>

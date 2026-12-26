@@ -10,7 +10,7 @@ import { trackEvent } from "@/lib/analytics";
 
 export default function AnnouncementBar() {
   const pathname = usePathname() || "/";
-  const hidden = skipAdvicePromotion(pathname);
+  const hidden = pathname === "/local-guides" || skipAdvicePromotion(pathname);
 
   useEffect(() => {
     if (hidden) return;
@@ -69,7 +69,7 @@ export default function AnnouncementBar() {
           className="hidden shrink-0 items-center text-[15px] font-semibold text-white underline underline-offset-4 hover:text-[#ffda80] lg:inline-flex"
           href="#the-count"
         >
-          The Count: planned free email
+          The Count
         </a>
         <div className="hidden shrink-0 items-center gap-2 text-[#c6d6f3] xl:flex">
           <FollowLinks placement="banner" />

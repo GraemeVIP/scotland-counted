@@ -50,7 +50,7 @@ export default function Corrections() {
             <Link href="/about#governance">fairness and funding rules</Link>.
           </p>
           <p className="mt-4">
-            <Link href="/contact?reason=correction" className="ui font-[600]">
+            <Link href="/contact?reason=correction" className="cta-link">
               Report an error or raise a concern →
             </Link>
           </p>

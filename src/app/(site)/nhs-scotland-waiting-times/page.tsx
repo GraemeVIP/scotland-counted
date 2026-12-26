@@ -14,7 +14,9 @@ import {
   NHS_SOURCES,
   WORST_AE_HOSPITALS,
 } from "@/lib/data/nhsScotland";
-import { JsonLd, meta } from "@/lib/seo";
+import { JsonLd, faqJsonLd, meta } from "@/lib/seo";
+import Faq from "@/components/Faq";
+import { nhsWaitingFaqs } from "@/lib/data/hubFaqs";
 import { site } from "@/lib/site";
 import NhsBoardExplorer from "./NhsBoardExplorer";
 import { Icon } from "./icons";
@@ -53,8 +55,10 @@ export default function NhsScotlandWaitingTimesPage() {
     },
   ];
 
+  const faqs = nhsWaitingFaqs();
   return (
     <>
+      <JsonLd data={faqJsonLd(faqs)} />
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "WebPage",
@@ -486,6 +490,13 @@ export default function NhsScotlandWaitingTimesPage() {
               </ul>
             </div>
           </section>
+
+          <Faq
+            items={faqs}
+            title="Questions about NHS waiting times in Scotland"
+            kicker="Common questions"
+            className="pb-14 pt-2"
+          />
 
           <CTA
             title="Put these figures in front of your MSP"

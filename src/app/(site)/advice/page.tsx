@@ -1,3 +1,5 @@
+import FaqList from "@/components/FaqList";
+import FaqRow from "@/components/FaqRow";
 import Image from "next/image";
 import Link from "@/components/IntentLink";
 import { Page } from "@/components/Blocks";
@@ -127,7 +129,7 @@ export default function AdvicePage() {
 
       <div className="ui flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-[var(--rule-strong)] py-5 text-[16px]">
         <span>Need food, heat or a safe place to stay today?</span>
-        <Link className="font-semibold text-[var(--action-text)] underline underline-offset-4" href="/struggling-right-now-scotland">Get urgent local help now →</Link>
+        <Link className="cta-link" href="/struggling-right-now-scotland">Get urgent local help now →</Link>
       </div>
 
       <div className="grid items-start gap-9 py-8 sm:py-12 lg:grid-cols-[1.35fr_1fr] lg:gap-14 xl:gap-16">
@@ -163,35 +165,27 @@ export default function AdvicePage() {
         </section>
       </div>
 
-      <section id="examples" className="scroll-mt-4 border-t border-[var(--rule-strong)] py-10 sm:py-14">
-        <h2 className="h2 text-[clamp(32px,3.4vw,44px)]">What can you <span className="serif-accent text-[var(--action-text)]">ask us about?</span></h2>
-        <p className="mt-3 text-[18px] leading-relaxed">Here are some of the most common things people ask. If your problem is not on this list, ask us anyway.</p>
-        <div className="mt-7 grid items-start md:grid-cols-2 md:gap-x-12">
-          {[examples.slice(0, 6), examples.slice(6)].map(group => (
-            <div key={group[0].question} className="divide-y divide-[var(--rule-strong)] border-t border-[var(--rule-strong)] md:border-b">
-              {group.map(item => (
-                <details key={item.question} className="group">
-                  <summary className="ui flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[17px] font-semibold leading-snug hover:text-[var(--action-text)] [&::-webkit-details-marker]:hidden">
-                    {item.question}
-                    <svg viewBox="0 0 24 24" width="24" height="24" className="shrink-0 text-[var(--action-text)]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path d="M4 12h16" /><path className="group-open:hidden" d="M12 4v16" />
-                    </svg>
-                  </summary>
-                  <div className="space-y-4 pb-6 text-[17px] leading-relaxed text-[var(--ink-2)]">
-                    <p>{item.answer}</p>
-                    {item.wording && (
-                      <div className="rounded-r-xl border-l-4 border-[var(--action)] bg-[var(--action-tint)] p-5 text-[var(--ink)]">
-                        <p className="ui mb-2 text-[15px] font-semibold text-[var(--action-text)]">A line you can use in your email</p>
-                        <blockquote>“{item.wording}”</blockquote>
-                      </div>
-                    )}
-                    {item.path && <Link href={item.path} className="block font-semibold text-[var(--action-text)] underline underline-offset-4">{item.link} →</Link>}
+      <section id="examples" className="scroll-mt-24 border-t border-[var(--rule-strong)] py-8">
+        <FaqList
+          id="advice-questions"
+          title="What can you ask us about?"
+          intro="Here are some of the most common things people ask. If your problem is not on this list, ask us anyway."
+        >
+          {examples.map(item => (
+            <FaqRow key={item.question} question={item.question}>
+              <div className="space-y-3">
+                <p>{item.answer}</p>
+                {item.wording && (
+                  <div className="rounded-r-xl border-l-4 border-[var(--action)] bg-[var(--action-tint)] p-5 text-[var(--ink)]">
+                    <p className="ui mb-2 text-[15px] font-semibold text-[var(--action-text)]">A line you can use in your email</p>
+                    <blockquote>“{item.wording}”</blockquote>
                   </div>
-                </details>
-              ))}
-            </div>
+                )}
+                {item.path && <Link href={item.path} className="cta-link">{item.link} →</Link>}
+              </div>
+            </FaqRow>
           ))}
-        </div>
+        </FaqList>
         <div className="mt-8 flex justify-center">
           <a href="#question" className="btn btn-primary">Ask your own question ↑</a>
         </div>

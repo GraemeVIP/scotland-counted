@@ -101,7 +101,7 @@ export default function SchoolTaxiExplorer() {
           </div>
           <Link
             href={`/councils/${selected.slug}`}
-            className="text-[14.5px] font-[600] text-[var(--brand)] underline underline-offset-4 hover:text-[var(--ink)]"
+            className="cta-link"
           >
             View {selected.council} council page →
           </Link>

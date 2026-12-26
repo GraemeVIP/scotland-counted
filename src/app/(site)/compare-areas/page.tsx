@@ -5,7 +5,9 @@ import { RankingLinks } from "@/components/AreaRanking";
 import AreaComparePicker from "@/components/AreaComparePicker";
 import AreaComparison from "@/components/AreaComparison";
 import SharePage from "@/components/SharePage";
-import { meta } from "@/lib/seo";
+import Faq from "@/components/Faq";
+import { JsonLd, faqJsonLd, meta } from "@/lib/seo";
+import { compareAreasFaqs } from "@/lib/data/hubFaqs";
 import { councils } from "@/lib/data/councils";
 import { COMPARE_DEFAULTS, COMPARE_METRICS, winner } from "@/lib/data/compareAreas";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -86,8 +88,10 @@ export default async function CompareAreasPage({
   const aWins = results.filter((w) => w === "a").length;
   const bWins = results.filter((w) => w === "b").length;
 
+  const faqs = compareAreasFaqs();
   return (
     <>
+      <JsonLd data={faqJsonLd(faqs)} />
       <Breadcrumbs crumbs={[
           { name: "Home", path: "/" },
           { name: "Your area", path: "/areas" },
@@ -160,6 +164,12 @@ export default async function CompareAreasPage({
               <RankingLinks current="/compare-areas" />
             </div>
           </section>
+          <Faq
+            items={faqs}
+            title="Questions about comparing Scottish areas"
+            kicker="Common questions"
+            className="mt-14 border-t border-[var(--rule)] pt-12"
+          />
         </ContentFrame>
       </div>
     </>

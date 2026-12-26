@@ -328,13 +328,13 @@ export function InShort({
           <aside className="border-t border-[var(--rule)] pt-5 lg:border-l lg:border-t-0 lg:pl-7 lg:pt-0">
             <p className="ui text-[15px] font-[600] text-[var(--ink)] mb-3">Want to check the proof?</p>
             <div className="grid gap-2.5 ui text-[15px] leading-[1.45] text-[var(--ink-2)]">
-              <Link href="/data" className="font-[540] hover:text-[var(--brand)]">
+              <Link href="/data" className="cta-link">
                 Exact data →
               </Link>
-              <Link href="/methods" className="font-[540] hover:text-[var(--brand)]">
+              <Link href="/methods" className="cta-link">
                 How it was counted →
               </Link>
-              <Link href="/press" className="font-[540] hover:text-[var(--brand)]">
+              <Link href="/press" className="cta-link">
                 Press downloads →
               </Link>
             </div>

@@ -133,7 +133,7 @@ export default function TheNumbers() {
             the age standardised council area rate. The Scotland wide figures also show a sharp
             deprivation gradient.
           </p>
-          <Link href="/blog/drug-deaths-scotland-deprivation" className="ui mt-4 inline-flex min-h-11 items-center font-[600]">
+          <Link href="/blog/drug-deaths-scotland-deprivation" className="cta-link mt-4">
             Read the deprivation and council evidence <span aria-hidden="true">→</span>
           </Link>
         </aside>
