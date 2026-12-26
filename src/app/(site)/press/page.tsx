@@ -327,7 +327,7 @@ export default function Press() {
           <h2 className="h2 mb-3">About, in one paragraph</h2>
           <div>
             <CopyLine
-              text={`${site.name} (${site.url.replace("https://", "")}) is an independent civic data and public education service covering poverty, work and living standards across all 32 Scottish council areas and all 57 Scottish Westminster constituencies, with Glasgow as its detailed historical case study. Built from ONS, DWP, Scottish Government and academic data, it helps residents understand local data, see which body decides what and prepare their own constituent enquiries without storing their postcode. Scotland Counted runs entirely on a non profit basis for the benefit of people in Scotland. Advertising and sponsorship help keep the service free. Editorial decisions remain independent.`}
+              text={`${site.name} (${site.url.replace("https://", "")}) is an independent civic data and public education service covering poverty, work and living standards across all 32 Scottish council areas and all 57 Scottish Westminster constituencies, with Glasgow as its detailed historical case study. Built from ONS, DWP, Scottish Government and academic data, it helps residents understand local data, see which body decides what and prepare their own constituent enquiries without storing their postcode. Scotland Counted runs on a non profit basis for the benefit of people in Scotland, free to use with no paywalls. Editorial decisions remain independent.`}
             />
           </div>
         </section>

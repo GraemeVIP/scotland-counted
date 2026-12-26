@@ -478,15 +478,6 @@ export function MobileMenu({
             Ask for free advice <span aria-hidden="true" className="text-[#ffda80]">→</span>
           </Link>
 
-          <Link
-            href="/advertise"
-            onClick={onNavigate}
-            data-advertise="menu"
-            className="ui flex min-h-12 items-center justify-between gap-3 rounded-[var(--r-m)] bg-[var(--action-tint)] px-4 py-3 text-base font-semibold text-[var(--action-text)] no-underline"
-          >
-            Advertise on Scotland Counted <span aria-hidden="true">→</span>
-          </Link>
-
           <div className="space-y-2">
             {[...HUBS, INVESTIGATIONS_HUB].map((hub) => {
               const isOpen = open === hub.id;

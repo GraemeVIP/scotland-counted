@@ -82,7 +82,7 @@ const FAQ = [
   },
   {
     q: "How does Scotland Counted stay free?",
-    a: "We run Scotland Counted entirely on a non profit basis for the people of Scotland. Advertising and sponsorship help pay for the site and keep it free to use. We decide what we investigate and publish.",
+    a: "We run Scotland Counted on a non profit basis for the people of Scotland. Everything is free to use with no paywalls or adverts, run by volunteers with running costs currently covered by the founder.",
   },
   {
     q: "What happens to the postcode I enter?",

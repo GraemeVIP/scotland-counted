@@ -456,7 +456,6 @@ export const EVIDENCE: NavItem[] = [
 export const ABOUT: NavItem[] = [
   { href: "/about", label: "About Scotland Counted" },
   { href: "/for-organisations", label: "For organisations" },
-  { href: "/advertise", label: "Advertising and sponsorship" },
   { href: "/advice", label: "Free confidential advice" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },

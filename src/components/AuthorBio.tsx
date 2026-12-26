@@ -24,9 +24,9 @@ export default function AuthorBio({ className = "" }: { className?: string }) {
 
       <p className="text-[16.5px] leading-[1.6] text-[var(--ink-2)] mt-3 max-w-[60ch]">
         <ExplainText>
-          <strong className="text-[var(--ink)]">How we stay independent.</strong> Advertising and
-          sponsorship help keep Scotland Counted free. We decide what to investigate and publish.
-          We correct mistakes in public and log each change.
+          <strong className="text-[var(--ink)]">How we stay independent.</strong> Scotland Counted
+          is free, volunteer run and has no paywalls or adverts. We decide what to investigate and
+          publish. We correct mistakes in public and log each change.
         </ExplainText>
       </p>
 

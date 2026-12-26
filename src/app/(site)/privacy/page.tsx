@@ -49,8 +49,8 @@ export default function Privacy() {
           title="Privacy"
           lede={
             ANALYTICS_ON
-              ? `This site is built to need as little from you as possible. We never sell your details or share them with advertisers or sponsors. ${toolList} measure which pages get used, and this page says exactly what that means, what else is collected, and how to have it removed.`
-              : "This site is built to need as little from you as possible. We never sell your details or share them with advertisers or sponsors. This page says exactly what is collected, when, and how to have it removed."
+              ? `This site is built to need as little from you as possible. We never sell your details. ${toolList} measure which pages get used, and this page says exactly what that means, what else is collected, and how to have it removed.`
+              : "This site is built to need as little from you as possible. We never sell your details. This page says exactly what is collected, when, and how to have it removed."
           }
         />
 
@@ -78,12 +78,8 @@ export default function Privacy() {
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
             {[
               {
-                t: "Advertising and sponsorship",
-                b: "We choose adverts to suit the page you are reading. Businesses can view totals and averages for their own adverts. These include clicks, page views and, where available, broad areas and how readers found us. We never share your details, exact location or recordings of your visit with them.",
-              },
-              {
                 t: "Asking for advice",
-                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. If we need help from a qualified legal expert, we’ll ask your permission before sharing anything that identifies you. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
+                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
               },
               {
                 t: "Using the contact form",

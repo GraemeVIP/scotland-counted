@@ -168,8 +168,8 @@ export default function CookieBanner() {
             </p>
             <p className="mt-2.5 text-[14.5px] leading-[1.55] text-[var(--ink-2)]">
               Scotland Counted is free and independent. We use cookies
-              to count visits, see which guides help people most, and fix broken pages. We never
-              sell your details or share them with advertisers or sponsors.
+              to count visits, see which guides help people most, and fix broken pages. We carry no
+              adverts and never sell or share your details with third parties.
             </p>
 
             <div className="mt-6">

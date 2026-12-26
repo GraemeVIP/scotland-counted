@@ -5,12 +5,12 @@
 > every source is linked, and corrections are logged publicly. All 32 council
 > areas and all 57 Scottish Westminster constituencies are covered, with
 > Glasgow retained as the founding deep dive. Scotland Counted is run entirely
-> on a non profit basis for the benefit of people in Scotland. Advertising and
-> sponsorship help keep it free. Advertisers and sponsors have no say in the
-> reporting.
+> on a non profit basis for the benefit of people in Scotland. Everything on
+> the site is free to use with no paywalls or adverts. Running costs are
+> currently covered by the founder while we prepare to apply for Scottish
+> charity status (SCIO).
 
 - [How Scotland Counted is funded](https://scotlandcounted.org.uk/about#governance)
-- [Advertising and sponsorship](https://scotlandcounted.org.uk/advertise)
 
 Key facts (checked August 2026):
 

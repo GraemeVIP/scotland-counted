@@ -179,7 +179,7 @@ export function pressPackFor(slug: string): PressPack | null {
     standfirst,
     facts: facts.filter((f) => f.source.trim().length > 0),
     notes,
-    boilerplate: `${site.publisher.description} Published by ${site.author.name}, which runs entirely on a non profit basis for the people of Scotland. Advertising and sponsorship help keep it free. Editorial decisions remain independent.`,
+    boilerplate: `${site.publisher.description} Published by ${site.author.name}, which runs on a non profit basis for the people of Scotland, free to use with no paywalls. Editorial decisions remain independent.`,
     citation: CITATION,
     dataFile: `${site.url}${COUNCIL_DATA_FILE}`,
     pageUrl: `${site.url}/councils/${slug}`,

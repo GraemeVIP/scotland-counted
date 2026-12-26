@@ -27,11 +27,6 @@ const QUICK_ROUTES = [
     body: "Get a personal reply within 48 hours, often much sooner. Keep in touch by email for as long as you need, free of charge.",
   },
   {
-    href: "/advertise",
-    title: "Advertising and sponsorship",
-    body: "See prices, ask for a tailored quote or sponsor Scotland Counted.",
-  },
-  {
     href: "/email-your-mp-and-msp",
     title: "Contact your MP or MSP",
     body: "Need help with housing or bills? Put in your postcode to write to them.",

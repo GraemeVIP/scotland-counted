@@ -30,7 +30,7 @@ const RULES = [
   },
   {
     title: "Same test for everyone",
-    body: "We apply the same checks to every party, business and public body. That includes anyone who advertises here or sponsors Scotland Counted.",
+    body: "We apply the same checks to every party, council and public body. No donor or funder can choose or change what we publish.",
   },
   {
     title: "Open about mistakes",
@@ -152,12 +152,21 @@ export default function AboutPage() {
               </p>
               <p>
                 <ExplainText>
-                  We strip all of that out. We report the data and the facts, not opinions. We take
-                  no side, and every party is judged by the same test. Every claim we make is{" "}
+                  We strip all of that out. Scotland Counted is strictly apolitical, built by an
+                  independent data analyst and researcher with zero interest in tribal politics. We
+                  judge every story on facts, data and logic, not party games or emotion.
+                </ExplainText>
+              </p>
+              <p>
+                <ExplainText>
+                  We belong to no political party and back no candidate. Labour, SNP, Conservative,
+                  Liberal Democrat and Scottish Green records all face the exact same test. Every
+                  claim is{" "}
                 </ExplainText>
                 <G t="objective">objective</G>
                 <ExplainText>
-                  {" "}and can be traced back to its source, so you never have to take our word for it.
+                  {" "}and links straight back to the official record, so you never have to take our
+                  word for it.
                 </ExplainText>
               </p>
             </div>
@@ -256,19 +265,18 @@ export default function AboutPage() {
           />
           <div className="mt-7 max-w-[70ch] space-y-4 text-[18px] leading-[1.65] text-[var(--ink-2)]">
             <p>
-              We run Scotland Counted entirely on a non profit basis for the benefit of people in
-              Scotland. If you want to check your council tax, find out what help you can get or see
-              how your MP spends public money, you should be able to do that for free.
+              We run Scotland Counted on a non profit basis for the benefit of people in Scotland.
+              If you want to check your council tax, find out what help you can get, use our school
+              lessons or see how public money is spent, you can do that for free.
             </p>
             <p>
-              It costs money to keep the site online, check the figures and update the guides.
-              Advertising and sponsorship help pay those bills. Everything we earn goes back into
-              Scotland Counted.
+              Everything on Scotland Counted is free to use with no paywalls or adverts. Day to day
+              work is carried out by volunteers, with running costs currently covered by the
+              founder.
             </p>
             <p>
-              Businesses can <Link href="/advertise">advertise on selected pages</Link> or{" "}
-              <Link href="/advertise#sponsor">sponsor Scotland Counted</Link>. Sponsorship includes
-              advertising and a public thank you here. We agree the pages and price in advance.
+              We plan to apply to register Scotland Counted as a Scottish Charitable Incorporated
+              Organisation (SCIO) with OSCR. We are not a registered charity yet.
             </p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -276,9 +284,8 @@ export default function AboutPage() {
               <h3 className="text-[19px] font-[620] text-[var(--ink)]">Who decides what we publish?</h3>
               <p className="mt-2.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">
                 <ExplainText>
-                  We do. We label adverts and name our sponsors. Advertisers, sponsors and grant
-                  funders cannot choose our stories, change our findings or stop us publishing.
-                  We’ll list any grants we receive here.
+                  We do. Donors and grant funders cannot choose our topics, change our findings or
+                  stop us publishing. We will list any grants we receive here.
                 </ExplainText>
               </p>
             </div>

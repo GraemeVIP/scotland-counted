@@ -170,14 +170,6 @@ export function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <Link
-            href="/advertise"
-            data-advertise="header"
-            aria-current={pathname === "/advertise" ? "page" : undefined}
-            className={styles.advertise}
-          >
-            Advertise
-          </Link>
           <SearchButton />
           <ThemeToggle />
           <Link href="/blog" className={styles.guides}>
@@ -328,8 +320,8 @@ export function Footer() {
               <Wordmark height={34} />
             </Link>
             <p className="mt-4 max-w-[52ch] text-[15.5px] leading-[1.6] text-[var(--deep-muted)]">
-              Scotland Counted is run entirely on a non profit basis for the people of Scotland.
-              Advertising and sponsorship help keep our guides, tools and reporting free for everyone.
+              Scotland Counted is run on a non profit basis for the people of Scotland.
+              Every guide, lesson and tool is free to use, with no paywalls.
             </p>
             <div className="mt-5">
               <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>

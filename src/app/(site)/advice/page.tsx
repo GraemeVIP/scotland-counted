@@ -211,15 +211,15 @@ export default function AdvicePage() {
           </p>
         </div>
         <div className="grid content-start gap-y-3 lg:row-span-4 lg:grid-rows-subgrid">
-          <h2 className="h3 text-[23px]">What if it is a legal issue?</h2>
+          <h2 className="h3 text-[23px]">What if it is a legal or debt issue?</h2>
           <p>
-            We have access to qualified legal experts and can consult them when a case needs it. That costs you nothing. We will always ask your permission first before sharing anything that could name you.
+            We provide free plain-English information, practical signposting and help writing clear letters or complaints. We do not give regulated legal, financial or debt advice.
           </p>
           <p>
-            Your reply still comes from our lay adviser, so writing to us does not make a solicitor act for you.
+            If your case needs a solicitor or regulated debt adviser, we will point you straight to free qualified services such as Citizens Advice Scotland, Shelter Scotland or MoneyHelper.
           </p>
           <p>
-            We treat your message in strict confidence, though it does not carry the same legal status as a private talk with your own lawyer.
+            We treat your message in strict confidence, though writing to our volunteer lay adviser does not make a solicitor act for you.
           </p>
         </div>
       </section>
