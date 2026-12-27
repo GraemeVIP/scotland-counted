@@ -2,6 +2,7 @@ import Script from "next/script";
 import { GA4_READY } from "@/lib/advertisingAnalytics";
 import { site } from "@/lib/site";
 import { ANALYTICS_BOT_PATTERN } from "@/lib/analyticsBot";
+import { ANALYTICS_EXCLUDED_SECTIONS } from "@/lib/analyticsPaths";
 import { COOKIE_CONSENT_EVENT, COOKIE_STORAGE_KEY } from "@/lib/consent";
 
 /**
@@ -20,9 +21,8 @@ export default function Analytics() {
 
   const bootstrap = `(function(){
 var nav=window.navigator;
-var path=window.location.pathname;
-if(path.indexOf('/benefits-calculator')===0)return;
-if(path.indexOf('/private/')===0||path.indexOf('/review-moderation/')===0||path==='/classroom'||path.indexOf('/classroom/')===0)return;
+var section=window.location.pathname.split('/')[1]||'';
+if(${JSON.stringify(ANALYTICS_EXCLUDED_SECTIONS)}.indexOf(section)!==-1)return;
 // Local copies and Vercel previews are testing, not visitors: never count them.
 var host=window.location.hostname;
 if(host==='localhost'||host==='127.0.0.1'||host==='[::1]'||host==='0.0.0.0'||/[.](local|localhost|test)$/.test(host)||/[.]vercel[.]app$/.test(host))return;

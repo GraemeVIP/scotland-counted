@@ -1,8 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  COOKIE_SKIP_SECTION,
+  firstPathSegment,
+  isAnalyticsExcludedPath,
+} from "./analyticsPaths.ts";
 import {
   ENTITY,
   orgJsonLd,
@@ -209,4 +214,58 @@ test("the publisher description says what the site is now", () => {
     !/^A free guide to poverty/i.test(description),
     "the publisher description has drifted back to the old positioning",
   );
+});
+
+test("breadcrumbs and client scripts never emit fake leading-slash URLs for Googlebot to crawl", () => {
+  const breadcrumbs = readFileSync(join(ROOT, "src/components/Breadcrumbs.tsx"), "utf8");
+  assert.ok(
+    !/key=\{\s*`\$\{[^}]*path[^}]*\}/.test(breadcrumbs),
+    "Breadcrumbs React key starts with a path; Next.js prints it in script data and Googlebot crawls it as a 404",
+  );
+
+  for (const rel of [
+    "src/components/Analytics.tsx",
+    "src/components/VercelAnalytics.tsx",
+    "src/components/CookieBanner.tsx",
+  ]) {
+    const source = readFileSync(join(ROOT, rel), "utf8");
+    for (const leaked of ["/private/", "/classroom/", "/classroom", "/review-moderation/"]) {
+      assert.ok(
+        !source.includes(`"${leaked}"`) && !source.includes(`'${leaked}'`),
+        `${rel} contains literal "${leaked}" in client/inline script code`,
+      );
+    }
+  }
+});
+
+test("analytics and cookie exclusions match only the intended top-level sections", () => {
+  for (const excluded of [
+    "/benefits-calculator",
+    "/benefits-calculator/rules",
+    "/private",
+    "/private/",
+    "/private/briefing/pack",
+    "/classroom",
+    "/classroom/",
+    "/classroom/world-power-usa-inequality",
+    "/review-moderation",
+    "/review-moderation/item",
+  ]) {
+    assert.equal(isAnalyticsExcludedPath(excluded), true, `expected ${excluded} to be excluded`);
+  }
+
+  for (const included of [
+    "/",
+    "/privacy",
+    "/faq",
+    "/benefits",
+    "/modern-studies-teaching-resources",
+    "/classroom-guide",
+    "/private-renting",
+  ]) {
+    assert.equal(isAnalyticsExcludedPath(included), false, `expected ${included} not to be excluded`);
+  }
+
+  assert.equal(firstPathSegment("/review-moderation/abc"), COOKIE_SKIP_SECTION);
+  assert.equal(firstPathSegment("/privacy"), "privacy");
 });

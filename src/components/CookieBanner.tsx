@@ -4,6 +4,7 @@ import Link from "@/components/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { COOKIE_SKIP_SECTION, firstPathSegment } from "@/lib/analyticsPaths";
 import {
   COOKIE_CONSENT_EVENT,
   COOKIE_SETTINGS_EVENT,
@@ -43,7 +44,7 @@ function subscribeConsent(onStoreChange: () => void) {
 }
 
 function getConsentSnapshot(): CookieChoice | "skip" | null {
-  if (window.location.pathname.startsWith("/review-moderation/")) return "skip";
+  if (firstPathSegment(window.location.pathname) === COOKIE_SKIP_SECTION) return "skip";
   return readCookieChoice();
 }
 

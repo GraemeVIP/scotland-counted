@@ -18,7 +18,9 @@ export default function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
             {crumbs.map((c, i) => {
               const last = i === crumbs.length - 1;
               return (
-                <li key={`${c.path}-${i}`} className="flex min-w-0 items-center gap-x-1.5">
+                /* Key must not start with c.path: Next.js prints React keys inside
+                   inline script data, and Googlebot crawls "/path-1" strings as URLs. */
+                <li key={`crumb-${i}`} className="flex min-w-0 items-center gap-x-1.5">
                   {last ? (
                     <span aria-current="page" className="max-w-[62vw] truncate text-[var(--ink-2)] sm:max-w-[52ch]">
                       {c.name}
