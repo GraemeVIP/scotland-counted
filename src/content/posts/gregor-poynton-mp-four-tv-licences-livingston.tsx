@@ -361,7 +361,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
 
       <PostCTA
         title="See all his TV claims (or check your own MP)"
-        body="Open our live Receipt Finder on Gregor Poynton's TV claims. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Gregor Poynton's TV claims. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=livingston&q=TV"
         cta="See the TV receipts"
       />

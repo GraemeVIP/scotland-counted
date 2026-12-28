@@ -12,7 +12,7 @@ export type ShareMethod =
   | "messenger"
   | "whatsapp"
   | "facebook"
-  | "x"
+  | "copy_tiktok"
   | "linkedin"
   | "bluesky"
   | "reddit"

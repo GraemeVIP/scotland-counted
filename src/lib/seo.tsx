@@ -35,8 +35,8 @@ function defaultOgImage(path: string, title: string, description: string): strin
 }
 
 /**
- * Builds page metadata consistently: canonical URL, Open Graph,
- * Twitter card and title template all derive from one call.
+ * Builds page metadata consistently: canonical URL, Open Graph
+ * and title template all derive from one call.
  */
 export function meta({
   title,
@@ -107,14 +107,6 @@ export function meta({
         ...(resolvedType ? { type: resolvedType } : {}),
       }
     : undefined;
-  const twitterImage = imageUrl
-    ? {
-        url: imageUrl,
-        alt: imageAlt ?? title,
-        ...(resolvedWidth ? { width: resolvedWidth } : {}),
-        ...(resolvedHeight ? { height: resolvedHeight } : {}),
-      }
-    : undefined;
   return {
     /**
      * The root layout appends " | Scotland Counted" to every title. That is 19
@@ -139,19 +131,6 @@ export function meta({
       ...(openGraphImage ? { images: [openGraphImage] } : {}),
       ...(published ? { publishedTime: published } : {}),
       ...(modified ? { modifiedTime: modified } : {}),
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      /*
-       * Without these a shared link renders a card with no byline and no way
-       * back to the account. A post can travel and leave nobody able to find
-       * who published it. Both are omitted entirely when no handle is set,
-       * rather than emitted empty.
-       */
-      ...(site.social.x ? { site: `@${site.social.x}`, creator: `@${site.social.x}` } : {}),
-      ...(twitterImage ? { images: [twitterImage] } : {}),
     },
   };
 }

@@ -1,7 +1,7 @@
 "use client";
 
-import { useId, useState } from "react";
-import { facebookPath, xPath } from "./socialIcons";
+import { useId, useRef, useState } from "react";
+import { facebookPath, tiktokPath } from "./socialIcons";
 import { usePathname } from "next/navigation";
 import { trackShare, type ShareMethod } from "@/lib/analytics";
 import { site } from "@/lib/site";
@@ -27,8 +27,9 @@ export default function SharePage({
   className?: string;
 }) {
   const pathname = usePathname() || "/";
-  const [copied, setCopied] = useState(false);
-  const [manualCopy, setManualCopy] = useState(false);
+  const [copied, setCopied] = useState<"copy_link" | "copy_tiktok" | null>(null);
+  const [manualCopy, setManualCopy] = useState("");
+  const resetTimer = useRef<number | undefined>(undefined);
   const [expanded, setExpanded] = useState(false);
   const optionsId = useId();
 
@@ -40,7 +41,6 @@ export default function SharePage({
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
   const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
-  const xHref = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
 
   const sharePath = resolvedPath.startsWith("http") ? pathname : resolvedPath || "/";
 
@@ -54,21 +54,24 @@ export default function SharePage({
       track("native_share");
     } catch (error) {
       if (error instanceof Error && error.name === "AbortError") return;
-      setManualCopy(true);
+      setManualCopy(shareUrl);
     }
   }
 
-  async function copyLink() {
+  async function copy(method: "copy_link" | "copy_tiktok") {
+    const value = method === "copy_tiktok" ? `${shareText}\n\n${shareUrl}` : shareUrl;
+    window.clearTimeout(resetTimer.current);
     try {
-      await navigator.clipboard.writeText(shareUrl);
-      track("copy_link");
-      setManualCopy(false);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      await navigator.clipboard.writeText(value);
     } catch {
-      setCopied(false);
-      setManualCopy(true);
+      setCopied(null);
+      setManualCopy(value);
+      return;
     }
+    setManualCopy("");
+    setCopied(method);
+    resetTimer.current = window.setTimeout(() => setCopied(null), 3000);
+    track(method);
   }
 
   const optionClass =
@@ -84,7 +87,7 @@ export default function SharePage({
       aria-label={label}
     >
       <span className="text-[15px] font-semibold text-[var(--ink-2)]">{label}</span>
-      <div className={`flex max-w-full flex-wrap items-center ${articleImage ? "gap-1.5" : "gap-2"}`}>
+      <div className={`relative flex max-w-full flex-wrap items-center ${articleImage ? "gap-1.5" : "gap-2"}`}>
         <a
           href={whatsappHref}
           target="_blank"
@@ -114,28 +117,26 @@ export default function SharePage({
             </svg>
           </a>
         )}
-        <a
-          href={xHref}
-          target="_blank"
-          rel="noopener noreferrer nofollow"
-          onClick={() => track("x")}
-          className={`${iconClass} border border-white/30 bg-black hover:bg-[#292929]`}
-          aria-label={`Share on X: ${title}`}
-          title="Share on X"
-        >
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d={xPath} />
-          </svg>
-        </a>
         <button
           type="button"
-          onClick={copyLink}
+          onClick={() => copy("copy_tiktok")}
+          className={`${iconClass} border border-white/30 bg-black hover:bg-[#292929]`}
+          aria-label={`Copy text and link for TikTok: ${title}`}
+          title="Copy text and link for TikTok"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d={tiktokPath} />
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={() => copy("copy_link")}
           className={`${iconClass} bg-[#32435f] hover:bg-[#1d2c46]`}
-          title={copied ? "Link copied" : "Copy link"}
+          title={copied === "copy_link" ? "Link copied" : "Copy link"}
           aria-label="Copy link"
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.25" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {copied ? <path d="m5 12 4 4L19 6" /> : (
+            {copied === "copy_link" ? <path d="m5 12 4 4L19 6" /> : (
               <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
             )}
           </svg>
@@ -155,7 +156,9 @@ export default function SharePage({
             </svg>
           </button>
         )}
-        <span role="status" className="sr-only">{copied ? "Link copied" : ""}</span>
+        <span role="status" className="pointer-events-none absolute right-0 top-full z-10 mt-1 rounded-lg bg-[#09254a] px-3 py-1.5 text-center text-[15px] leading-snug text-white shadow-md empty:p-0">
+          {copied === "copy_tiktok" ? "Copied. Paste into TikTok." : copied === "copy_link" ? "Link copied" : ""}
+        </span>
       </div>
       {articleImage && (
         <div id={optionsId} hidden={!expanded} className="basis-full">
@@ -181,9 +184,9 @@ export default function SharePage({
       )}
       {manualCopy && (
         <label className="grid min-w-0 basis-full gap-1 text-[15px] text-[var(--ink)]">
-          Select and copy this link
-          <input type="text" readOnly value={shareUrl} onFocus={event => event.currentTarget.select()}
-            className="min-h-11 w-full min-w-0 rounded-lg border border-[var(--rule-strong)] bg-[var(--surface)] px-3 text-base" />
+          Select and copy this to share
+          <textarea readOnly value={manualCopy} onFocus={(event) => event.target.select()}
+            className="w-full min-w-0 rounded-lg border border-[var(--rule-strong)] bg-[var(--surface)] p-2 text-base" />
         </label>
       )}
     </div>

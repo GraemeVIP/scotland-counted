@@ -387,7 +387,7 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
 
       <PostCTA
         title="See every claim Chris Law has made"
-        body="Open our live Receipt Finder on the Dundee Central MP. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Dundee Central MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=dundee-central"
         cta="See his receipts"
       />

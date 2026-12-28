@@ -461,7 +461,7 @@ export default function JohnLamontMpIphoneExpensesBorders() {
 
       <PostCTA
         title="See every bill John Lamont has claimed"
-        body="Open our live Receipt Finder on John Lamont. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on John Lamont. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=berwickshire-roxburgh-and-selkirk"
         cta="See his receipts"
       />

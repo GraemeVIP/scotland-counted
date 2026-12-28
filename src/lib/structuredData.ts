@@ -85,7 +85,7 @@ export function orgJsonLd() {
         /* Both are real pages. A test fails if either stops being one. */
         publishingPrinciples: `${site.url}${site.publisher.publishingPrinciples}`,
         correctionsPolicy: `${site.url}${site.publisher.correctionsPolicy}`,
-        sameAs: [site.social.facebook, ...(site.social.x ? [`https://x.com/${site.social.x}`] : [])],
+        sameAs: [site.social.facebook, site.social.tiktok],
       },
     ],
   };

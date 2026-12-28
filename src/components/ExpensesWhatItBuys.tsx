@@ -215,8 +215,8 @@ export default function ExpensesWhatItBuys() {
         })}
       </div>
 
-      <button type="button" onClick={handleCopy} className="btn btn-ghost mt-5 text-[14px]">
-        {copied ? "Copied to clipboard" : "Copy this for X or WhatsApp"}
+      <button type="button" onClick={handleCopy} className="btn btn-ghost mt-5 text-[15px]">
+        {copied ? "Copied to clipboard" : "Copy this for TikTok or WhatsApp"}
       </button>
     </section>
   );

@@ -9,7 +9,7 @@ import { postPath } from "@/lib/routeMap";
 
 /*
  * The clip was filmed and first posted on TikTok by @scotsagainstcorruption,
- * and went round X on 30 October 2026. The transcript was checked three ways:
+ * and circulated widely on 30 October 2026. The transcript was checked three ways:
  * the captions burned into the clip, a Gemini transcription and Whisper
  * large-v3. Where they differed, the majority reading is used. Swearing is
  * starred because the site is used in schools; nothing else is changed.
@@ -80,11 +80,7 @@ export default function Post() {
         <a href="https://www.tiktok.com/@scotsagainstcorruption" target="_blank" rel="noopener noreferrer">
           @scotsagainstcorruption
         </a>
-        , then shared widely{" "}
-        <a href="https://x.com/i/status/2116258588318461952" target="_blank" rel="noopener noreferrer">
-          on X
-        </a>
-        . Strong language. Credited to the original public post.
+        . Strong language.
       </ClipPlayer>
       <blockquote className="my-8 rounded-[var(--r-m)] border border-[var(--rule)] border-l-[5px] border-l-[var(--brand)] bg-[var(--surface)] px-6 py-6 sm:px-8">
         <p className="ui mb-3 text-[14px] font-[600] uppercase tracking-[0.06em] text-[var(--brand)]">

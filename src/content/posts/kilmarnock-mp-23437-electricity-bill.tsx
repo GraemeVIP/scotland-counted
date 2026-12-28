@@ -833,7 +833,7 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       <PostCTA
         title="See both Yu Energy claims (or check your own MP)"
-        body="Open our live Receipt Finder on Yu Energy. Copy any claim for X or WhatsApp, or email Lillian Jones direct."
+        body="Open our live Receipt Finder on Yu Energy. Copy any claim for TikTok or WhatsApp, or email Lillian Jones direct."
         href="/mp-expenses-scotland/search?q=Yu%20Energy"
         cta="See the Yu Energy receipts"
       />

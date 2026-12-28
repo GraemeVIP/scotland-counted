@@ -196,7 +196,7 @@ export default function RoughSleepingChristmas() {
       </nav>
 
       <Lead>Just before Christmas, <Msp name="Malcolm Offord" /> asked <Msp name="John Swinney" /> how many Scots would sleep rough over the break. Swinney gave no number.</Lead>
-      <P>The row soon turned into a fight over cash. Offord put £4.6 million for veterans next to £6.7 million for migrants. Hours later, <Msp name="Thomas Kerr" /> wrote on X that the SNP spent more on “illegal foreigners” than on veterans.</P>
+      <P>The row soon turned into a fight over cash. Offord put £4.6 million for veterans next to £6.7 million for migrants. Hours later, <Msp name="Thomas Kerr" /> wrote that the SNP spent more on “illegal foreigners” than on veterans.</P>
       <P>We checked the figures. Rough sleeping claims have more than doubled in four years. In one Scottish Government table we found <strong>five years of percentages that don’t match the counts</strong>. We also tried to work out how Reform got its two sums.</P>
 
       <BigStat

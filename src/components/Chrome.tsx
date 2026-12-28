@@ -40,24 +40,17 @@ function SearchButton() {
   );
 }
 
-function ThemeToggle() {
-  function toggle() {
-    const applied = document.documentElement.getAttribute("data-theme") as
-      | "light"
-      | "dark"
-      | null;
-    const current =
-      applied ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    const next = current === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
-  }
+function chooseTheme(choice: "light" | "dark" | "tonight" | "skip") {
+  window.dispatchEvent(new CustomEvent("sc-theme", { detail: choice }));
+}
 
+function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={() => chooseTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark")}
       aria-label="Switch between light and dark"
+      title="Switch between light and dark"
       className={styles.icon}
     >
       <svg className="logo-dark-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" aria-hidden="true">
@@ -68,6 +61,36 @@ function ThemeToggle() {
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
       </svg>
     </button>
+  );
+}
+
+function NightOffer() {
+  return (
+    <aside aria-label="Dark mode" className="night-offer ui no-print bg-[#0c2145] text-white">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-center gap-x-5 gap-y-1 px-3 py-2 text-[15px] leading-snug sm:px-5 lg:py-0">
+        <div className="flex items-center justify-center gap-3 max-md:w-full">
+          <svg width="25" height="25" viewBox="0 0 24 24" className="hidden shrink-0 text-[#bbdbff] min-[350px]:block" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" aria-hidden="true">
+            <path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z" />
+            <path d="M17 2v6m-3-3h6m1 4v2m-1-1h2" />
+          </svg>
+          <p>
+            <strong className="font-semibold">Would you like dark mode until 5am?</strong>{" "}
+            <span className="text-[#d3e5ff] max-lg:block">It might be easier on your eyes.</span>
+          </p>
+        </div>
+        <div className="flex min-h-12 items-center gap-2">
+          <button type="button" onClick={() => chooseTheme("tonight")} className="min-h-11 rounded-full px-1 font-semibold">
+            <span className="block rounded-full bg-[#c4e3ff] px-4 py-2 text-[#09254a] hover:bg-white">Yes, switch it on</span>
+          </button>
+          <button type="button" onClick={() => chooseTheme("skip")} className="min-h-11 rounded-lg px-3 font-semibold hover:bg-white/10">
+            No thanks
+          </button>
+        </div>
+        <div className="hidden text-[#d3e5ff] xl:block [[data-bar-closed]_&]:hidden">
+          <FollowLinks placement="banner" />
+        </div>
+      </div>
+    </aside>
   );
 }
 
@@ -140,6 +163,7 @@ export function Header({ investigations }: { investigations: Hub }) {
 
   return (
     <>
+    <NightOffer />
     <header
       ref={headerRef}
       className="sticky top-0 z-50 no-print px-3 pt-3 sm:px-4 min-[1440px]:px-5"

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { THEME_BOOT } from "@/lib/themeBoot";
 import Analytics from "@/components/Analytics";
 import Script from "next/script";
 import VercelAnalytics from "@/components/VercelAnalytics";
@@ -57,7 +58,6 @@ export const metadata: Metadata = {
     title: `${site.name} | Poverty in Scotland Explained Clearly`,
     description: site.description,
   },
-  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -75,8 +75,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const BOOT_SCRIPT = `
-try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+const MOTION_BOOT = `
 try{
   var ok = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         && document.visibilityState === 'visible';
@@ -99,8 +98,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geist.variable} ${instrumentSerif.variable} ${geistMono.variable}`}
     >
       <head>
-        <Script id="theme-boot" strategy="beforeInteractive">
-          {BOOT_SCRIPT}
+        <script id="theme-boot" dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
+        <Script id="motion-boot" strategy="beforeInteractive">
+          {MOTION_BOOT}
         </Script>
       </head>
       <body className="min-h-full flex flex-col">

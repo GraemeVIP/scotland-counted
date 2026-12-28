@@ -433,7 +433,7 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
 
       <PostCTA
         title="See her food and drink bills (or check your own MP)"
-        body="Open our live Receipt Finder on Christine Jardine's food and drink claims. Copy any receipt for X or WhatsApp, or email her direct."
+        body="Open our live Receipt Finder on Christine Jardine's food and drink claims. Copy any receipt for TikTok or WhatsApp, or email her direct."
         href="/mp-expenses-scotland/search?mp=edinburgh-west&q=hospitality"
         cta="See the receipts"
       />

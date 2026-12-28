@@ -126,7 +126,7 @@ export type Post = {
      */
     cardSrc?: string;
   };
-  /** Optional direct Open Graph and X image. Falls back to the generated post card. */
+  /** Optional direct Open Graph image. Falls back to the generated post card. */
   shareImage?: {
     src: string;
     width: number;
@@ -2012,7 +2012,7 @@ export const posts: Post[] = [
     seoTitle: "Glasgow Sexual Assault Rise: Were Migrants Behind the 28%?",
     description: "Recorded sexual assaults in Glasgow rose 28% and rapes 41% in April to December 2024. The public data checked here do not establish who caused it.",
     standfirst:
-      "A post on X says Glasgow's 30% rise in sexual assaults was driven by migrants. The rise is real. Here is what the police records, the census and the Home Office files say about who was behind it.",
+      "A social media post says Glasgow's 30% rise in sexual assaults was driven by migrants. The rise is real. Here is what the police records, the census and the Home Office files say about who was behind it.",
     date: "2026-09-06",
     category: "politics-explained",
     tags: [
@@ -3745,7 +3745,7 @@ export const posts: Post[] = [
     faq: [
       {
         q: "Who is the man on the Buchanan Galleries steps?",
-        a: "He hasn't been named publicly. The video was filmed and first posted on TikTok by @scotsagainstcorruption, and shared widely on X at the end of October 2026. Nobody watching knows his circumstances.",
+        a: "He hasn't been named publicly. The video was filmed and first posted on TikTok by @scotsagainstcorruption, and shared widely at the end of October 2026. Nobody watching knows his circumstances.",
       },
       {
         q: "How many council houses were sold under Right to Buy in Scotland?",

@@ -406,7 +406,7 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
 
       <PostCTA
         title="See every claim Angus MacDonald has made"
-        body="Open our live Receipt Finder on the Highland MP. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Highland MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=inverness-skye-and-west-ross-shire"
         cta="See his receipts"
       />

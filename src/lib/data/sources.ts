@@ -2585,8 +2585,8 @@ export const sources: Source[] = [
   {
     id: "video-scotsagainstcorruption",
     title: "Video of a man on the steps by Buchanan Galleries, Glasgow, talking about council houses",
-    publisher: "@scotsagainstcorruption on TikTok, shared on X",
-    url: "https://x.com/i/status/2116258588318461952",
+    publisher: "@scotsagainstcorruption on TikTok",
+    url: "https://scotlandcounted.org.uk/video/buchanan-galleries-council-houses.mp4",
     used: "The 86 second clip and every word of the transcript.",
     derivation:
       "Transcribed three ways: the captions burned into the clip, a Gemini transcription and Whisper large-v3. Where they differed, the majority reading is used. Swearing is starred out; nothing else is changed. The clip is hosted here with credit to the account that filmed it.",

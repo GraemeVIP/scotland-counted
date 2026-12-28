@@ -60,20 +60,9 @@ export const site = {
   /** Contact is handled through /contact rather than a published personal inbox. */
   contactEmail: "",
 
-  /**
-   * Handles only, no @ and no URL, the code adds both.
-   *
-   * The X handle does more than add a footer link: it becomes twitter:site and
-   * twitter:creator, so a shared link renders a card attributed to the account
-   * with a follow path back to it. Without it a post can travel and leave no
-   * way to find who published the thing. It is also listed in sameAs, which is
-   * how a search engine ties the profile and the site to one publisher.
-   *
-   * Leave any of these blank and the link and its tags disappear.
-   */
   social: {
-    x: "ScotlandCounted",
-    facebook: "https://www.facebook.com/people/Scotland-Counted/61596689196491/",
+    facebook: "https://www.facebook.com/ScotlandCounted/",
+    tiktok: "https://www.tiktok.com/@scotland.counted",
     bluesky: "",
     linkedin: "",
   },

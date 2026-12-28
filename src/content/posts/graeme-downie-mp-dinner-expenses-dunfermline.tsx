@@ -483,7 +483,7 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
 
       <PostCTA
         title="See every bill Graeme Downie has claimed"
-        body="Open our live Receipt Finder on Graeme Downie. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Graeme Downie. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=dunfermline-and-dollar"
         cta="See his receipts"
       />

@@ -432,7 +432,7 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
 
       <PostCTA
         title="See every bill Pamela Nash has claimed"
-        body="Open our live search tool on Pamela Nash. Copy any bill for X or WhatsApp, or email her direct."
+        body="Open our live search tool on Pamela Nash. Copy any bill for TikTok or WhatsApp, or email her direct."
         href="/mp-expenses-scotland/search?mp=motherwell-wishaw-and-carluke"
         cta="See her bills"
       />

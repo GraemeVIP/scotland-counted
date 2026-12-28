@@ -369,7 +369,7 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
 
       <PostCTA
         title="See all 16 coaching bills (or check your own MP)"
-        body="Open our live Receipt Finder on Torcuil Crichton's coaching claims. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Torcuil Crichton's coaching claims. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=na-h-eileanan-an-iar&q=Lara%20Lloyd"
         cta="See the coaching receipts"
       />

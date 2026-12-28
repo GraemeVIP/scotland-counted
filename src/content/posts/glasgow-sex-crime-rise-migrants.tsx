@@ -121,7 +121,7 @@ export default function Post() {
       </Lead>
 
       <P>
-        A post on X says Glasgow had a &ldquo;30% increase in sexual assaults, driven by the migrants
+        A social media post says Glasgow had a &ldquo;30% increase in sexual assaults, driven by the migrants
         that linger around at night&rdquo;. We pulled the police records, the census and the Home
         Office files. Here is what they show. Every number links to a public document.
       </P>

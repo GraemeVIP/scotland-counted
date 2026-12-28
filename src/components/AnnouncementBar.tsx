@@ -15,7 +15,7 @@ export default function AnnouncementBar() {
   useEffect(() => {
     if (hidden) return;
     const timer = window.setTimeout(() => {
-      if (document.documentElement.hasAttribute("data-bar-closed")) return;
+      if (document.documentElement.matches("[data-bar-closed], [data-night-offer]")) return;
       try {
         if (window.sessionStorage.getItem("sc-bar-seen-advice")) return;
         window.sessionStorage.setItem("sc-bar-seen-advice", "1");

@@ -1076,8 +1076,13 @@ select:not([multiple]):not([size]) {
   background: var(--deep);
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.14);
 }
-[data-bar-closed] .announce-top {
+[data-bar-closed] .announce-top,
+[data-night-offer] .announce-top,
+:root:not([data-night-offer]) .night-offer {
   display: none;
+}
+[data-night-offer] {
+  --announce-h: 48px;
 }
 
 /* Homepage hero fills the first screen cleanly on laptops and desktops without
@@ -1105,7 +1110,7 @@ select:not([multiple]):not([size]) {
   }
 }
 @media print {
-  .announce-top { display: none; }
+  .announce-top, .night-offer { display: none; }
 }
 
 /*

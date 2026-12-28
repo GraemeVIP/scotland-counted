@@ -188,10 +188,17 @@ test("no entity claims a legal form, a qualification or a reviewer", () => {
   }
 });
 
-test("every URL in the graph is absolute and on the canonical host", () => {
+test("the publisher links to both social profiles", () => {
+  assert.deepEqual(byId(ENTITY.org)?.sameAs, [
+    "https://www.facebook.com/ScotlandCounted/",
+    "https://www.tiktok.com/@scotland.counted",
+  ]);
+});
+
+test("graph URLs use the canonical host or a known external profile", () => {
   const urls = JSON.stringify(orgJsonLd()).match(/"https?:\/\/[^"]+"/g) ?? [];
-  const allowed = [site.url, site.organisation.url, site.author.url, site.social.facebook, "https://schema.org"];
-  if (site.social.x) allowed.push(`https://x.com/${site.social.x}`);
+  const allowed = [site.url, site.organisation.url, site.author.url, "https://schema.org"];
+  allowed.push(site.social.facebook, site.social.tiktok);
   for (const raw of urls) {
     const url = raw.slice(1, -1);
     assert.ok(

@@ -409,7 +409,7 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
 
       <PostCTA
         title="See every claim Euan Stainbank has made"
-        body="Open our live Receipt Finder on the Falkirk MP. Copy any receipt for X or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Falkirk MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=falkirk"
         cta="See his receipts"
       />

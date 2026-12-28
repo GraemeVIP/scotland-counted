@@ -201,7 +201,7 @@ export default function ScottishMpsTvLicenceExpenses() {
       </P>
       <P>
         In 2026 that rule is well past its sell by date. You don&apos;t need a licence for BBC News
-        online, X, radio, YouTube clips or Parliamentlive.tv. You only need one for live TV or BBC
+        online, radio, YouTube clips or Parliamentlive.tv. You only need one for live TV or BBC
         iPlayer.
       </P>
       <P>
@@ -404,7 +404,7 @@ export default function ScottishMpsTvLicenceExpenses() {
 
       <PostCTA
         title="See all 84 TV licence claims (or search 20,879 more)"
-        body="Open our live search tool on TV licences. Copy any claim for X or WhatsApp, or email your MP direct."
+        body="Open our live search tool on TV licences. Copy any claim for TikTok or WhatsApp, or email your MP direct."
         href="/mp-expenses-scotland/search?q=TV%20licence"
         cta="Open the TV licence receipts"
       />
