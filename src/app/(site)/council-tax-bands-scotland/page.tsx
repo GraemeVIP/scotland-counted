@@ -84,7 +84,7 @@ export default function CouncilTaxPage() {
     ...BASE_FAQ,
     {
       q: "How much is council tax a month in Scotland?",
-      a: `It depends on your band and council. Including water, Band A runs from ${exact.format(bandATotals[0] / 12)} to ${exact.format(bandATotals[bandATotals.length - 1] / 12)} a month across Scotland. Band D runs from ${exact.format(bandDTotals[0] / 12)} to ${exact.format(bandDTotals[bandDTotals.length - 1] / 12)}. The postcode lookup gives your council's exact figures.`,
+      a: `It depends on your band and council. Over 12 instalments including water, Band A runs from ${exact.format(bandATotals[0] / 12)} to ${exact.format(bandATotals[bandATotals.length - 1] / 12)} a month across Scotland. Band D runs from ${exact.format(bandDTotals[0] / 12)} to ${exact.format(bandDTotals[bandDTotals.length - 1] / 12)}. Use the postcode lookup to compare 10 and 12 instalments with or without the 25% single person discount.`,
     },
     {
       q: "How much did council tax rise in Scotland in 2026/27?",

@@ -1,4 +1,5 @@
 import CouncilPlan from "@/components/trackers/CouncilPlan";
+import { DiscountOption, PaymentAmounts } from "./BillComparison";
 import Link from "@/components/IntentLink";
 import ComparePromo from "@/components/ComparePromo";
 import { notFound } from "next/navigation";
@@ -140,7 +141,7 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
     const faq = [
       ...v.charges.slice(0, 5).map((c) => ({
         q: `How much is Band ${c.band} council tax in ${placeName}?`,
-        a: `Band ${c.band} in ${placeName} is ${exact.format(c.total)} a year including water and waste water, or about ${exact.format(c.total / 12)} a month. The council tax part rose from ${exact.format(c.previousCouncilTax)} in 2025/26 to ${exact.format(c.councilTax)} in 2026/27, an increase of ${exact.format(c.councilTaxRise)} or ${percent.format(c.councilTaxRisePct)}%. Scottish Water's separate charges add ${exact.format(c.water + c.wasteWater)}.`,
+        a: `Band ${c.band} in ${placeName} is ${exact.format(c.total)} a year including water and waste water, before discounts. That works out at 10 instalments of about ${exact.format(c.total / 10)} or 12 of ${exact.format(c.total / 12)}. The council tax part rose from ${exact.format(c.previousCouncilTax)} in 2025/26 to ${exact.format(c.councilTax)} in 2026/27, an increase of ${exact.format(c.councilTaxRise)} or ${percent.format(c.councilTaxRisePct)}%. Scottish Water's separate charges add ${exact.format(c.water + c.wasteWater)}.`,
       })),
       {
         q: `How much did council tax rise in ${placeName} in 2026/27?`,
@@ -175,8 +176,8 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
           <div className="mt-2 mb-9">
             <InShort>
               <p>
-                Most homes in {placeName} are <strong>Band A to C</strong>. At Band A the bill is
-                about <strong>{exact.format(a.total / 12)} a month</strong>.
+                Most homes in {placeName} are <strong>Band A to C</strong>. At Band A the full bill works out at
+                about <strong>10 payments of {exact.format(a.total / 10)}</strong> or <strong>12 of {exact.format(a.total / 12)}</strong>.
               </p>
               <p>
                 At Band D, council tax was <strong>{exact.format(d.previousCouncilTax)}</strong> in{" "}
@@ -220,6 +221,7 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
               </h2>
             </div>
 
+            <DiscountOption />
             <div className="space-y-3">
               {v.charges.map((c) => (
                 <div
@@ -227,21 +229,12 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
                   id={`band-${c.band.toLowerCase()}`}
                   className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6"
                 >
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                    <h3 className="text-[19px] font-[600]">
-                      Band {c.band} council tax in {placeName}
-                    </h3>
-                    <p className="display-stat text-[26px] tnum text-[var(--brand)]">
-                      {pounds.format(c.total)}
-                      <span className="ui text-[14px] font-[600] text-[var(--muted)]"> a year</span>
-                    </p>
-                  </div>
-                  <p className="mt-2.5 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
-                    About <strong className="text-[var(--ink)]">{exact.format(c.total / 12)} a
-                    month</strong> or {exact.format(c.total / 52)} a week.
-                  </p>
+                  <h3 className="mb-3 text-[19px] font-[600]">
+                    Band {c.band} council tax in {placeName}
+                  </h3>
+                  <PaymentAmounts total={c.total} weekly />
                   <p className="mt-2 text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
-                    Council tax alone: <strong className="text-[var(--ink)]">{exact.format(c.councilTax)}</strong>,
+                    Before discounts, council tax is <strong className="text-[var(--ink)]">{exact.format(c.councilTax)}</strong>,
                     up {exact.format(c.councilTaxRise)} ({percent.format(c.councilTaxRisePct)}%) from{" "}
                     {exact.format(c.previousCouncilTax)} last year. Scottish Water separately adds{" "}
                     {exact.format(c.water)} for water and {exact.format(c.wasteWater)} for waste
@@ -294,11 +287,11 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
   const faq = [
     {
       q: `How much is Band ${letter} council tax?`,
-      a: `It depends on the council. Across Scotland, Band ${letter} runs from ${pounds.format(cheapest.total)} a year in ${cheapest.name} to ${pounds.format(dearest.total)} in ${dearest.name}, water included, about ${exact.format(median.total / 12)} a month in a typical area.`,
+      a: `It depends on the council. Across Scotland, Band ${letter} runs from ${pounds.format(cheapest.total)} a year in ${cheapest.name} to ${pounds.format(dearest.total)} in ${dearest.name}, including water and waste water before discounts.`,
     },
     {
       q: `How much is Band ${letter} council tax a month?`,
-      a: `Between ${exact.format(cheapest.total / 12)} and ${exact.format(dearest.total / 12)} a month over 12 instalments. Most Scottish councils spread it over 10 from April to January instead, so payments are larger but February and March are free.`,
+      a: `Between ${exact.format(cheapest.total / 12)} and ${exact.format(dearest.total / 12)} a month over 12 instalments. Over 10 instalments, each payment is about ${exact.format(cheapest.total / 10)} to ${exact.format(dearest.total / 10)}.`,
     },
     {
       q: `Does Band ${letter} council tax include water?`,
@@ -329,9 +322,8 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
         <div className="mt-2 mb-9">
           <InShort>
             <p>
-              A Band {letter} home pays about{" "}
-              <strong>{exact.format(median.total / 12)} a month</strong> in a typical Scottish
-              council area.
+              In a typical Scottish council area, the full Band {letter} bill works out at about{" "}
+              <strong>10 payments of {exact.format(median.total / 10)}</strong> or <strong>12 of {exact.format(median.total / 12)}</strong>.
             </p>
             <p>
               Band {letter} is <strong>{RATIOS[letter]}</strong>{" "}
@@ -356,32 +348,26 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
                 Band {letter} in all 32 Scottish councils
               </h2>
             </div>
-            <p className="ui text-[14.5px] font-[540] tnum text-[var(--muted)]">
-              Current total and council tax rise
+            <p className="ui text-[15px] font-[540] tnum text-[var(--muted)]">
+              Annual charges and instalments
             </p>
           </div>
+          <DiscountOption />
           <div className="overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)]">
             {rows.map((r, i) => (
               <Link
                 key={r.slug}
                 href={`${councilTaxPath(r.slug)}#band-${letter.toLowerCase()}`}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 border-b border-[var(--rule)] bg-[var(--surface)] px-5 py-3.5 no-underline transition-colors last:border-0 hover:bg-[var(--surface-2)]"
+                className="grid items-center gap-3 border-b border-[var(--rule)] bg-[var(--surface)] px-4 py-4 no-underline transition-colors last:border-0 hover:bg-[var(--surface-2)] sm:px-5 lg:grid-cols-[1fr_2fr]"
               >
-                <span className="ui w-6 text-[14px] tnum text-[var(--muted)]">{i + 1}</span>
                 <span>
-                  <span className="ui block text-[15.5px] font-[540] text-[var(--ink)]">{r.name}</span>
-                  <span className="mt-1 block text-[15px] leading-[1.4] text-[var(--muted)]">
-                    Council tax {exact.format(r.previousCouncilTax)} → {exact.format(r.councilTax)}
+                  <span className="ui block text-[17px] font-semibold text-[var(--ink)]">{i + 1}. {r.name} →</span>
+                  <span className="mt-1 block text-[15px] leading-[1.4] text-[var(--ink-2)]">
+                    Council tax before discounts {exact.format(r.previousCouncilTax)} → {exact.format(r.councilTax)}
+                    {" "}(+{exact.format(r.councilTaxRise)}, {percent.format(r.councilTaxRisePct)}%)
                   </span>
                 </span>
-                <span className="text-right">
-                  <span className="display-stat block text-[19px] tnum text-[var(--ink)]">
-                    {pounds.format(r.total)}
-                  </span>
-                  <span className="mt-1 block text-[15px] leading-[1.4] tnum text-[var(--action-text)]">
-                    +{exact.format(r.councilTaxRise)} · {percent.format(r.councilTaxRisePct)}%
-                  </span>
-                </span>
+                <PaymentAmounts total={r.total} />
               </Link>
             ))}
           </div>

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   BAND_LETTERS,
+  billPayments,
   chargesFor,
   councilTaxByBand,
   councilTaxByBand2025,
@@ -42,6 +43,30 @@ test("all 256 published 2026-27 council-tax figures increased from 2025-26", () 
       assert.ok(change);
       assert.ok(change.cash > 0, `${slug} Band ${band} should have a positive cash rise`);
       assert.ok(change.percent > 0, `${slug} Band ${band} should have a positive percentage rise`);
+    }
+  }
+});
+
+test("Glasgow Band C includes both water charges in the single person discount", () => {
+  const bandC = chargesFor("glasgow-city")![2];
+  assert.deepEqual(billPayments(bandC.total, false), {
+    annual: 2096.28, saving: 0, ten: 209.63, twelve: 174.69, weekly: 40.31,
+  });
+  assert.deepEqual(billPayments(bandC.total, true), {
+    annual: 1572.21, saving: 524.07, ten: 157.22, twelve: 131.02, weekly: 30.23,
+  });
+});
+
+test("both instalment estimates use the same annual bill for all 256 charges", () => {
+  for (const slug of Object.keys(councilTaxByBand)) {
+    for (const charge of chargesFor(slug)!) {
+      for (const single of [false, true]) {
+        const bill = billPayments(charge.total, single);
+        assert.ok(Math.abs(bill.annual - charge.total * (single ? 0.75 : 1)) < 0.00501);
+        assert.ok(Math.abs(bill.annual + bill.saving - charge.total) < 0.00001);
+        assert.ok(Math.abs(bill.ten * 10 - bill.annual) < 0.05001);
+        assert.ok(Math.abs(bill.twelve * 12 - bill.annual) < 0.06001);
+      }
     }
   }
 });

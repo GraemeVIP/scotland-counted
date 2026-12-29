@@ -1,5 +1,6 @@
 "use client";
 
+import { DiscountOption, PaymentAmounts } from "./BillComparison";
 import { CountAfterResult } from "@/components/NewsletterSignup";
 import Link from "@/components/IntentLink";
 import { useEffect, useRef, useState } from "react";
@@ -47,7 +48,6 @@ export default function CouncilTaxLookup() {
   const [openBand, setOpenBand] = useState<string | null>(null);
 
   const resultHeading = useRef<HTMLHeadingElement>(null);
-  const [period, setPeriod] = useState<"year" | "12" | "10">("year");
   useEffect(() => {
     if (!result) return;
     resultHeading.current?.focus({ preventScroll: true });
@@ -168,25 +168,8 @@ export default function CouncilTaxLookup() {
       {result && (
         <div className="mt-8">
           <h2 ref={resultHeading} tabIndex={-1} className="h2 mb-2 scroll-mt-24">{result.councilName}</h2>
-          <p className="max-w-[62ch] text-[16.5px] leading-[1.6] text-[var(--ink-2)]">
-            Every band, with water and waste water included. Those are on the same bill and are
-            usually missing from figures you find elsewhere.
-          </p>
-
-
-
-          <label className="mt-5 flex flex-wrap items-center gap-3 text-[16px] font-semibold">Show prices
-            <select value={period} onChange={(event) => setPeriod(event.target.value as typeof period)} className="min-h-11 rounded border border-[var(--rule-strong)] bg-[var(--surface)] px-3 text-[16px]">
-              <option value="year">Per year</option><option value="12">Across 12 payments</option><option value="10">Across 10 payments</option>
-            </select>
-          </label>
-          <p className="mt-2 text-[15px] text-[var(--ink-2)]">Full bill before discounts or reductions. Instalments below are equal-payment estimates; your council sets your payment schedule.</p>
-          <div className="mt-6 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)]">
-            <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 border-b border-[var(--rule)] bg-[var(--surface-2)] px-5 py-3">
-              <p className="ui text-[15px] font-[600] text-[var(--muted)]">Band</p>
-              <p className="ui text-[15px] font-[600] text-[var(--muted)]">Yearly breakdown</p>
-              <p className="ui text-[15px] font-[600] text-[var(--muted)] text-right">{period === "year" ? "A year" : "Each payment"}</p>
-            </div>
+          <DiscountOption />
+          <div className="overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)]">
             {result.charges.map((c) => {
               const open = openBand === c.band;
               return (
@@ -195,57 +178,42 @@ export default function CouncilTaxLookup() {
                     type="button"
                     onClick={() => setOpenBand(open ? null : c.band)}
                     aria-expanded={open}
-                    className="grid w-full cursor-pointer grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 bg-[var(--surface)] px-5 py-4 text-left transition-colors hover:bg-[var(--surface-2)]"
+                    className="grid w-full cursor-pointer items-center gap-3 bg-[var(--surface)] px-4 py-4 text-left transition-colors hover:bg-[var(--surface-2)] sm:px-5 lg:grid-cols-[1fr_2fr]"
                   >
-                    <span className="display-stat w-8 text-[20px] text-[var(--brand)]">{c.band}</span>
-                    <span className="ui text-[15px] leading-[1.4] text-[var(--ink-2)]">
-                      <span className="block">
-                        {exact.format(c.councilTax)} council tax +{" "}
-                        {exact.format(c.water + c.wasteWater)} water
-                      </span>
-                      <span className="mt-0.5 block text-[15px] text-[var(--muted)]">
-                        Tax was {exact.format(c.previousCouncilTax)} · up {exact.format(c.councilTaxRise)}
-                        {" "}({risePct.format(c.councilTaxRisePct)}%)
-                      </span>
-                    </span>
-                    <span className="text-right">
-                      <span className="display-stat block text-[19px] sm:text-[22px] tnum text-[var(--ink)]">
-                        {period === "year" ? exact.format(c.total) : exact.format(c.total / Number(period))}
-                      </span>
-                      <span className="ui block text-[13px] font-[560] text-[var(--brand)]">
+                    <span className="flex flex-wrap items-center justify-between gap-x-3 lg:block">
+                      <span className="display-stat block text-[21px] text-[var(--ink)]">Band {c.band}</span>
+                      <span className="ui block text-[15px] font-semibold text-[var(--brand)]">
                         {open ? "Hide breakdown −" : "See breakdown +"}
                       </span>
                     </span>
+                    <PaymentAmounts total={c.total} weekly={open} />
                   </button>
                   {open && (
-                    <dl className="grid gap-x-8 gap-y-4 border-t border-[var(--rule)] bg-[var(--paper-2)] px-5 py-4 sm:grid-cols-2 lg:grid-cols-5">
-                      {[
-                        ["Council tax", c.previousCouncilTax, PREVIOUS_COUNCIL_TAX_YEAR],
-                        ["Council tax", c.councilTax, COUNCIL_TAX_YEAR],
-                        ["Council tax rise", c.councilTaxRise, `${risePct.format(c.councilTaxRisePct)}%`],
-                        ["Water supply", c.water, WATER_YEAR],
-                        ["Waste water", c.wasteWater, WATER_YEAR],
-                      ].map(([label, value, year]) => (
-                        <div key={`${label}-${year}`}>
-                          <dt className="ui text-[15px] font-[580] text-[var(--muted)]">
-                            {label as string} · {year as string}
-                          </dt>
-                          <dd className="text-[17px] font-[560] tnum">{exact.format(value as number)}</dd>
-                        </div>
-                      ))}
-                      <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2 lg:col-span-5">
-                        <p className="text-[15px] leading-[1.5] text-[var(--ink-2)]">
-                          About {exact.format(c.total / 12)} a month, or{" "}
-                          {exact.format(c.total / 52)} a week.
-                        </p>
-                        <Link
-                          href={`${councilTaxPath(result.slug)}#band-${c.band.toLowerCase()}`}
-                          className="cta-link"
-                        >
-                          Full {result.councilName} Band {c.band} page →
-                        </Link>
-                      </div>
-                    </dl>
+                    <div className="border-t border-[var(--rule)] bg-[var(--paper-2)] px-5 py-4">
+                      <p className="mb-3 text-[16px] font-semibold">Annual charges before discounts</p>
+                      <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-5">
+                        {[
+                          ["Council tax", c.previousCouncilTax, PREVIOUS_COUNCIL_TAX_YEAR],
+                          ["Council tax", c.councilTax, COUNCIL_TAX_YEAR],
+                          ["Council tax rise", c.councilTaxRise, `${risePct.format(c.councilTaxRisePct)}%`],
+                          ["Water supply", c.water, WATER_YEAR],
+                          ["Waste water", c.wasteWater, WATER_YEAR],
+                        ].map(([label, value, year]) => (
+                          <div key={`${label}-${year}`}>
+                            <dt className="ui text-[15px] font-[580] text-[var(--muted)]">
+                              {label as string} · {year as string}
+                            </dt>
+                            <dd className="text-[17px] font-[560] tnum">{exact.format(value as number)}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                      <Link
+                        href={`${councilTaxPath(result.slug)}#band-${c.band.toLowerCase()}`}
+                        className="cta-link mt-4"
+                      >
+                        Full {result.councilName} Band {c.band} page →
+                      </Link>
+                    </div>
                   )}
                 </div>
               );

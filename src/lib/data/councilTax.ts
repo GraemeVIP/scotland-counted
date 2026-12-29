@@ -147,3 +147,16 @@ export function chargesFor(slug: string): BandCharge[] | null {
     };
   });
 }
+
+/** Split the annual bill, including unmetered water and waste water, into equal payments. */
+export function billPayments(total: number, singlePerson: boolean) {
+  const full = Math.round(total * 100);
+  const annual = singlePerson ? Math.round(full * 0.75) : full;
+  return {
+    annual: annual / 100,
+    saving: (full - annual) / 100,
+    ten: Math.round(annual / 10) / 100,
+    twelve: Math.round(annual / 12) / 100,
+    weekly: Math.round(annual / 52) / 100,
+  };
+}
