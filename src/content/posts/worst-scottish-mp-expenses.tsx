@@ -617,17 +617,17 @@ export default function WorstScottishMpExpenses() {
       <CaseCard figure={gbp(ZUBIR_TOTAL, false)} people={[person("Dr Zubir Ahmed", "glasgow-south-west", "Labour", "Glasgow South West")]}>
         <p>
           <strong>
-            {ZUBIR_NIGHT_COUNT} London nights in 2025/26. The Commons only sat on {COMMONS_SITTING_DAYS} days.
+            {ZUBIR_NIGHT_COUNT} London nights in 2025/26. His office also spent £25,897 on staff travel.
           </strong>
         </p>
         <p>
-          He claims no London rent. Most of his {ZUBIR_NIGHTS.length} claims are month
-          long flat stays, plus one Airbnb, and IPSA files them all as hotels. Across 2024 to
-          2026, his total hits £67,519.
+          Dr Ahmed told The Bell he booked flats through Airbnb by the month, which IPSA files
+          under hotels. His 2025/26 London bill sat in the middle of MPs renting on the same
+          budget, while his staff travel bill was the second highest in the UK.
         </p>
       </CaseCard>
       <FullStory href={story("zubir-ahmed-mp-london-hotels-glasgow")}>
-        Read the full £67,519 Glasgow South West hotel story
+        Read the full Glasgow South West expenses story
       </FullStory>
 
       <Tiles

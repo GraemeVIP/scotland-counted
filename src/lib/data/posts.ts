@@ -800,21 +800,21 @@ export const posts: Post[] = [
   {
     slug: "zubir-ahmed-mp-london-hotels-glasgow",
     title:
-      "Glasgow MP Dr Zubir Ahmed claimed £67,519 for London hotels and flats: the highest MP hotel bill in the UK",
-    seoTitle: "Dr Zubir Ahmed MP Expenses: £67,519 UK #1 London Hotel Bill",
+      "Glasgow MP Dr Zubir Ahmed’s £67,519 London bill: how it compares with MPs who rent",
+    seoTitle: "Dr Zubir Ahmed MP London expenses | £67,519 bill checked",
     description:
-      "Taxpayers paid £67,519 for Glasgow South West MP Dr Zubir Ahmed's London hotels and short stay flats since July 2024, the highest total of all 650 UK MPs.",
+      "IPSA listed £67,519 under London hotels for Dr Zubir Ahmed. After he told The Bell he booked flats by the month, we checked how his 2025/26 bill compares with MPs who rent.",
     standfirst:
-      "Since winning Glasgow South West in July 2024, Labour MP Dr Zubir Ahmed has billed taxpayers £67,519 for London hotels and month long flat stays. That is the highest total of all 650 UK MPs, nearly £20,000 ahead of second place and more than seven times any other Scottish MP.",
+      "IPSA listed £67,519 under London hotels for the Glasgow South West MP across 25 claims. He told The Bell he booked flats through Airbnb by the month. We checked his 2025/26 bill against 56 MPs who rented on the same budget, and he came in £499 above their average.",
     date: "2026-11-23",
-    updated: "2026-11-23",
-    checked: "2026-11-23",
+    updated: "2026-12-29",
+    checked: "2026-12-29",
     category: "politics-explained",
     tags: ["MP expenses Scotland", "Dr Zubir Ahmed", "Glasgow South West", "London hotels", "IPSA", "Scottish Labour"],
     readingMinutes: 5,
     image: {
       src: "/images/editorial/zubir-ahmed-mp-london-hotels-glasgow.webp",
-      alt: "A central London townhouse hotel entrance at dusk with glowing windows and wet pavements looking toward Westminster",
+      alt: "London townhouses at dusk with wet pavements and the Elizabeth Tower in the distance",
       caption:
         "Checked across IPSA's published expense files (2024/25 to 2026/27) for all 57 Scottish seats.",
       aspect: "wide",
@@ -827,23 +827,27 @@ export const posts: Post[] = [
       type: "image/jpeg",
     },
     toc: [
-      { id: "the-bills", label: "£67,519 across 25 London stays" },
-      { id: "sitting-days", label: "295 nights for 152 sitting days" },
-      { id: "scotland-rank", label: "Seven times any other Scottish MP" },
-      { id: "other-claims", label: "Other claims in his office budget" },
+      { id: "the-bills", label: "£67,519 across 25 London claims" },
+      { id: "sitting-days", label: "What the 295 nights show" },
+      { id: "staff-travel", label: "£25,897 on staff travel" },
+      { id: "other-claims", label: "His Glasgow office costs" },
     ],
     faq: [
       {
-        q: "How much did Dr Zubir Ahmed claim for London hotels?",
-        a: "£67,519 across 25 claims between July 2024 and April 2026 (£19,295 in 2024/25, £37,359 in 2025/26, and £10,866 already in April 2026). Every claim is filed by IPSA under London hotels.",
+        q: "Was the £67,519 all for hotel rooms?",
+        a: "No. IPSA lists all 25 claims under London hotels, including blocks of nights in flats. Dr Ahmed told The Bell he booked flats through Airbnb by the month.",
       },
       {
-        q: "How many London nights did taxpayers pay for in 2025/26?",
-        a: "295 nights across 14 claims in 2025/26, costing £37,359. In that same year, the House of Commons sat for 152 days and was shut for 213 days.",
+        q: "How did his London costs compare with MPs who rented?",
+        a: "In 2025/26 he claimed £37,358.58. The 56 MPs who claimed rent on the same London budget spent £36,859.11 on average, including bills. Four of the eight Scottish MPs in that group spent more than him and four spent less.",
       },
       {
-        q: "Did he break IPSA's rules?",
-        a: "Nothing in the public files says so. IPSA allows MPs to book hotels or short stay flats instead of renting, up to £230 a night in London today (£210 in 2024/25). Every claim was paid in full.",
+        q: "Did Dr Ahmed spend 295 nights in London?",
+        a: "The 14 claims for 2025/26 covered 295 nights. The records do not show how many nights he stayed in London.",
+      },
+      {
+        q: "How much did his staff spend on travel?",
+        a: "IPSA paid £25,897.36 for staff travel in 2025/26, the second highest bill in the UK. Dr Ahmed’s own travel came to £8,769.97.",
       },
     ],
     sourceIds: ["ipsa-claims-2022-2027", "uk-parliament-register-interests-2026"],

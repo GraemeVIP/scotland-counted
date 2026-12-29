@@ -2,17 +2,10 @@ import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { Prose, P, Aside, PostCTA } from "@/components/Prose";
 
-/*
- * Written in Graeme's voice (graeme-writing skill). Every expense figure comes
- * directly from IPSA's published individual business costs CSV files for
- * 2024/25 to 2026/27 (checked 22 November 2026 across all 650 UK seats).
- * Quoted descriptions are IPSA's exact wording (with reference codes trimmed).
- * Commons sitting days: Hansard calendar (152 sitting days in 2025/26).
- * Votes & written questions: UK Parliament APIs. Minister dates: Members API.
- * Donation: UK Parliament Register of Members' Financial Interests (2026).
- * Nobody was contacted for comment.
- */
-
+/* IPSA 2024/25 to 2026/27, checked 29 December 2026. For the full year
+ * comparison, match 2025/26 annual totals to positive Accommodation / Rent
+ * payments by parliamentary ID. Staff Travel is a separate annual category.
+ * Claim descriptions omit reference codes. */
 import {
   type PartyKey,
   PARTY,
@@ -81,13 +74,98 @@ const ALL_STAYS: { date: string; year: string; paid: number; ipsa: string }[] = 
   { date: "15 Apr 2026", year: "2026/27", paid: 3628.61, ipsa: "june block booking flat" },
 ];
 
-/** Top Scottish MPs for London hotel claims dated since the July 2024 election. */
-const SCOTLAND_HOTELS: {
+/** Every Scottish MP on the same £46,380 London accommodation budget in 2025/26 (IPSA). */
+const SCOTLAND_SAME_BUDGET: {
   name: string;
   seat: string;
   href: string;
   p: PartyKey;
-  claims: number;
+  side: string;
+  value: number;
+  note?: string;
+}[] = [
+  {
+    name: "John Grady",
+    seat: "Glasgow East",
+    href: mp("glasgow-east"),
+    p: "Labour",
+    side: "Rented flat",
+    value: 45573.34,
+  },
+  {
+    name: "Graeme Downie",
+    seat: "Dunfermline and Dollar",
+    href: mp("dunfermline-and-dollar"),
+    p: "Labour",
+    side: "Rented flat",
+    value: 43804.53,
+  },
+  {
+    name: "Kirsty Blackman",
+    seat: "Aberdeen North",
+    href: mp("aberdeen-north"),
+    p: "SNP",
+    side: "Rented flat",
+    value: 41834.77,
+  },
+  {
+    name: "Kirsty McNeill",
+    seat: "Midlothian",
+    href: mp("midlothian"),
+    p: "Labour",
+    side: "Rented flat",
+    value: 41677.87,
+  },
+  {
+    name: "Dr Zubir Ahmed",
+    seat: "Glasgow South West",
+    href: mp("glasgow-south-west"),
+    p: "Labour",
+    side: "Monthly blocks",
+    value: 37358.58,
+    note: "Right in the middle: four spent more and four spent less.",
+  },
+  {
+    name: "Stephen Gethins",
+    seat: "Arbroath and Broughty Ferry",
+    href: mp("arbroath-and-broughty-ferry"),
+    p: "SNP",
+    side: "Rented flat",
+    value: 36642.6,
+  },
+  {
+    name: "Chris Kane",
+    seat: "Stirling and Strathallan",
+    href: mp("stirling-and-strathallan"),
+    p: "Labour",
+    side: "Rented flat",
+    value: 34493.26,
+  },
+  {
+    name: "Stephen Flynn",
+    seat: "Aberdeen South",
+    href: mp("aberdeen-south"),
+    p: "SNP",
+    side: "Rented flat",
+    value: 33867.58,
+  },
+  {
+    name: "Blair McDougall",
+    seat: "East Renfrewshire",
+    href: mp("east-renfrewshire"),
+    p: "Labour",
+    side: "Rented flat",
+    value: 30800.84,
+  },
+];
+
+/** Staff travel totals across Glasgow's six MPs in 2025/26 (IPSA). */
+const GLASGOW_STAFF_TRAVEL: {
+  name: string;
+  seat: string;
+  href: string;
+  p: PartyKey;
+  nights: number;
   value: number;
   note?: string;
 }[] = [
@@ -96,151 +174,146 @@ const SCOTLAND_HOTELS: {
     seat: "Glasgow South West",
     href: mp("glasgow-south-west"),
     p: "Labour",
-    claims: 25,
-    value: 67518.82,
-    note: "More than seven times the next Scottish MP.",
+    nights: 69,
+    value: 25897.36,
+    note: "Second highest in the UK. Almost three times the average for the other five Glasgow MPs.",
   },
   {
-    name: "Douglas McAllister",
-    seat: "West Dunbartonshire",
-    href: mp("west-dunbartonshire"),
+    name: "Martin Rhodes",
+    seat: "Glasgow North",
+    href: mp("glasgow-north"),
     p: "Labour",
-    claims: 19,
-    value: 9396.31,
+    nights: 48,
+    value: 17233.27,
   },
   {
-    name: "Euan Stainbank",
-    seat: "Falkirk",
-    href: mp("falkirk"),
+    name: "Gordon McKee",
+    seat: "Glasgow South",
+    href: mp("glasgow-south"),
     p: "Labour",
-    claims: 15,
-    value: 9163.16,
+    nights: 23,
+    value: 15069.0,
   },
   {
-    name: "Chris Kane",
-    seat: "Stirling and Strathallan",
-    href: mp("stirling-and-strathallan"),
+    name: "Patricia Ferguson",
+    seat: "Glasgow West",
+    href: mp("glasgow-west"),
     p: "Labour",
-    claims: 17,
-    value: 8790.26,
+    nights: 8,
+    value: 5728.45,
   },
   {
-    name: "Alison Taylor",
-    seat: "Paisley and Renfrewshire North",
-    href: mp("paisley-and-renfrewshire-north"),
+    name: "Maureen Burke",
+    seat: "Glasgow North East",
+    href: mp("glasgow-north-east"),
     p: "Labour",
-    claims: 25,
-    value: 7828.0,
+    nights: 23,
+    value: 5692.11,
   },
   {
-    name: "Dr Scott Arthur",
-    seat: "Edinburgh South West",
-    href: mp("edinburgh-south-west"),
+    name: "John Grady",
+    seat: "Glasgow East",
+    href: mp("glasgow-east"),
     p: "Labour",
-    claims: 10,
-    value: 5916.22,
+    nights: 0,
+    value: 2295.85,
   },
 ];
-
-const BACKBENCH_CHECK: [label: string, value: string][] = [
-  ["Days the Commons sat, April to July 2025", "60"],
-  ["London nights paid for (27 March to 20 July 2025)", "123"],
-  ["Cost of those nights", "£16,473"],
-  ["Days he spoke in debates", "11"],
-  ["Votes he took part in", "75 of 106"],
-  ["Written questions he asked", "0"],
-];
-
-/* ------------------------------------------------------------------ */
-/* The article                                                         */
-/* ------------------------------------------------------------------ */
 
 export default function ZubirAhmedMpLondonHotelsGlasgow() {
   return (
     <Prose>
       <QuickTake
+        title="What we found"
         items={[
           <>
-            Glasgow South West MP <Link href={AHMED.href}>Dr Zubir Ahmed</Link> claimed{" "}
-            <strong>£67,519</strong> for London hotels and short stay flats since July 2024.
+            IPSA listed <strong>£67,519</strong> under London hotels for Glasgow South West MP{" "}
+            <Link href={AHMED.href}>Dr Zubir Ahmed</Link> across 25 claims from July 2024 to
+            April 2026.
           </>,
           <>
-            That is the <strong>highest total of all 650 UK MPs</strong> since July 2024. He sits
-            nearly £20,000 ahead of second place (Esther McVey, £47,864). His bill is more than
-            seven times that of any other Scottish MP.
+            Dr Ahmed told The Bell those were flats booked through Airbnb by the month. IPSA
+            files short lets under London hotels rather than rent.
           </>,
           <>
-            In 2025/26 alone, taxpayers paid <strong>£37,359</strong> for{" "}
-            <strong>295 nights</strong> in London. The House of Commons only sat for{" "}
-            <strong>152 days</strong>.
+            In 2025/26 his London bill came to <strong>£37,359</strong>. The 56 UK MPs who
+            rented flats on the same budget spent <strong>£36,859</strong> on average, including
+            bills.
           </>,
           <>
-            Before he became a minister, he billed <strong>123 nights</strong> across 60 sitting
-            days, spoke on 11 days, and asked zero written questions.
+            In a separate IPSA category, his office spent <strong>£25,897</strong> on staff travel
+            in 2025/26, the second highest bill in the UK.
           </>,
         ]}
       />
+
+      <Finding n={1} id="the-bills">
+        What Dr Ahmed told The Bell about the £67,519
+      </Finding>
+      <P>
+        When we first ran this story, we compared claims in IPSA&apos;s London hotel figures.
+        That left out the rent other MPs paid for their flats.
+      </P>
+      <P>
+        Dr Ahmed told{" "}
+        <a href="https://www.glasgowbell.co.uk/highest-mp-hotel-expenses-zubir-ahmed-glasgow/">The Bell</a>{" "}
+        he booked flats through Airbnb in monthly blocks. IPSA files short lets under{" "}
+        <strong>London hotels</strong>. A normal lease goes under rent.
+      </P>
+      <P>
+        So we checked full London costs for 2025/26, counting rent, council tax and other bills.
+        Across 56 UK MPs who rented on the same £46,380 budget, the average was{" "}
+        <strong>£36,859</strong>. Dr Ahmed claimed <strong>£37,359</strong>, which is £499 above
+        that average.
+      </P>
+      <P>
+        Among the nine Scottish MPs on that same budget, he sits dead in the middle. Four spent
+        more than him and four spent less.
+      </P>
+
+      <ChartFrame
+        kicker="IPSA · 2025/26 · Scottish MPs on the same £46,380 budget"
+        title="How his London bill compares with MPs who rented"
+        caption="Full 2025/26 London stay costs, including rent, council tax and bills. Excludes staff travel."
+      >
+        <RankList
+          max={SCOTLAND_SAME_BUDGET[0].value}
+          rows={SCOTLAND_SAME_BUDGET.map((r) => ({
+            key: r.name,
+            who: <Who face name={r.name} href={r.href} p={r.p} note={r.seat} />,
+            side: r.side,
+            value: r.value,
+            label: gbp(r.value, false),
+            colour: PARTY[r.p].colour,
+            detail: r.note,
+            highlight: r.name === "Dr Zubir Ahmed",
+          }))}
+        />
+      </ChartFrame>
 
       <Spotlight
         person={AHMED}
         kicker="July 2024 to April 2026 · 25 claims"
         amount="£67,519"
-        headline="25 London hotel and flat bills in less than two years."
+        headline="25 claims for London flats and hotels"
         lines={[
-          { meta: "21 Jun 2025 · 28 night stay", what: "Accommodation london 28 night block booking", amount: "£4,840.00" },
-          { meta: "15 Apr 2026 · two bills on one day", what: "Block Flat booking + june block booking flat", amount: "£7,403.54" },
-          { meta: "27 Mar 2025 · 29 night stay", what: "airbnb block booking for 29 nights", amount: "£3,230.00" },
+          { meta: "21 Jun 2025 · 28 nights", what: "Accommodation london 28 night block booking", amount: "£4,840.00" },
+          { meta: "30 Apr 2025 · one night", what: "hotel stay while in parliament 30 April", amount: "£184.80" },
+          { meta: "27 Mar 2025 · 29 nights", what: "airbnb block booking for 29 nights", amount: "£3,230.00" },
         ]}
       >
         <p>
-          He claims no London rent. Instead, his stays go through IPSA as hotels and block booked
-          flats. Twenty of his 25 bills came to between <strong>£2,280 and £4,840</strong>.
+          His largest claim came to <strong>£172.86 a night</strong> for four weeks.
         </p>
       </Spotlight>
 
-      {/* ------------------------------------------------------------ 1 */}
-      <Finding n={1} id="the-bills">
-        £67,519 on London stays, including £4,840 for one month
-      </Finding>
-      <P>
-        Most people in Govan, Pollok, Cardonald and Penilee know what a hotel room costs. You would
-        think twice before paying £170 a night for a whole month.
-      </P>
-      <P>
-        Dr <Link href={AHMED.href}>Zubir Ahmed</Link> won Glasgow South West in July 2024. Since
-        then, he has billed taxpayers <strong>£67,519</strong> for London stays across 25 claims.
-        IPSA files every one under London hotels.
-      </P>
-      <P>
-        His biggest single bill was <strong>£4,840</strong> on 21 June 2025. That paid for a 28
-        night block booking. It works out at £172.86 a night for four full weeks.
-      </P>
-      <P>
-        In March 2025, public funds paid <strong>£3,230</strong> for a 29 night Airbnb stay. In April 2025,
-        <strong>£3,490</strong> paid for 30 nights. In May 2025, <strong>£3,615</strong> paid for
-        25 nights.
-      </P>
-      <P>
-        The new year started fast too. In April 2026 alone, three claims went through for{" "}
-        <strong>£10,866</strong>. Two flat bookings landed on the same day (£3,775 and £3,629).
-      </P>
-
       <Tiles
         items={[
-          { value: "£19,295", label: "London hotels in 2024/25 (8 claims)" },
-          { value: "£37,359", label: "London hotels in 2025/26 (295 nights)", hot: true },
-          { value: "£10,866", label: "Already claimed in April 2026 (3 claims)" },
+          { value: "£19,295", label: "2024/25 · 8 claims" },
+          { value: "£37,359", label: "2025/26 · 14 claims", hot: true },
+          { value: "£10,866", label: "2026/27 · 3 claims dated April 2026" },
         ]}
       />
-
-      <P>
-        Put that total beside real pay. A full time worker in the UK earned about £39,157 before
-        tax in 2025. That means his 2025/26 London stays alone cost close to a whole year of work.
-      </P>
-      <P>
-        Over less than two years, <strong>£67,519</strong> is more than two years of take home pay
-        for many families in Glasgow South West.
-      </P>
 
       <Expand summary="Show all 25 London hotel and flat claims">
         <ul className="divide-y divide-[var(--rule)]">
@@ -250,7 +323,7 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
                 <p className="ui text-[15.5px] font-[660] text-[var(--ink)]">
                   {s.date} · {s.year}
                 </p>
-                <p className="ui mt-0.5 text-[14px] leading-[1.4] text-[var(--muted)]">&ldquo;{s.ipsa}&rdquo;</p>
+                <p className="ui mt-0.5 text-[15px] leading-[1.4] text-[var(--muted)]">&ldquo;{s.ipsa}&rdquo;</p>
               </div>
               <div className="text-right">
                 <p className="figure-num tnum text-[19px] leading-none text-[var(--ink)]">{gbp(s.paid)}</p>
@@ -258,87 +331,53 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
             </li>
           ))}
         </ul>
-        <p className="ui mt-3 text-[14px] text-[var(--muted)]">
-          Exact dates, totals and descriptions from IPSA&apos;s published files for 2024/25 to
-          2026/27. Every claim is filed under London hotels.
+        <p className="ui mt-3 text-[15px] text-[var(--muted)]">
+          Dates are as listed by IPSA. One claim dated 15 April 2026 covers a flat in June.
         </p>
       </Expand>
 
-      {/* ------------------------------------------------------------ 2 */}
+      <Aside title="What IPSA paid">
+        <p>
+          IPSA paid all 25 London claims in full. Its records show no repayments on those claims.
+          In 2025/26 Dr Ahmed came in £9,021 under his London budget.
+        </p>
+      </Aside>
+
       <Finding n={2} id="sitting-days">
-        295 London nights in one year, when Parliament sat for 152 days
+        What the 295 nights actually show
       </Finding>
       <P>
-        MPs do not live at Westminster all year. In 2025/26, the House of Commons only sat for{" "}
-        <strong>152 days</strong>. It was shut for 213 days.
+        The 14 claims for 2025/26 covered <strong>295 nights</strong>. The Commons sat on 152
+        days that year. A flat booked for a month costs the same even if the MP goes home each
+        weekend. The claims do not show how many nights Dr Ahmed spent in London.
+      </P>
+
+      <Finding n={3} id="staff-travel">
+        £25,897 on staff travel in 2025/26
+      </Finding>
+      <P>
+        We also checked staff travel in{" "}
+        <a href="https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications">IPSA&apos;s 2025/26 files</a>.
+        Dr Ahmed&apos;s office spent <strong>£25,897</strong>, second highest in the UK behind{" "}
+        <Link href="/blog/graeme-downie-mp-dinner-expenses-dunfermline">Graeme Downie</Link> at
+        £31,098. His own travel came to £8,770.
       </P>
       <P>
-        Yet in that one year, taxpayers paid for <strong>295 nights</strong> in London for Dr
-        Zubir Ahmed. That is 143 more nights than sitting days. It works out at £246 for every day
-        the Commons opened.
-      </P>
-      <P>
-        Some will point out he became a health minister on 6 September 2025 (a role he held until
-        12 May 2026). Fair enough. A minister works in London during the week.
-      </P>
-      <P>
-        But look at the four months <strong>before</strong> he became a minister, from April to
-        July 2025. He was an ordinary backbencher.
+        The other five Glasgow MPs averaged <strong>£9,204</strong> on staff travel. IPSA paid
+        every claim under its rules.
       </P>
 
       <ChartFrame
-        kicker="April to July 2025 · before he was a minister"
-        title="His backbench record against his London nights"
-        caption="IPSA 2025/26 claims, Hansard and UK Parliament APIs."
-      >
-        <dl className="divide-y divide-[var(--rule)]">
-          {BACKBENCH_CHECK.map(([label, value]) => (
-            <div key={label} className="flex items-center justify-between gap-4 py-3">
-              <dt className="ui text-[15px] leading-[1.4] text-[var(--ink-2)]">{label}</dt>
-              <dd className="figure-num tnum shrink-0 text-right text-[20px] leading-none text-[var(--ink)]">
-                {value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </ChartFrame>
-
-      <P>
-        In those four months, the Commons sat on 60 days. Public funds covered{" "}
-        <strong>123 London nights</strong> (£16,473). He spoke on 11 days and asked{" "}
-        <strong>zero written questions</strong>.
-      </P>
-      <P>
-        Even as a minister, five of his seven monthly flat bills in 2025/26 covered 28 nights or
-        more. That takes in weekends and recess too. December 2025 was lighter, at 19 nights. Over the year, he voted in 202 of 301 votes (67%), just below the MP average
-        of 69%.
-      </P>
-
-      {/* ------------------------------------------------------------ 3 */}
-      <Finding n={3} id="scotland-rank">
-        Number one in the UK, and more than seven times any other Scottish MP
-      </Finding>
-      <P>
-        We checked all 650 UK seats in IPSA&apos;s hotel files since the July 2024 election. Dr
-        Zubir Ahmed sits top of the whole UK at <strong>£67,519</strong>. Second is Esther McVey at
-        £47,864.
-      </P>
-      <P>
-        In Scotland, nobody else comes close. The next highest Scottish MP,{" "}
-        <Link href={mp("west-dunbartonshire")}>Douglas McAllister</Link>, claimed £9,396.
-      </P>
-
-      <ChartFrame
-        kicker="IPSA · July 2024 to April 2026 · Scottish MPs"
-        title="Biggest London hotel bills among Scottish MPs"
-        caption="IPSA individual business costs, claims dated since the July 2024 election (MP own London hotel claims)."
+        kicker="IPSA · 2025/26 · Glasgow MPs"
+        title="Staff travel bills for Glasgow's six MPs"
+        caption="IPSA staff travel totals for 2025/26. Excludes each MP's own travel."
       >
         <RankList
-          max={SCOTLAND_HOTELS[0].value}
-          rows={SCOTLAND_HOTELS.map((r, i) => ({
+          max={GLASGOW_STAFF_TRAVEL[0].value}
+          rows={GLASGOW_STAFF_TRAVEL.map((r, i) => ({
             key: r.name,
             who: <Who face name={r.name} href={r.href} p={r.p} note={r.seat} />,
-            side: `${r.claims} claims`,
+            side: `${r.nights} hotel nights`,
             value: r.value,
             label: gbp(r.value, false),
             colour: PARTY[r.p].colour,
@@ -348,22 +387,31 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         />
       </ChartFrame>
 
-      <P>
-        Add up the next five Scottish MPs on that list. You still do not reach his bill. Most MPs
-        rent a flat on a set cap, or only book a room on nights they stay.
-      </P>
+      <Receipt
+        heading="Dr Ahmed’s staff travel in 2025/26"
+        lines={[
+          { what: "Flights", amount: "£10,767.74" },
+          { what: "London hotels, 28 nights", amount: "£6,116.91" },
+          { what: "Hotels elsewhere in the UK, 41 nights", amount: "£4,352.30" },
+          { what: "Rail", amount: "£2,485.41" },
+          { what: "Taxis", amount: "£857.00" },
+          { what: "Food, mileage, parking and other travel", amount: "£1,318.00" },
+        ]}
+        total={{ label: "Staff travel", amount: "£25,897.36" }}
+        footer="IPSA gives yearly totals for the whole team. It does not list each trip or who went."
+      />
 
-      {/* ------------------------------------------------------------ 4 */}
       <Finding n={4} id="other-claims">
-        Other claims in his office budget
+        £34,709 to run his Glasgow office in 2025/26
       </Finding>
       <P>
-        His Glasgow office bills also stood out. Every one below is a real item or job from
-        IPSA&apos;s files.
+        Dr Ahmed had the highest office costs of Glasgow&apos;s six MPs. His office rent came to
+        £18,000, compared with an average of £11,445 for the other five. Take rent out and his
+        other office costs came to just <strong>£70 more</strong> than their average.
       </P>
 
       <Receipt
-        heading="Other tangible claims · 2024/25 to 2025/26"
+        heading="Office claims across two years · 2024/25 and 2025/26"
         lines={[
           { meta: "28 Jan 2025 · Office refurb", what: "Office improvement costs", amount: "£8,550.00" },
           { meta: "6 Mar 2025 · Office refurb", what: "Office refurb", amount: "£3,493.00" },
@@ -371,31 +419,14 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
           { meta: "10 Oct 2025 · Office signage", what: "Window Graphics", amount: "£1,164.00" },
           { meta: "1 Jul 2025 + 31 Mar 2026 · Two in 9 months", what: "Two full TV licences (TVLICENSING.CO.UK + CO-OP)", amount: "£349.00" },
         ]}
-        total={{ label: "Those five items alone", amount: "£15,809.60" }}
+        total={{ label: "Total for these items", amount: "£15,809.60" }}
+        footer="The two TV licence claims were £174.50 each."
       />
 
       <P>
-        That is <strong>£12,043</strong> just on fixing up the office, <strong>£2,254</strong> on
-        desks and chairs, <strong>£1,164</strong> on window signs, and{" "}
-        <strong>two full TV licences in nine months</strong>.
+        Outside expenses, he also declared a <strong>£30,000</strong> donation from Francesca
+        Sainsbury Perrin on the Register of Interests.
       </P>
-      <P>
-        On the Register of Interests, he also declared a <strong>£30,000</strong> donation from
-        Francesca Sainsbury Perrin.
-      </P>
-
-      <Aside title="Did he break IPSA's rules?">
-        <p>
-          Nothing in the public files says so. MPs are allowed to book London hotels instead of
-          renting a flat, as long as each night sits under IPSA&apos;s cap. That cap is £230 a night
-          today. In 2024/25 it was £210. IPSA waved every
-          one of these 25 claims through, and £0 was refused or paid back.
-        </p>
-        <p>
-          That is the real issue. IPSA sets the rules and marks its own work, while taxpayers pay
-          for 295 hotel nights in a year Parliament only opened for 152 days.
-        </p>
-      </Aside>
 
       <PointList
         items={[

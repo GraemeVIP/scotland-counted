@@ -469,7 +469,7 @@ export const INVESTIGATIONS_HUB: Hub = {
       items: [
         { href: "/mp-expenses-scotland", label: "MP expenses and donations" },
         { href: "/mp-expenses-scotland/search", label: "Search every MP receipt", tag: "Tool" },
-        { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "£67,519 on London hotels" },
+        { href: "/blog/zubir-ahmed-mp-london-hotels-glasgow", label: "Dr Zubir Ahmed’s expenses" },
         { href: "/blog/kilmarnock-mp-23437-electricity-bill", label: "£23,437 energy bill" },
         { href: "/blog/scottish-mps-flights-climate-expenses", label: "£868,378 on London flights" },
         { href: "/blog/scottish-mp-expenses-and-freebies-investigation", label: "Gifts, trips and donors" },

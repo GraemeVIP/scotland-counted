@@ -213,7 +213,7 @@ const LOCAL_STORIES: LocalStory[] = [
   {
     slug: "glasgow-south-west",
     stat: "£67,519",
-    line: "London hotels and block booked flats. The biggest MP hotel bill in the UK.",
+    line: "Monthly London flat bookings checked against MPs who rent, plus £25,897 on staff travel.",
     story: "/blog/zubir-ahmed-mp-london-hotels-glasgow",
   },
   {
