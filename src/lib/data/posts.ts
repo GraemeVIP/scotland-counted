@@ -1219,7 +1219,7 @@ export const posts: Post[] = [
     description:
       "Taxpayers bought Borders MP John Lamont two iPhones: £1,098 in 2022 and £1,248 in 2025. He also spent more on adverts than any other UK MP: £49,568.",
     standfirst:
-      "Taxpayers bought Borders Tory MP John Lamont two £1,000+ iPhones in under three years. Eight months after the second phone, he voted twice to keep the two child limit.",
+      "Taxpayers bought Borders MP John Lamont two £1,000+ iPhones in under three years. He also spent £49,568 on local adverts over five years, the highest total of any UK MP.",
     date: "2026-11-22",
     updated: "2026-11-22",
     checked: "2026-11-22",
@@ -1244,7 +1244,7 @@ export const posts: Post[] = [
       { id: "the-phones", label: "Two iPhones, both paid by you" },
       { id: "uk-iphones", label: "How his iPhones compare with all 650 MPs" },
       { id: "the-rest", label: "A PR firm, adverts and leaflets" },
-      { id: "why-ipsa-paid", label: "Why IPSA paid, and how he voted" },
+      { id: "why-ipsa-paid", label: "What IPSA rules allow" },
     ],
     faq: [
       {
@@ -1708,7 +1708,7 @@ export const posts: Post[] = [
       { id: "the-receipts", label: "Nine years of power on one date" },
       { id: "how-ipsa-paid-it", label: "How one £20,385 payment took 84% of Scotland's MP other costs" },
       { id: "uk-number-one", label: "Number one of every UK MP since 2022" },
-      { id: "warm-home-contrast", label: "156 Warm Home Discounts and her Winter Fuel vote" },
+      { id: "warm-home-contrast", label: "Equal to 156 Warm Home Discounts" },
       { id: "office-costs", label: "What filled up her office pot (and all 233 entries)" },
     ],
     faq: [

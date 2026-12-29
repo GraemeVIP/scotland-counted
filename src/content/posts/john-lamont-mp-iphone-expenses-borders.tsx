@@ -413,17 +413,12 @@ export default function JohnLamontMpIphoneExpensesBorders() {
 
       {/* ------------------------------------------------------------ 4 */}
       <Finding n={4} id="why-ipsa-paid">
-        Two new iPhones for him, no help for a third child
+        What IPSA rules allow, and four questions we&apos;d like answered
       </Finding>
       <P>
         None of this broke IPSA&apos;s rules. Work phones, PR firms and local ads are all allowed.
       </P>
-      <P>
-        Now look at how he voted. Eight months after you bought his next iPhone, he voted No on{" "}
-        <strong>3 February 2026</strong> and <strong>23 February 2026</strong> to keep the two child
-        limit on Universal Credit.
-      </P>
-      <P>Borders voters can judge that for themselves, and ask him four plain questions:</P>
+      <P>The public records still leave four plain questions we&apos;d like answered:</P>
 
       <PointList
         items={[

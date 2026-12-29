@@ -56,15 +56,15 @@ export default function Post() {
       <div className="not-prose rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--deep)] p-6 text-[var(--deep-ink)] sm:p-8">
         <p className="ui text-[15px] font-[620] text-[var(--action-text)]">Living timeline</p>
         <p className="mt-2 text-[22px] font-[620] leading-[1.3]">
-          Last updated: 19 November 2026
+          Last updated: 29 December 2026
         </p>
         <p className="ui mt-1 text-[14.5px] opacity-80">
-          First published: 2 August 2026 · Next scheduled court date: 7 December 2026 (Proceeds of Crime hearing)
+          First published: 2 August 2026 · Next scheduled court date: 8 February 2027 (Proceeds of Crime hearing)
         </p>
         <p className="mt-3 max-w-[58ch] text-[16px] leading-[1.6] opacity-80">
-          Updated with the postponed 7 December 2026 High Court Proceeds of Crime hearing and the
-          November 2026 Crown Office clarification confirming Operation Branchform has not been
-          reopened. Event dates and the dates facts became public are kept distinct throughout.
+          Updated after the 7 December 2026 High Court Proceeds of Crime hearing was adjourned to
+          8 February 2027 so both sides could check outstanding bank transactions. Event dates and
+          the dates facts became public are kept distinct throughout.
         </p>
       </div>
 
@@ -304,18 +304,18 @@ export default function Post() {
         </p>
       </Aside>
 
-      <H2 id="what-is-live">What is still live now (November 2026 update)</H2>
+      <H2 id="what-is-live">What is still live now (December 2026 update)</H2>
       <P>
         The guilt and sentence part of Murrell&apos;s case is complete. Three connected but
-        distinct processes remain live, alongside a November 2026 Crown Office clarification.
+        distinct processes remain live.
       </P>
       <UL>
         <LI>
-          <strong>7 December 2026 Proceeds of Crime hearing:</strong> Murrell is scheduled to
-          return to the High Court in Edinburgh on 7 December 2026 for a Proceeds of Crime Act
-          (POCA) procedural hearing, postponed from September at the joint request of Crown and
-          defence lawyers. This stage deals with confiscation and recovery of criminal benefit and
-          seized property.
+          <strong>8 February 2027 Proceeds of Crime hearing:</strong> At the High Court in
+          Edinburgh on 7 December 2026, the Proceeds of Crime Act (POCA) confiscation hearing was
+          adjourned after both Crown and defence lawyers asked for more time to check outstanding
+          bank transactions. Murrell&apos;s counsel told the court he wanted the matter settled as
+          soon as practicable. The next hearing is scheduled for 8 February 2027.
         </LI>
         <LI>
           <strong>Crown Office email clarification (November 2026):</strong> In late October 2026,

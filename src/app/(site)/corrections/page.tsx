@@ -14,6 +14,12 @@ export const metadata = meta({
 /** Add an entry here whenever a published figure changes. */
 const LOG: { date: string; page: string; change: string }[] = [
   {
+    date: "29 December 2026",
+    page: "Dr Zubir Ahmed expenses",
+    change:
+      "We first compared his London costs only with other MPs' hotel claims, which left out MPs who rent. We have added a fair like for like comparison against MPs renting on the same London budget and included his explanation to The Bell.",
+  },
+  {
     date: "1 August 2026",
     page: "Pay and council area pages",
     change:

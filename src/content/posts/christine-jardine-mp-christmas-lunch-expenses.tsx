@@ -164,14 +164,13 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         ]}
       >
         <p>
-          Most people pay for their own work Christmas lunch. Stick the word &ldquo;training&rdquo;
-          on it at Westminster and the public picks up the bill.
+          Most people pay for their own work Christmas lunch. IPSA paid both claims in full.
         </p>
       </Spotlight>
 
       {/* ------------------------------------------------------------ 1 */}
       <Finding n={1} id="christmas-lunch">
-        A Christmas lunch, dressed up as training
+        A Christmas lunch, claimed as training
       </Finding>
       <P>
         At a normal job, you pay for your own Christmas lunch or the boss pays out of firm cash.

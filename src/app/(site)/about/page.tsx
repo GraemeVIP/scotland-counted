@@ -160,8 +160,8 @@ export default function AboutPage() {
               <p>
                 <ExplainText>
                   We belong to no political party and back no candidate. Labour, SNP, Conservative,
-                  Liberal Democrat and Scottish Green records all face the exact same test. Every
-                  claim is{" "}
+                  Liberal Democrat, Scottish Green and Reform UK records all face the exact same
+                  test. Every claim is{" "}
                 </ExplainText>
                 <G t="objective">objective</G>
                 <ExplainText>
@@ -294,8 +294,9 @@ export default function AboutPage() {
               <p className="mt-2.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">
                 <ExplainText>
                   Every MP, MSP and council is judged by the same rules. All facts come from official
-                  data. If we criticise a body in detail, we link the full numbers. Any confirmed
-                  reply or context gets added cleanly.
+                  data. Before we publish a new investigation focusing on a named politician, we
+                  contact their office for comment and publish any response they send. Any confirmed
+                  reply or context on existing pages is added cleanly.
                 </ExplainText>
               </p>
             </div>

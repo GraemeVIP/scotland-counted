@@ -229,48 +229,6 @@ export default function KilmarnockMp23437ElectricityBill() {
       </CaseCard>
 
       <section
-        aria-label="Her energy bill and her Winter Fuel vote"
-        className="not-prose my-10 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] border-l-[6px] border-l-[var(--bad)] bg-[color-mix(in_srgb,var(--bad)_5%,var(--surface))] text-[var(--ink)] shadow-[0_14px_34px_-26px_rgba(10,16,34,0.45)]"
-      >
-        <div className="flex items-center gap-3 border-b border-[var(--rule)] px-6 py-4 sm:px-8">
-          <Face name={JONES.name} href={JONES.href} size={44} />
-          <p className="ui text-[15px] font-[620] leading-[1.35]">
-            <Link
-              href={JONES.href}
-              className="text-[var(--ink)] underline decoration-[var(--rule-strong)] underline-offset-4"
-            >
-              Lillian Jones
-            </Link>
-            <span className="text-[var(--muted)]"> · Labour MP for Kilmarnock and Loudoun</span>
-          </p>
-        </div>
-        <div className="grid sm:grid-cols-2">
-          <div className="border-b border-[var(--rule)] px-6 py-7 sm:border-b-0 sm:border-r sm:px-8 sm:py-9">
-            <p className="ui text-[13px] font-[660] uppercase tracking-[0.07em] text-[var(--muted)]">
-              19 May 2026 · Her energy bill
-            </p>
-            <p className="figure-num tnum mt-2 text-[54px] leading-none text-[var(--bad-text)] sm:text-[62px]">
-              £23,437
-            </p>
-            <p className="mt-3 text-[19px] font-[600] leading-[1.4]">
-              Paid by taxpayers. Over nine years of power at her old rate.
-            </p>
-          </div>
-          <div className="px-6 py-7 sm:px-8 sm:py-9">
-            <p className="ui text-[13px] font-[660] uppercase tracking-[0.07em] text-[var(--muted)]">
-              10 September 2024 · Her vote
-            </p>
-            <p className="mt-2 text-[28px] font-[720] leading-[1.15] sm:text-[32px]">
-              She voted to cut the Winter Fuel Payment.
-            </p>
-            <p className="mt-3 text-[17px] leading-[1.5] text-[var(--ink-2)]">
-              Millions of pensioners lost up to <strong>£300</strong> of help to heat their homes.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="lillian-jones-reply"
         aria-label="Lillian Jones MP response"
         className="not-prose my-10 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] border-l-[6px] border-l-[var(--action-text)] bg-[var(--surface)] text-[var(--ink)] shadow-[0_14px_34px_-26px_rgba(10,16,34,0.35)]"
@@ -640,7 +598,7 @@ export default function KilmarnockMp23437ElectricityBill() {
 
       {/* ------------------------------------------------------------ 4 */}
       <Finding n={4} id="warm-home-contrast">
-        156 Warm Home Discounts, and her Winter Fuel vote
+        Equal to 156 Warm Home Discounts
       </Finding>
       <P>
         In East Ayrshire and across Scotland, low income homes have to apply for the{" "}
@@ -654,12 +612,6 @@ export default function KilmarnockMp23437ElectricityBill() {
           { value: "156", label: "Warm Home Discounts the two claims equal", hot: true },
         ]}
       />
-
-      <P>
-        Now look at her vote in Westminster. On <strong>10 September 2024</strong>,{" "}
-        <Link href={JONES.href}>Lillian Jones</Link> voted for Labour&apos;s cut to the Winter Fuel
-        Payment. That cut took up to £300 of heat help from millions of pensioners.
-      </P>
 
       {/* ------------------------------------------------------------ 5 */}
       <Finding n={5} id="office-costs">

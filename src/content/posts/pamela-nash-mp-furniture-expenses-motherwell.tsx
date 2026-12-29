@@ -259,7 +259,7 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
 
       {/* ------------------------------------------------------------ 2 */}
       <Finding n={2} id="end-of-year-rush">
-        The mad March rush across Westminster
+        The end of year spending spike across Westminster
       </Finding>
       <P>
         This is not just Motherwell. Look at all 650 UK MPs&apos; office kit and repair bills week

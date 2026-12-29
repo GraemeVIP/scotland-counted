@@ -184,8 +184,7 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
       >
         <p>
           <strong>Two claims to Yu Energy, an energy supplier, both dated 19 May 2026.</strong>{" "}
-          £20,385 came from the 2025/26 budget and £3,052 from 2026/27. It came after she voted to
-          cut the Winter Fuel Payment.
+          £20,385 came from the 2025/26 budget and £3,052 from 2026/27.
         </p>
         <p>
           Together they equal <strong>156 Warm Home Discounts</strong> (£150 off a low income
