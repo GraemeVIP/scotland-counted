@@ -1,5 +1,6 @@
 "use client";
 
+import { countGuide } from "@/lib/toolCount";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { passDates, takeDates } from "@/lib/guides/collection";
@@ -22,6 +23,7 @@ function saveDates(days: CollectionDay[], slug: string) {
   document.body.append(link);
   link.click();
   link.remove();
+  countGuide("bins", slug, "calendar");
   setTimeout(() => URL.revokeObjectURL(href),30000);
 }
 

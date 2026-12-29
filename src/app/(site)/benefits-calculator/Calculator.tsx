@@ -1,5 +1,6 @@
 "use client";
 
+import { countTool } from "@/lib/toolCount";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -140,6 +141,14 @@ export default function Calculator({ areas }: { areas: Area[] }) {
   }
   // Browser history only holds a view name and a session token, never household answers.
   const session = useRef("");
+  const countedResult = useRef(false);
+  const showEstimate = view === "results" && ratesCurrent() && a.age !== "Not sure";
+  useEffect(() => {
+    if (showEstimate && !demo && !countedResult.current) {
+      countedResult.current = true;
+      countTool("benefits_completed");
+    }
+  }, [showEstimate, demo]);
   // A client navigation can retain the previous document's analytics scripts.
   useEffect(() => {
     if (document.documentElement.hasAttribute("data-sc-tracked"))
@@ -175,6 +184,8 @@ export default function Calculator({ areas }: { areas: Area[] }) {
     drafts.clear();
     savedDraft.current = null;
     session.current = crypto.randomUUID();
+    countedResult.current = false;
+    if (!sample) countTool("benefits_started");
     setComparison(null);
     setOther(relative);
     setDemo(sample);
@@ -281,11 +292,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
   let body;
   if (view === "start") body = startScreen();
   else if (view === "results")
-    body = !ratesCurrent()
-      ? expiredScreen()
-      : a.age !== "Not sure"
-        ? resultsScreen()
-        : tooYoungScreen();
+    body = showEstimate ? resultsScreen() : !ratesCurrent() ? expiredScreen() : tooYoungScreen();
   else body = questionScreen(view);
 
   /* data-clarity-mask hides everything on these screens, including answers

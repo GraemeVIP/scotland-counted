@@ -592,7 +592,13 @@ for(const button of root.querySelectorAll('[data-guide]')){
  };
 }
 function fileBase(){return slug+'-'+({home:'household-planner',charity:'community-advice',work:'staff-leave-2027',family:'school-breaks-2027',housing:'tenant-guide'}[active])+(edition.endsWith('-arran')?'-arran':'')}
-function saveBlob(blob,name){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);document.body.append(a);a.click();a.remove();onDownload(name.endsWith('.pdf')?'pdf':name.endsWith('.ics')?'calendar':name.includes('-qr.')?'qr':'image');setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function saveBlob(blob,name,guide=active,branded=!!currentLogo()){
+ const a=document.createElement('a');
+ a.download=name;a.href=URL.createObjectURL(blob);document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ const format=name.endsWith('.pdf')?'pdf':name.endsWith('.ics')?'calendar':name.includes('-qr.')?'qr':'image';
+ onDownload(format,guide,branded && (format==='pdf'||format==='image'));
+}
 // One layout in A4 points, measured from the top, for both download formats.
 function decorations(key,values,logo,code,measure){
  const name=key.split('-')[0],items=[];
@@ -705,10 +711,10 @@ async function phoneImage(key,fields,logo,code){
  }
  return canvas;
 }
-function downloadImage(canvas,name){
+function downloadImage(canvas,name,guide=active,branded=!!currentLogo()){
  return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
   if(!blob){reject(Error('Please try saving the image again.'));return}
-  saveBlob(blob,name);resolve();
+  saveBlob(blob,name,guide,branded);resolve();
  },'image/png'));
 }
 $('picture').onclick=async()=>{
@@ -721,17 +727,19 @@ $('picture').onclick=async()=>{
 };
 
 async function exportPdf(action){
- const key=edition,filename=fileBase()+'.pdf',vals=drafts[edition],logo=currentLogo();
+ const key=edition,guide=active,filename=fileBase()+'.pdf',vals=drafts[edition],logo=currentLogo();
  try{
  const code=selectedCode(key),bytes=await makePdf(key,vals,logo,code);
  if(key!==edition||logo!==currentLogo()||code!==selectedCode(key)||vals!==drafts[key])return;
  const file=new File([bytes],filename,{type:'application/pdf'});
  if(action==='print'){
   const a=document.createElement('a');a.href=URL.createObjectURL(file);a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),120000);
+  onDownload('print',guide,!!logo);
   feedback('Opened in a new tab. Choose Print there to print your sheet.');return
  }
  if(action==='share'&&navigator.canShare?.({files:[file]})){
-  await navigator.share({files:[file],title:types[active][1]});return
+  await navigator.share({files:[file],title:types[guide][1]});
+  onDownload('share',guide,!!logo);return
  }
  saveBlob(file,filename);feedback(action==='share'?'Saved as a PDF so you can attach it to an email or message.':'Saved! Check your Downloads folder for the printable PDF.');
  }catch(err){if(err.name!=='AbortError')feedback(err.message||'Could not save the guide. Please try again.',true)}

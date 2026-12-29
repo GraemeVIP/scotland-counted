@@ -1,5 +1,6 @@
 "use client";
 
+import { countTool } from "@/lib/toolCount";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "@/components/IntentLink";
 import { adviceEvent } from "@/lib/adviceAnalytics";
@@ -78,6 +79,7 @@ export default function AdviceForm() {
         method: "POST", body: data, referrerPolicy: "origin",
       });
       if (!response.ok || !(await response.json()).success) throw new Error();
+      countTool("advice_accepted");
       setReference(enquiry);
       adviceEvent("request_sent");
     } catch {

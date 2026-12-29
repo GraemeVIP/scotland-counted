@@ -1,5 +1,6 @@
 "use client";
 
+import { countTool } from "@/lib/toolCount";
 import { useEffect, useRef, useState } from "react";
 import { creditByCouncil, localStep, withoutLocalAnswers, creditStart, creditMethods, creditBalances, type Step, type Method, type Balance, type Result, creditChecked, creditSource, paymentAdvice, splitCredit, hallsNote } from "@/lib/data/energyCredit";
 import { councils } from "@/lib/data/councils";
@@ -108,7 +109,17 @@ export default function CreditTracker() {
   const [steps, setSteps] = useState<Step[]>([creditStart]);
   const current = steps[steps.length - 1];
   const heading = useRef<HTMLHeadingElement>(null);
+  const started = useRef(false);
+  const completed = useRef(false);
+  function resetCounts() {
+    started.current = false;
+    completed.current = false;
+  }
   function move(next: Step[]) {
+    if (next.length > 1 && !started.current) {
+      started.current = true;
+      countTool("energy_started");
+    }
     setSteps(next);
     requestAnimationFrame(() => {
       heading.current?.focus({ preventScroll: true });
@@ -123,9 +134,17 @@ export default function CreditTracker() {
   const step = "choices" in current ? current : localStep(current, area);
   const question = "choices" in step;
   useEffect(() => {
+    if (!question && started.current && !completed.current) {
+      completed.current = true;
+      countTool("energy_completed");
+      trackEvent("energy_credit_completed");
+    }
+  }, [question]);
+  useEffect(() => {
     function loadArea() {
       const local = areas.find(a => window.location.hash === "#credit-" + a.slug);
       if (local) {
+        resetCounts();
         setSteps([creditStart]);
         setPostcode(""); setError(""); setSlug(local.slug);
         document.getElementById("council-check")?.scrollIntoView();
@@ -143,7 +162,10 @@ export default function CreditTracker() {
   }
   function choose(value: string, keepPostcode = false) {
     pickArea(value); if (!keepPostcode) setPostcode(""); setError("");
-    if (value) trackEvent("energy_credit_lookup", { council: value });
+    if (value) {
+      countTool("energy_council_lookup");
+      trackEvent("energy_credit_lookup", { council: value });
+    }
   }
   async function lookup(event: React.FormEvent) {
     event.preventDefault();
@@ -195,7 +217,7 @@ export default function CreditTracker() {
         <p><a href="https://www.saa.gov.uk/" target="_blank" rel="noreferrer">Look up the band by address (opens a new tab)</a></p>}
       {steps.length > 1 && <div className={s.controls}>
         <button type="button" onClick={() => move(steps.slice(0, -1))}>Back</button>
-        <button type="button" onClick={() => move([creditStart])}>Start again</button>
+        <button type="button" onClick={() => { resetCounts(); move([creditStart]); }}>Start again</button>
       </div>}
     </div>
     </section>

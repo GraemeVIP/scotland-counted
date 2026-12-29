@@ -8,21 +8,22 @@ import { CouncilFinder } from "@/components/bins/CouncilFinder";
 import type { CollectionDay } from "@/lib/councilDates";
 import { type Schedule } from "@/lib/binSchedule";
 import { trackEvent } from "@/lib/analytics";
+import { countGuide, type GuideKind, type GuideFormat } from "@/lib/toolCount";
 import WinterDigest from "@/components/winter/WinterDigest";
 
 const seen = "sc-guide-newsletter";
 const guides = [
   ["home", "Household planner"], ["charity", "Community advice"], ["housing", "Tenant guide"],
   ["work", "Staff leave"], ["family", "School dates"],
-];
+] as const;
 
-function PdfLinks({ slug, onDownload }: { slug:string; onDownload?: () => void }) {
+function PdfLinks({ slug, onDownload }: { slug:string; onDownload?: (kind: GuideKind) => void }) {
   const folder=slug==="north-ayrshire" ? "" : slug+"/";
   return <div className="grid gap-3">
     {guides.map(([key, title]) => (
       <div key={key}>
-        <a href={`/local-guides/${folder}${key}.pdf`} download onClick={onDownload}>{title} (PDF)</a>
-        {!folder && key !== "charity" && <> · <a href={`/local-guides/${key}-arran.pdf`} download onClick={onDownload}>Arran (PDF)</a></>}
+        <a href={`/local-guides/${folder}${key}.pdf`} download onClick={() => onDownload?.(key)}>{title} (PDF)</a>
+        {!folder && key !== "charity" && <> · <a href={`/local-guides/${key}-arran.pdf`} download onClick={() => onDownload?.(key)}>Arran (PDF)</a></>}
       </div>
     ))}
   </div>;
@@ -42,12 +43,18 @@ export default function Builder({ slug, areaRequest }: { slug:string; areaReques
   const [invite, setInvite] = useState(false);
   const dismissed = useRef(false);
 
-  const downloaded = useCallback((format: string) => {
-    trackEvent("local_guide_download", { format });
+  const downloaded = useCallback((format: GuideFormat, kind: GuideKind, logo: boolean) => {
+    countGuide(kind, slug, format, logo);
+    const details = { format, guide_type: kind, council: slug, custom_logo: logo ? "yes" : "no" };
+    if (format === "print" || format === "share") {
+      trackEvent(format === "print" ? "local_guide_print" : "local_guide_share", details);
+      return;
+    }
+    trackEvent("local_guide_download", details);
     if (dismissed.current) return;
     try { if (sessionStorage.getItem(seen)) return; } catch { /* No storage required. */ }
     setInvite(true);
-  }, []);
+  }, [slug]);
 
   useEffect(() => {
     const element = host.current;
@@ -64,7 +71,7 @@ export default function Builder({ slug, areaRequest }: { slug:string; areaReques
     ]).then(([module, styles]) => {
       if (abort.signal.aborted) return;
       const builder = module.mountBuilder(root, styles,
-        (format: string) => { if (!abort.signal.aborted) downloaded(format); },
+        (format: GuideFormat, kind: GuideKind, logo: boolean) => { if (!abort.signal.aborted) downloaded(format, kind, logo); },
         (home: boolean) => { setAtHome(home); if (home) setHomeOpened(true); }, () => setOverride(prev => ({ sequence: currentSequence.current, changes: prev.changes + 1 })), slug
       );
       setDays.current = builder.setDays;
@@ -131,7 +138,7 @@ export default function Builder({ slug, areaRequest }: { slug:string; areaReques
       {status === "loading" && <p role="status">Loading your guides…</p>}
       {status === "error" && <div role="alert">
         <p className="mb-4">We couldn’t load the editor. You can still download the guides.</p>
-        <PdfLinks slug={slug} onDownload={() => downloaded("pdf")} />
+        <PdfLinks slug={slug} onDownload={kind => downloaded("pdf", kind, false)} />
       </div>}
       <noscript><PdfLinks slug={slug} /></noscript>
       {homeOpened && <div hidden={!atHome} className="min-w-0">

@@ -1,5 +1,6 @@
 "use client";
 
+import { countGuide } from "@/lib/toolCount";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
@@ -25,6 +26,7 @@ function downloadDates(schedule:Schedule) {
   a.href=url;
   a.download="north-ayrshire-bin-days.ics";
   document.body.append(a);a.click();a.remove();
+  countGuide("bins", "north-ayrshire", "calendar");
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 

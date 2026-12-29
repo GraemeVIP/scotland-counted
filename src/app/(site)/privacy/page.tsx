@@ -79,7 +79,7 @@ export default function Privacy() {
             {[
               {
                 t: "Asking for advice",
-                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
+                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox. We keep a daily count of requests accepted by Web3Forms. The count contains no details of your enquiry." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
               },
               {
                 t: "Using the contact form",
@@ -91,7 +91,7 @@ export default function Privacy() {
               },
               {
                 t: "Using the calculators",
-                b: "Sums run on your own device. Pay and pension figures stay out of visit stats. Council tax lookups only send the postcode to find your council.",
+                b: "Sums run on your own device. We count how often people start the benefits and £100 payment checks and reach a result. We count council lookups separately. These daily totals contain no answers, results or personal details. We don’t record sessions in the benefits calculator. Council tax lookups only send the postcode to find your council.",
               },
               {
                 t: "Checking bin days",
@@ -99,7 +99,7 @@ export default function Privacy() {
               },
               {
                 t: "Making a local guide",
-                b: "You can download guides without an email address. Your own images, contact details and QR code stay on your device. If you ask us to find a logo, we use the public website or social profile you give us to fetch the picture. Your browser remembers if you close the email invitation for this visit.",
+                b: "You can download guides without an email address. We count downloads, print requests and shares by guide, council and format. We count how many include a custom logo. Your own images, contact details and QR code stay on your device. If you ask us to find a logo, we use the public website or social profile you give us to fetch the picture. Your browser remembers if you close the email invitation for this visit.",
               },
               {
                 t: "The Count and weekly emails",
