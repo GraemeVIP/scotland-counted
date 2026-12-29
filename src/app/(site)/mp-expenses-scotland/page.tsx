@@ -78,10 +78,10 @@ const SPOTLIGHT_LEADERS: SpotlightEntry[] = [
     taxpayerSummary:
       "Two claims dated 19 May 2026 put £20,385 + £3,052 on one energy account. It is the biggest MP power bill in the UK over five years, and equals **156 Warm Home Discounts**.",
     freebiesSummary:
-      "Voted in Sept 2024 to cut pensioners' Winter Fuel Payment. Also billed £27,000 for a London flat.",
+      "Also billed £27,000 for a London flat. She posted a public response on Facebook blaming standing charges, a supplier transfer and a meter error.",
     oneLine: "**£23,437 paid for power on one day**, the biggest MP power bill in the UK.",
     emailReason:
-      "claiming £23,436.95 for Yu Energy in two claims dated 19 May 2026 (more than a full year's rent for your Kilmarnock office, and the largest MP energy bill in the UK) after voting to restrict Winter Fuel Payments",
+      "claiming £23,436.95 for Yu Energy in two claims dated 19 May 2026 (more than a full year's rent for your Kilmarnock office, and the largest MP energy bill in the UK)",
   },
   {
     slug: "dunfermline-and-dollar",
@@ -99,16 +99,17 @@ const SPOTLIGHT_LEADERS: SpotlightEntry[] = [
   },
   {
     slug: "glasgow-south-west",
-    badge: "295 London Nights for 152 Sitting Days",
-    headlineStat: "£37,359",
-    headlineLabel: "for 295 London hotel nights + £30k donor",
+    story: "/blog/zubir-ahmed-mp-london-hotels-glasgow",
+    badge: "UK #2 Staff Travel (£25,897) + London Stays",
+    headlineStat: "£25,897",
+    headlineLabel: "on staff travel in 2025/26 (second highest in the UK)",
     taxpayerSummary:
-      "143 more London nights than Parliament sat (123 nights for 60 sitting days before he became a health minister on 6 Sept 2025). Also billed **two £174.50 TV licences in 9 months**, one at a Co-op.",
+      "His office spent **£10,768 on staff flights** and **£10,469 on 69 hotel nights**, nearly three times the Glasgow average. His £37,359 London flat bill sat in the middle of MPs renting on the same budget.",
     freebiesSummary:
       "Took a £30,000 gift from Francesca Sainsbury Perrin plus £13,890 in outside surgeon pay.",
-    oneLine: "**£37,359 for 295 London hotel nights**, when the Commons sat on 152 days.",
+    oneLine: "**£25,897 on staff travel** (second highest in the UK), plus his £37,359 London flat bill checked.",
     emailReason:
-      "charging taxpayers £37,358.58 for 295 London hotel nights (against 152 days Parliament was open) and claiming two £174.50 TV licences inside nine months, while receiving £30,000 in private donor funding",
+      "your office spending £25,897.36 on staff travel in 2025/26, the second highest staff travel bill in the UK, including £10,768 on flights and 69 hotel nights",
   },
 ];
 
@@ -142,16 +143,16 @@ const MORE_SPOTLIGHT_LEADERS: SpotlightEntry[] = [
   },
   {
     slug: "west-aberdeenshire-and-kincardine",
-    badge: "Voted to Keep 2-Child Cap + £121k Bills",
+    badge: "£121k Bills + £20k Donor & F1 VIP Box",
     headlineStat: "£121,471",
     headlineLabel: "in everyday bills in 2025/26 (not counting staff wages) + £20k donor & F1 VIP box",
     taxpayerSummary:
       "£32,480 London flat rent, £1,541 second home council tax, £33,100 flights, **£1,501 family flights** and **£5,898 to post his yearly report**.",
     freebiesSummary:
-      "Voted to keep the two child cap (the rule that stops Universal Credit paying for a third child or more). Took **£20,000 from Alasdair Locke**, **£1,100 F1 VIP tickets**, and a **£2,678 Jordan trip**.",
-    oneLine: "Voted to keep the two child cap. **£33,100 on flights**, a £20,000 donor and **F1 VIP tickets**.",
+      "Took **£20,000 from Alasdair Locke**, **£1,100 F1 VIP tickets**, and a **£2,678 Jordan trip**.",
+    oneLine: "**£33,100 on flights**, £121,471 in bills, a £20,000 donor and **F1 VIP tickets**.",
     emailReason:
-      "voting against removing the two child limit on Universal Credit while claiming £121,470.92 in non-staff expenses (including £32,480 in flat rent, £1,541 in second home council tax and £1,501 for your own family travel) and accepting £1,100 in Silverstone Formula 1 hospitality",
+      "claiming £121,470.92 in non-staff expenses (including £32,480 in flat rent, £1,541 in second home council tax and £1,501 for family travel) and accepting £1,100 in Silverstone Formula 1 hospitality",
   },
   {
     slug: "livingston",
@@ -298,8 +299,8 @@ const FAQ = [
     a: "Yes. On top of their £93,904 pay (2025/26), 47 Scottish MPs billed taxpayers £81,647 for second home council tax in 2025/26. Douglas Alexander topped the list at £4,093. Also, 38 MPs billed £39,218 for heat, power and water, led by Angus MacDonald at £3,314.",
   },
   {
-    q: "Which MPs voted to keep the two child cap while claiming family bills?",
-    a: "Five Scottish Tory MPs voted against ending the two child cap (the rule that stops Universal Credit paying for a third child or more) in Feb 2026: Andrew Bowie, John Lamont, David Mundell, John Cooper and Harriet Cross. In 2025/26 those five billed £523,512, not counting staff wages. That counts £147,964 on London rent, £7,218 council tax, £4,185 heat and power and £1,501 family trips.",
+    q: "How much did Scottish MPs claim for family travel?",
+    a: "In 2025/26, 35 Scottish MPs billed taxpayers £89,111 for flights, trains and taxis for partners and children travelling between Scotland and London, up to £7,932 for a single MP.",
   },
   {
     q: "Who pays for Scottish MPs' free trips and VIP tickets?",
@@ -653,9 +654,7 @@ export default function MpRegisterOfInterestsScotlandPage() {
       "Child support & family costs",
       <>
         35 Scottish MPs billed taxpayers <strong>£89,111</strong> to fly or train partners and kids
-        to London (up to <strong>£7,932</strong> each). Five Scottish MPs voted to keep the two
-        child cap (the rule that stops Universal Credit paying for a third child or more) while
-        claiming <strong>£523,512</strong>.
+        to London (up to <strong>£7,932</strong> each).
       </>,
       <>
         About <Link href="/poverty-in-scotland">240,000 children in Scotland live in poverty</Link>.
@@ -668,9 +667,9 @@ export default function MpRegisterOfInterestsScotlandPage() {
       "Personal cash & housing",
       <>
         49 MPs claimed <strong>£1.38 million</strong> for London flat rent (up to{" "}
-        <strong>£42,000 a year</strong>). Eight claimed <strong>£45,615</strong> for London hotels
-        (up to <strong>£37,359</strong> for Dr Zubir Ahmed,{" "}
-        <Link href="/blog/worst-scottish-mp-expenses#hotel-nights">night by night</Link>). Twelve took{" "}
+        <strong>£42,000 a year</strong>). Eight claimed <strong>£45,615</strong> under London
+        hotels, including monthly flat bookings (see{" "}
+        <Link href="/blog/zubir-ahmed-mp-london-hotels-glasgow">how Dr Zubir Ahmed&apos;s bill compares</Link>). Twelve took{" "}
         <strong>£205,242</strong> from donors.
       </>,
       <>
