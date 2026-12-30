@@ -1,6 +1,7 @@
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
+import PastPaperDownloads from "@/components/PastPaperDownloads";
 import { scotlandPoverty } from "@/lib/data/scotland";
 import { COUNCIL_YEARS, SCOTLAND_PCTS, councils } from "@/lib/data/councils";
 import { deprivationDrugDeathRates2025 } from "@/lib/data/drugDeaths";
@@ -41,35 +42,29 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        Higher Modern Studies past papers are free from Qualifications Scotland, with the marking
-        instructions for every year from {PAST.firstYear} to {PAST.lastYear}. Below is exactly where
-        to find them, how to use them properly, and three Paper 2 style practice questions we&apos;ve
-        built from real Scottish data.
+        Every Higher Modern Studies Paper 1 and Paper 2 from {PAST.firstYear} to {PAST.lastYear} is
+        ready to download below in one tap, with its marking instructions. Below that is how to use
+        them well, our{" "}
+        <Link href="/modern-studies-practice">interactive source question trainer</Link>, and three
+        Paper 2 practice questions built from real Scottish data.
       </Lead>
 
-      <H2 id="where">SQA past papers higher modern studies: where to find them now</H2>
+      <H2 id="where">Higher Modern Studies past papers: download them here</H2>
       <P>
-        Qualifications Scotland replaced SQA on {QS_REPLACED_SQA}, but the past papers haven&apos;t
-        moved. They are still on the SQA website. Go to the{" "}
-        <a href={LINKS.pastPapersHigher}>Higher Modern Studies past papers page</a> and you get:
+        Each year has Paper 1 (essays, 52 marks) and Paper 2 (source skills, 28 marks), plus the
+        official marking instructions for both. Do the paper on time first, then mark your own
+        work honestly against the marking guide.
       </P>
-      <UL>
-        <LI>
-          Paper 1 and Paper 2 for every year from {PAST.firstYear} to {PAST.lastYear}, as PDFs.
-        </LI>
-        <LI>The marking instructions for each paper, which show what earns marks and why.</LI>
-        <LI>A button to download the whole set in one go.</LI>
-      </UL>
+      <PastPaperDownloads level="higher" />
       <P>
-        Some {PAST.modifiedYears} papers are labelled modified. That means they were changed because
-        of Covid disruption, for example made shorter, so they won&apos;t match the full exam you will
-        sit. They&apos;re still good practice for individual questions.
+        Qualifications Scotland replaced SQA on {QS_REPLACED_SQA}, so newer papers carry the new
+        name. The same files also live on the official{" "}
+        <a href={LINKS.pastPapersHigher}>Higher Modern Studies past papers page</a>.
       </P>
       <P>
-        The specimen papers, which show the current layout with marking instructions, are on the{" "}
-        <a href={LINKS.higher}>Higher Modern Studies course page</a> instead, along with the course
-        reports. We don&apos;t copy any papers onto this site. Always get them from the official page so
-        you have the right version.
+        Some {PAST.modifiedYears} papers are labelled modified because of Covid changes, so use
+        them for individual questions rather than a full timed run. Specimen papers and course
+        reports are on the <a href={LINKS.higher}>Higher Modern Studies course page</a>.
       </P>
 
       <H2 id="use">How to use past papers well</H2>

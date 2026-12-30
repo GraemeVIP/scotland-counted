@@ -83,8 +83,6 @@ export const POST_PATHS: Record<string, string> = {
   "young-carers-allowance-scotland": "/young-carers-allowance-scotland",
   "minimum-wage-2027": "/minimum-wage-2027",
   "average-salary-scotland": "/average-salary-scotland",
-  "minimum-wage-in-glasgow-scotland": "/minimum-wage-in-glasgow-scotland",
-  "minimum-wage-in-edinburgh-scotland": "/minimum-wage-in-edinburgh-scotland",
   "minimum-wage-aberdeen": "/minimum-wage-aberdeen",
   "minimum-wage-dundee": "/minimum-wage-dundee",
   "check-council-tax-band": "/check-council-tax-band",

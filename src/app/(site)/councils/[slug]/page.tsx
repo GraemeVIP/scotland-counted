@@ -570,9 +570,17 @@ export default async function CouncilAccountabilityPage({
             secondaryCta={`See ${council.name} area facts`}
           />
 
-          <Link href={binPath(slug)} className="cta-link mt-8">
-            Check your bin collection dates →
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+            <Link href={binPath(slug)} className="cta-link">
+              Check your bin collection dates →
+            </Link>
+            <Link href={`/schools/council/${slug}`} className="cta-link">
+              Compare schools in {record.councilName} →
+            </Link>
+            <Link href="/school-holidays-scotland" className="cta-link">
+              2026/27 school holidays →
+            </Link>
+          </div>
           {slug === "north-ayrshire" && (
             <p className="mt-2 text-[18px]">
               <Link href="/local-guides" className="cta-link">

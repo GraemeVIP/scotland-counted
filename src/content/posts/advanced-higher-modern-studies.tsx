@@ -1,6 +1,7 @@
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, H3, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
+import PastPaperDownloads from "@/components/PastPaperDownloads";
 import { postPath } from "@/lib/routeMap";
 import {
   ADVANCED_HIGHER_MODERN_STUDIES as AH,
@@ -35,6 +36,11 @@ export default function Post() {
       />
 
       <H2 id="exam">The exam</H2>
+      <P>
+        Download every Advanced Higher Modern Studies question paper and marking guide from 2022 to
+        2026 in one tap below.
+      </P>
+      <PastPaperDownloads level="ah" />
       <P>
         You choose one of three sections and answer questions from that section only. Each section
         has two parts:

@@ -40,6 +40,20 @@ export default function Post() {
         evidence for your answers.
       </Lead>
 
+      <Aside title="Practise live Higher skills and grab past papers">
+        <p>
+          Try our{" "}
+          <Link href="/modern-studies-practice">
+            Higher Modern Studies model answers, source trainer and assignment evidence builder
+          </Link>
+          , or download{" "}
+          <Link href="/higher-modern-studies-past-papers">
+            2022 to 2026 Higher past papers and marking guides
+          </Link>{" "}
+          in one tap.
+        </p>
+      </Aside>
+
       <H2 id="assessment">How Higher is assessed</H2>
       <GuideTable
         kicker={`Course code ${H.code}, SCQF level ${H.scqfLevel}`}

@@ -51,6 +51,18 @@ export default function Post() {
         straight into an answer.
       </Lead>
 
+      <Aside title="Practise live exam skills before you read">
+        <p>
+          Try our free{" "}
+          <Link href="/modern-studies-practice">
+            interactive source question trainer, assignment evidence builder and model answer bank
+          </Link>
+          , or grab the{" "}
+          <Link href="/nat-5-modern-studies-past-papers">2022 to 2026 National 5 past papers</Link>{" "}
+          in one tap.
+        </p>
+      </Aside>
+
       <H2 id="course">How the course is assessed</H2>
       <GuideTable
         kicker={`Course code ${N5.code}, SCQF level ${N5.scqfLevel}`}

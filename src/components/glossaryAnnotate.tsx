@@ -17,6 +17,12 @@ type TermComponent = ComponentType<{ t: string; children: ReactNode }>;
  * from help; ordinary words and proper names are left alone.
  */
 const AUTO_GLOSSARY_IDS = [
+  "hmie",
+  "seed-code",
+  "additional-support-needs",
+  "ema",
+  "qualifications-scotland",
+  "in-service-day",
   "ahc",
   "naloxone",
   "overdose",

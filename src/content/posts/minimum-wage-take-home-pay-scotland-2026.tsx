@@ -3,6 +3,7 @@ import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
 import NextStepStrip from "@/components/NextStepStrip";
+import MinimumWageCheckerClient from "@/components/MinimumWageCheckerClient";
 import ToolCTA from "@/components/ToolCTA";
 import { minimumWageTakeHome } from "@/lib/data/livingCosts";
 import { MINIMUM_WAGE, REAL_LIVING_WAGE, pounds } from "@/lib/data/quickAnswers";
@@ -60,6 +61,8 @@ export default function Post() {
         Scotland does not set a separate minimum wage, so the UK rates apply, but Scottish income
         tax bands change what you take home.
       </Lead>
+
+      <MinimumWageCheckerClient />
 
       <NextStepStrip
         className="my-6"

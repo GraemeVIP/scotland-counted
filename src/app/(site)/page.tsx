@@ -21,6 +21,8 @@ import AreaComparePicker from "@/components/AreaComparePicker";
 import { POPULAR_PAIRS, compareHref } from "@/components/ComparePromo";
 
 const quickLinks = [
+  ["/schools", "Schools in Scotland"],
+  ["/school-holidays-scotland", "School holidays 2026/27"],
   ["/quiz", "The Scotland quiz"],
   ["/homes-and-energy", "Homes & Energy"],
   ["/home-energy-scotland-grants", "Home energy grants"],

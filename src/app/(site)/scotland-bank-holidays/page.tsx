@@ -256,7 +256,8 @@ export default function ScotlandBankHolidaysPage() {
               <Link href="/social-security-scotland-payment-dates">
                 Social Security Scotland payment dates
               </Link>
-              .
+              . Planning around children&apos;s breaks too? Check all 32 councils on{" "}
+              <Link href="/school-holidays-scotland">Scotland school holidays and term dates 2026/27</Link>.
             </p>
           </div>
         </ContentFrame>

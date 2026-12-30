@@ -34,10 +34,14 @@ export default function Post() {
       </Lead>
 
       <P>
-        If you teach the subject, the{" "}
+        Revising for the May 2027 exams? Open our free{" "}
+        <Link href="/modern-studies-practice">
+          National 5 and Higher Modern Studies model answers and source trainer
+        </Link>
+        , or look up any school in the country on our{" "}
+        <Link href="/schools">Scottish Schools Hub</Link>. If you teach the subject, the{" "}
         <Link href="/modern-studies-teaching-resources#lesson-packs">free classroom lessons</Link>{" "}
-        give you printable pupil worksheets, teacher notes and answers. Start with who decides
-        what in Scotland or give the class a real set of figures to check.
+        give you printable pupil worksheets, teacher notes and answers.
       </P>
 
       <H2 id="what">What modern studies is</H2>

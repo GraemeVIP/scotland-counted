@@ -15,6 +15,12 @@ export type Term = {
 };
 
 export const terms: Term[] = [
+  { id: "hmie", term: "HMIE", def: "His Majesty's Inspectorate of Education. The official body that inspects Scottish schools and publishes public reports." },
+  { id: "seed-code", term: "SEED code", def: "A unique seven digit number given to every school in Scotland so you can find its exact inspection report and official records." },
+  { id: "additional-support-needs", term: "Additional support needs", def: "Extra help a child needs to learn at school, for example for dyslexia, autism, speech support, health needs or family changes." },
+  { id: "ema", term: "EMA", def: "Education Maintenance Allowance. A £30 a week Scottish Government payment for 16 to 19 year olds from lower income homes who stay on at school or college." },
+  { id: "qualifications-scotland", term: "Qualifications Scotland", def: "The Scottish exam body that replaced the SQA on 1 February 2026. It sets and marks National 5, Higher and Advanced Higher exams." },
+  { id: "in-service-day", term: "In service day", def: "A teacher training day when staff work in school but pupils have the day off." },
   { id: "lbtt", term: "LBTT", def: "Land and Buildings Transaction Tax. This is the tax you may pay when you buy a home or land in Scotland." },
   { id: "ads", term: "Additional Dwelling Supplement", def: "An extra tax you may owe when you buy a home and still own another one. You may see it called ADS." },
   { id: "valuation", term: "Valuation", def: "An estimate of what a home is worth. A bank uses its own figure to decide how much it will lend." },

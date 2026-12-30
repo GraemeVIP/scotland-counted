@@ -478,6 +478,25 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
           >
             See {placeName} council tax bands and increases →
           </Link>
+          <h3 className="h3 mb-3 mt-6">Schools and holidays in {placeName}</h3>
+          <p className="max-w-[68ch] text-[16px] text-[var(--ink-2)] leading-[1.65]">
+            Compare every primary, secondary and special school in {placeName} using official 2025
+            figures, check{" "}
+            <Link className={guideLink} href="/school-holidays-scotland">
+              {placeName} 2026/27 school holidays
+            </Link>{" "}
+            and see which{" "}
+            <Link className={guideLink} href="/school-costs-and-grants-scotland">
+              school clothing grants and free meals
+            </Link>{" "}
+            your family can claim.
+          </p>
+          <Link
+            href={`/schools/council/${c.slug}`}
+            className="cta-link mt-4"
+          >
+            Compare all schools in {placeName} →
+          </Link>
         </section>
 
         <section className="pt-12">

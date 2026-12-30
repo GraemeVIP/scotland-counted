@@ -17,9 +17,9 @@ import Breadcrumbs from "@/components/Breadcrumbs";
  */
 
 export const metadata = meta({
-  title: "Modern Studies Teaching Resources: Free Scottish Data",
+  title: "Modern Studies Teaching Resources: Free Ad Free Lessons",
   description:
-    "Free Modern Studies teaching resources: current Scottish data mapped to the National 5 and Higher course, past papers to download, model answers and practice questions.",
+    "Free ad free Modern Studies teaching resources: 8 classroom lessons, 2022 to 2026 past papers, model answers and live Scottish data.",
   path: "/modern-studies-teaching-resources",
 });
 
@@ -74,28 +74,48 @@ export default function TeachingResourcesPage() {
     <>
       <Breadcrumbs crumbs={[
           { name: "Home", path: "/" },
+          { name: "Schools", path: "/schools" },
           { name: "Modern Studies", path: "/modern-studies" },
           { name: "Teaching resources", path: "/modern-studies-teaching-resources" },
         ]} />
       <Page>
         <PageHeader
-          eyebrow="For teachers"
+          eyebrow="For teachers · Ad free"
           title="Free Modern Studies lessons and teaching resources"
-          lede="Give pupils a real source and clear questions. Every lesson has a printable worksheet, answers and a quick check of what pupils learnt."
+          lede="Give your class a real source and clear tasks. Each lesson has a print sheet and mark notes. No ads and no logins."
           panel={
             <HeaderFacts
               items={[
-                { value: String(classroomLessons.length), label: "classroom lessons with teacher notes." },
-                { value: "35 to 45", label: "minutes to teach each lesson." },
+                { value: String(classroomLessons.length), label: "class lessons with teacher notes." },
+                { value: "35 to 45", label: "mins to teach each lesson." },
                 {
-                  value: String(years.length),
-                  label: `years of National 5 past papers, ${years[years.length - 1]} to ${years[0]}.`,
+                  value: `${years.length} years`,
+                  label: `of Nat 5, Higher and AH past papers (${years[years.length - 1]} to ${years[0]}).`,
                 },
               ]}
             />
           }
         />
         <ContentFrame>
+          <section className="pb-10" aria-label="Quick exam tools">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Link href="/modern-studies-practice" className="tile p-5 no-underline hover:border-[var(--brand)] block">
+                <p className="ui text-[13px] font-[700] uppercase text-[var(--brand)]">Exam tool</p>
+                <p className="mt-1 text-[17.5px] font-[680] text-[var(--ink)]">Source trainer &amp; answers →</p>
+                <p className="mt-1 text-[14.5px] text-[var(--muted)]">Try mark checks and grab fresh 2026/27 facts.</p>
+              </Link>
+              <Link href="/higher-modern-studies-past-papers" className="tile p-5 no-underline hover:border-[var(--brand)] block">
+                <p className="ui text-[13px] font-[700] uppercase text-[var(--brand)]">Hosted PDFs</p>
+                <p className="mt-1 text-[17.5px] font-[680] text-[var(--ink)]">Higher &amp; Nat 5 past papers →</p>
+                <p className="mt-1 text-[14.5px] text-[var(--muted)]">One tap 2022 to 2026 exam PDFs and mark guides.</p>
+              </Link>
+              <Link href="/schools" className="tile p-5 no-underline hover:border-[var(--brand)] block">
+                <p className="ui text-[13px] font-[700] uppercase text-[var(--brand)]">Schools Hub</p>
+                <p className="mt-1 text-[17.5px] font-[680] text-[var(--ink)]">School finder &amp; term dates →</p>
+                <p className="mt-1 text-[14.5px] text-[var(--muted)]">Facts for all 2,419 open state schools in Scotland.</p>
+              </Link>
+            </div>
+          </section>
           <section id="lesson-packs" className="pb-12 scroll-mt-28" aria-labelledby="lesson-packs-title">
             <h2 id="lesson-packs-title" className="h2">Classroom lessons</h2>
             <p className="mt-3 max-w-[68ch] text-[17px] leading-relaxed text-[var(--ink-2)]">

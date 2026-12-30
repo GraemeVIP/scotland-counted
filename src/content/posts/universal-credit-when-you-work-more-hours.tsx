@@ -1,4 +1,5 @@
 import GuideAdvice from "@/components/GuideAdvice";
+import UcExtraHoursSliderClient from "@/components/UcExtraHoursSliderClient";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, BigStat, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -43,6 +44,8 @@ export default function Post() {
         extra £1 you earn, so more hours always raise your total income. If earnings rise far
         enough, the award reaches zero.
       </Lead>
+
+      <UcExtraHoursSliderClient />
 
       <H2 id="short-answer">The short answer</H2>
       <P>

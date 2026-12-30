@@ -18,6 +18,7 @@ import {
 } from "@/lib/data/holyrood";
 import { representativeSlug } from "@/lib/representatives";
 import { councilAccountabilityRecords } from "@/lib/data/councilAccountability";
+import { allCouncilSchoolSummaries, councilSchoolsPath, schoolPath, scottishSchools } from "@/lib/data/scottishSchools";
 import { SALARIES, councilTaxBandPath, councilTaxPath, postPath, salaryPath } from "@/lib/routeMap";
 
 export const revalidate = 3600;
@@ -46,6 +47,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/suicide-scotland-statistics-and-support`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
     { url: `${site.url}/nhs-scotland-waiting-times`, changeFrequency: "monthly", priority: 0.95, lastModified: dataChecked },
     { url: `${site.url}/nhs-patient-rights-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: dataChecked },
+    { url: `${site.url}/schools`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-29") },
+    { url: `${site.url}/school-holidays-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-29") },
+    { url: `${site.url}/school-costs-and-grants-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-29") },
+    { url: `${site.url}/modern-studies-practice`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-29") },
     { url: `${site.url}/modern-studies-teaching-resources`, changeFrequency: "monthly", priority: 0.8 },
     ...classroomLessons.map(({ slug }) => ({
       url: `${site.url}${classroomLessonPath(slug)}`,
@@ -267,12 +272,32 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * the build time told search engines the whole site changes on every deploy,
    * which is both untrue and the fastest way to have lastmod ignored entirely.
    */
-  const postPages: MetadataRoute.Sitemap = posts.map((p) => ({
-    url: `${site.url}${postPath(p.slug)}`,
+  const redirectedPostSlugs = new Set([
+    "minimum-wage-in-glasgow-scotland",
+    "minimum-wage-in-edinburgh-scotland",
+  ]);
+  const postPages: MetadataRoute.Sitemap = posts
+    .filter((p) => !redirectedPostSlugs.has(p.slug))
+    .map((p) => ({
+      url: `${site.url}${postPath(p.slug)}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      lastModified: new Date(p.updated ?? p.date),
+      ...(p.image?.src ? { images: [`${site.url}${p.image.src}`] } : {}),
+    }));
+
+  const councilSchoolPages: MetadataRoute.Sitemap = allCouncilSchoolSummaries.map((c) => ({
+    url: `${site.url}${councilSchoolsPath(c.slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.85,
-    lastModified: new Date(p.updated ?? p.date),
-    ...(p.image?.src ? { images: [`${site.url}${p.image.src}`] } : {}),
+    lastModified: new Date("2026-12-29"),
+  }));
+
+  const individualSchoolPages: MetadataRoute.Sitemap = scottishSchools.map((s) => ({
+    url: `${site.url}${schoolPath(s.slug)}`,
+    changeFrequency: "yearly" as const,
+    priority: 0.65,
+    lastModified: new Date("2026-12-29"),
   }));
 
   const categoryPages: MetadataRoute.Sitemap = postCategories
@@ -302,5 +327,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...holyroodRepresentativePages,
     ...councilTaxPages,
     ...salaryPages,
+    ...councilSchoolPages,
+    ...individualSchoolPages,
   ].map((e) => ({ lastModified: dataChecked, ...e }));
 }

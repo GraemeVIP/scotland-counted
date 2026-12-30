@@ -147,12 +147,10 @@ export const HUBS: Hub[] = [
       {
         heading: "Wages and work", jumpLabel: "Wages",
         items: [
-          { href: "/minimum-wage-scotland", label: "Minimum wage Scotland" },
+          { href: "/minimum-wage-scotland", label: "Minimum wage Scotland", tag: "Tool" },
           { href: "/minimum-wage-2027", label: "Minimum wage 2027", tag: "April" },
           { href: "/real-living-wage-scotland", label: "Real Living Wage" },
-          { href: "/blog/universal-credit-when-you-work-more-hours", label: "Working more hours" },
-          { href: "/minimum-wage-in-glasgow-scotland", label: "Minimum wage in Glasgow" },
-          { href: "/minimum-wage-in-edinburgh-scotland", label: "Minimum wage in Edinburgh" },
+          { href: "/blog/universal-credit-when-you-work-more-hours", label: "Working more hours", tag: "Tool" },
           { href: "/minimum-wage-aberdeen", label: "Minimum wage in Aberdeen" },
           { href: "/minimum-wage-dundee", label: "Minimum wage in Dundee" },
         ],
@@ -397,36 +395,42 @@ export const HUBS: Hub[] = [
   {
     id: "schools",
     label: "Schools",
-    href: "/modern-studies",
-    intro: "Free Modern Studies lessons, course guides and practice with Scottish evidence.",
+    href: "/schools",
+    intro: "Check every Scottish state school, 2026/27 council term dates, school grants and free Modern Studies tools.",
     feature: {
       kind: "link",
-      kicker: "Free for schools",
-      title: "Classroom lessons",
-      text: "Printable pupil worksheets with real sources, teacher notes and suggested answers.",
-      cta: "See the classroom lessons",
-      href: "/modern-studies-teaching-resources",
+      kicker: "2,419 Scottish schools",
+      title: "Scottish School Finder",
+      text: "Search by postcode, school name or council for class sizes, rolls, staffing and local term dates.",
+      cta: "Find a school",
+      href: "/schools",
     },
     groups: [
       {
-        heading: "Courses",
+        heading: "Parents & schools",
         items: [
+          { href: "/schools", label: "Scottish School Finder", tag: "Tool" },
+          { href: "/school-holidays-scotland", label: "School holidays 2026/27", tag: "New" },
+          { href: "/school-costs-and-grants-scotland", label: "School costs & grants", tag: "Tool" },
+          { href: "/blog/free-school-meals-clothing-grant-scotland", label: "Free school meals & vouchers" },
+        ],
+      },
+      {
+        heading: "Modern Studies",
+        items: [
+          { href: "/modern-studies-practice", label: "Interactive exam trainer", tag: "Tool" },
+          { href: "/modern-studies", label: "Modern Studies hub" },
           { href: "/national-5-modern-studies", label: "National 5 Modern Studies" },
           { href: "/higher-modern-studies", label: "Higher Modern Studies" },
           { href: "/advanced-higher-modern-studies", label: "Advanced Higher Modern Studies" },
         ],
       },
       {
-        heading: "Past papers",
+        heading: "Papers & teachers",
         items: [
           { href: "/nat-5-modern-studies-past-papers", label: "Nat 5 past papers" },
           { href: "/higher-modern-studies-past-papers", label: "Higher past papers" },
-        ],
-      },
-      {
-        heading: "Topics and tools",
-        items: [
-          { href: "/modern-studies-teaching-resources", label: "For teachers", tag: "Free" },
+          { href: "/modern-studies-teaching-resources", label: "For teachers (ad free)", tag: "Free" },
           { href: "/causes-of-poverty", label: "Causes of poverty" },
           { href: "/quiz", label: "The Scotland quiz", tag: "9 topics" },
           { href: "/glossary", label: "Plain English glossary" },
@@ -435,9 +439,10 @@ export const HUBS: Hub[] = [
       },
     ],
     top: [
+      { href: "/schools", label: "School finder" },
+      { href: "/school-holidays-scotland", label: "School holidays" },
+      { href: "/modern-studies-practice", label: "Exam trainer" },
       { href: "/higher-modern-studies-past-papers", label: "Higher past papers" },
-      { href: "/national-5-modern-studies", label: "National 5" },
-      { href: "/causes-of-poverty", label: "Causes of poverty" },
     ],
   },
 ];
@@ -573,6 +578,7 @@ export function hubForPath(pathname: string): HubId | null {
     if (pathname === hub.href) return hub.id;
     if (hub.groups.some((group) => group.items.some((item) => !item.secondary && item.href === pathname))) return hub.id;
   }
+  if (pathname.startsWith("/schools") || pathname.startsWith("/classroom") || pathname.startsWith("/school-")) return "schools";
   if (pathname.startsWith("/areas") || pathname.startsWith("/constituencies") || pathname.startsWith("/indicators")) return "area";
   if (pathname.startsWith("/representatives")) return "reps";
   if (pathname.startsWith("/councils") || pathname.endsWith("-council-tax-bands") || pathname.startsWith("/council-tax-band-")) return "tax";

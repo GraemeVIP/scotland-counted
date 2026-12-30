@@ -152,6 +152,27 @@ const nextConfig: NextConfig = {
         destination: "/representatives/msps",
         statusCode: 301 as const,
       },
+      {
+        /* Consolidate thin city minimum wage spin offs into the main Scottish hub after Dec 2026 core update. */
+        source: "/minimum-wage-in-glasgow-scotland",
+        destination: "/minimum-wage-scotland",
+        statusCode: 301 as const,
+      },
+      {
+        source: "/blog/minimum-wage-in-glasgow-scotland",
+        destination: "/minimum-wage-scotland",
+        statusCode: 301 as const,
+      },
+      {
+        source: "/minimum-wage-in-edinburgh-scotland",
+        destination: "/minimum-wage-scotland",
+        statusCode: 301 as const,
+      },
+      {
+        source: "/blog/minimum-wage-in-edinburgh-scotland",
+        destination: "/minimum-wage-scotland",
+        statusCode: 301 as const,
+      },
     ];
   },
   async headers() {

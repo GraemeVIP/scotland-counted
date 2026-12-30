@@ -57,14 +57,70 @@ export const MODERN_STUDIES_PAST_PAPERS = {
  */
 export const N5_PAST_PAPER_FILES: Array<{
   year: number;
-  qp: { href: string; kb: number; pages: number };
-  mi: { href: string; kb: number; pages: number };
+  qp: { href: string; kb: number; pages?: number };
+  mi: { href: string; kb: number; pages?: number };
 }> = [
   { year: 2026, qp: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2026-question-paper.pdf", kb: 677, pages: 18 }, mi: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2026-marking-instructions.pdf", kb: 350, pages: 45 } },
   { year: 2025, qp: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2025-question-paper.pdf", kb: 613, pages: 18 }, mi: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2025-marking-instructions.pdf", kb: 428, pages: 46 } },
   { year: 2024, qp: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2024-question-paper.pdf", kb: 421, pages: 16 }, mi: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2024-marking-instructions.pdf", kb: 379, pages: 37 } },
   { year: 2023, qp: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2023-question-paper.pdf", kb: 636, pages: 16 }, mi: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2023-marking-instructions.pdf", kb: 506, pages: 42 } },
   { year: 2022, qp: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2022-question-paper.pdf", kb: 1075, pages: 18 }, mi: { href: "/past-papers/national-5-modern-studies/n5-modern-studies-2022-marking-instructions.pdf", kb: 404, pages: 41 } },
+];
+
+export const HIGHER_PAST_PAPER_FILES: Array<{
+  year: number;
+  p1qp: { href: string; kb: number };
+  p1mi: { href: string; kb: number };
+  p2qp: { href: string; kb: number };
+  p2mi: { href: string; kb: number };
+}> = [
+  {
+    year: 2026,
+    p1qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2026-p1-question-paper.pdf", kb: 179 },
+    p1mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2026-p1-marking-instructions.pdf", kb: 398 },
+    p2qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2026-p2-question-paper.pdf", kb: 2011 },
+    p2mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2026-p2-marking-instructions.pdf", kb: 282 },
+  },
+  {
+    year: 2025,
+    p1qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2025-p1-question-paper.pdf", kb: 183 },
+    p1mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2025-p1-marking-instructions.pdf", kb: 398 },
+    p2qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2025-p2-question-paper.pdf", kb: 978 },
+    p2mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2025-p2-marking-instructions.pdf", kb: 317 },
+  },
+  {
+    year: 2024,
+    p1qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2024-p1-question-paper.pdf", kb: 201 },
+    p1mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2024-p1-marking-instructions.pdf", kb: 357 },
+    p2qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2024-p2-question-paper.pdf", kb: 1106 },
+    p2mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2024-p2-marking-instructions.pdf", kb: 185 },
+  },
+  {
+    year: 2023,
+    p1qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2023-p1-question-paper.pdf", kb: 205 },
+    p1mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2023-p1-marking-instructions.pdf", kb: 400 },
+    p2qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2023-p2-question-paper.pdf", kb: 1048 },
+    p2mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2023-p2-marking-instructions.pdf", kb: 239 },
+  },
+  {
+    year: 2022,
+    p1qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2022-p1-question-paper.pdf", kb: 190 },
+    p1mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2022-p1-marking-instructions.pdf", kb: 455 },
+    p2qp: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2022-p2-question-paper.pdf", kb: 706 },
+    p2mi: { href: "/past-papers/higher-modern-studies/higher-modern-studies-2022-p2-marking-instructions.pdf", kb: 204 },
+  },
+];
+
+export const AH_PAST_PAPER_FILES: Array<{
+  year: number;
+  qp: { href: string; kb: number };
+  mi: { href: string; kb: number };
+}> = [
+  { year: 2026, qp: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2026-question-paper.pdf", kb: 298 }, mi: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2026-marking-instructions.pdf", kb: 518 } },
+  { year: 2025, qp: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2025-question-paper.pdf", kb: 307 }, mi: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2025-marking-instructions.pdf", kb: 625 } },
+  { year: 2024, qp: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2024-question-paper.pdf", kb: 364 }, mi: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2024-marking-instructions.pdf", kb: 469 } },
+  { year: 2023, qp: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2023-question-paper.pdf", kb: 597 }, mi: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2023-marking-instructions.pdf", kb: 792 } },
+  { year: 2022, qp: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2022-question-paper.pdf", kb: 392 }, mi: { href: "/past-papers/advanced-higher-modern-studies/ah-modern-studies-2022-marking-instructions.pdf", kb: 815 } },
 ];
 
 export const PAST_PAPER_CREDIT =

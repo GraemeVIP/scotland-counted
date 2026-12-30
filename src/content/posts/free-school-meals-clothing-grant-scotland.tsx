@@ -38,7 +38,11 @@ export default function Post() {
       </Lead>
       <P>
         Some of this help is automatic and some has to be claimed. The rules also change with a
-        child&apos;s school year, so a family can qualify for one thing and miss another.
+        child&apos;s school year, so a family can qualify for one thing and miss another. Use our{" "}
+        <Link href="/school-costs-and-grants-scotland">Scottish school grants checker</Link> to
+        check meals, uniform cash, School Age Payment and EMA together, or check{" "}
+        <Link href="/school-holidays-scotland">2026/27 school holiday dates</Link> and{" "}
+        <Link href="/schools">local school figures</Link>.
       </P>
 
       <SchoolPayments />
