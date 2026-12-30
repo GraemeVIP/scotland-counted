@@ -300,6 +300,19 @@ const AUTO_GLOSSARY_IDS = [
   "early-day-motions",
   "half-hourly-meter",
   "deemed-contract",
+  "redacted",
+  "redaction",
+  "clinical-review",
+  "section-38",
+  "ico",
+  "healthcare-improvement-scotland",
+  "data-breach",
+  "adverse-event",
+  "keyhole-surgery",
+  "liver-resection",
+  "whipple",
+  "post-mortem",
+  "anonymous",
 ] as const;
 
 const autoTerms = AUTO_GLOSSARY_IDS.flatMap((id) => {

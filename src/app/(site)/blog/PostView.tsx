@@ -4,6 +4,8 @@ import Link from "@/components/IntentLink";
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/ArticleCard";
 import ArticleToc from "@/components/ArticleToc";
+import InvestigationHeader from "@/components/grampian/InvestigationHeader";
+import { InvestigationContents } from "@/components/grampian/ReadingTools";
 import AdvicePromotion from "@/components/AdvicePromotion";
 import AuthorBio from "@/components/AuthorBio";
 import { Page } from "@/components/Blocks";
@@ -110,6 +112,7 @@ export function PostView({ slug }: { slug: string }) {
     .map((id) => sourcesById[id])
     .filter((source): source is Source => Boolean(source));
 
+  const grampian = slug === "scottish-government-nhs-grampian-redaction-failure";
   const energyGuide = slug === "100-energy-payment-scotland";
   const paymentNotes: Record<string, string> = {
     "energy-payment-extension-scotland": "How councils use the tax bill to pay the £100.",
@@ -191,7 +194,9 @@ export function PostView({ slug }: { slug: string }) {
 
       <Page>
         <article className={`max-w-[1240px] mx-auto ${grantGuide ? grantStyles.page : ""}`}>
-          {energyGuide ? (
+          {grampian ? (
+            <InvestigationHeader post={post} date={fmtDate(post.date)} share={share} />
+          ) : energyGuide ? (
             <div className="mx-auto max-w-[1120px]">
               <header className="mt-6 sm:mt-9">
                 <div className="flex flex-wrap items-center gap-3">
@@ -304,9 +309,9 @@ export function PostView({ slug }: { slug: string }) {
             <QuickAnswer answer={post.quickAnswer} className="mt-9 sm:mt-11 max-w-[1120px] mx-auto" />
           )}
 
-          {!energyGuide && !grantGuide && photo}
+          {!energyGuide && !grantGuide && !grampian && photo}
 
-          {!energyGuide && !grantGuide && (
+          {!energyGuide && !grantGuide && !grampian && (
             <p className="mx-auto mt-4 max-w-[1120px] text-base">
               Would you read a free email from us?{" "}
               <a href="#the-count" className="font-semibold text-[var(--action-text)] underline underline-offset-4">
@@ -316,7 +321,7 @@ export function PostView({ slug }: { slug: string }) {
           )}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
-            {grantGuide ? (
+            {grampian ? <InvestigationContents items={post.toc} /> : grantGuide ? (
               <aside className="hidden min-w-0 lg:col-start-2 lg:row-start-1 lg:block">
                 <div className="sticky top-[148px]">
                   <div className="hidden rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-5 lg:block">

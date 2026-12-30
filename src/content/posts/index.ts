@@ -1,4 +1,5 @@
 import DrugDeathsInvestigation from "./scotland-drug-deaths-worst-in-europe";
+import GrampianRedactionFailure from "./scottish-government-nhs-grampian-redaction-failure";
 import HomelessnessScotland from "./how-to-cut-homelessness-in-scotland";
 import RoughSleepingChristmas from "./rough-sleeping-scotland-christmas";
 import GrampianCancerSurgery from "./nhs-grampian-cancer-surgery";
@@ -96,6 +97,7 @@ import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-ne
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "scottish-government-nhs-grampian-redaction-failure": GrampianRedactionFailure,
   "scotland-drug-deaths-worst-in-europe": DrugDeathsInvestigation,
   "how-to-cut-homelessness-in-scotland": HomelessnessScotland,
   "rough-sleeping-scotland-christmas": RoughSleepingChristmas,

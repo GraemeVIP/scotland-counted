@@ -1697,6 +1697,97 @@ export const terms: Term[] = [
     def: "A costly default energy plan that kicks in automatically when a firm moves into a building and uses power without signing a fixed contract.",
     tech: "Deemed business rates are usually far higher than fixed deals, though Ofgem rules normally let deemed customers switch supplier at any time.",
   },
+  {
+    id: "redacted",
+    term: "Redacted",
+    def: "Part of a document has been removed or covered before it is shared. The rest is still available to read.",
+  },
+  {
+    id: "redaction",
+    term: "Redaction",
+    def: "Removing or covering part of a document before sharing it. For example, a letter can be published with the sender’s phone number taken out.",
+  },
+  {
+    id: "section-38",
+    term: "Section 38(1)(b)",
+    def: "The part of Scotland’s freedom of information law that lets a public body withhold someone else’s personal data in certain circumstances.",
+    tech: "It applies, for example, where releasing the information would breach data protection principles.",
+  },
+  {
+    id: "section-28",
+    term: "Section 28",
+    def: "A part of Scotland’s freedom of information law about relations between governments in the UK, such as the Scottish and UK governments.",
+    tech: "It can apply where disclosure would, or would be likely to, cause substantial harm to those relations.",
+  },
+  {
+    id: "metadata",
+    term: "Metadata",
+    def: "Information stored with a file, such as the author’s name or the date it was created. It can be filled in automatically by the software.",
+  },
+  {
+    id: "caseload",
+    term: "Caseload",
+    def: "The number of cases a doctor, team or service deals with over a given period.",
+  },
+  {
+    id: "clinical-review",
+    term: "Clinical review",
+    def: "A check by health professionals of the care patients received, what went well and what needs to change.",
+  },
+  {
+    id: "ico",
+    term: "Information Commissioner’s Office",
+    def: "The UK regulator for data protection. It investigates complaints about the way organisations use and share personal information.",
+    tech: "Known as the ICO. In Scotland, a separate body, the Scottish Information Commissioner, deals with access to information held by Scottish public authorities.",
+  },
+  {
+    id: "healthcare-improvement-scotland",
+    term: "Healthcare Improvement Scotland",
+    def: "The national NHS watchdog that checks hospital safety and care standards across Scotland.",
+    tech: "Shortened to HIS. It inspects hospitals and reviews serious safety concerns in Scottish health boards.",
+  },
+  {
+    id: "data-breach",
+    term: "Data breach",
+    def: "A security incident in which personal information is lost, changed, destroyed, shared or accessed without permission, whether by accident or on purpose.",
+    tech: "Under UK GDPR, a personal data breach covers unauthorised disclosure or access to personal information, including medical details.",
+  },
+  {
+    id: "adverse-event",
+    term: "Adverse event",
+    def: "An incident during care that caused harm or put a patient at risk of harm.",
+    tech: "A Level 1 Significant Adverse Event Review (SAER) is the highest level of internal NHS review, used for deaths or severe harm.",
+  },
+  {
+    id: "keyhole-surgery",
+    term: "Keyhole surgery",
+    def: "An operation done through tiny cuts using a thin camera and small tools, instead of opening a large wound.",
+    tech: "Also called laparoscopic surgery. Recovery is often faster, though major complications can still happen.",
+  },
+  {
+    id: "liver-resection",
+    term: "Liver resection",
+    def: "Major surgery to remove part of the liver, often carried out to treat liver cancer.",
+    tech: "Complex liver resections in Scotland are normally carried out at specialist centres with high case volumes.",
+  },
+  {
+    id: "whipple",
+    term: "Whipple",
+    def: "A major operation to remove the head of the pancreas, part of the small bowel, and the gallbladder, usually for cancer.",
+    tech: "Formally called a pancreaticoduodenectomy. It is one of the most complex operations in cancer surgery.",
+  },
+  {
+    id: "post-mortem",
+    term: "Post mortem",
+    def: "An examination of a person’s body after death to help find out why they died.",
+    tech: "Also called an autopsy. In Scotland, the Procurator Fiscal can order one after a sudden or unexplained death.",
+  },
+  {
+    id: "anonymous",
+    term: "Anonymous",
+    def: "A record is anonymous if there is no reasonable way to identify the person, even by combining it with other available information.",
+    tech: "Under UK GDPR and ICO rules, removing a name is not enough if rare medical details still allow someone to be recognised.",
+  },
 ];
 
 export const termsById: Record<string, Term> = Object.fromEntries(

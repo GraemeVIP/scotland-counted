@@ -4364,6 +4364,48 @@ export const sources: Source[] = [
     url: "https://www.publicguardian-scotland.gov.uk/investigations",
     used: "Investigating people who misuse the money of an adult who can’t manage their own affairs.",
   },
+  {
+    id: "grampian-redact-notice",
+    publisher: "Scottish Government",
+    title: "NHS Grampian papers and update log",
+    url: "https://www.gov.scot/publications/nhs-grampian-hpb-surgery-information-release-18-december-2026/",
+    used: "The log shows when each set of files came down. We checked it against the seven files we saved on 18 December.",
+  },
+  {
+    id: "grampian-redact-assurance",
+    publisher: "NHS Grampian",
+    title: "Statement on two surgical reviews",
+    url: "https://www.nhsgrampian.org/news/2026/november/publication-of-reports-into-hpb-services-at-aberdeen-royal-infirmary/",
+    used: "On 27 November the board set out what it had done to protect patients and families.",
+  },
+  {
+    id: "grampian-redact-ico",
+    publisher: "Information Commissioner's Office",
+    title: "How do we ensure anonymisation is effective?",
+    url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/",
+    used: "What might a friend or workmate know that a stranger wouldn’t? The guidance explains why that matters.",
+  },
+  {
+    id: "grampian-redact-foisa-s38",
+    publisher: "UK legislation",
+    title: "Freedom of Information (Scotland) Act 2002, section 38",
+    url: "https://www.legislation.gov.uk/asp/2002/13/section/38",
+    used: "This is the part of the law cited in the files. It deals with personal information.",
+  },
+  {
+    id: "grampian-redact-foisa-s28",
+    publisher: "UK legislation",
+    title: "Freedom of Information (Scotland) Act 2002, section 28",
+    url: "https://www.legislation.gov.uk/asp/2002/13/section/28",
+    used: "The note of 23 December cites this part of the law. It deals with relations between governments in the UK.",
+  },
+  {
+    id: "grampian-redact-st-andrews-photo",
+    publisher: "Wikimedia Commons",
+    title: "Edinburgh St Andrew's House (ozz13x, CC BY 2.0)",
+    url: "https://commons.wikimedia.org/wiki/File:Edinburgh_St_Andrew%27s_House_(8595567296).jpg",
+    used: "Photograph of St Andrew’s House in Edinburgh, cropped for this article.",
+  },
   ...snpMoneyTimelineSources,
 ];
 
