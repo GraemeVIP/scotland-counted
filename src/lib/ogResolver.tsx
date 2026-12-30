@@ -2,6 +2,7 @@ import {
   ogCompareCard,
   ogImage,
   ogInvestigationCard,
+  loadPublicImage,
   ogPageCard,
   ogPersonCard,
   ogStatCard,
@@ -111,11 +112,15 @@ export function renderPostOg(slug: string) {
     });
   }
 
+  const grampian = slug === "scottish-government-nhs-grampian-redaction-failure";
   return ogInvestigationCard({
-    eyebrow: category?.name ?? "Explained in plain English",
+    eyebrow: grampian ? "NHS Grampian · Exclusive investigation" : category?.name ?? "Explained in plain English",
     eyebrowColor: category?.colorOnDark ?? "#6db5fc",
     title: post.title,
-    subtitle: post.description,
+    subtitle: grampian
+      ? "The files came down. We found the same medical details still online on two official websites."
+      : post.description,
+    footerLogo: grampian ? loadPublicImage("/brand/sc-stacked-on-dark.png") ?? undefined : undefined,
     photoPath,
     widePhoto: !post.shareImage || slug === "100-energy-payment-scotland",
   });

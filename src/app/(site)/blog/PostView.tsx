@@ -57,7 +57,8 @@ const COMPARE_POSTS: Record<string, string | null> = {
 };
 
 function articleCard(path: string, date: string) {
-  return `/og?path=${encodeURIComponent(path)}&v=photo-${date}`;
+  const version = path === "/blog/scottish-government-nhs-grampian-redaction-failure" ? "investigation" : "photo";
+  return `/og?path=${encodeURIComponent(path)}&v=${version}-${date}`;
 }
 
 export function postMetadata(slug: string) {

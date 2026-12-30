@@ -85,7 +85,7 @@ export function toneColor(tone?: "accent" | "bad" | "good" | "amber" | "white"):
   return ACCENT;
 }
 
-function Footer() {
+function Footer({ logo = OG_LOGO }: { logo?: string }) {
   return (
     <div
       style={{
@@ -98,7 +98,7 @@ function Footer() {
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain img */}
-      <img src={OG_LOGO} alt="Scotland Counted" width={233} height={40} />
+      <img src={logo} alt="Scotland Counted" width={233} height={40} />
       <div style={{ display: "flex", color: MUTED }}>{DOMAIN}</div>
     </div>
   );
@@ -370,6 +370,7 @@ export function ogInvestigationCard({
   eyebrowColor = ACCENT,
   title,
   subtitle,
+  footerLogo,
   stat,
   statTone = "bad",
   photoPath,
@@ -380,6 +381,7 @@ export function ogInvestigationCard({
   eyebrowColor?: string;
   title: string;
   subtitle?: string;
+  footerLogo?: string;
   stat?: string;
   statTone?: "accent" | "bad" | "good" | "amber" | "white";
   photoPath?: string | null;
@@ -540,7 +542,7 @@ export function ogInvestigationCard({
           ) : null}
         </div>
 
-        <Footer />
+        <Footer logo={footerLogo} />
       </div>
     ),
     OG_SIZE,
