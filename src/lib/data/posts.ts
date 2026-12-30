@@ -184,6 +184,7 @@ export const posts: Post[] = [
       { id: "deaths", label: "What the papers disclosed about deaths" },
       { id: "mobiles", label: "Nine mobile numbers" },
       { id: "timeline", label: "When the files came down" },
+      { id: "wrong-section", label: "The wrong section of the law" },
       { id: "questions", label: "Five questions for the government and NHS Grampian" },
       { id: "action", label: "Ask your MSP to follow up" },
       { id: "method", label: "How we checked the documents" },

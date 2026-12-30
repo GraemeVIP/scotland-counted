@@ -178,14 +178,27 @@ export default function ScottishGovernmentNhsGrampianRedactionFailure() {
           </li>
         ))}
       </ol>
-      <P>
-        The log for 23 December says the government removed more names. It cites <G t="section-28">section 28</G>{" "}
-        of Scotland’s freedom of information law. That section deals with relations between governments in the UK.
-      </P>
-      <P>
-        On pages 204 and 292, the government cited <G t="section-38">section 38(1)(b)</G>.
-        That covers personal information.
-      </P>
+      <aside id="wrong-section" className={styles.law} aria-labelledby="wrong-section-title">
+        <h3 id="wrong-section-title">The government cited the wrong section for personal data</h3>
+        <P>
+          On 23 December, the Scottish Government said it had removed more names.
+          Its own <a className={link} href="https://www.gov.scot/publications/nhs-grampian-hpb-surgery-information-release-18-december-2026/">update log</a> says
+          “further redaction of names under section 28”.
+        </P>
+        <dl>
+          <div>
+            <dt><G t="section-28">Section 28</G> <span>In the update log</span></dt>
+            <dd>This covers harm to relations between governments in the UK, such as Holyrood and Westminster.</dd>
+          </div>
+          <div>
+            <dt><G t="section-38">Section 38(1)(b)</G> <span>In the documents</span></dt>
+            <dd>This is the exemption for other people’s personal information. It’s the one printed on pages 204 and 292.</dd>
+          </div>
+        </dl>
+        <P>
+          Both sections are in the Freedom of Information (Scotland) Act. Why does the log point to the wrong one?
+        </P>
+      </aside>
 
       <H2 id="questions">Five questions for the Scottish Government and NHS Grampian</H2>
       <P>
