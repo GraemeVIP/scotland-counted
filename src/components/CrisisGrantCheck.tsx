@@ -213,7 +213,7 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
               { value: "unsure", label: "Not sure" },
             ])}
             </div>
-            <p className={captionClass}>Your answers stay on this page. We leave your age, income and immigration status out of the letter.</p>
+            <p className={captionClass}><ExplainText>Your answers stay on this page. We leave your age, income and immigration status out of the letter.</ExplainText></p>
             <a href="#grant-situation" className="cta-link">Next, tell us what happened <span aria-hidden="true">→</span></a>
           </section>
           <section id="grant-situation">
