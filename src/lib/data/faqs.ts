@@ -385,8 +385,8 @@ export const faqSections: FaqSection[] = [
       {
         id: "minimum-wage-enough",
         q: "Is a full time minimum wage job enough to live on?",
-        a: "Not for many ordinary households. Minimum Income Standard research found that in 2025 a single adult working full time at the legal minimum reached only 76% of the income needed for a basic, decent standard of living. Families can face an even larger gap.",
-        keywords: "minimum wage salary enough live MIS 76%",
+        a: "Not for many ordinary households. Minimum Income Standard research found that in 2026 a single adult working full time at the legal minimum reached only 73% of the income needed for a basic, decent standard of living. Families can face an even larger gap.",
+        keywords: "minimum wage salary enough live MIS 73%",
         href: "/in-work-poverty-scotland",
         linkLabel: "See why work can still leave people short",
       },

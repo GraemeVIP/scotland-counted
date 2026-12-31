@@ -1,3 +1,6 @@
+import { ExplainText } from "@/components/ExplainServer";
+import ReviewStamp from "@/components/ReviewStamp";
+import Directory from "./Directory";
 import FaqList from "@/components/FaqList";
 import FaqRow from "@/components/FaqRow";
 import Image from "next/image";
@@ -9,8 +12,8 @@ import { ENTITY, JsonLd, meta } from "@/lib/seo";
 import { site } from "@/lib/site";
 import AdviceForm from "./AdviceForm";
 
-const title = "Free Advice in Scotland | Benefits, Housing, Work and Debt";
-const description = "Free, confidential advice in Scotland on benefits, bills, housing, work and family issues. Personal reply within 48 hours and unlimited free follow up by email.";
+const title = "Free advice in Scotland | Benefits, housing and complaints";
+const description = "Get free advice in Scotland. Challenge a benefit decision, complain about your council or landlord, or ask us to take up a case for you. We reply within 48 hours.";
 
 export const metadata = meta({
   title, description, path: "/advice",
@@ -44,7 +47,7 @@ const examples = [
   },
   {
     question: "Can I get help for a health issue, care costs or getting around?",
-    answer: "Ask us about Adult Disability Payment, care for an older relative, a Blue Badge, or help at home. We will help you find the right route. You do not need to share medical details unless you want to.",
+    answer: "Ask us about Adult Disability Payment, care for an older relative, a Blue Badge, or help at home. We will help you find the right route. Please leave medical details out of your first message.",
     path: "/disability-support-scotland",
     link: "See disability support",
   },
@@ -100,27 +103,28 @@ export default function AdvicePage() {
         availableChannel: { "@type": "ServiceChannel", serviceUrl: `${site.url}/advice#question` },
         offers: { "@type": "Offer", price: 0, priceCurrency: "GBP" },
       }} />
-      <section className="mt-5 grid overflow-hidden rounded-[24px] bg-[#082459] text-white sm:mt-7 md:grid-cols-[1.12fr_1fr]">
+      <section className="mt-5 grid overflow-hidden rounded-[24px] bg-[var(--advice-navy)] text-white [&_button.gl]:border-[#98caff] sm:mt-7 md:grid-cols-[1.12fr_1fr]">
         <div className="flex flex-col items-start justify-center px-6 py-8 sm:p-9 xl:px-12 xl:py-10">
-          <p className="ui flex items-center gap-2 text-[16px] font-semibold text-[#ffdb87]">
+          <p className="ui flex items-center gap-2 text-[16px] font-semibold text-[var(--advice-gold)]"><ExplainText>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <rect x="4" y="10" width="16" height="12" rx="3" /><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3" />
             </svg>
             Free and confidential by email
-          </p>
+          </ExplainText></p>
           <h1 className="display mt-4 text-[clamp(40px,10.7vw,60px)] md:text-[clamp(44px,5.6vw,72px)]">
-            Free advice{" "}<span className="serif-accent block text-[#ffdb87]">in Scotland</span>
+            Free advice{" "}<span className="serif-accent block text-[var(--advice-gold)]">in Scotland</span>
           </h1>
-          <p className="mt-5 max-w-[39ch] text-[clamp(18px,1.7vw,21px)] leading-[1.48]">
-            Stuck with benefits, bills, housing, work or family? Tell us what is going on. We give you clear, tailored advice and stick with you until it is sorted.
-          </p>
+          <ReviewStamp dark updated="2026-12-31" />
+          <p className="mt-5 max-w-[39ch] text-[clamp(18px,1.7vw,21px)] leading-[1.48]"><ExplainText>
+            If your council has turned you down, your landlord won’t do repairs or your pay looks wrong, tell us what’s happened. We can help you write back and, in some cases, take it up for you.
+          </ExplainText></p>
           <div className="ui mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href="#question" className="btn bg-[#ffda80] text-[#061d46] hover:bg-[#ffe6ac]">Ask for free advice <span aria-hidden="true">↓</span></a>
-            <a href="#examples" className="inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">What can I ask?</a>
+            <a href="#question" className="btn bg-[var(--advice-gold)] text-[#061d46] hover:bg-[#ffe6ac]">Ask for free advice <span aria-hidden="true">↓</span></a>
+            <a href="#guides" className="inline-flex min-h-11 items-center text-[16px] font-semibold underline underline-offset-4">Find a guide or write a letter ↓</a>
           </div>
-          <p className="ui mt-4 max-w-[44ch] text-[16px] leading-relaxed text-[#e1ecff]">
+          <p className="ui mt-4 max-w-[44ch] text-[16px] leading-relaxed text-[#e1ecff]"><ExplainText>
             We reply to everyone <strong className="text-white">within 48 hours</strong>, and often much sooner.
-          </p>
+          </ExplainText></p>
         </div>
         <div className="relative aspect-[1.32] md:aspect-auto">
           <Image src="/images/brand/advice-letter-photo.webp" alt="A woman reading a letter by a window overlooking sandstone tenements" fill preload sizes="(min-width: 1200px) 540px, (min-width: 768px) 47vw, 100vw" className="object-cover object-top md:object-[60%_20%]" />
@@ -135,35 +139,37 @@ export default function AdvicePage() {
       <div className="grid items-start gap-9 py-8 sm:py-12 lg:grid-cols-[1.35fr_1fr] lg:gap-14 xl:gap-16">
         <AdviceForm />
         <section className="lg:pt-4">
-          <h2 className="h2 text-[clamp(30px,3vw,40px)]">Real advice, <span className="serif-accent text-[var(--action-text)]">for as long as it takes</span></h2>
+          <h2 className="h2 text-[clamp(30px,3vw,40px)]">How can <span className="serif-accent text-[var(--action-text)]">we help?</span></h2>
           <ol className="mt-7">
             {[
-              ["A real reply within 48 hours", "Often much sooner. We do not send copy and paste FAQ answers. We look at what you have tried and build a clear plan around your case."],
-              ["Practical help with the next move", "Say the council turns down your rent help. We look at why they said no, check your options, and help you write back."],
-              ["We stick with you until it is sorted", "If they ask for more proof or knock you back again, just reply to our email. No new forms. Even months later, we pick up right where we left off."],
+              ["Advice by email", "You can leave your name out. We’ll check the rules, explain your options and help you write a reply. If you get another letter, just reply to our email."],
+              ["Taking up your case", "If we can take it on, we’ll agree what you want us to do, get your permission and contact the organisation. We can ask for reasons, challenge a decision and chase a reply."],
+              ["Help with a hearing", "We can help organise your evidence and prepare what to say. We consider requests for lay representation individually, where the rules allow. Keep your hearing date unless the court or tribunal tells you otherwise."],
             ].map(([heading, body], i) => (
               <li key={heading} className="relative flex gap-4 pb-6 last:pb-0 after:absolute after:top-10 after:bottom-0 after:left-[19px] after:w-px after:bg-[var(--rule-strong)] last:after:hidden">
                 <span aria-hidden="true" className="ui grid size-10 shrink-0 place-items-center rounded-full bg-[var(--action-tint)] text-[18px] font-semibold text-[var(--action-text)]">{i + 1}</span>
                 <div className="pt-1.5">
                   <h3 className="h3 text-[20px]">{heading}</h3>
-                  <p className="mt-2 text-[17px] leading-[1.55] text-[var(--ink-2)]">{body}</p>
+                  <p className="mt-2 text-[17px] leading-[1.55] text-[var(--ink-2)]"><ExplainText>{body}</ExplainText></p>
                 </div>
               </li>
             ))}
           </ol>
           <div className="mt-7 border-t border-[var(--rule-strong)] pt-6">
-            <h3 className="h3 text-[21px]">No limits. No fees, ever.</h3>
-            <p className="mt-2 text-[17px] leading-relaxed">We run this to support the good people of Scotland. No proof of income, no referral, and no catch. Everyone should be able to get solid, honest help, no matter what is in their bank account.</p>
+            <h3 className="h3 text-[21px]">There’s no charge.</h3>
+            <p className="mt-2 text-[17px] leading-relaxed"><ExplainText>We run this to support the good people of Scotland. No proof of income, no referral, and no catch. Everyone should be able to get solid, honest help, no matter what is in their bank account.</ExplainText></p>
           </div>
           <div className="mt-6 rounded-2xl bg-[var(--action-tint)] p-5">
             <h3 className="h3 flex items-center gap-2 text-[19px]">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6zM8 12l3 3 5-6" /></svg>
               We take your privacy very seriously
             </h3>
-            <p className="mt-2 text-[16px] leading-relaxed">Whether you give your name or stay anonymous is completely up to you. We do not check who you are, and we have no wish to. We can often give you the exact same quality of help without knowing your name. Your message stays private and is never published.</p>
+            <p className="mt-2 text-[16px] leading-relaxed"><ExplainText>You don’t need to give your name for advice. To act for you we’ll need to establish who you are and what we have permission to share. We’ll explain this privately before you decide. We won’t publish your enquiry.</ExplainText></p>
           </div>
         </section>
       </div>
+
+      <Directory />
 
       <section id="examples" className="scroll-mt-24 border-t border-[var(--rule-strong)] py-8">
         <FaqList
@@ -174,11 +180,11 @@ export default function AdvicePage() {
           {examples.map(item => (
             <FaqRow key={item.question} question={item.question}>
               <div className="space-y-3">
-                <p>{item.answer}</p>
+                <p><ExplainText>{item.answer}</ExplainText></p>
                 {item.wording && (
                   <div className="rounded-r-xl border-l-4 border-[var(--action)] bg-[var(--action-tint)] p-5 text-[var(--ink)]">
-                    <p className="ui mb-2 text-[15px] font-semibold text-[var(--action-text)]">A line you can use in your email</p>
-                    <blockquote>“{item.wording}”</blockquote>
+                    <p className="ui mb-2 text-[15px] font-semibold text-[var(--action-text)]"><ExplainText>A line you can use in your email</ExplainText></p>
+                    <blockquote><ExplainText>“{item.wording}”</ExplainText></blockquote>
                   </div>
                 )}
                 {item.path && <Link href={item.path} className="cta-link">{item.link} →</Link>}
@@ -194,33 +200,33 @@ export default function AdvicePage() {
       <section id="how-we-help" className="mb-8 grid scroll-mt-4 gap-y-6 border-t border-[var(--rule-strong)] pt-9 text-[16px] leading-relaxed lg:grid-cols-[1.2fr_1fr] lg:gap-x-12 lg:gap-y-3">
         <div className="grid content-start gap-y-3 lg:row-span-4 lg:grid-rows-subgrid">
           <h2 className="h3 text-[23px]">Who answers your question?</h2>
-          <p>
-            We work in a similar way to Citizens Advice, giving free, private help with everyday problems. Scotland Counted is fully separate from Citizens Advice Scotland and its local offices.
-          </p>
-          <p>
+          <p><ExplainText>
+            We’re Scotland Counted. We’re independent of the council, the NHS, Citizens Advice Scotland and the organisations you’re dealing with.
+          </ExplainText></p>
+          <p><ExplainText>
             A lay adviser reads your message and replies in plain English. We explain your options, point you to the right rules, and help you write a reply or complaint when you need one.
-          </p>
-          <p>
-            If you need a solicitor or a regulated debt adviser, we will tell you where to find one. We help you get ready and know what to ask, but we do not pick debt plans or speak for you in court or at a tribunal.
-          </p>
+          </ExplainText></p>
+          <p><ExplainText>
+            If you need a solicitor or a regulated debt adviser, we will tell you where to find one. We don’t choose debt plans. Only rely on us to attend a hearing once we’ve confirmed that specific arrangement in writing.
+          </ExplainText></p>
         </div>
         <div className="grid content-start gap-y-3 lg:row-span-4 lg:grid-rows-subgrid">
           <h2 className="h3 text-[23px]">What if it is a legal or debt issue?</h2>
-          <p>
-            We provide free plain-English information, practical signposting and help writing clear letters or complaints. We do not give regulated legal, financial or debt advice.
-          </p>
-          <p>
+          <p><ExplainText>
+            We can check a letter with you. We can help you write back or make a complaint. We don’t give regulated legal, financial or debt advice.
+          </ExplainText></p>
+          <p><ExplainText>
             If your case needs a solicitor or regulated debt adviser, we will point you straight to free qualified services such as Citizens Advice Scotland, Shelter Scotland or MoneyHelper.
-          </p>
-          <p>
-            We treat your message in strict confidence, though writing to our volunteer lay adviser does not make a solicitor act for you.
-          </p>
+          </ExplainText></p>
+          <p><ExplainText>
+            We keep your message private. If you need a solicitor to act for you, you’ll need to arrange that with them.
+          </ExplainText></p>
         </div>
       </section>
       <aside className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-5 py-8 text-center sm:p-9">
         <div className="mx-auto max-w-[68ch]">
           <h2 className="h3 text-[24px]">Know someone who needs a hand?</h2>
-          <p className="mt-3 text-balance text-[17px] leading-relaxed">Someone on your feed might be stuck right now and too proud to ask. Share this free service on your timeline or in a local group. Your own message and email always stay private.</p>
+          <p className="mt-3 text-balance text-[17px] leading-relaxed"><ExplainText>Someone on your feed might be stuck right now and too proud to ask. Share this free service on your timeline or in a local group. Your own message and email always stay private.</ExplainText></p>
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
           <AdviceTimelineLink />

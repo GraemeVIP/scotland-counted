@@ -13,12 +13,10 @@
   --sl-btn-hover: var(--action-hover);
   --sl-focus: var(--brand);
   /* Hero and result panel */
-  --sl-hero-bg:
-    radial-gradient(60% 90% at 12% 10%, color-mix(in srgb, var(--hero-1) 70%, transparent), transparent 62%),
-    linear-gradient(115deg, var(--hero-1) 0%, var(--hero-2) 38%, var(--hero-3) 72%, var(--deep) 100%);
+  --sl-hero-bg: var(--advice-navy);
   --sl-hero-ink: var(--hero-ink);
   --sl-hero-muted: var(--hero-muted);
-  --sl-hero-accent: var(--hub-benefits-bar);
+  --sl-hero-accent: var(--advice-gold);
   --sl-hero-border: transparent;
   font-size: calc(1rem * var(--sight-scale));
   line-height: 1.62;
@@ -151,8 +149,8 @@
   width: 2.2rem;
   height: 2.2rem;
   border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--hub-benefits-bar) 18%, transparent);
-  color: var(--hub-benefits-bar);
+  background: color-mix(in srgb, var(--advice-gold) 18%, transparent);
+  color: var(--advice-gold);
 }
 
 .highContrast .readerBarIcon {
@@ -252,18 +250,14 @@
   align-items: center;
   gap: 0.55rem;
   margin: 0;
-  font-size: calc(0.82rem * min(var(--sight-scale), 1.25));
+  font-size: calc(1rem * min(var(--sight-scale), 1.25));
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  /* White on a soft white pill: the teal read poorly against the blue. */
+  /* Keep the label clear in the reader’s chosen contrast mode. */
   align-self: flex-start;
   width: fit-content;
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #ffffff;
+  color: var(--sl-hero-accent);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .hero .h1 {
@@ -324,7 +318,7 @@
 
 .eyebrow {
   margin: 0 0 0.3rem;
-  font-size: calc(0.82rem * min(var(--sight-scale), 1.25));
+  font-size: calc(1rem * min(var(--sight-scale), 1.25));
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -849,3 +843,6 @@
     padding-right: 1.15rem;
   }
 }
+
+.wrap .hero :global(button.gl), .wrap .resultTop :global(button.gl) { border-color: var(--sl-hero-accent); }
+.highContrast :global(button.gl) { color: var(--sl-accent); border-color: var(--sl-accent); }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ExplainText } from "@/components/Glossary";
 import { useState, type ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { ADULT_DISABILITY_PAYMENT as ADP, SOCIAL_SECURITY_SCOTLAND as SSS } from "@/lib/data/benefits";
@@ -245,16 +246,16 @@ export default function SightLossWorkspace() {
 
       <header className={styles.hero}>
         <div>
-          <p className={styles.heroEyebrow}>
+          <p className={styles.heroEyebrow}><ExplainText>
             <Icon name="eye" />
             Sight loss in Scotland · Data, rights and support
-          </p>
+          </ExplainText></p>
           <h1 className={styles.h1}>Losing your sight or living with sight loss in Scotland</h1>
-          <p className={styles.lede}>
+          <p className={styles.lede}><ExplainText>
             Near 194,000 people in Scotland live with sight loss. Most are not on a council blind
             list. Many miss tax breaks, free bus passes, work grants and weekly payments. Here is what
             the data shows and what you can claim today.
-          </p>
+          </ExplainText></p>
         </div>
         <div className={styles.heroArt}>
           <HeroArt />
@@ -264,7 +265,7 @@ export default function SightLossWorkspace() {
       {/* Section 1: Data first */}
       <section className={styles.section} aria-labelledby="data-heading">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>What the Scottish numbers show</p>
+          <p className={styles.eyebrow}><ExplainText>What the Scottish numbers show</ExplainText></p>
           <h2 id="data-heading" className={styles.h2}>
             Why thousands of Scots miss help they can claim now
           </h2>
@@ -274,35 +275,35 @@ export default function SightLossWorkspace() {
           <div className={`${styles.card} ${styles.statCard} ${styles.toneBlue}`}>
             <div className={styles.statTop}>
               <IconChip name="people" tone={styles.toneBlue} />
-              <p className={styles.eyebrow}>Living with sight loss</p>
+              <p className={styles.eyebrow}><ExplainText>Living with sight loss</ExplainText></p>
             </div>
-            <p className={styles.statNum}>193,674</p>
-            <p className={styles.body}>
+            <p className={styles.statNum}><ExplainText>193,674</ExplainText></p>
+            <p className={styles.body}><ExplainText>
               People in Scotland live with sight loss today. Around 8,730 more lose sight each year
               (RNIB data).
-            </p>
+            </ExplainText></p>
           </div>
           <div className={`${styles.card} ${styles.statCard} ${styles.toneTeal}`}>
             <div className={styles.statTop}>
               <IconChip name="pound" tone={styles.toneTeal} />
-              <p className={styles.eyebrow}>Scottish tax rule</p>
+              <p className={styles.eyebrow}><ExplainText>Scottish tax rule</ExplainText></p>
             </div>
-            <p className={styles.statNum}>£3,250</p>
-            <p className={styles.body}>
+            <p className={styles.statNum}><ExplainText>£3,250</ExplainText></p>
+            <p className={styles.body}><ExplainText>
               Blind Person&apos;s Allowance for 2026/27. In Scotland you do NOT need a council blind
               card to claim it. You can claim back up to 4 tax years.
-            </p>
+            </ExplainText></p>
           </div>
           <div className={`${styles.card} ${styles.statCard} ${styles.tonePurple}`}>
             <div className={styles.statTop}>
               <IconChip name="trend" tone={styles.tonePurple} />
-              <p className={styles.eyebrow}>Forecast by 2036</p>
+              <p className={styles.eyebrow}><ExplainText>Forecast by 2036</ExplainText></p>
             </div>
-            <p className={styles.statNum}>234,000+</p>
-            <p className={styles.body}>
+            <p className={styles.statNum}><ExplainText>234,000+</ExplainText></p>
+            <p className={styles.body}><ExplainText>
               Scots forecast to live with sight loss in ten years, up 21%. Eye clinic waits are
               long, yet local help can start now.
-            </p>
+            </ExplainText></p>
           </div>
         </div>
       </section>
@@ -310,24 +311,24 @@ export default function SightLossWorkspace() {
       {/* Section 2: Interactive Scottish Sight Loss Entitlements & Tax Savings Estimator */}
       <section className={styles.section} aria-labelledby="calc-heading">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Quick checker · 2026/27 Scottish rules</p>
+          <p className={styles.eyebrow}><ExplainText>Quick checker · 2026/27 Scottish rules</ExplainText></p>
           <h2 id="calc-heading" className={styles.h2}>
             Check what tax breaks and support you could claim
           </h2>
-          <p className={styles.body}>
+          <p className={styles.body}><ExplainText>
             Pick the options that fit you. Nothing you tap leaves this screen.
-          </p>
+          </ExplainText></p>
         </div>
 
         <div className={styles.calcWrap}>
           <div className={styles.toggleRow}>
             <div className={`${styles.card} ${styles.questionCard}`}>
               <h3 className={styles.h3}>1. Do you (or your partner) pay Scottish Income Tax?</h3>
-              <p className={styles.body}>
+              <p className={styles.body}><ExplainText>
                 In Scotland, you can claim Blind Person&apos;s Allowance if an eye doctor says you
                 cannot do work that needs sight. Pay no tax? Pass the £3,250 allowance to your
                 spouse or civil partner.
-              </p>
+              </ExplainText></p>
               <div className={styles.taxPills} role="group" aria-label="Scottish tax band">
                 {(Object.keys(TAX_RATES) as TaxBand[]).map((band) => (
                   <button
@@ -414,11 +415,11 @@ export default function SightLossWorkspace() {
 
           <aside className={styles.resultCard} aria-live="polite">
             <div className={styles.resultTop}>
-              <p className={styles.eyebrow}>Your guide total for 2026/27</p>
-              <p className={styles.statNum}>£{totalCashSaving.toLocaleString("en-GB")} / year</p>
-              <p className={styles.body}>
+              <p className={styles.eyebrow}><ExplainText>Your guide total for 2026/27</ExplainText></p>
+              <p className={styles.statNum}><ExplainText>£{totalCashSaving.toLocaleString("en-GB")} / year</ExplainText></p>
+              <p className={styles.body}><ExplainText>
                 Direct tax and bill savings each year before any weekly payment.
-              </p>
+              </ExplainText></p>
             </div>
 
             <ul className={styles.resultList}>
@@ -455,7 +456,7 @@ export default function SightLossWorkspace() {
               <li>
                 {tick}
                 <span>
-                  <strong>Adult Disability Payment (ADP):</strong> £
+                  <strong><ExplainText>Adult Disability Payment (ADP)</ExplainText></strong> £
                   {ADP.dailyLiving.standard.toFixed(2)} to £{ADP.dailyLiving.enhanced.toFixed(2)} a
                   week for daily help, plus £{ADP.mobility.standard.toFixed(2)} to £
                   {ADP.mobility.enhanced.toFixed(2)} for getting around. Tax free, no means test.{" "}
@@ -491,7 +492,7 @@ export default function SightLossWorkspace() {
       {/* Section 3: Step-by-step roadmap */}
       <section className={styles.section} aria-labelledby="steps-heading">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Step by step</p>
+          <p className={styles.eyebrow}><ExplainText>Step by step</ExplainText></p>
           <h2 id="steps-heading" className={styles.h2}>
             What to do if you are losing your sight now
           </h2>
@@ -504,11 +505,11 @@ export default function SightLossWorkspace() {
             </span>
             <div>
               <h3 className={styles.h3}>Book a free NHS eye test now</h3>
-              <p className={styles.body}>
+              <p className={styles.body}><ExplainText>
                 NHS eye tests are free for all in Scotland. If your sight drops fast, tell the
                 optician it is urgent. They can send you straight to a hospital eye clinic with no GP
                 wait.
-              </p>
+              </ExplainText></p>
             </div>
           </div>
 
@@ -518,10 +519,10 @@ export default function SightLossWorkspace() {
             </span>
             <div>
               <h3 className={styles.h3}>Ask for the Eye Clinic Liaison Officer</h3>
-              <p className={styles.body}>
+              <p className={styles.body}><ExplainText>
                 Most Scottish eye clinics have an ECLO. They explain your test in plain words, sort
                 magnifiers, and link you up with local help.
-              </p>
+              </ExplainText></p>
             </div>
           </div>
 
@@ -531,11 +532,11 @@ export default function SightLossWorkspace() {
             </span>
             <div>
               <h3 className={styles.h3}>Get a CVI, but do not wait to ask for help</h3>
-              <p className={styles.body}>
+              <p className={styles.body}><ExplainText>
                 A hospital eye doctor signs a CVI form if you meet blind or low sight rules. While
                 you wait, call your council sight team direct for lamps, talking kit, and cane
                 training.
-              </p>
+              </ExplainText></p>
             </div>
           </div>
 
@@ -545,11 +546,11 @@ export default function SightLossWorkspace() {
             </span>
             <div>
               <h3 className={styles.h3}>Claim tax, benefits and work rights</h3>
-              <p className={styles.body}>
+              <p className={styles.body}><ExplainText>
                 Call HMRC for Blind Person&apos;s Allowance. Apply for Adult Disability Payment (or
                 Pension Age Disability Payment if retired). The Equality Act 2010 protects your
                 rights at work and in shops.
-              </p>
+              </ExplainText></p>
             </div>
           </div>
         </div>
@@ -558,7 +559,7 @@ export default function SightLossWorkspace() {
       {/* Section 4: Direct Scottish helplines */}
       <section className={styles.section} aria-labelledby="help-heading">
         <div className={styles.sectionHead}>
-          <p className={styles.eyebrow}>Free help in Scotland</p>
+          <p className={styles.eyebrow}><ExplainText>Free help in Scotland</ExplainText></p>
           <h2 id="help-heading" className={styles.h2}>
             Where to turn today
           </h2>
@@ -570,17 +571,17 @@ export default function SightLossWorkspace() {
               <IconChip name="eye" tone={styles.toneBlue} />
               <h3 className={styles.h3}>RNIB Scotland Helpline</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Free help on CVI forms, benefits, work rights, reading tech, and coping with sight
               loss. Open Monday to Friday, 9am to 6pm.
-            </p>
+            </ExplainText></p>
             <a href="https://www.rnib.org.uk/about-us/contact-us/" target="_blank" rel="noopener noreferrer" className={styles.phoneBtn}>
               <Icon name="chat" />
               Send RNIB a message
             </a>
-            <p className={styles.phoneLine}>
+            <p className={styles.phoneLine}><ExplainText>
               Or phone <a href="tel:03031239999">0303 123 9999</a>
-            </p>
+            </ExplainText></p>
           </div>
 
           <div className={`${styles.card} ${styles.helpCard}`}>
@@ -588,17 +589,17 @@ export default function SightLossWorkspace() {
               <IconChip name="heart" tone={styles.toneTeal} />
               <h3 className={styles.h3}>Sight Scotland (Family Support)</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Free Scottish charity help for people with sight loss and their families. Open Monday
               to Friday, 10am to 12pm and 1pm to 3pm. Veterans line: 0800 035 6409.
-            </p>
+            </ExplainText></p>
             <a href="https://sightscotland.org.uk/individual-and-group-support" target="_blank" rel="noopener noreferrer" className={styles.phoneBtn}>
               <Icon name="compass" />
               See how they can help
             </a>
-            <p className={styles.phoneLine}>
+            <p className={styles.phoneLine}><ExplainText>
               Or phone <a href="tel:08000248973">0800 024 8973</a>
-            </p>
+            </ExplainText></p>
           </div>
 
           <div className={`${styles.card} ${styles.helpCard}`}>
@@ -606,17 +607,17 @@ export default function SightLossWorkspace() {
               <IconChip name="hand" tone={styles.tonePurple} />
               <h3 className={styles.h3}>Visibility Scotland</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Scottish sight loss charity giving one to one help, clinic support, and daily living
               tips across Scotland.
-            </p>
+            </ExplainText></p>
             <a href="mailto:info@visibilityscotland.org.uk" className={styles.phoneBtn}>
               <Icon name="mail" />
               Email Visibility Scotland
             </a>
-            <p className={styles.phoneLine}>
+            <p className={styles.phoneLine}><ExplainText>
               Or phone <a href="tel:08009871087">0800 987 1087</a>
-            </p>
+            </ExplainText></p>
           </div>
 
           <div className={`${styles.card} ${styles.helpCard}`}>
@@ -624,17 +625,17 @@ export default function SightLossWorkspace() {
               <IconChip name="form" tone={styles.toneOrange} />
               <h3 className={styles.h3}>VoiceAbility Scotland (Free form help)</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Funded by the Scottish Government to help disabled people fill in benefit forms for
               free. Open Monday to Friday, 9am to 5pm.
-            </p>
+            </ExplainText></p>
             <a href="https://www.voiceability.org/in-scotland" target="_blank" rel="noopener noreferrer" className={styles.phoneBtn}>
               <Icon name="form" />
               Ask for form help online
             </a>
-            <p className={styles.phoneLine}>
+            <p className={styles.phoneLine}><ExplainText>
               Or phone <a href="tel:03003031660">0300 303 1660</a>
-            </p>
+            </ExplainText></p>
           </div>
 
           <div className={`${styles.card} ${styles.helpCard}`}>
@@ -642,9 +643,9 @@ export default function SightLossWorkspace() {
               <IconChip name="building" tone={styles.toneGreen} />
               <h3 className={styles.h3}>Social Security Scotland</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Apply for Scottish disability payments online or by phone. Phone lines open {SSS.hours}.
-            </p>
+            </ExplainText></p>
             <a
               href="https://www.mygov.scot/contact-social-security-scotland"
               target="_blank"
@@ -654,9 +655,9 @@ export default function SightLossWorkspace() {
               <Icon name="chat" />
               Webchat or contact online
             </a>
-            <p className={styles.phoneLine}>
+            <p className={styles.phoneLine}><ExplainText>
               Or phone <a href={SSS.phoneHref}>{SSS.phone}</a>
-            </p>
+            </ExplainText></p>
           </div>
 
           <div className={`${styles.card} ${styles.helpCard} ${styles.linksCard}`}>
@@ -664,9 +665,9 @@ export default function SightLossWorkspace() {
               <IconChip name="compass" tone={styles.toneBlue} />
               <h3 className={styles.h3}>More Scottish support guides</h3>
             </div>
-            <p className={styles.body}>
+            <p className={styles.body}><ExplainText>
               Need wider disability help, urgent cash, or mental health support?
-            </p>
+            </ExplainText></p>
             <ul className={styles.linkList}>
               <li>
                 <Link href="/where-to-apply-scotland" className="cta-link">Where to apply: 24 direct links →</Link>
@@ -694,12 +695,12 @@ export default function SightLossWorkspace() {
 
       <div className={styles.disclaimer}>
         <Icon name="info" />
-        <p style={{ margin: 0 }}>
+        <p style={{ margin: 0 }}><ExplainText>
           <strong>Plain note:</strong> This page shares free public facts from 2026/27 HMRC, Social
           Security Scotland, TV Licensing, and RNIB sources. It is not personal tax, medical, or
           legal advice. Always check your own case with a doctor, HMRC, RNIB, or Citizens Advice
           Scotland.
-        </p>
+        </ExplainText></p>
       </div>
     </div>
   );

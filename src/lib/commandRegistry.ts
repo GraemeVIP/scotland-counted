@@ -1,3 +1,4 @@
+import { guidePath, topics, topicSlugs } from "./casework/topics.ts";
 /**
  * The command palette's searchable index.
  *
@@ -275,6 +276,10 @@ export function buildRegistry(): Item[] {
 function buildBase(): Item[] {
   return [
     ...CORE,
+    ...topicSlugs.map(slug => ({
+      href: guidePath(slug), label: topics[slug][0], group: "Free advice",
+      keywords: topics[slug].slice(1).join(" "),
+    })),
     ...indicators.map((i) => ({
       label: i.title,
       href: `/indicators/${i.slug}`,

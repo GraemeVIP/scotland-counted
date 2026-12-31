@@ -1,0 +1,80 @@
+.page, .directory, .tool {
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.page nav { margin: 1.4rem 0; font-size: 16px; }
+.page nav a, .layout a:not(:global(.btn)), .related a, .directory > p a, .tool a:not(:global(.btn)), .clear {
+  font-weight: 650;
+  color: var(--action-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.page :global(.btn), .tool :global(.btn) { font-size: 16px; white-space: normal; text-align: center; }
+.layout { display: grid; grid-template-columns: minmax(0,1.85fr) minmax(0,1fr); gap: clamp(1.4rem,4vw,4rem); margin: 2rem 0; }
+.main, .side { min-width: 0; }
+.steps section { padding: 1.5rem 0; border-bottom: 1px solid var(--rule-strong); }
+.steps section:first-child { padding-top: .5rem; }
+.steps h2, .tool h2, .related h2 { font-size: clamp(24px,2.5vw,32px); margin-bottom: .7rem; line-height: 1.17; }
+.steps p { font-size: 18px; }
+.side section, .tool, .directory > div > section {
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  border-radius: 20px;
+  padding: clamp(1.1rem,2.3vw,2rem);
+  scroll-margin-top: 5rem;
+}
+.side section { margin-bottom: 1.5rem; font-size: 16px; }
+.side h2, .directory h3 { font-size: 23px; }
+.side ul { list-style: disc; padding-left: 1.25rem; }
+.side li, .side p, .tool p { margin-top: .75rem; }
+.side .offer { background: var(--action-tint); }
+.offer a { margin: 1rem .7rem 0 0; display: inline-flex; }
+.side .offer :global(.btn) { display: flex; width: 100%; justify-content: center; }
+.tool { margin: 1.8rem 0; box-shadow: 0 8px 30px rgb(5 35 81 / 5%); }
+.main > .tool:first-child { margin-top: 0; }
+.tool label, .tool summary { display: block; font-weight: 700; margin-top: 1.25rem; color: var(--ink); }
+.tool summary { display: list-item; cursor: pointer; }
+.tool li { padding-block: .32rem; }
+.tool label span { font-weight: 400; color: var(--ink-2); font-size: 16px; }
+.tool :is(input,select,textarea) {
+  display: block;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--ink-3);
+  padding: .85rem;
+  border-radius: 10px;
+  margin-top: .45rem;
+  resize: vertical;
+}
+.tool textarea::placeholder { color: var(--ink-2); opacity: 1; }
+.tool .choice select { font-weight: 650; border: 2px solid var(--action-text); }
+.tool :focus-visible { outline: 3px solid var(--action-text); outline-offset: 3px; }
+.result { background: var(--action-tint); color: var(--ink); border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+.result p:first-child { margin: 0; }
+.result a { margin-top: 1rem; }
+.actions, .related { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; align-items: center; margin: 1.25rem 0 0; }
+.clear { font-size: 16px; padding: .65rem 0; cursor: pointer; }
+.related { border-top: 1px solid var(--rule-strong); margin: 0 0 3rem; padding-top: 1.5rem; }
+.related h2 { width: 100%; }
+.directory { padding: 2rem 0; border-top: 1px solid var(--rule-strong); scroll-margin-top: 4rem; }
+.directory > p { margin: 1rem 0 1.4rem; }
+.directory > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
+.directory h3 { margin-bottom: .85rem; }
+.directory section a { display: block; border-top: 1px solid var(--rule); padding: .8rem 0; text-decoration: none; }
+.directory strong { display: block; color: var(--action-text); }
+.directory section a:hover strong { text-decoration: underline; }
+.directory span { color: var(--ink-2); font-size: 16px; }
+@media (max-width: 800px) {
+  .layout, .directory > div { grid-template-columns: minmax(0,1fr); }
+  .layout { margin-top: 1.5rem; gap: 0; }
+  .tool select { font-size: 16px; padding-inline: .45rem; }
+}

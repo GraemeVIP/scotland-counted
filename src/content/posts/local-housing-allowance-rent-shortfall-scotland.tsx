@@ -91,7 +91,7 @@ export default function Post() {
         }
       />
 
-      <GuideAdvice question="Is your housing payment falling short of your rent?">
+      <GuideAdvice guide="rent-arrears-scotland" question="Is your housing payment falling short of your rent?">
         We can help you check your local rate and look for help with the gap.
       </GuideAdvice>
 
@@ -137,7 +137,8 @@ export default function Post() {
         The 2026/27 Scottish rates are frozen at the cash levels set in January 2024. They were
         based on the cheaper end of the market at that time. Rent Service Scotland also publishes
         newer 2025 evidence showing what the lower part of today&apos;s market looks like, but that
-        newer evidence was not used to raise the benefit caps.
+        newer evidence was not used to raise the benefit caps. The UK Government has{" "}
+        <a href="https://questions-statements.parliament.uk/written-questions/detail/2026-11-02/39726/">confirmed that rates will stay frozen for 2027/28</a> too.
       </P>
       <Aside title="The policy split matters">
         <p>

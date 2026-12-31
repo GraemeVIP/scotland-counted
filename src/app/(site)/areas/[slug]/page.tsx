@@ -1,3 +1,4 @@
+import ReviewStamp from "@/components/ReviewStamp";
 import { binPath } from "@/lib/routeMap";
 import { BudgetLink } from "@/components/property/BudgetLink";
 import Link from "@/components/IntentLink";
@@ -146,7 +147,7 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
 
       <Page>
         <PageHeader
-          eyebrow="Your area · Latest local figures"
+          eyebrow="Your area · Child poverty in 2023/24"
           title={seo.h1}
           lede={
             <>
@@ -294,6 +295,7 @@ export default async function AreaPage(props: PageProps<"/areas/[slug]">) {
                 </p>
               </Col>
 
+              <ReviewStamp review={{ date: "2026-12-31", subject: "Minimum wage and living standards" }} />
               <MinimumWageReality className="mt-8" />
 
               <div className="my-6 max-w-[68ch] space-y-3 text-[17px] leading-relaxed text-[var(--ink-2)]">

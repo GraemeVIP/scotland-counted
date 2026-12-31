@@ -1,5 +1,6 @@
 "use client";
 
+import { ExplainText } from "@/components/Glossary";
 import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { crisisGrantCouncils } from "@/lib/data/crisisGrants";
@@ -48,7 +49,7 @@ const FAMILY_REASONS = [
 const VARIANTS: Partial<Record<RefusalType, { label: string; rules: Rules }[]>> = {
   sss: [
     {
-      label: "Adult, Child or Pension Age Disability Payment, Carer Support Payment, Child Winter Heating Payment or Scottish Adult DLA",
+      label: "Adult Disability Payment, Child Disability Payment, Pension Age Disability Payment, Carer Support Payment, Child Winter Heating Payment or Scottish Adult DLA",
       rules: {
         limit: { days: 42, post: 2 },
         stage1Window: "42 calendar days",
@@ -58,7 +59,7 @@ const VARIANTS: Partial<Record<RefusalType, { label: string; rules: Rules }[]>> 
       },
     },
     {
-      label: "Scottish Child Payment, Best Start Grant or any other payment",
+      label: "Scottish Child Payment, Best Start Grant or another payment with a 31 day time limit",
       rules: {
         limit: { days: 31, post: 2 },
         reasons: FAMILY_REASONS,
@@ -112,7 +113,7 @@ const VARIANTS: Partial<Record<RefusalType, { label: string; rules: Rules }[]>> 
         stage1Window: "Ask straight away",
         stage1Reply: "Each council sets its own time limit. Check your letter",
         stage2Window: "If it’s still no",
-        stage2Body: "Complain to the council, then to the Ombudsman (SPSO)",
+        stage2Body: "For a problem with how it was handled, complain to the council and then the SPSO",
       },
     },
   ],
@@ -144,7 +145,7 @@ const TABS: (Rules & {
     id: "sss",
     label: "ADP / Scottish benefit",
     ...VARIANTS.sss![0].rules,
-    overturnStat: "For ADP, 34% of rechecks (April to October 2026) and 54% of appeals went the claimant’s way",
+    overturnStat: "From April to October 2026, 34% of ADP re-determinations went in the claimant’s favour. At appeal hearings it was 54%.",
     reasons: [
       "My bad days were played down or ignored",
       "Tasks take me far longer or leave me in pain",
@@ -222,9 +223,9 @@ export default function ChallengeWizardClient() {
     crisis: `Subject: Tier 1 Review Request - Crisis Grant\n\nDear ${selectedCouncil.council} Scottish Welfare Fund Team,\n\nI am asking for a Tier 1 review of your Crisis Grant refusal, which I was told about on ${dateText} (Ref: [INSERT REF]).\n\nKey facts about my urgent need:\n${reasonBullets}\n\nPlease review this within the 2 working day target for Crisis Grants and send your written reply to [YOUR EMAIL OR ADDRESS].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
     sss: activeTab.byPhone
       ? `Call Social Security Scotland free on 0800 182 2222 and say:\n\n“I’d like you to review your decision on my [BEST START FOODS OR JOB START PAYMENT]. The letter is dated ${dateText}.”\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nAsk when you’ll hear back, and write down the name of the person you spoke to.`
-      : `Subject: Redetermination Request - Social Security Scotland\n\nDear Social Security Scotland,\n\nI am asking for a redetermination of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nI have attached / will follow up with supporting notes from [DOCTOR / CLINIC / CARER].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
+      : `Subject: Redetermination Request - Social Security Scotland\n\nDear Social Security Scotland,\n\nI am asking for a redetermination of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nMy supporting evidence is [LIST WHAT YOU HAVE OR WILL SEND].\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
     dwp: `Subject: Mandatory Reconsideration Request\n\nDear Department for Work and Pensions,\n\nI am asking for a Mandatory Reconsideration of my decision dated ${dateText} (NI number: [INSERT NI NUMBER]).\n\nWhy I think the decision is wrong:\n${reasonBullets}\n\nPlease review my claim and send a Mandatory Reconsideration Notice.\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
-    council: `Subject: Review Request - Council Tax Reduction / Rent Help\n\nDear ${selectedCouncil.council} Benefits Team,\n\nI am asking for a written review of your decision dated ${dateText} (Ref: [INSERT REF]).\n\nFacts to check again:\n${reasonBullets}\n\nPlease check my claim and reply in writing.\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
+    council: `Subject: Review Request - ${variants?.[variant]?.label}\n\nDear ${selectedCouncil.council} Benefits Team,\n\nI am asking for a written review of your decision dated ${dateText} (Ref: [INSERT REF]).\n\nFacts to check again:\n${reasonBullets}\n\nPlease check my claim and reply in writing.\n\nName: [YOUR FULL NAME]\nAddress: [YOUR ADDRESS]\nPhone: [YOUR PHONE]`,
   };
 
   async function copyTemplate() {
@@ -253,7 +254,7 @@ export default function ChallengeWizardClient() {
             1
           </span>
           <div>
-            <p className={s.stepKicker}>Interactive challenge builder</p>
+            <p className={s.stepKicker}><ExplainText>Check a decision</ExplainText></p>
             <h2 className={s.stepTitle}>
               <span className="sr-only">1. </span>Pick what was turned down and check your time
               limit
@@ -286,46 +287,56 @@ export default function ChallengeWizardClient() {
         </div>
 
         {variants && (
-          <label className="mb-5 mt-6 block max-w-[640px]">
-            <span className="mb-2 block text-[16px] font-[650]">Which payment is it?</span>
-            <select value={variant} onChange={(e) => setVariant(Number(e.target.value))} className={s.select}>
+          <fieldset className="mb-5 mt-6 min-w-0">
+            <legend className="text-[17px] font-semibold">Which payment is it?</legend>
+            {tab === "sss" && (
+              <p className="mt-2 text-base text-[var(--ink-2)]">
+                <ExplainText>ADP stands for Adult Disability Payment. Scottish Adult DLA means Scottish Adult Disability Living Allowance. Check the name on your letter.</ExplainText>
+              </p>
+            )}
+            <div className="mt-3 grid gap-2">
               {variants.map((item, index) => (
-                <option key={item.label} value={index}>{item.label}</option>
+                <label key={item.label} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-[var(--rule-strong)] px-4 py-3 text-base leading-relaxed has-checked:border-[var(--action-text)] has-checked:bg-[var(--action-tint)]">
+                  <input type="radio" name="decision-variant" value={index} checked={variant === index}
+                    className="size-5 shrink-0 accent-[var(--action)]"
+                    onChange={() => { setVariant(index); setLetterDate(""); setCopied(false); }} />
+                  {item.label}
+                </label>
               ))}
-            </select>
-          </label>
+            </div>
+          </fieldset>
         )}
 
         {/* 2-stage timeline strip */}
         <div className={s.timeline}>
           <div className={s.stage}>
-            <p className={s.stageTag}>
+            <p className={s.stageTag}><ExplainText>
               <span className={s.stageDot} aria-hidden="true">
                 1
               </span>
               {activeTab.byPhone ? "Step 1" : "Stage 1 limit"}
-            </p>
-            <p className={s.stageValue}>{activeTab.stage1Window}</p>
-            <p className={s.stageBody}>{activeTab.stage1Reply}</p>
+            </ExplainText></p>
+            <p className={s.stageValue}><ExplainText>{activeTab.stage1Window}</ExplainText></p>
+            <p className={s.stageBody}><ExplainText>{activeTab.stage1Reply}</ExplainText></p>
           </div>
 
           <div className={`${s.stage} ${s.stage2}`}>
-            <p className={s.stageTag}>
+            <p className={s.stageTag}><ExplainText>
               <span className={s.stageDot} aria-hidden="true">
                 2
               </span>
               {activeTab.byPhone ? "Step 2" : "Stage 2 free review"}
-            </p>
-            <p className={s.stageValue}>{activeTab.stage2Window}</p>
-            <p className={s.stageBody}>{activeTab.stage2Body}</p>
+            </ExplainText></p>
+            <p className={s.stageValue}><ExplainText>{activeTab.stage2Window}</ExplainText></p>
+            <p className={s.stageBody}><ExplainText>{activeTab.stage2Body}</ExplainText></p>
           </div>
 
           <div className={`${s.stage} ${s.stageWin}`}>
-            <p className={s.stageTag}>
+            <p className={s.stageTag}><ExplainText>
               <Icon name="trending" size={18} />
               {activeTab.statTitle ?? "Official track record"}
-            </p>
-            <p className={s.stageWinText}>{activeTab.overturnStat}</p>
+            </ExplainText></p>
+            <p className={s.stageWinText}><ExplainText>{activeTab.overturnStat}</ExplainText></p>
           </div>
         </div>
 
@@ -350,7 +361,7 @@ export default function ChallengeWizardClient() {
               <p
                 className={`${s.result} ${daysRemaining >= 0 ? s.resultGood : s.resultBad}`}
                 aria-live="polite"
-              >
+              ><ExplainText>
                 <Icon name={daysRemaining >= 0 ? "clock" : "alert"} size={18} />
                 <span>
                   <strong>Guide deadline: {formatUKDate(deadlineDate)}</strong>{" "}
@@ -369,15 +380,15 @@ export default function ChallengeWizardClient() {
                       ? "Counted from the date on the letter, plus 2 days for it to reach you."
                       : "Counted from the date on the letter."}
                 </span>
-              </p>
+              </ExplainText></p>
             ) : (
-              <p className={s.hint}>
+              <p className={s.hint}><ExplainText>
                 {activeTab.limit
                   ? tab === "crisis"
                     ? "Pick the day you got the decision, not the date printed on the letter. Nothing leaves this screen."
                     : "Pick the date on your letter to see your last day. Nothing leaves this screen."
                   : "Check your letter for a time limit and ask as soon as you can."}
-              </p>
+              </ExplainText></p>
             )}
           </div>
 
@@ -402,7 +413,7 @@ export default function ChallengeWizardClient() {
                   ))}
                 </select>
               </label>
-              <p className={s.toolText}>
+              {tab === "crisis" ? <p className={s.toolText}><ExplainText>
                 {selectedCouncil.council} turned down{" "}
                 <strong className="text-[var(--ink)]">
                   {selectedCouncil.rejections.toLocaleString("en-GB")}
@@ -415,7 +426,11 @@ export default function ChallengeWizardClient() {
                 <Link href="/crisis-grant-scotland#numbers" className="whitespace-nowrap font-[700]">
                   Get council phone number →
                 </Link>
-              </p>
+              </ExplainText></p> : <p className={s.toolText}><ExplainText>
+                <Link className="font-semibold underline" href={variant === 0 ? "/advice/council-tax-disputes-scotland" : "/advice/rent-arrears-scotland"}>
+                  {variant === 0 ? "Check the Council Tax review and appeal route" : "Check your rent gap and housing payment options"} →
+                </Link>
+              </ExplainText></p>}
             </div>
           ) : (
             <div className={s.tool}>
@@ -423,30 +438,15 @@ export default function ChallengeWizardClient() {
                 <span className={s.chip}>
                   <Icon name={tab === "sss" ? "heart" : "chat"} size={18} />
                 </span>
-                <p className={s.toolTitle}>Free expert help first</p>
+                <p className={s.toolTitle}><ExplainText>Free help with your challenge</ExplainText></p>
               </div>
-              <p className="m-0 text-[14.5px] leading-[1.5] text-[var(--ink-2)]">
-                {disability
-                  ? "VoiceAbility is funded by Scotland to help with ADP redeterminations and appeals for free."
-                  : tab === "sss"
-                    ? "Citizens Advice can check your letter and help you ask for a new decision for free."
-                    : "Citizens Advice Scotland checks DWP letters and writes strong Mandatory Reconsiderations for free."}
-              </p>
-              <p className={s.toolLink}>
-                {disability ? (
-                  <a
-                    href="https://www.voiceability.org/in-scotland"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Request free VoiceAbility help online →
-                  </a>
-                ) : (
-                  <a href="https://www.cas.org.uk/bureaux" target="_blank" rel="noopener noreferrer">
-                    Find your local Citizens Advice →
-                  </a>
-                )}
-              </p>
+              <p className="m-0 text-[16px] leading-relaxed text-[var(--ink-2)]"><ExplainText>
+                We can check the reason given, what evidence would help and the date you need to act.
+              </ExplainText></p>
+              <p className={s.toolLink} data-advice-guide=""><ExplainText>
+                <Link href="/advice#question">Ask us to look at it →</Link>
+              </ExplainText></p>
+              {disability && <p className={s.toolLink}><ExplainText><Link href="/advice/adp-redetermination">If your ADP was reduced or stopped →</Link></ExplainText></p>}
             </div>
           )}
         </div>
@@ -461,12 +461,12 @@ export default function ChallengeWizardClient() {
                 2
               </span>
               <div>
-                <p className={s.subTitle}>
+                <p className={s.subTitle}><ExplainText>
                   <span className="sr-only">2. </span>Tick what applies to build your review note
-                </p>
-                <p className={s.subText}>
+                </ExplainText></p>
+                <p className={s.subText}><ExplainText>
                   Ticking boxes adds clear bullet points into your starter review note.
-                </p>
+                </ExplainText></p>
               </div>
             </div>
             <ul className={s.reasons}>
@@ -500,7 +500,7 @@ export default function ChallengeWizardClient() {
                 </span>
               </span>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={copyTemplate} className={s.tealBtn}>
+                <button type="button" onClick={copyTemplate} className={s.primaryBtn}>
                   <Icon name={copied ? "check" : "copy"} size={16} />
                   {copied ? "Copied text" : "Copy text"}
                 </button>
@@ -523,7 +523,7 @@ export default function ChallengeWizardClient() {
               <Icon name="bars" size={22} />
             </span>
             <div>
-              <p className={s.stepKicker}>2025/26 Scottish Government data</p>
+              <p className={s.stepKicker}><ExplainText>2025/26 Scottish Government data</ExplainText></p>
               <h2 className={s.stepTitle}>Where Crisis Grants get turned down most across Scotland</h2>
             </div>
           </div>
@@ -536,10 +536,10 @@ export default function ChallengeWizardClient() {
             {showAllCouncils ? "Show top 8 highest" : "Show all 32 councils"}
           </button>
         </div>
-        <p className={s.tableIntro}>
+        <p className={s.tableIntro}><ExplainText>
           Refusal rates vary by council, from 48% in Midlothian to 11% in Inverclyde. The SPSO
           check is free wherever you live.
-        </p>
+        </ExplainText></p>
 
         <div className={s.tableWrap}>
           <table className={s.table}>

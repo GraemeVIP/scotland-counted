@@ -1,3 +1,5 @@
+import AdviceHeader from "@/components/AdviceHeader";
+import GuideAdvice from "@/components/GuideAdvice";
 import type { ReactNode } from "react";
 import { Page, ContentFrame, CTA } from "@/components/Blocks";
 import { ExplainText } from "@/components/ExplainServer";
@@ -12,9 +14,9 @@ import { Icon, type IconName } from "./icons";
 import s from "./challenge.module.css";
 
 export const metadata = meta({
-  title: "Turned Down for a Benefit or Crisis Grant in Scotland? How to Challenge",
+  title: "Benefit appeals and Crisis Grant reviews in Scotland",
   description:
-    "Official Scottish overturn rates, deadline calculator, 32 council Crisis Grant refusal league table, free SPSO and VoiceAbility numbers, and interactive review letter builder.",
+    "Crisis Grant refused or benefit cut? Check your review deadline, compare all 32 councils, write a challenge and ask us for free help with your case.",
   path: "/benefit-or-crisis-grant-rejected-scotland",
 });
 
@@ -22,10 +24,10 @@ const tel = (phone: string) => `tel:${phone.replace(/[^0-9+]/g, "")}`;
 
 /** The header figures, each drawn as a bar out of 100. */
 const OVERTURN_RATES = [
-  { pct: reviews.changedPct, label: "Crisis Grant decisions the council changed when asked to look again, 2025/26." },
-  { pct: reviews.ombudsmanPct, label: `Crisis Grant cases the Ombudsman (SPSO) then changed. That’s ${reviews.ombudsmanChanged} out of ${reviews.ombudsmanDecided}.` },
-  { pct: adpStats.checksChangedPct, label: "ADP rechecks that went the claimant’s way, April to October 2026." },
-  { pct: adpStats.appealsWonPct, label: "ADP appeal hearings won by the claimant, April to October 2026." },
+  { pct: reviews.changedPct, label: "of Crisis Grant reviews led to a change by the council in 2025/26." },
+  { pct: reviews.ombudsmanPct, label: `of Crisis Grant cases the SPSO ruled on changed in 2025/26. That’s ${reviews.ombudsmanChanged} out of ${reviews.ombudsmanDecided}.` },
+  { pct: adpStats.checksChangedPct, label: "of ADP re-determinations went in favour of the claimant from April to October 2026." },
+  { pct: adpStats.appealsWonPct, label: "of ADP appeals heard from April to October 2026 went in favour of the claimant." },
 ];
 
 const WORDING: {
@@ -83,14 +85,14 @@ function HelpCard({
         <Icon name={icon} size={24} />
       </span>
       <h3 className={s.adviceName}>{name}</h3>
-      <p className={s.adviceBody}>{body}</p>
+      <p className={s.adviceBody}><ExplainText>{body}</ExplainText></p>
       <div className={s.adviceActions}>
         <a href={href} target="_blank" rel="noopener noreferrer" className={s.onlineBtn}>
           {cta} <span aria-hidden="true">→</span>
         </a>
-        <p className={s.phoneSmall}>
+        <p className={s.phoneSmall}><ExplainText>
           Or phone <a href={tel(phone)}>{phone}</a>
-        </p>
+        </ExplainText></p>
       </div>
     </div>
   );
@@ -108,55 +110,36 @@ export default function BenefitRejectedScotlandPage() {
       />
       <Page>
         <ContentFrame>
-          <header className={s.hero}>
-            <div className={s.heroCopy}>
-              <p className={s.pill}>
-                <Icon name="scale" size={15} />
-                <ExplainText>Refused in Scotland · Data and rights</ExplainText>
-              </p>
-              <h1 className={`h1 ${s.heroTitle}`}>Turned down for a benefit or Crisis Grant?</h1>
-              <div className={`lede ${s.heroLede}`}>
-                <ExplainText>
-                  A first no is often not final. More than 1 in 3 Crisis Grant decisions are changed when
-                  people ask the council to look again. For ADP it’s about 1 in 3. Check your last day to
-                  ask, write your letter and see how often each council says no.
-                </ExplainText>
-              </div>
-            </div>
-            <div className={s.facts}>
-              <p className={s.factsLabel}>Real Scottish overturn rates</p>
-              <ul className={s.factList}>
-                {OVERTURN_RATES.map((f) => (
-                  <li key={f.label} className={s.range}>
-                    <div className={s.rangeTop}>
-                      <span className={`figure-num ${s.rangeValue}`}>{f.pct}%</span>
-                      <span className={s.rangeText}>
-                        <ExplainText>{f.label}</ExplainText>
-                      </span>
-                    </div>
-                    <div className={s.track} aria-hidden="true">
-                      <span className={s.trackFill} style={{ width: `${f.pct}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[15px]">
-                <Link href="/blog/crisis-grant-refused-review-scotland">See how often your council changes its mind</Link>
-              </p>
-            </div>
-          </header>
+          <AdviceHeader
+            section="Benefit reviews in Scotland"
+            title="Turned down for a benefit or Crisis Grant?"
+            intro="You can ask for a review if you think the decision is wrong. Check how long you have, then use our tool to write back. We can help you make your case."
+            review={{ date: "2026-12-31", subject: "Review deadlines and Scottish benefits figures" }}
+            more={{ href: "/blog/crisis-grant-refused-review-scotland", label: "See the figures for your council" }}
+            action={{ href: "#check-decision", label: "Check my deadline" }}
+            heading="How often decisions changed"
+            facts={OVERTURN_RATES.map(f => ({ ...f, value: `${f.pct}%` }))}
+          />
 
           {/* Interactive deadline checker + letter builder + 32-council refusal table */}
-          <section className={s.section}>
+          <section id="check-decision" data-clarity-mask="true" className={s.section}>
+            <div className="mb-6 flex flex-wrap gap-3">
+              <Link className="cta-link" href="/advice/community-care-grant-scotland#letter">Community Care Grant review →</Link>
+              <Link className="cta-link" href="/advice/adp-redetermination">ADP cut or stopped? Check Short-term Assistance →</Link>
+            </div>
             <ChallengeWizardClient />
+            <GuideAdvice question="Would you like us to help challenge the decision?">
+              Tell us which payment it was, when you heard and the reason given. We can check the decision with you and, if we agree to take it on, pursue it with your permission.
+            </GuideAdvice>
+            <p className="text-[17px]"><ExplainText><Link className="cta-link" href="/advice/missing-benefits-scotland">Missing payment or Universal Credit sanction?</Link></ExplainText></p>
           </section>
 
           {/* What fails vs what wins: concrete examples split clearly by claim type */}
           <section className={s.section}>
-            <p className={s.kicker}>
+            <p className={s.kicker}><ExplainText>
               <Icon name="xCircle" size={16} />
               Why claims fail
-            </p>
+            </ExplainText></p>
             <h2 className={`display-stat ${s.sectionTitle}`}>
               What gets turned down vs what wins a review
             </h2>
@@ -170,20 +153,20 @@ export default function BenefitRejectedScotlandPage() {
                 </h3>
                 <div className={s.compare}>
                   <div className={s.weak}>
-                    <p className={s.badge}>
+                    <p className={s.badge}><ExplainText>
                       <Icon name="xCircle" size={16} />
                       Weak wording
-                    </p>
-                    <p className={s.quote}>&ldquo;{w.weak.quote}&rdquo;</p>
-                    <p className={s.why}>{w.weak.why}</p>
+                    </ExplainText></p>
+                    <p className={s.quote}><ExplainText>&ldquo;{w.weak.quote}&rdquo;</ExplainText></p>
+                    <p className={s.why}><ExplainText>{w.weak.why}</ExplainText></p>
                   </div>
                   <div className={s.strong}>
-                    <p className={s.badge}>
+                    <p className={s.badge}><ExplainText>
                       <Icon name="checkCircle" size={16} />
                       Strong wording
-                    </p>
-                    <p className={s.quote}>&ldquo;{w.strong.quote}&rdquo;</p>
-                    <p className={s.why}>{w.strong.why}</p>
+                    </ExplainText></p>
+                    <p className={s.quote}><ExplainText>&ldquo;{w.strong.quote}&rdquo;</ExplainText></p>
+                    <p className={s.why}><ExplainText>{w.strong.why}</ExplainText></p>
                   </div>
                 </div>
               </div>
@@ -192,10 +175,10 @@ export default function BenefitRejectedScotlandPage() {
 
           {/* Free Scottish appeal & review help (online first + phone reference) */}
           <section className={s.section}>
-            <p className={s.kicker}>
+            <p className={s.kicker}><ExplainText>
               <Icon name="shield" size={16} />
               Free appeal help
-            </p>
+            </ExplainText></p>
             <h2 className={`display-stat ${s.sectionTitle}`}>
               Who can back you up for free in Scotland
             </h2>
@@ -246,7 +229,7 @@ export default function BenefitRejectedScotlandPage() {
                 down in 2025/26. Rates come from the <a href={CRISIS_REVIEWS_SOURCE_URL}>Scottish Government</a>, <a href={SPSO_STATISTICS_URL}>SPSO</a>, <a href={ADP_STATS_URL}>Social Security Scotland</a> and the <a href={TRIBUNAL_STATS_URL}>tribunal service</a>. This
                 page shares free public facts, not legal advice.{" "}
                 <ExplainText>
-                  Call VoiceAbility or Citizens Advice Scotland for free help with your case.
+                  You can also ask our lay adviser for free help with your case.
                 </ExplainText>
               </p>
             </div>

@@ -70,7 +70,7 @@ export default function Post() {
         Scotland. Your council runs it and decides your claim.
       </P>
 
-      <GuideAdvice question="Could you get help with council tax?">
+      <GuideAdvice guide="council-tax-disputes-scotland" question="Could you get help with council tax?">
         Tell us a bit about your household. We’ll help you check which reductions or discounts are worth asking for.
       </GuideAdvice>
 

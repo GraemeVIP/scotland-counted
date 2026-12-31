@@ -7,7 +7,7 @@ import { homePrices } from "./homePrices";
 import { COMPARE_EXTRA } from "./compareAreasData";
 import { councilExtra } from "./councilExtra";
 import { councilPerformanceRows } from "./councilPerformanceIndex";
-import { HEALTH_BOARDS, NHS_SCOTLAND_SUMMARY as S } from "./nhsScotland";
+import { HEALTH_BOARDS, NHS_PERIODS, NHS_SCOTLAND_SUMMARY as S } from "./nhsScotland";
 
 export type PlainFaq = { q: string; a: string };
 
@@ -120,7 +120,7 @@ export function nhsWaitingFaqs(): PlainFaq[] {
   return [
     {
       q: "How long are NHS waits in Scotland?",
-      a: `Across Scotland, ${S.waitingLists.totalOngoing.toLocaleString("en-GB")} waits sit on NHS lists. Half of clinic waits take up to ${S.waitingLists.outpatientMedianDays} days. Half of planned ward stays take up to ${S.waitingLists.inpatientMedianDays} days.`,
+      a: `At ${NHS_PERIODS.sotLatest}, there were ${S.waitingLists.totalOngoing.toLocaleString("en-GB")} ongoing waits. The median time already spent waiting was ${S.waitingLists.outpatientMedianDays} days for a new outpatient appointment and ${S.waitingLists.inpatientMedianDays} days for inpatient or day case treatment.`,
     },
     {
       q: "What can I do if my NHS wait is too long?",
@@ -136,23 +136,23 @@ export function nhsWaitingFaqs(): PlainFaq[] {
     },
     {
       q: "What is the 12-week care law in Scotland?",
-      a: `By law, planned stays should start within 12 weeks. Right now ${S.waitingLists.inpatientOver12w.toLocaleString("en-GB")} waits are past that 12-week mark.`,
+      a: `The guarantee normally covers eligible inpatient and day case treatment within 12 weeks of agreement. At ${NHS_PERIODS.sotLatest}, ${S.waitingLists.inpatientOver12w.toLocaleString("en-GB")} waits exceeded 12 weeks. These are not all confirmed breaches.`,
     },
     {
       q: "What is the A&E four hour goal in Scotland?",
-      a: `The goal is for 95% of A&E visits to end within four hours. Over the past year, Scotland hit ${S.ae.within4hPct}%. In that time, ${S.ae.over12h12m.toLocaleString("en-GB")} visits took over 12 hours.`,
+      a: `The goal is for 95% of A&E visits to end within four hours. From ${NHS_PERIODS.ae12m}, Scotland recorded ${S.ae.within4hPct}%. In that time, ${S.ae.over12h12m.toLocaleString("en-GB")} visits took over 12 hours.`,
     },
     {
       q: "What is the 62-day cancer goal?",
-      a: `People sent on an urgent cancer path should start care within 62 days. The goal is 95%. Scotland hit ${S.cancer.standard62Pct}% in the last full year.`,
+      a: `People sent on an urgent cancer path should start care within 62 days. The goal is 95%. Scotland hit ${S.cancer.standard62Pct}% from ${NHS_PERIODS.cancer4q}.`,
     },
     {
       q: "Why are beds blocked in Scottish wards?",
-      a: `About ${S.delayedDischarges.averageDailyBedsBlocked.toLocaleString("en-GB")} beds each day hold people who are well enough to go home. Most wait for home care or a care home place.`,
+      a: `In ${NHS_PERIODS.delayedDischargesLatest}, an average of ${S.delayedDischarges.averageDailyBedsBlocked.toLocaleString("en-GB")} beds a day were occupied by people waiting to leave hospital. Some were waiting for support at home or a care place.`,
     },
     {
       q: "How many planned ops get called off?",
-      a: `In the past year, ${S.cancelledOps.totalCancelled12m.toLocaleString("en-GB")} planned ops were called off. Around ${S.cancelledOps.cancelledByHospitalCapacity12m.toLocaleString("en-GB")} were due to a lack of beds or staff.`,
+      a: `From ${NHS_PERIODS.cancelledOps12m}, ${S.cancelledOps.totalCancelled12m.toLocaleString("en-GB")} planned ops were called off. Around ${S.cancelledOps.cancelledByHospitalCapacity12m.toLocaleString("en-GB")} were for capacity or other nonclinical reasons.`,
     },
     {
       q: "Which health board has the worst and best A&E waits?",

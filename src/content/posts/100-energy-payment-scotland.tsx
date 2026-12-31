@@ -83,7 +83,7 @@ export default function Post() {
         Pick the right flat or house number. If the band differs from your bill, ask the council why.
         You can also <Link href="/council-tax-bands-scotland#find-charges">check the cost of each band in your area</Link>.
       </P>
-      <GuideAdvice question="Still unsure if your home qualifies?">
+      <GuideAdvice guide="council-tax-disputes-scotland" question="Still unsure if your home qualifies?">
         Tell us your council and what your bill says. Leave out your name, full address and account number.
       </GuideAdvice>
 

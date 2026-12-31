@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ExplainText } from "@/components/Glossary";
 import Link from "@/components/IntentLink";
 
 type SourceQuestion = {
@@ -317,7 +318,7 @@ const MODEL_ANSWERS: ModelAnswer[] = [
     level: "Higher",
     marks: 20,
     topic: "Social Inequality",
-    question: "To what extent have Scottish Government policies succeeded in tackling child poverty? (20 marks — opening + core paragraph)",
+    question: "To what extent have Scottish Government policies succeeded in tackling child poverty? (20 marks, introduction and one main paragraph)",
     breakdown: "20 mark essays award up to 8 Knowledge, 6 Analysis, 2 Structure, and 4 Evaluation/Conclusion marks.",
     paragraphs: [
       {
@@ -424,7 +425,7 @@ export default function ModernStudiesTrainerClient() {
               <div key={src.label} className="rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface-2)] p-4">
                 <p className="ui text-[12.5px] font-[700] uppercase text-[var(--brand)]">{src.label}</p>
                 <p className="mt-0.5 text-[15px] font-[650] text-[var(--ink)]">{src.title}</p>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--ink-2)]">{src.body}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-2)]"><ExplainText>{src.body}</ExplainText></p>
               </div>
             ))}
           </div>
@@ -460,7 +461,7 @@ export default function ModernStudiesTrainerClient() {
                 <strong>Watch out for these mark caps:</strong>
                 <ul className="mt-1.5 list-disc pl-5 grid gap-1">
                   {missingRules.map((r) => (
-                    <li key={r.id}>{r.capWarning}</li>
+                    <li key={r.id}><ExplainText>{r.capWarning}</ExplainText></li>
                   ))}
                 </ul>
               </div>
@@ -479,7 +480,7 @@ export default function ModernStudiesTrainerClient() {
             {showModel && (
               <div className="mt-4 rounded-[var(--r-s)] border border-[var(--brand)] bg-[var(--surface-2)] p-4 grid gap-2.5 text-[15px] leading-relaxed text-[var(--ink)]">
                 {activeQ.modelAnswer.map((para, i) => (
-                  <p key={i}>{para}</p>
+                  <p key={i}><ExplainText>{para}</ExplainText></p>
                 ))}
               </div>
             )}
@@ -528,7 +529,7 @@ export default function ModernStudiesTrainerClient() {
               {activeTopic.facts.map((f) => (
                 <div key={f.stat} className="rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface)] p-4">
                   <p className="display-stat text-[22px] text-[var(--brand)] tnum">{f.stat}</p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink)]">{f.detail}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[var(--ink)]"><ExplainText>{f.detail}</ExplainText></p>
                   <p className="mt-2 text-[13.5px] text-[var(--muted)]">
                     Source: {f.source} ·{" "}
                     <Link href={f.link} className="font-[600]">
@@ -568,14 +569,14 @@ export default function ModernStudiesTrainerClient() {
                   {m.level} · {m.marks} marks · {m.topic}
                 </p>
                 <h3 className="mt-1 text-[18.5px] font-[680] text-[var(--ink)]">{m.question}</h3>
-                <p className="mt-1 text-[14px] text-[var(--muted)]">{m.breakdown}</p>
+                <p className="mt-1 text-[15px] text-[var(--muted)]"><ExplainText>{m.breakdown}</ExplainText></p>
                 <div className="mt-3 grid gap-3">
                   {m.paragraphs.map((p) => (
                     <div key={p.tag} className="rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface)] p-3.5">
                       <span className="ui inline-block rounded-full bg-[var(--paper-2)] px-2.5 py-0.5 text-[12.5px] font-[700] text-[var(--ink)] mb-1.5">
                         {p.tag}
                       </span>
-                      <p className="text-[15px] leading-relaxed text-[var(--ink)]">{p.text}</p>
+                      <p className="text-[15px] leading-relaxed text-[var(--ink)]"><ExplainText>{p.text}</ExplainText></p>
                     </div>
                   ))}
                 </div>

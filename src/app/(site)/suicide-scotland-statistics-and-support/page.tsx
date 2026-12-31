@@ -213,14 +213,12 @@ export default function SuicideScotlandPage() {
           {/* Section 1: Authoritative Clinical Trials & Meta-Analyses with clickable squiggle explainers */}
           <section className="pb-14">
             <SectionHead
-              eyebrow="Gold-standard medical proof"
-              title="What clinical trials and meta-analyses prove helps"
+              eyebrow="Research on care"
+              title="What studies tell us about getting help"
             />
             <p className={styles.intro}>
               <ExplainText>
-                Everyone already knows phone numbers exist. These six steps are not guesses or soft
-                opinions. They come from clinical trials and meta-analyses, the gold standard in
-                medical proof. Tap any underlined word to see why it beats opinion.
+                These six steps come from clinical trials and meta-analyses. They tell us what helped people in the studies. Tap the words with a dotted line to see what they mean.
               </ExplainText>
             </p>
             <div className="mt-7">
@@ -317,7 +315,7 @@ export default function SuicideScotlandPage() {
                     <p className={styles.bandTitle}>Below 8 nmol/L</p>
                     <p className={styles.bandText}>
                       Clearly low under UK guidelines. With symptoms, usually warrants an NHS
-                      specialist referral to discuss treatment.
+                      specialist <ExplainText>referral</ExplainText> to discuss treatment.
                     </p>
                   </div>
                   <div className={`${styles.band} ${styles.bandMid}`}>
@@ -585,7 +583,7 @@ export default function SuicideScotlandPage() {
                 </h3>
                 <p className={`${styles.cardText} flex-1`}>
                   Most UK guides talk about English coroners. Scotland does not have coroners.
-                  Sudden deaths are checked by the <strong>Procurator Fiscal</strong>. Police ask
+                  Sudden deaths are checked by the <strong><ExplainText>Procurator Fiscal</ExplainText></strong>. Police ask
                   routine questions for the Fiscal&apos;s report. You are not in trouble, and you do
                   not have to handle paperwork alone.
                 </p>

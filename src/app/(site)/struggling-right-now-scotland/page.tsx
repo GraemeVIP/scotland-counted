@@ -1,3 +1,4 @@
+import AdviceHeader from "@/components/AdviceHeader";
 import type { ReactNode } from "react";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, CTA } from "@/components/Blocks";
@@ -65,7 +66,7 @@ function AdviceCard({
         <Icon name={icon} size={24} />
       </span>
       <h3 className={s.adviceName}>{name}</h3>
-      <p className={s.adviceBody}>{body}</p>
+      <p className={s.adviceBody}><ExplainText>{body}</ExplainText></p>
       <div className={s.adviceActions}>
         <a href={href} target="_blank" rel="noopener noreferrer" className={s.onlineBtn}>
           {cta} <span aria-hidden="true">→</span>
@@ -80,11 +81,11 @@ function AdviceCard({
 
 export default function StrugglingRightNowPage() {
   const facts = [
-    { value: `${crisisGrantScotland.acceptanceRate}%`, label: "Scottish yes rate." },
+    { value: `${crisisGrantScotland.acceptanceRate}%`, label: "of claims led to a grant." },
     { value: `£${crisisGrantScotland.averageAward}`, label: "average grant paid." },
     {
       value: `${crisisGrantScotland.processedByNextWorkingDay}%`,
-      label: "answered by next working day.",
+      label: "of claims were dealt with by the next working day.",
     },
   ];
 
@@ -99,37 +100,17 @@ export default function StrugglingRightNowPage() {
       />
       <Page>
         <ContentFrame>
-          <header className={s.hero}>
-            <div className={s.heroCopy}>
-              <p className={s.pill}>
-                <Icon name="buoy" size={15} />
-                <ExplainText>Urgent money help · Scotland</ExplainText>
-              </p>
-              <h1 className={`h1 ${s.heroTitle}`}>Short of cash or stuck on bills today?</h1>
-              <div className={`lede ${s.heroLede}`}>
-                <ExplainText>
-                  Pick your council for its direct Crisis Grant number and real 2025/26 odds. Then
-                  tick what is hitting you today to build a free step-by-step plan.
-                </ExplainText>
-              </div>
-            </div>
-            <div className={s.facts}>
-              <p className={s.factsLabel}>Crisis Grants (2025/26)</p>
-              <ul className={s.factList}>
-                {facts.map((f) => (
-                  <li key={f.label} className={s.fact}>
-                    <span className={`figure-num ${s.factValue}`}>{f.value}</span>
-                    <span className={s.factText}>
-                      <ExplainText>{f.label}</ExplainText>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </header>
+          <AdviceHeader
+            section="Urgent money help in Scotland"
+            title="Short of cash or stuck on bills today?"
+            intro="Pick your council to find the number for a Crisis Grant. Tell us what you need help with and we’ll show you what you can do today."
+            action={{ href: "#find-help", label: "Find my council" }}
+            heading="Crisis Grants in 2025/26"
+            facts={facts}
+          />
 
           {/* Interactive 32-council contact + odds + tailored today action plan */}
-          <section className={s.section}>
+          <section id="find-help" className={s.section}>
             <UrgentCouncilFinder />
           </section>
 
@@ -162,7 +143,7 @@ export default function StrugglingRightNowPage() {
                         {i + 1}
                       </span>
                       <span>
-                        <strong>{b.label}</strong> {b.text}
+                        <ExplainText><strong>{b.label}</strong> {b.text}</ExplainText>
                       </span>
                     </li>
                   ))}
@@ -188,7 +169,7 @@ export default function StrugglingRightNowPage() {
                         <Icon name={b.icon} size={16} />
                       </span>
                       <span>
-                        <strong>{b.label}</strong> {b.text}
+                        <ExplainText><strong>{b.label}</strong> {b.text}</ExplainText>
                       </span>
                     </li>
                   ))}

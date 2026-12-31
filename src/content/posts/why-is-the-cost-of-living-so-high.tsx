@@ -11,14 +11,9 @@ import { calculate } from "@/lib/tax/engine";
 
 import { costOfLivingVideo as VIDEO } from "@/lib/data/video";
 
-/** ONS consumer price inflation, UK, 12 months to September 2026 (released 21 October 2026). */
-const CPI = { june: 2.6, september: 3.5 };
-
-/** Ofgem price cap, typical use, Direct Debit, 1 October to 31 December 2026. */
-const ENERGY_CAP = 1723;
-
-/** ONS Price Index of Private Rents, September 2026: UK average for all homes, and its change on a year. */
-const UK_RENT = { all: 1406, allChangePct: 3.8 };
+const CPI = { june: 2.6, november: 3.6 };
+const ENERGY_CAP = 2166;
+const UK_RENT = PRIVATE_RENTS.uk;
 
 function Decision({
   title,
@@ -54,8 +49,8 @@ export default function Post() {
     <Prose>
       <Lead>
         The cost of living in Scotland is still high because prices rose sharply between 2021 and
-        2023 and most of them never came back down. Inflation was {CPI.september}% in the year to
-        September 2026, so prices are now rising again from that much higher starting point. The
+        2023 and most of them never came back down. Inflation was {CPI.november}% in the year to
+        November 2026, so prices are still rising from that much higher starting point. The
         crisis did not end when the inflation number came down.
       </Lead>
 
@@ -78,10 +73,8 @@ export default function Post() {
       <H2 id="what-is-happening">What is happening now</H2>
 
       <P>
-        In June 2026, the main UK inflation rate was {CPI.june}%. By September it had climbed back
-        to {CPI.september}%, with petrol and diesel giving the biggest push. Even a low rate would
-        not mean the problem has gone away. It means a basket that already became far more
-        expensive is still getting another {CPI.september}% dearer over the year.
+        UK inflation rose from {CPI.june}% in June to {CPI.november}% in October 2026 and stayed there in November.
+        A basket of goods and services costing £100 a year earlier cost £103.60 on average in November.
       </P>
 
       <Aside title="Lower inflation does not mean lower prices">
@@ -105,7 +98,7 @@ export default function Post() {
         ].map(([title, body]) => (
           <div key={title} className="rounded-[var(--r-s)] bg-[var(--surface-2)] border border-[var(--rule)] p-5">
             <p className="ui text-[17px] font-[620] text-[var(--ink)]">{title}</p>
-            <p className="text-[15.5px] leading-[1.55] text-[var(--ink-2)] mt-2">{body}</p>
+            <p className="text-[15.5px] leading-[1.55] text-[var(--ink-2)] mt-2"><ExplainText>{body}</ExplainText></p>
           </div>
         ))}
       </div>
@@ -146,7 +139,7 @@ export default function Post() {
             "Gas and electricity",
             pounds(ENERGY_CAP / 12),
             pounds(ENERGY_CAP),
-            "Ofgem price cap for typical use, Direct Debit, October to December 2026",
+            "Ofgem typical Direct Debit use, January to March 2027. Up from £1,723 a year in the previous quarter.",
           ],
           [
             "Council tax and water, Band D",
@@ -329,14 +322,13 @@ export default function Post() {
       <H2 id="glasgow-hit">Why Glasgow feels it harder</H2>
 
       <BigStat
-        value="£1,094"
-        label="average monthly advertised rent for a two bedroom home in Greater Glasgow in 2025"
-        exact="Up 94% since 2010, compared with 54.7% general UK inflation over the same period. Scottish Government private rent statistics."
+        value="£1,119"
+        label="average monthly rent for a two bedroom home in Greater Glasgow in the year to September 2026"
+        exact="Scottish Government annual private rent survey. The Scotland average was £940."
       />
-
       <P>
-        That rent figure mostly reflects homes being advertised or newly let. It is not what every
-        existing tenant pays. It still shows the price facing somebody who needs to move today.
+        The <a href="https://www.gov.scot/publications/private-sector-rent-statistics-scotland-2010-to-2026/pages/2-bedroom-properties/">Scottish Government survey</a> now uses mainly agreed rents.
+        Earlier years relied mostly on adverts, so a direct comparison can be misleading.
       </P>
 
       <P>
@@ -348,8 +340,8 @@ export default function Post() {
       <P>
         A worker aged 21 or over on the legal minimum of £12.71 an hour, paid for 37.5 hours every
         week, earns £24,784.50 gross a year. The Joseph Rowntree Foundation found that full time
-        minimum wage pay covered only 76% of what a single adult needed for a basic acceptable
-        living standard in 2025. For a lone parent with two young children it covered 69%. See the
+        minimum wage pay covered only 73% of what a single adult needed for a basic acceptable
+        living standard in 2026. For a lone parent renting privately with two young children it covered 67%. See the
         full <Link href="/minimum-wage-scotland">minimum wage take home
         calculation</Link>.
       </P>

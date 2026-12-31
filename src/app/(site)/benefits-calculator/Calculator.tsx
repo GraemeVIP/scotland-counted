@@ -1,5 +1,7 @@
 "use client";
 
+import { ExplainText } from "@/components/Glossary";
+
 import { countTool } from "@/lib/toolCount";
 import Image from "next/image";
 import Link from "next/link";
@@ -322,10 +324,10 @@ export default function Calculator({ areas }: { areas: Area[] }) {
             <h1 tabIndex={-1} ref={heading}>
               What could you be <em>missing out on?</em>
             </h1>
-            <p>
+            <p><ExplainText>
               See how much Universal Credit, Pension Credit and help with bills
               your household could get. Both checks are free.
-            </p>
+            </ExplainText></p>
             <div
               className={s.mode}
               role="group"
@@ -347,11 +349,11 @@ export default function Calculator({ areas }: { areas: Area[] }) {
                 </button>
               ))}
             </div>
-            <p className={s.modeHelp}>
+            <p className={s.modeHelp}><ExplainText>
               {mode === "Quick check"
                 ? "Use rough figures for pay, pensions and rent. We’ll show what you could get and what could change it."
                 : "Use payslips, pension letters and rent details for a more precise estimate. You can skip anything you don’t know."}
-            </p>
+            </ExplainText></p>
             <button
               type="button"
               className={s.primary}
@@ -395,10 +397,10 @@ export default function Calculator({ areas }: { areas: Area[] }) {
         {ratesCurrent() && (
           <details className={s.script} id="weekly-pay">
             <summary>Work out weekly take home pay</summary>
-            <p>
+            <p><ExplainText>
               For employees below State Pension age. Enter an hourly rate and
               paid hours. Add the tax code if you know it.
-            </p>
+            </ExplainText></p>
             <PayCalculator />
           </details>
         )}
@@ -441,7 +443,7 @@ export default function Calculator({ areas }: { areas: Area[] }) {
               Built for Scotland. Checked against the official rules.
             </h2>
             <p>
-              We use published 2026/27 rates. Open the breakdown to see how pay,
+              We checked the 2026/27 rules on 23 December 2026. Open the breakdown to see how pay,
               savings and rent affect the estimate.
             </p>
           </div>
@@ -480,10 +482,10 @@ export default function Calculator({ areas }: { areas: Area[] }) {
             </div>
           </dl>
           <div className={s.trustFoot}>
-            <p>
+            <p><ExplainText>
               Scotland Counted is independent. We check our calculations against
               published DWP examples.
-            </p>
+            </ExplainText></p>
             <Link href="/benefits-calculator/rules" className={s.trustLink}>
               See the rules and sources <Icon name="arrow" />
             </Link>

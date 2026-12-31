@@ -105,7 +105,7 @@ export default function Post() {
         the <Link href="/minimum-wage-scotland">minimum wage Scotland</Link> page.
       </P>
 
-      <GuideAdvice question="Which rate should you be getting?">
+      <GuideAdvice guide="employment-rights-scotland" question="Which rate should you be getting?">
         We can help you check what your employer has agreed to pay and what to ask if your payslip looks wrong.
       </GuideAdvice>
 

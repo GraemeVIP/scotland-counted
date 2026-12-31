@@ -1,3 +1,7 @@
+import AdviceHeader from "@/components/AdviceHeader";
+import GuideAdvice from "@/components/GuideAdvice";
+import LetterTool from "../advice/LetterTool";
+import { nhsRoutes } from "@/lib/casework/guides";
 import type { CSSProperties } from "react";
 import Link from "@/components/IntentLink";
 import InvestigationFeature from "@/components/InvestigationFeature";
@@ -12,9 +16,9 @@ import s from "../nhs-scotland-waiting-times/nhs.module.css";
 import NhsRightsFinder from "./NhsRightsFinder";
 
 export const metadata = meta({
-  title: "NHS Patient Rights in Scotland: Your Rights, Complaints & Free Help",
+  title: "NHS complaints Scotland | Patient rights and free help",
   description:
-    "Plain-English guide to your rights under the Patient Rights (Scotland) Act 2011: the 12-week Treatment Time Guarantee, how to complain to your Health Board, free PASS support, medical records and the SPSO.",
+    "Make an NHS complaint in Scotland, find your health board, write to your GP or hospital and check the SPSO deadline. Get free help taking your complaint further.",
   path: "/nhs-patient-rights-scotland",
   type: "article",
   modified: NHS_PAGES_UPDATED.iso,
@@ -40,14 +44,14 @@ const SIX_RIGHTS: {
   {
     kicker: "Raising concerns",
     title: "Right to complain safely",
-    body: "You can complain about any GP, dentist, clinic or hospital. It cannot hurt your care. Stage 1 takes 5 working days. Stage 2 takes 20.",
+    body: "You can complain about any GP, dentist, clinic or hospital. Your care should not suffer. The usual targets are 5 working days at stage 1 and 20 working days at stage 2.",
     icon: "chat",
     color: "var(--hub-tax)",
   },
   {
     kicker: "Independent referee",
     title: "Take it to the Ombudsman (SPSO)",
-    body: "Not happy with your Health Board's reply? Go to the SPSO. It is free and outside the NHS. It can order apologies and safety fixes.",
+    body: "If the final response leaves concerns unresolved, ask the SPSO to investigate. It can recommend an apology or changes to care.",
     icon: "scale",
     color: "var(--hub-reps)",
   },
@@ -88,7 +92,7 @@ const FREE_SERVICES = [
   {
     name: "Scottish Public Services Ombudsman (SPSO)",
     kicker: "Final independent referee",
-    body: "Use the SPSO after Stage 2 if you are still not happy. It is free. Apply within 12 months of your complaint.",
+    body: "Use the SPSO after Stage 2 if you are still not happy. It is free. Normally contact them within 12 months of first knowing about the problem. The final reply does not restart that clock.",
     cta: "Complain to SPSO online",
     href: "https://www.spso.org.uk/how-to-complain-about-public-services",
     phone: "0800 377 7330",
@@ -96,11 +100,11 @@ const FREE_SERVICES = [
     color: "var(--hub-reps)",
   },
   {
-    name: "NHS Inform: Charter of Patient Rights",
+    name: "Scottish Government patient rights charter",
     kicker: "Official Scottish charter",
     body: "Read the full official Charter of Patient Rights. It sets out the rules under the 2011 Act.",
     cta: "Read the official Charter",
-    href: "https://www.nhsinform.scot/care-support-and-rights/health-rights/charter-of-patient-rights-and-responsibilities/",
+    href: "https://www.gov.scot/publications/charter-patient-rights-responsibilities-revised-june-2022/",
     phone: "0800 22 44 88",
     icon: "file" as IconName,
     color: "var(--hub-tax)",
@@ -122,17 +126,14 @@ export default function NhsPatientRightsScotlandPage() {
     {
       value: "12 weeks",
       label: "legal guarantee for eligible planned inpatient or day-case treatment.",
-      alert: true,
     },
     {
-      value: "5 / 20 days",
-      label: "official Health Board reply limits for complaints.",
-      alert: false,
+      value: "5 or 20 working days",
+      label: "usual time for a first reply or a full investigation.",
     },
     {
       value: "Free",
       label: "independent backup from PASS and the SPSO.",
-      alert: false,
     },
   ];
 
@@ -141,7 +142,7 @@ export default function NhsPatientRightsScotlandPage() {
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "WebPage",
-        name: "NHS Patient Rights in Scotland: Your Rights, Complaints & Free Help",
+        name: "NHS complaints Scotland | Patient rights and free help",
         url: `${site.url}/nhs-patient-rights-scotland`,
         dateModified: NHS_PAGES_UPDATED.iso,
       }} />
@@ -153,41 +154,15 @@ export default function NhsPatientRightsScotlandPage() {
         ]}
       />
       <Page>
-        <header className={`${s.hero} ${s.heroRights}`}>
-          <div className="min-w-0">
-            <p className={s.eyebrow}>
-              <Icon name="shield" />
-              Patient rights in Scotland
-              <span className={s.eyebrowExtra}> · Scots law</span>
-            </p>
-            <h1 className={`h1 ${s.heroTitle}`}>
-              Your NHS rights in Scotland, in plain English
-            </h1>
-            <div className={`lede ${s.heroLede}`}>
-              <ExplainText>
-                Patient rights are buried on old NHS websites. Here is what Scots law promises you,
-                how to check if it applies to you, and where to get free help.
-              </ExplainText>
-            </div>
-            <p className="ui mt-4 text-sm text-[var(--muted)]">
-              Last updated <time dateTime={NHS_PAGES_UPDATED.iso}>{NHS_PAGES_UPDATED.label}</time>
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <p className={s.panelLabel}>What the law sets</p>
-            <ul className={s.stats}>
-              {heroFacts.map((f) => (
-                <li key={f.value} className={`${s.stat} ${f.alert ? s.statAlert : ""}`}>
-                  <span className={s.statValue}>{f.value}</span>
-                  <span className={s.statLabel}>
-                    <ExplainText>{f.label}</ExplainText>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
+        <AdviceHeader
+          section="Patient rights in Scotland"
+          title="Your NHS rights in Scotland, in plain English"
+          intro="Choose your health board and tell us what went wrong. We’ll show you which rules apply, who to contact and how to make a complaint."
+          updated={NHS_PAGES_UPDATED.iso} review={{ date: "2026-12-31", subject: "Complaints procedure and NHS figures" }}
+          action={{ href: "#rights-checker", label: "Check my rights" }}
+          heading="Your rights at a glance"
+          facts={heroFacts}
+        />
 
         <ContentFrame>
           {/* Cross-link banner back to NHS Waiting Times */}
@@ -197,12 +172,12 @@ export default function NhsPatientRightsScotlandPage() {
                 <Icon name="hospital" />
               </span>
               <div className="min-w-0">
-                <p className={s.bannerKicker}>Official PHS data</p>
+                <p className={s.bannerKicker}><ExplainText>Official PHS data</ExplainText></p>
                 <h2 className={s.bannerTitle}>See how your local Health Board performs</h2>
-                <p className={s.bannerBody}>
+                <p className={s.bannerBody}><ExplainText>
                   Check A&amp;E waits over 12 hours, treatment waits over 12 weeks, cancer waits
                   and cancelled operations for all 14 Scottish Health Boards.
-                </p>
+                </ExplainText></p>
               </div>
               <Link href="/nhs-scotland-waiting-times" className={s.bannerBtn}>
                 Open NHS data hub
@@ -214,6 +189,11 @@ export default function NhsPatientRightsScotlandPage() {
           {/* Interactive Rights & Action Picker */}
           <section className="pb-14">
             <NhsRightsFinder />
+            <LetterTool routes={nhsRoutes} heading="Write your NHS complaint" />
+            <p className="text-[17px] leading-relaxed"><ExplainText>If you’re complaining for someone else, check what permission the practice or board needs. See <a href="https://www.nhsinform.scot/care-support-and-rights/health-rights/feedback-and-complaints/feedback-complaints-and-your-rights/" className="cta-link">NHS complaint time limits</a> and the <a href="https://www.spso.org.uk/there-time-limit-for-sending-complaint-to-you" className="cta-link">SPSO rules</a>.</ExplainText></p>
+            <GuideAdvice question="Would you like help taking your NHS complaint further?">
+              Tell us who you’ve contacted and what you want put right. Leave out medical details. We can help draft a reply or discuss taking it up with your permission.
+            </GuideAdvice>
           </section>
 
           {/* 6 Plain-English Rights under Scots Law */}
@@ -271,9 +251,9 @@ export default function NhsPatientRightsScotlandPage() {
                       {svc.cta}
                       <Icon name="arrow" size={16} />
                     </a>
-                    <p className={s.phoneNote}>
+                    <p className={s.phoneNote}><ExplainText>
                       Or phone <a href={tel(svc.phone)}>{svc.phone}</a>
-                    </p>
+                    </ExplainText></p>
                   </div>
                 </div>
               ))}

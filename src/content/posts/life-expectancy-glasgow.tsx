@@ -116,7 +116,7 @@ export default function Post() {
         columns={["Fifth of Glasgow", "Men", "Women"]}
         align={["left", "right", "right"]}
         rows={fifths.map((row) => [fifthLabel(row.fifth), years(row.men), years(row.women)])}
-        caption="Each fifth is 20% of Glasgow's own neighbourhoods, ranked by the Scottish Index of Multiple Deprivation. Five year period, published by NRS in March 2026."
+        caption="Each fifth is 20% of Glasgow's own neighbourhoods, ranked by the Scottish Index of Multiple Deprivation. Five year period, published by NRS in December 2026."
       />
       <P>
         So where you live in Glasgow matters far more for how long you live than whether you live in
@@ -153,7 +153,7 @@ export default function Post() {
 
       <H2 id="at-65">At 65</H2>
       <P>
-        The gap doesn&apos;t close later in life. A Glasgow man who reaches 65 can expect about{" "}
+        A gap remains at 65. A Glasgow man who reaches 65 can expect about{" "}
         {years(LE.at65.glasgow.men)} more years, against {years(LE.at65.scotland.men)} across
         Scotland. For women it&apos;s {years(LE.at65.glasgow.women)} against{" "}
         {years(LE.at65.scotland.women)}.

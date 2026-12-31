@@ -1,6 +1,6 @@
 /**
  * Social Security Scotland rates and contact details, as published on
- * mygov.scot and checked on 29 October 2026.
+ * mygov.scot. Scottish payment amounts checked against the published tables on 31 December 2026.
  *
  * The benefit guides, their quick answer boxes and the phone number page all
  * read from here, so an April uprating is changed once.

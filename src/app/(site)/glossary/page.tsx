@@ -5,9 +5,9 @@ import { site } from "@/lib/site";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
 export const metadata = meta({
-  title: "Poverty Terms in Scotland: Plain English Glossary",
+  title: "Scotland Counted Glossary | Benefits, housing, work and health",
   description:
-    "Poverty terms used in Scotland explained in plain English, including after housing costs, relative poverty, SIMD and percentage points.",
+    "Look up Scottish benefits, housing, health and work terms. Find plain English meanings for ADP, re-determination, a Notice to Leave and more.",
   path: "/glossary",
 });
 
@@ -37,15 +37,16 @@ export default function Glossary() {
 
       <Page>
         <PageHeader
+          updated="2026-12-31"
           eyebrow={`${terms.length} terms`}
-          title="Poverty terms in Scotland, explained"
-          lede="If the site has to use a technical word, it is explained here in ordinary language. Open the extra detail only if you want the exact definition."
+          title="Scottish terms in plain English"
+          lede="Tap a word with a dotted line to see what it means. You can also use Find on this page to look up a word or its initials."
           stat={{ value: String(terms.length), label: "words and phrases from the site, explained in ordinary language." }}
         />
 
         <ContentFrame>
           <div className="mt-9 grid gap-5 sm:grid-cols-2">
-          {terms.map((t) => (
+          {[...terms].sort((a, b) => a.term.localeCompare(b.term, "en-GB")).map((t) => (
             <article
               key={t.id}
               id={t.id}
@@ -78,7 +79,7 @@ export default function Glossary() {
 
         <CTA
           title="Now read the Glasgow record"
-          body="Every technical term on the site is tappable in context, so you never have to leave the page you are reading to find out what something means."
+          body="Tap the words with a dotted line for help as you read."
           href="/glasgow-poverty-statistics"
           cta="The Glasgow record"
           secondaryHref="/methods"

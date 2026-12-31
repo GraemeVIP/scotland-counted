@@ -1,3 +1,4 @@
+import { schoolRevision } from "@/components/ReviewStamp";
 import { notFound } from "next/navigation";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, SectionHead, CTA } from "@/components/Blocks";
@@ -28,10 +29,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const fullTitle = `${school.name}, ${councilName}: School Stats`;
   const shortTitle = `${school.name}: Scottish School Stats`;
   const title = fullTitle.length <= 58 ? fullTitle : shortTitle.length <= 58 ? shortTitle : school.name.slice(0, 58);
-  const rawDesc = `${school.name} in ${councilName}: 2025 pupil roll, class size, teacher ratio, SIMD context, HMIE code and 2026/27 term dates.`;
+  const rawDesc = `${school.name} in ${councilName}: school census figures where available, contact details, inspection links and 2026/27 term dates.`;
   return meta({
     title,
-    description: rawDesc.length <= 155 ? rawDesc : `${school.name} (${councilName}): official 2025 roll, class size, SIMD context, HMIE code and 2026/27 term dates.`,
+    description: rawDesc.length <= 155 ? rawDesc : `${school.name} (${councilName}): 2025 school census, inspection links and 2026/27 term dates.`,
     path: schoolPath(school.slug),
     type: "website",
   });
@@ -57,12 +58,12 @@ export default async function SchoolProfilePage({ params }: { params: Promise<{ 
   if (school.classSize !== null) {
     facts.push({
       value: String(school.classSize),
-      label: `average class size (Scotland primary average: ${scotlandSchoolTotals.avgPrimaryClassSize}).`,
+      label: `average class size.${scotlandSchoolTotals.avgPrimaryClassSize === null ? "" : " The mean across listed primary schools is " + scotlandSchoolTotals.avgPrimaryClassSize + "."}`,
     });
   } else if (school.ptr !== null) {
     facts.push({
       value: String(school.ptr),
-      label: `pupils per teacher (Scotland average: ${scotlandSchoolTotals.avgPtr}).`,
+      label: `pupils per teacher in the 2025 census.`,
     });
   }
   facts.push({
@@ -90,6 +91,7 @@ export default async function SchoolProfilePage({ params }: { params: Promise<{ 
       />
       <Page>
         <PageHeader
+          updated={schoolRevision}
           eyebrow={`${councilName} · ${school.sector} school`}
           title={school.name}
           lede={`${school.address}${school.postcode ? `, ${school.postcode}` : ""}. ${school.denom}.${school.nursery ? " Has a nursery class." : ""}${school.gaelic ? " Offers Gaelic learning." : ""}${school.specialUnit ? " Has an integrated special unit." : ""}`}
@@ -101,7 +103,7 @@ export default async function SchoolProfilePage({ params }: { params: Promise<{ 
             <section className="pb-10" aria-labelledby="stats-heading">
               <SectionHead eyebrow="2025 school census" title="Key school facts at a glance" className="mb-3" />
               <p className="mb-5 max-w-[68ch] text-[16px] text-[var(--ink-2)]">
-                These numbers come straight from the 2025 Scottish school census.
+                These figures come from the 2025 school census. The Scottish Government publishes individual school figures separately from the national totals.
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

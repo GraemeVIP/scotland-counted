@@ -1,3 +1,5 @@
+import { guides as adviceGuides } from "@/lib/casework/guides";
+import { guidePath, topicSlugs } from "@/lib/casework/topics";
 import { BIN_PATHS } from "@/lib/routeMap";
 import type { MetadataRoute } from "next";
 import { funding } from "@/lib/funding/guides";
@@ -37,18 +39,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: site.url, changeFrequency: "monthly", priority: 1, lastModified: seoRefresh },
     { url: `${site.url}/areas`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRelease },
     { url: `${site.url}/homes-and-energy`, changeFrequency: "weekly", priority: 0.95, images: [`${site.url}/images/editorial/homes-and-energy-scotland.webp`] },
-    { url: `${site.url}/money`, changeFrequency: "monthly", priority: 0.95, lastModified: seoRefresh },
+    { url: `${site.url}/money`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-31") },
     { url: `${site.url}/benefits`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/where-to-apply-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
-    { url: `${site.url}/benefit-or-crisis-grant-rejected-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
+    { url: `${site.url}/benefit-or-crisis-grant-rejected-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-31") },
     { url: `${site.url}/sight-loss-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
     { url: `${site.url}/disability-support-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
     { url: `${site.url}/struggling-right-now-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
     { url: `${site.url}/suicide-scotland-statistics-and-support`, changeFrequency: "monthly", priority: 0.9, lastModified: dataChecked },
-    { url: `${site.url}/nhs-scotland-waiting-times`, changeFrequency: "monthly", priority: 0.95, lastModified: dataChecked },
-    { url: `${site.url}/nhs-patient-rights-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: dataChecked },
-    { url: `${site.url}/schools`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-29") },
-    { url: `${site.url}/school-holidays-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-29") },
+    { url: `${site.url}/nhs-scotland-waiting-times`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-31") },
+    { url: `${site.url}/nhs-patient-rights-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-31") },
+    { url: `${site.url}/schools`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-31") },
+    { url: `${site.url}/school-holidays-scotland`, changeFrequency: "monthly", priority: 0.95, lastModified: new Date("2026-12-30") },
     { url: `${site.url}/school-costs-and-grants-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-29") },
     { url: `${site.url}/modern-studies-practice`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-29") },
     { url: `${site.url}/modern-studies-teaching-resources`, changeFrequency: "monthly", priority: 0.8 },
@@ -66,7 +68,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/local-guides`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/councils`, changeFrequency: "monthly", priority: 0.85, lastModified: seoRelease },
     { url: `${site.url}/who-decides`, changeFrequency: "monthly", priority: 0.9, lastModified: repositioning },
-    { url: `${site.url}/compare-areas`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-10-29") },
+    { url: `${site.url}/compare-areas`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-31") },
     { url: `${site.url}/best-place-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: seoRefresh },
     { url: `${site.url}/where-can-i-afford-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-16") },
     { url: `${site.url}/cheapest-place-to-live-in-scotland`, changeFrequency: "monthly", priority: 0.8, lastModified: seoRefresh },
@@ -81,12 +83,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/electricity-cost-calculator-scotland`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-14") },
     { url: `${site.url}/benefits-calculator/rules`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${site.url}/benefits-calculator`, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: new Date("2026-12-14") },
+    { url: `${site.url}/take-home-pay-calculator-scotland`, changeFrequency: "yearly", priority: 0.9, lastModified: new Date("2026-12-31") },
     {
       url: `${site.url}/tax-bands-scotland`,
       changeFrequency: "yearly",
       priority: 0.9,
-      lastModified: seoRefresh,
+      lastModified: new Date("2026-12-31"),
       images: [`${site.url}/images/editorial/tax-bands-scotland-2026-27.webp`],
     },
     {
@@ -141,7 +143,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/scottish-budget-2027-28`,
       changeFrequency: "weekly",
       priority: 0.95,
-      lastModified: spikeRelease,
+      lastModified: new Date("2026-12-31"),
       images: [`${site.url}/images/editorial/scottish-budget-2027-28-holyrood.webp`],
     },
     {
@@ -177,19 +179,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${site.url}/solutions-to-poverty-in-scotland`, changeFrequency: "monthly", priority: 0.85, lastModified: seoRelease },
     { url: `${site.url}/who-is-responsible-for-poverty-in-scotland`, changeFrequency: "monthly", priority: 0.85, lastModified: seoRelease },
     { url: `${site.url}/glasgow-poverty-statistics`, changeFrequency: "monthly", priority: 0.75, lastModified: seoRelease },
-    { url: `${site.url}/why-poverty-is-worse-in-glasgow`, changeFrequency: "yearly", priority: 0.75, lastModified: seoRelease },
+    { url: `${site.url}/why-poverty-is-worse-in-glasgow`, changeFrequency: "yearly", priority: 0.75, lastModified: new Date("2026-12-31") },
     { url: `${site.url}/press`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/updates`, changeFrequency: "weekly", priority: 0.6 },
     { url: `${site.url}/methods`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${site.url}/glossary`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${site.url}/data`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${site.url}/about`, changeFrequency: "monthly", priority: 0.6, lastModified: seoRefresh },
-    { url: `${site.url}/advice`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-20T00:00:00Z") },
+    { url: `${site.url}/advice`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2026-12-31") },
+    ...topicSlugs.map(slug => ({
+      url: site.url + guidePath(slug), changeFrequency: "monthly" as const,
+      priority: 0.8, lastModified: new Date(adviceGuides[slug].updated),
+    })),
     { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/corrections`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/accessibility`, changeFrequency: "yearly", priority: 0.3, lastModified: repositioning },
     { url: `${site.url}/for-organisations`, changeFrequency: "monthly", priority: 0.6, lastModified: new Date("2026-10-13T00:00:00Z") },
-    { url: `${site.url}/privacy`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${site.url}/privacy`, changeFrequency: "yearly", priority: 0.3, lastModified: new Date("2026-12-31") },
   ];
 
   const indicatorPages: MetadataRoute.Sitemap = [
@@ -290,14 +296,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${site.url}${councilSchoolsPath(c.slug)}`,
     changeFrequency: "monthly" as const,
     priority: 0.85,
-    lastModified: new Date("2026-12-29"),
+    lastModified: new Date("2026-12-31"),
   }));
 
   const individualSchoolPages: MetadataRoute.Sitemap = scottishSchools.map((s) => ({
     url: `${site.url}${schoolPath(s.slug)}`,
     changeFrequency: "yearly" as const,
     priority: 0.65,
-    lastModified: new Date("2026-12-29"),
+    lastModified: new Date("2026-12-31"),
   }));
 
   const categoryPages: MetadataRoute.Sitemap = postCategories

@@ -1,3 +1,4 @@
+import { schoolRevision } from "@/components/ReviewStamp";
 import { notFound } from "next/navigation";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, SectionHead, CTA } from "@/components/Blocks";
@@ -67,9 +68,10 @@ export default async function CouncilSchoolsPage({ params }: { params: Promise<{
       />
       <Page>
         <PageHeader
+          updated={schoolRevision}
           eyebrow={`${summary.name} schools`}
           title={`Schools in ${summary.name}: all ${summary.total} state schools`}
-          lede={`View all ${summary.primary} primary, ${summary.secondary} secondary and ${summary.special} special schools in ${summary.name}. All data is from the 2025 census.`}
+          lede={`View all ${summary.primary} primary, ${summary.secondary} secondary and ${summary.special} special schools in ${summary.name}. School statistics use the 2025 census. The directory uses the October 2026 school list.`}
           panel={
             <HeaderFacts
               items={[
@@ -80,7 +82,7 @@ export default async function CouncilSchoolsPage({ params }: { params: Promise<{
                 },
                 {
                   value: summary.avgPtr !== null ? String(summary.avgPtr) : "n/a",
-                  label: "mean pupils per teacher.",
+                  label: "mean of published school ratios, in pupils per teacher.",
                 },
               ]}
             />

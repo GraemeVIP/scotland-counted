@@ -66,7 +66,7 @@ export default function Post() {
         the water charges included.
       </P>
 
-      <GuideAdvice question="Does the band on your bill look wrong?">
+      <GuideAdvice guide="council-tax-disputes-scotland" question="Does the band on your bill look wrong?">
         We can help you compare it with the official list and work out who to contact.
       </GuideAdvice>
 

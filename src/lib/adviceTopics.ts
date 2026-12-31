@@ -39,11 +39,14 @@ export function adviceTopic(path: string) {
 
 // Immediate support and emergency contacts must come first on these pages.
 export function skipAdvicePromotion(path: string) {
-  return ["/benefits-calculator", "/advice", "/suicide-scotland-statistics-and-support", "/struggling-right-now-scotland"].includes(path);
+  return path.startsWith("/advice/") || ["/benefits-calculator", "/advice", "/suicide-scotland-statistics-and-support", "/struggling-right-now-scotland"].includes(path);
 }
 
 // These guides have a prompt beside the relevant step instead of a second panel at the end.
 export const inlineAdvicePaths = new Set([
+  "/nhs-patient-rights-scotland",
+  "/benefit-or-crisis-grant-rejected-scotland",
+  "/adult-disability-payment-phone-number",
   "/crisis-grant-scotland",
   "/100-energy-payment-scotland",
   "/winter-fuel-payment-scotland",

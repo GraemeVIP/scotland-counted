@@ -37,6 +37,8 @@
 
   /* Night: the footer, dark slabs and anything that stays dark in both themes */
   --deep: #04112f;
+  --advice-navy: #082459;
+  --advice-gold: #ffdb87;
   --deep-2: #0a1d4a;
   --deep-ink: #ffffff;
   --deep-muted: #b4c2de;
@@ -659,12 +661,15 @@
      wider than the whole column. */
   .gl-word {
     white-space: nowrap;
+    max-width: 100%;
   }
   .gl-word > button.gl {
     white-space: normal;
   }
 
   button.gl {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font: inherit;
     color: inherit;
     background: none;
@@ -680,6 +685,10 @@
   button.gl[aria-expanded="true"] {
     border-bottom-style: solid;
     background: var(--brand-wash);
+  }
+
+  :is(.answer-box, .saltire-hero, .tile-blue) button.gl {
+    border-color: var(--hero-muted);
   }
 
   .glossbox {

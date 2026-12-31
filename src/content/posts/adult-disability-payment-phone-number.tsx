@@ -1,3 +1,4 @@
+import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Prose, Lead, P, H2, UL, LI, Aside, PostCTA } from "@/components/Prose";
 import { GuideTable } from "@/components/GuideTable";
@@ -52,6 +53,9 @@ export default function Post() {
         <Link href="/adult-disability-payment">adult disability payment</Link> page.
       </P>
 
+      <GuideAdvice guide="adp-redetermination" question="Calling about an ADP decision you disagree with?">
+        We can check the reasons, help you put the evidence in order and ask Social Security Scotland to look again.
+      </GuideAdvice>
       <Aside title="Is that call really from them?">
         <p>
           Social Security Scotland will never phone you to take a payment. If you&apos;re not sure a

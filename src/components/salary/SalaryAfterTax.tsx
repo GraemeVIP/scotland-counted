@@ -1,3 +1,4 @@
+import ReviewStamp, { taxReview } from "@/components/ReviewStamp";
 import Link from "@/components/IntentLink";
 import { Page } from "@/components/Blocks";
 import Faq from "@/components/Faq";
@@ -101,6 +102,7 @@ export function SalaryAfterTax({ amount }: { amount: number }) {
             <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
               {amount} after tax Scotland: what you take home
             </h1>
+            <ReviewStamp review={taxReview} />
             <p className="lede mt-6 max-w-[60ch]">
               On {pretty} a year in Scotland you take home {money(scotland.net)} after income tax and
               National Insurance. We have done the sums on Scotland&rsquo;s own tax bands, so you don&rsquo;t have to.
@@ -300,6 +302,7 @@ export function SalaryHub() {
             <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
               Salary after tax Scotland: take home pay for every salary
             </h1>
+            <ReviewStamp review={taxReview} />
             <p className="lede mt-6 max-w-[60ch]">
               What you actually keep on every common salary, worked out on Scotland&rsquo;s six income tax bands and
               National Insurance. Pick yours for the full breakdown, or enter any figure in the{" "}

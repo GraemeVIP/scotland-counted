@@ -6,7 +6,7 @@
  * comes from the shared tax engine, so nothing here repeats a rate. What is
  * new here is local: ONS earnings by council and ONS rents by rental area.
  *
- * Checked on 29 October 2026.
+ * Wage rates and monthly rents checked on 31 December 2026.
  */
 
 import { calculate } from "@/lib/tax/engine";
@@ -138,19 +138,20 @@ export function asheCouncil(slug: string) {
 }
 
 /**
- * ONS Price Index of Private Rents, released 21 October 2026, figures for
- * September 2026. Scotland is published by Broad Rental Market Area, not by
+ * ONS Price Index of Private Rents, released 16 December 2026, figures for
+ * November 2026. Scotland is published by Broad Rental Market Area, not by
  * council. Scottish rents here are mostly advertised new lets, so they show
  * what someone moving now would pay.
  */
 export const PRIVATE_RENTS = {
-  month: "September 2026",
-  released: "21 October 2026",
+  month: "November 2026",
+  released: "16 December 2026",
   source: {
     publisher: "ONS",
     url: "https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
   },
-  scotland: { oneBed: 702, oneBedChangePct: 2.5, all: 1011, allChangePct: 0.7 },
+  uk: { all: 1415, allChangePct: 3.6 },
+  scotland: { oneBed: 706, oneBedChangePct: 2.0, all: 1017, allChangePct: 0.5 },
 };
 
 export type CitySlug = "glasgow-city" | "city-of-edinburgh" | "aberdeen-city" | "dundee-city";
@@ -185,7 +186,7 @@ export const CITY_PAY: Record<CitySlug, CityPay> = {
     name: "Glasgow",
     path: "/minimum-wage-in-glasgow-scotland",
     rentArea: "Greater Glasgow",
-    rent: { oneBed: 845, oneBedChangePct: 3.0, all: 1266, allChangePct: 1.1 },
+    rent: { oneBed: 848, oneBedChangePct: 2.2, all: 1265, allChangePct: 0.3 },
     jobs: { count: 429000, hourlyP10: 13.32, hourlyP20: 14.37, hourlyMedian: 20.61, fullTimeAnnual: 42573, fullTimeWeekly: 838.2 },
   },
   "city-of-edinburgh": {
@@ -193,7 +194,7 @@ export const CITY_PAY: Record<CitySlug, CityPay> = {
     name: "Edinburgh",
     path: "/minimum-wage-in-edinburgh-scotland",
     rentArea: "Lothian",
-    rent: { oneBed: 1036, oneBedChangePct: 3.1, all: 1411, allChangePct: 1.0 },
+    rent: { oneBed: 1038, oneBedChangePct: 1.9, all: 1408, allChangePct: -0.3 },
     jobs: { count: 387000, hourlyP10: 13.69, hourlyP20: 15.18, hourlyMedian: 22.26, fullTimeAnnual: 44574, fullTimeWeekly: 871.5 },
   },
   "aberdeen-city": {
@@ -201,7 +202,7 @@ export const CITY_PAY: Record<CitySlug, CityPay> = {
     name: "Aberdeen",
     path: "/minimum-wage-aberdeen",
     rentArea: "Aberdeen and Shire",
-    rent: { oneBed: 602, oneBedChangePct: 0.9, all: 844, allChangePct: -1.2 },
+    rent: { oneBed: 603, oneBedChangePct: 0.4, all: 840, allChangePct: -1.9 },
     jobs: { count: 201000, hourlyP10: 13.9, hourlyP20: 15.53, hourlyMedian: 23.17, fullTimeAnnual: 45696, fullTimeWeekly: 963.1 },
   },
   "dundee-city": {
@@ -209,7 +210,7 @@ export const CITY_PAY: Record<CitySlug, CityPay> = {
     name: "Dundee",
     path: "/minimum-wage-dundee",
     rentArea: "Dundee and Angus",
-    rent: { oneBed: 573, oneBedChangePct: 1.9, all: 826, allChangePct: 0.8 },
+    rent: { oneBed: 574, oneBedChangePct: 2.4, all: 828, allChangePct: 1.4 },
     jobs: { count: 86000, hourlyP10: 13.4, hourlyP20: 14.35, hourlyMedian: 19.66, fullTimeAnnual: 39379, fullTimeWeekly: 790.7 },
   },
 };

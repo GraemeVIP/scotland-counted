@@ -12,6 +12,9 @@ export default function Post() {
         low income. One around the birth, one when your child is two or three, and one when they
         start school. You don&apos;t pay any of it back, and you can spend it on whatever you need.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>From 1 April 2027 the Pregnancy and Baby Payment would rise to £824.55 for a first child and normally £412.30 for a later child. Early Learning and School Age payments would each rise to £343.55. From 5 April the <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/4/">Best Start Foods rates</a> would be £23.20 or £46.40 every four weeks. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/3/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <H2 id="amounts">How much the best start grant is</H2>
       <GuideTable

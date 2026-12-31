@@ -94,7 +94,7 @@ export default function Post() {
           {
             value: `${(menEast - menWest).toFixed(1)} years`,
             label: "longer life for men in East Dunbartonshire",
-            note: `${menEast.toFixed(1)} against ${menWest.toFixed(1)} years · 2022 to 2024`,
+            note: `${menEast.toFixed(1)} against ${menWest.toFixed(1)} years · ${metricById("life_men")?.period}`,
           },
           {
             value: `${NEIGHBOURHOODS.east.mostDeprived} vs ${NEIGHBOURHOODS.west.mostDeprived}`,

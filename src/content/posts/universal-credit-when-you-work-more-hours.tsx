@@ -41,7 +41,7 @@ export default function Post() {
       <Lead>
         There is no limit to how many hours you can work on Universal Credit. Your payment is
         worked out again each month from your take home pay, and it normally falls by 55p for each
-        extra £1 you earn, so more hours always raise your total income. If earnings rise far
+        extra £1 you earn, so each extra pound of take home pay usually leaves you 45p better off while the taper applies, before any extra costs. If earnings rise far
         enough, the award reaches zero.
       </Lead>
 
@@ -50,7 +50,7 @@ export default function Post() {
       <H2 id="short-answer">The short answer</H2>
       <P>
         Universal Credit can be paid when you are unemployed, working a few hours or working full
-        time. More earnings always increase total income, but Universal Credit normally falls by
+        time. While the earnings taper applies, Universal Credit normally falls by
         55p for each extra £1 counted. The household keeps the wage and receives a smaller benefit
         payment.
       </P>
@@ -134,7 +134,7 @@ export default function Post() {
         </LI>
       </UL>
 
-      <GuideAdvice question="Do your Universal Credit figures look different?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Do your Universal Credit figures look different?">
         We can help you compare your pay dates with the dates on your statement and check what changed.
       </GuideAdvice>
 

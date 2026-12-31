@@ -7,7 +7,7 @@ import CrisisGrantDraft from "./CrisisGrantDraft";
 import CrisisGrantEmail from "./CrisisGrantEmail";
 import styles from "./CrisisGrantCheck.module.css";
 import CrisisGrantScore from "./CrisisGrantScore";
-import { G } from "@/components/Glossary";
+import { G, ExplainText } from "@/components/Glossary";
 import {
   checkCrisisGrant,
   emptyCrisisGrantAnswers,
@@ -51,7 +51,7 @@ function Question({
     return (
       <fieldset id={`grant-${field}`} className="min-w-0 scroll-mt-4 space-y-2">
         <legend className="text-base font-semibold leading-snug">{label}</legend>
-        {hint && <p className={captionClass}>{hint}</p>}
+        {hint && <p className={captionClass}><ExplainText>{hint}</ExplainText></p>}
         <div className="grid grid-cols-3 gap-2">
           {options.map((item) => (
             <label key={item.value} className="relative cursor-pointer">
@@ -159,8 +159,8 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
         {check && check.status !== "fits" && (
           <div className="border-l-4 border-[var(--action-text)] bg-[var(--surface-2)] px-3 py-2 text-[15px] leading-relaxed" role="status">
             <strong>{check.status === "rule" ? "What could qualify" : "What to explain"}</strong>
-            <p>{check.detail}</p>
-            <p className="mt-1">{check.action}</p>
+            <p><ExplainText>{check.detail}</ExplainText></p>
+            <p className="mt-1"><ExplainText>{check.action}</ExplainText></p>
           </div>
         )}
       </div>
@@ -308,7 +308,7 @@ export default function CrisisGrantCheck({ guide = false }: { guide?: boolean })
               <p className={captionClass}>
                 2026/27 guide figure for these answers: <strong>{pounds.format(result.incomeGuide.threshold / 100)} a month</strong>.
                 The tables assume adults are at least 25. The rent figures assume private rent at the full
-                <G t="lha"> Local Housing Allowance</G> rate. The council can look at your own case.
+                {" "}<G t="local-housing-allowance">Local Housing Allowance</G> rate. The council can look at your own case.
               </p>
             )}
             {pick("publicFundsRestriction", "Do immigration rules limit your access to public funds?", [

@@ -19,7 +19,7 @@ const HERO_IMAGE = {
 };
 
 const PUBLISHED_ISO = "2026-11-21";
-const MODIFIED_ISO = "2026-12-03";
+const MODIFIED_ISO = "2026-12-31";
 
 export const metadata = meta({
   title: "Scottish Budget 2027/28: Draft Tax Bands & Benefits",
@@ -59,7 +59,7 @@ const WATCHLIST_TABLE = [
   ],
   [
     "Scottish Child Payment & benefits uprating",
-    "The draft plans a total £40 weekly Scottish Child Payment for eligible children under one from October 2027.",
+    "The proposed Scottish Child Payment is £29.20 a week from April 2027, with a total of £40 for eligible children under one from October 2027.",
     "Low income families, disabled people and unpaid carers",
   ],
   [
@@ -86,12 +86,12 @@ const FAQ = [
     a: "The 2027/28 Scottish Budget was presented to the Scottish Parliament on Thursday 3 December 2026 by Deputy First Minister and Finance Secretary Jenny Gilruth. The Scottish Fiscal Commission published its independent forecasts on the same day.",
   },
   {
-    q: "Will Scottish income tax rates or bands change in the 3 December 2026 Budget?",
+    q: "What did the draft Scottish Budget propose for income tax in 2027/28?",
     a: "The draft keeps the current rates on wages. The starter band would extend to £16,676 and the basic band to £30,117. The 42% higher rate would still start at £43,663. MSPs vote on Scottish income tax in a separate resolution.",
   },
   {
     q: "When will Scotland apply the £100 energy credit?",
-    a: "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction, and North Ayrshire aims to add it in December 2026. Check your council for its timetable.",
+    a: "Scotland has announced a £100 credit to eligible households' council tax accounts. It covers bands A to D and bands E to H if you get Council Tax Reduction, and payment dates vary by council. Check your council for its timetable.",
   },
   {
     q: "Does the Scottish Budget set my council tax bill for 2027/28?",
@@ -144,7 +144,7 @@ export default function ScottishBudgetPage() {
 
       <Page>
         <PageHeader
-          eyebrow="Holyrood · Published 21 November 2026 · Last updated 3 December 2026"
+          eyebrow="Holyrood · Published 21 November 2026 · Last updated 31 December 2026"
           title="Scottish Budget 2027/28: what the draft means for your money"
           lede="The Scottish Government published its draft Budget on 3 December 2026. The 42% income tax threshold would stay put, while the starter and basic bands would widen. Here is what the proposals mean for wages, benefits and bills."
           panel={
@@ -181,7 +181,7 @@ export default function ScottishBudgetPage() {
                 { label: "Tax changes start", value: "6 April 2027 (2027/28 tax year)" },
                 { label: "Draft higher rate (42%)", value: "Still starts at £43,663" },
               ],
-              asOf: "Checked 3 December 2026 · Scottish Government & Scottish Parliament",
+              asOf: "Draft Budget published 3 December 2026",
               source: {
                 publisher: "Scottish Government Budget hub",
                 url: "https://www.gov.scot/budget/",
@@ -281,7 +281,7 @@ export default function ScottishBudgetPage() {
               Reduction. The <a href="https://www.gov.scot/publications/scottish-budget-2027-2028-distributional-analysis/pages/4/">Budget analysis</a>{" "}
               gave January 2027 as the start, but{" "}
               <a href="https://www.north-ayrshire.gov.uk/news/100-payment-to-help-with-energy-costs">North Ayrshire Council</a>{" "}
-              aims to add the credit in December 2026 without an application. Check your council for its timetable.
+              set out its plans for a December credit without an application. Check your council for its timetable.
             </p>
             <p>
               If you are on a low income today, you can still claim existing help:

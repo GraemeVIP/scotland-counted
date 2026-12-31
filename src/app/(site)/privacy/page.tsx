@@ -1,3 +1,4 @@
+import { ExplainText } from "@/components/ExplainServer";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, InShort, SectionHead } from "@/components/Blocks";
 import { meta } from "@/lib/seo";
@@ -45,6 +46,7 @@ export default function Privacy() {
 
       <Page>
         <PageHeader
+          updated="2026-12-31"
           eyebrow="What happens to your information"
           title="Privacy"
           lede={
@@ -55,21 +57,21 @@ export default function Privacy() {
         />
 
         <InShort expert={false}>
-          <p>
+          <p><ExplainText>
             <strong>
               {ANALYTICS_ON
                 ? `Vercel Web Analytics counts visits without cookies.${GA4_ON ? " Google Analytics only starts if you accept its cookies." : ""}${CLARITY_ON ? " Microsoft Clarity runs without cookies until you accept its cookies." : ""}`
                 : "No visit tools are running."}
             </strong>{" "}
             Your sums and drafts stay on your own device unless you send them.
-          </p>
-          <p>
+          </ExplainText></p>
+          <p><ExplainText>
             Postcodes go to lookup tools to find your area, MP and MSPs. Your tab holds a
             postcode only until the email tool reads it. Sum tools run inside your browser.
-          </p>
-          <p>
+          </ExplainText></p>
+          <p><ExplainText>
             We have no login accounts. Signing up for The Count is optional. Sending a question does not add you to the list.
-          </p>
+          </ExplainText></p>
         </InShort>
 
         <ContentFrame as="section" className="pt-16 sm:pt-20">
@@ -79,7 +81,15 @@ export default function Privacy() {
             {[
               {
                 t: "Asking for advice",
-                b: "Whether you tell us your name or stay anonymous is entirely up to you. We don’t verify your identity. If you prefer to use a different name, that’s fine too. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, chosen topics and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox. We keep a daily count of requests accepted by Web3Forms. The count contains no details of your enquiry." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
+                b: "You can ask for advice without giving your name. Please keep your first message brief and leave out private documents, medical details and account numbers. We need a working email address to reply. Web3Forms receives your message over an encrypted connection and sends your question, type of help, any topics, organisation and deadline you provide and reply address to our inbox. We treat your enquiry in confidence and won’t publish it. Web3Forms may record your IP address and browser details for delivery and spam checks. It stores an encrypted copy of your submission for three years by default. This is separate from the emails in our inbox. We keep a daily count of requests accepted by Web3Forms. The count contains no details of your enquiry." + (GA4_ON ? " If you allow visit counts, we count advice links seen and clicked, form starts, use of the topic picker, errors and successful requests. We don’t send Google Analytics your question, selected topics, email address or reference." : ""),
+              },
+              {
+                t: "Taking up your case",
+                b: "We’ll agree what we can do in writing before acting. We need permission covering the organisation, what we may discuss and how long we can act. Some organisations need their own form. You can withdraw permission by replying to us. We keep the correspondence in our private mailbox. We use a separate private register for your reference, deadlines, agreed actions, permissions and results. We use totals to report our work. We won’t use your case in a story without separate permission.",
+              },
+              {
+                t: "Drafting a letter",
+                b: "The advice guides prepare your draft on your device. We count starts and copies or downloads in daily totals without sending the text, dates, answers or a personal identifier to the counter. You decide whether to save or send your draft.",
               },
               {
                 t: "Using the contact form",
@@ -113,7 +123,7 @@ export default function Privacy() {
                 style={{ boxShadow: "var(--shadow-1)" }}
               >
                 <p className="ui text-[17px] font-[600]">{row.t}</p>
-                <p className="mt-2.5 text-[16px] leading-[1.6] text-[var(--ink-2)]">{row.b}</p>
+                <p className="mt-2.5 text-[16px] leading-[1.6] text-[var(--ink-2)]"><ExplainText>{row.b}</ExplainText></p>
               </div>
             ))}
           </div>
@@ -126,7 +136,7 @@ export default function Privacy() {
               title="How visits are measured"
             />
             <div className="mt-7 grid gap-4 max-w-[1000px]">
-              <p className="text-[17px] leading-[1.65] text-[var(--ink-2)] max-w-[68ch]">
+              <p className="text-[17px] leading-[1.65] text-[var(--ink-2)] max-w-[68ch]"><ExplainText>
                 {toolList} show which pages help most. Vercel Web Analytics does not use cookies. {GA4_ON && "Google Analytics starts after you agree. "}
                 {CLARITY_ON && "Microsoft Clarity runs without cookies until then. "}
                 {(GA4_ON || CLARITY_ON) && <>Change your pick anytime using{" "}
@@ -134,10 +144,10 @@ export default function Privacy() {
                   Cookie settings
                 </CookieSettingsButton>
                 .</>}
-              </p>
+              </ExplainText></p>
 
               <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-6 py-6">
-                <p className="ui text-[15px] font-[600] mb-3">What they record</p>
+                <p className="ui text-[15px] font-[600] mb-3"><ExplainText>What they record</ExplainText></p>
                 <ul className="grid gap-2.5">
                   {[
                     "Which pages you visit, your rough area, and where you came from.",
@@ -163,7 +173,7 @@ export default function Privacy() {
               </div>
 
               <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface-2)] px-6 py-6">
-                <p className="ui text-[15px] font-[600] mb-3">How to turn it off</p>
+                <p className="ui text-[15px] font-[600] mb-3"><ExplainText>How to turn it off</ExplainText></p>
                 <ul className="grid gap-2.5 text-[16.5px] leading-[1.6] text-[var(--ink-2)]">
                   <li>
                     Use tracking protection in your browser or a content blocker to block visit tools.
@@ -189,9 +199,9 @@ export default function Privacy() {
                 </ul>
               </div>
 
-              <p className="text-[15.5px] leading-[1.55] text-[var(--muted)] max-w-[68ch]">
+              <p className="text-[15.5px] leading-[1.55] text-[var(--muted)] max-w-[68ch]"><ExplainText>
                 Vercel Web Analytics counts visits without identifying you. Nothing is sold.
-              </p>
+              </ExplainText></p>
             </div>
           </ContentFrame>
         )}
@@ -229,10 +239,10 @@ export default function Privacy() {
 
         <ContentFrame as="section" className="pt-16 sm:pt-20">
           <SectionHead eyebrow="Who else is involved" title="The services this site uses" />
-          <p className="mt-6 max-w-[62ch] text-[18px] leading-[1.6] text-[var(--ink-2)]">
+          <p className="mt-6 max-w-[62ch] text-[18px] leading-[1.6] text-[var(--ink-2)]"><ExplainText>
             A handful of other companies are involved in making the site work. None of them are
             given anything about you beyond what is needed for the job described.
-          </p>
+          </ExplainText></p>
 
           <div className="mt-8 overflow-x-auto rounded-[var(--r-m)] border border-[var(--rule)]">
             <table className="w-full border-collapse text-[15.5px]">
@@ -252,7 +262,7 @@ export default function Privacy() {
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
                   ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for The Count to our inbox", "For advice, your email address, question and any topics you select. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for The Count to our inbox", "For advice, your email address, question, type of help and any topics, organisation or deadline you provide. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],
@@ -280,38 +290,38 @@ export default function Privacy() {
           <SectionHead eyebrow="Your rights" title="Asking for your information back, or gone" />
           <div className="mt-6 grid gap-x-14 gap-y-5 lg:grid-cols-2">
             <div className="space-y-4 text-[17px] leading-[1.6] text-[var(--ink-2)]">
-              <p>
+              <p><ExplainText>
                 Under UK data protection law you can ask what is held about you, ask for it to be
                 corrected, and ask for it to be deleted, for example any message you sent through
                 the <Link href="/contact">contact page</Link>.
-              </p>
-              <p>
+              </ExplainText></p>
+              <p><ExplainText>
                 You can also use the contact page to ask us to remove your address from The Count.
-              </p>
+              </ExplainText></p>
             </div>
             <div className="space-y-4 text-[17px] leading-[1.6] text-[var(--ink-2)]">
-              <p>
+              <p><ExplainText>
                 Read more about how the site works on the <Link href="/about">about page</Link> and{" "}
                 <Link href="/methods">methods page</Link>.
-              </p>
-              <p>
+              </ExplainText></p>
+              <p><ExplainText>
                 If you have concerns about privacy or data rights in the UK you can check guidance
                 from the Information Commissioner&apos;s Office at{" "}
                 <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">
                   ico.org.uk
                 </a>
                 .
-              </p>
+              </ExplainText></p>
             </div>
           </div>
         </ContentFrame>
 
         <ContentFrame as="section" className="mt-16 border-t-2 border-[var(--ink)] pt-8">
-          <p className="max-w-[70ch] text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
+          <p className="max-w-[70ch] text-[15.5px] leading-[1.6] text-[var(--ink-2)]"><ExplainText>
             {site.name} is run independently on a non profit basis. Every figure links to
             its official source, and any updates are logged on the{" "}
             <Link href="/corrections">corrections page</Link>.
-          </p>
+          </ExplainText></p>
         </ContentFrame>
       </Page>
     </>

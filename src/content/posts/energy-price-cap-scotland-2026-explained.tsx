@@ -330,8 +330,7 @@ export default function Post() {
         <LI>
           <strong>£100 off your council tax:</strong> Scotland has announced a one-off{" "}
           <Link href="/100-energy-payment-scotland">£100 council tax credit</Link> for bands A to D
-          and for bands E to H if you get Council Tax Reduction. Scotland has not announced a date
-          for the credit. The January start date announced for England does not apply here.
+          and for bands E to H if you get Council Tax Reduction. Each council has its own timetable. Check your council’s payment date and whether the money comes off your bill or goes into your bank.
         </LI>
         <LI>
           <strong>Scottish winter heating benefits:</strong> Check the{" "}

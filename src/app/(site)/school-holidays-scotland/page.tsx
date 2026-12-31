@@ -50,6 +50,7 @@ export default function SchoolHolidaysPage() {
       />
       <Page>
         <PageHeader
+          updated="2026-12-30"
           eyebrow="2026/27 term dates"
           title="Scotland school holidays 2026/27 and term dates"
           lede="Each of Scotland's 32 councils sets its own school dates. Put in your postcode to check January return, Easter 2027, summer breaks and each in service day."

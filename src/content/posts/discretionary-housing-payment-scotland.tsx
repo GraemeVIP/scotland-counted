@@ -90,7 +90,7 @@ export default function Post() {
         ask a welfare rights adviser, housing officer or Citizens Advice to help with the form.
       </P>
 
-      <GuideAdvice question="Need help explaining the gap in your rent?">
+      <GuideAdvice guide="rent-arrears-scotland" question="Need help explaining the gap in your rent?">
         We can help you set out what you pay, what you get and why you need extra help from your council.
       </GuideAdvice>
 

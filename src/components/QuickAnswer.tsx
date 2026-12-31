@@ -1,3 +1,4 @@
+import { ExplainText } from "@/components/ExplainServer";
 import Link from "@/components/IntentLink";
 
 export type QuickAnswerData = {
@@ -49,11 +50,11 @@ export default function QuickAnswer({ answer, className = "" }: { answer: QuickA
               >
                 {answer.value}
               </span>
-              {answer.unit && <span className="text-[17px] text-[var(--hero-muted)]">{answer.unit}</span>}
+              {answer.unit && <span className="text-[17px] text-[var(--hero-muted)]"><ExplainText>{answer.unit}</ExplainText></span>}
             </p>
           )}
           <p className={`answer-detail max-w-[52ch] text-[17px] leading-[1.55] ${answer.value ? "mt-4" : "mt-3 text-[19px] text-white"}`}>
-            {answer.detail}
+            <ExplainText>{answer.detail}</ExplainText>
           </p>
         </div>
         {answer.rows && answer.rows.length > 0 && (
@@ -63,7 +64,7 @@ export default function QuickAnswer({ answer, className = "" }: { answer: QuickA
                 <dt className="text-[15px] text-[var(--hero-muted)]">{row.label}</dt>
                 {/* Right aligned even when it wraps, so a long value lines up with the short ones above and below. */}
                 <dd className="m-0 text-left text-[16px] sm:text-right font-[600] leading-[1.4] tnum text-white [text-wrap:balance]">
-                  {row.value}
+                  <ExplainText>{row.value}</ExplainText>
                 </dd>
               </div>
             ))}

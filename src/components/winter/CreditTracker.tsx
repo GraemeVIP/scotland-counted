@@ -96,7 +96,7 @@ function Payment({ area, result }: { area: Area; result?: Result }) {
       </details>
     </>}
     <CouncilLinks area={area} />
-    <p><a href={creditSource}>Scottish Government rules</a> · Checked {creditChecked}</p>
+    <p><a href={creditSource}>Scottish Government rules</a> · Council details last checked {area.checked ?? creditChecked}</p>
     <p>Only the council name goes in the link. Your postcode and answers stay out of it.</p>
     <SharePage key={area.slug} title={`£100 energy payment in ${area.name}`}
       text={`Here’s what we know about the £100 payment in ${area.name}.`}
@@ -238,7 +238,7 @@ export default function CreditTracker() {
       ? <div className={s.result}><strong>{area.name}</strong>{step.kind === "student" && <p>{step.reason}</p>}<p>If the council’s records have changed, ask it to check the position on 30 November 2026.</p><CouncilLinks area={area} /></div>
       : <Payment key={area.slug + (question ? "general" : step.kind ?? step.verdict)} area={area} result={question ? undefined : step} />)}
     <details><summary>Compare all 32 councils</summary>
-      <p>Checked {creditChecked}. Select a council above for payment and refund details. A missing date doesn’t mean you’ve missed out.</p>
+      <p>Full list checked {creditChecked}. Western Isles updated 31 December 2026. Select a council above for payment and refund details. A missing date doesn’t mean you’ve missed out.</p>
       <ul className={s.list}>{areas.map(a => <li key={a.slug}><b>{a.name}</b> · {a.timing ?? "No payment date verified"}
         {a.note && <p>{a.note}</p>}{a.paid && <p><b>Already paid?</b> {a.paid}</p>}
         {a.exempt && <p><b>Eligible exempt homes</b> {a.exempt}</p>}

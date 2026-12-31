@@ -1,3 +1,4 @@
+import { schoolRevision } from "@/components/ReviewStamp";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, SectionHead, CTA } from "@/components/Blocks";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -33,6 +34,7 @@ export default function SchoolsHubPage() {
       />
       <Page>
         <PageHeader
+          updated={schoolRevision}
           eyebrow="Schools in Scotland"
           title="Schools in Scotland: finder, term dates and grants"
           lede="Look up all 2,419 state schools in Scotland. Check 2026/27 term dates. See which grants you can claim. Revise for Modern Studies with free tools."
@@ -61,7 +63,7 @@ export default function SchoolsHubPage() {
             <section id="school-finder" className="pb-12 scroll-mt-24" aria-labelledby="finder-heading">
               <SectionHead eyebrow="Scottish School Finder" title="Find a school by postcode, name or council" className="mb-3" />
               <p className="mb-5 max-w-[68ch] text-[16px] text-[var(--ink-2)]">
-                Every open state school in Scotland is here. Check class size, pupil roll, staff count and local area facts.
+                Find schools on the October 2026 list. Individual school figures come from the 2025 census.
               </p>
               <SchoolFinderClient councils={councilOptions} />
             </section>

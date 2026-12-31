@@ -1,5 +1,6 @@
 "use client";
 
+import { ExplainText } from "@/components/Glossary";
 import { useState, type CSSProperties } from "react";
 import Link from "@/components/IntentLink";
 import { Icon, type IconName } from "./icons";
@@ -442,18 +443,18 @@ export default function ApplyDirectoryClient() {
             const meta = CATEGORY_BY_ID[item.category];
             return (
               <li key={item.id} className={styles.card} style={colorVar(meta.color)}>
-                <p className={styles.catTag}>
+                <p className={styles.catTag}><ExplainText>
                   <span className={styles.iconChip}>
                     <Icon name={meta.icon} />
                   </span>
                   {meta.label}
-                </p>
+                </ExplainText></p>
 
                 <h2 className={styles.cardTitle}>{item.title}</h2>
                 <div className={styles.meta}>
                   <span className={styles.runner}>
                     <Icon name="building" />
-                    {item.runner}
+                    <ExplainText>{item.runner}</ExplainText>
                   </span>
                   <span className={styles.channel}>
                     <Icon name={channelIcon(item.channel)} />
@@ -461,13 +462,13 @@ export default function ApplyDirectoryClient() {
                   </span>
                 </div>
 
-                <p className={styles.cardBody}>{item.body}</p>
+                <p className={styles.cardBody}><ExplainText>{item.body}</ExplainText></p>
 
                 <div className={styles.ready}>
                   <Icon name="clipboard" />
-                  <p>
+                  <p><ExplainText>
                     <strong>Have ready:</strong> {item.ready}
-                  </p>
+                  </ExplainText></p>
                 </div>
 
                 <div className={styles.actions}>
@@ -486,9 +487,9 @@ export default function ApplyDirectoryClient() {
                       {item.secondaryLabel}
                     </Link>
                   ) : isPhone ? (
-                    <p className={styles.phoneLine}>
+                    <p className={styles.phoneLine}><ExplainText>
                       Or phone <a href={item.secondaryHref}>{item.secondaryLabel}</a>
-                    </p>
+                    </ExplainText></p>
                   ) : (
                     <a href={item.secondaryHref} className={styles.secondary}>
                       <Icon name="arrow" />

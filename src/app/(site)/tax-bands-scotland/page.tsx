@@ -1,3 +1,5 @@
+import { ExplainText } from "@/components/ExplainServer";
+import { taxReview } from "@/components/ReviewStamp";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, SectionHead, CTA } from "@/components/Blocks";
 import EditorialImage from "@/components/EditorialImage";
@@ -105,6 +107,7 @@ export default function TaxBandsScotlandPage() {
 
       <Page>
         <PageHeader
+          review={taxReview}
           eyebrow={`Scotland · ${TAX_DATA.taxYear} rates`}
           title="Tax bands Scotland 2026/27: Scottish income tax rates"
           lede="Scotland has six income tax bands instead of the three used in England, Wales and Northern Ireland. Here are the exact 2026/27 thresholds, what you pay at each salary, and where the crossover with England sits."
@@ -159,16 +162,13 @@ export default function TaxBandsScotlandPage() {
             eyebrow="2026/27 thresholds"
             title="All six Scottish income tax bands"
           />
-          <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
+          <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]"><ExplainText>
             You only pay each rate on the slice of income inside that band, never on your full salary.
             These rates apply to wages, pensions and self-employed profits if HMRC marks you as a
-            Scottish taxpayer (a tax code starting with <strong>S</strong>, such as S1257L). Next
-            year&apos;s 2027/28 thresholds will be set in the{" "}
-            <Link href="/scottish-budget-2027-28">
-              Scottish Budget on Thursday 3 December 2026
-            </Link>
-            .
-          </p>
+            Scottish taxpayer (a tax code starting with <strong>S</strong>, such as S1257L). The{" "}
+            <Link href="/scottish-budget-2027-28">draft Scottish Budget published on 3 December 2026</Link>{" "}
+            proposes increasing the starter band ceiling to £16,676 and the basic band ceiling to £30,117 in 2027/28. The current rates still apply until 5 April 2027.
+          </ExplainText></p>
           <div className="mt-6">
             <GuideTable
               kicker="Income tax · 2026/27"
@@ -186,13 +186,13 @@ export default function TaxBandsScotlandPage() {
             eyebrow="Scotland vs England"
             title="How much more or less income tax you pay in Scotland"
           />
-          <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
+          <p className="mt-4 max-w-[66ch] text-[17.5px] leading-[1.6] text-[var(--ink-2)]"><ExplainText>
             Every figure below is worked out with the same tested tax engine as our{" "}
             <Link href="/take-home-pay-calculator-scotland">Scottish take home pay calculator</Link>.
             Click any salary for the full monthly, weekly and pension breakdown, or browse all 25
             salaries from £15,000 to £150,000 in the{" "}
             <Link href="/take-home-pay-calculator-scotland#all-salaries">Scotland salary after tax table</Link>.
-          </p>
+          </ExplainText></p>
 
           <div className="tile mt-6 overflow-x-auto">
             <table className="w-full min-w-[580px] text-[15.5px]">
@@ -246,17 +246,17 @@ export default function TaxBandsScotlandPage() {
             title="The £100,000 Personal Allowance trap in Scotland"
           />
           <div className="mt-5 max-w-[66ch] space-y-4 text-[17.5px] leading-[1.6] text-[var(--ink-2)]">
-            <p>
+            <p><ExplainText>
               Across the whole UK, once adjusted net income passes £100,000 you lose £1 of your
               £12,570 Personal Allowance for every £2 earned above £100,000. By £125,140 your
               Personal Allowance is gone.
-            </p>
-            <p>
+            </ExplainText></p>
+            <p><ExplainText>
               Because Scotland charges the 45% advanced rate in that bracket rather than England&apos;s
               40% rate, losing the Personal Allowance creates an effective marginal income tax rate of
               67.5% on earnings between £100,000 and £125,140 (69.5% including 2% National Insurance).
               Workplace pension contributions reduce adjusted net income and can recover that allowance.
-            </p>
+            </ExplainText></p>
           </div>
         </ContentFrame>
 
@@ -265,7 +265,7 @@ export default function TaxBandsScotlandPage() {
         </ContentFrame>
 
         <ContentFrame as="section" className="mt-16 pt-8 border-t-2 border-[var(--ink)]">
-          <p className="label mb-4">Official sources</p>
+          <p className="label mb-4"><ExplainText>Official sources</ExplainText></p>
           <ul className="space-y-2.5 text-[15.5px] text-[var(--ink-2)]">
             {sources.map((s) => (
               <li key={s.id}>

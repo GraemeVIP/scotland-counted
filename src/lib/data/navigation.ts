@@ -217,10 +217,11 @@ export const HUBS: Hub[] = [
       {
         heading: "Help and applications", jumpLabel: "Apply",
         items: [
-          { href: "/advice", label: "Ask for free advice" },
+          { href: "/advice", label: "Free advice and casework" },
           { href: "/where-to-apply-scotland", label: "Where to apply" },
           { href: "/benefit-or-crisis-grant-rejected-scotland", label: "Challenge a decision" },
           { href: "/crisis-grant-scotland", label: "Crisis Grants and phone numbers" },
+          { href: "/advice/community-care-grant-scotland", label: "Community Care Grants" },
           { href: "/blog/discretionary-housing-payment-scotland", label: "Discretionary Housing Payment" },
           { href: "/blog/local-housing-allowance-rent-shortfall-scotland", label: "Housing benefit and rent gaps" },
           { href: "/struggling-right-now-scotland", label: "Short of money today" },

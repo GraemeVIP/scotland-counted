@@ -1,3 +1,4 @@
+import { taxReview } from "@/components/ReviewStamp";
 import GuideAdvice from "@/components/GuideAdvice";
 import PayChange from "@/components/winter/PayChange";
 import { Suspense } from "react";
@@ -88,6 +89,7 @@ export default function TakeHomePayCalculator() {
 
       <Page>
         <PageHeader
+          review={taxReview}
           eyebrow={`Scotland · ${TAX_DATA.taxYear} rates`}
           title="Take home pay calculator Scotland 2026/27"
           lede="Enter what you earn and see what actually reaches your bank account, on Scotland's six income tax bands. Or work backwards from the pay you need to live on."
@@ -111,15 +113,15 @@ export default function TakeHomePayCalculator() {
         </PageHeader>
 
         <InShort>
-          <p>
+          <p><ExplainText>
             <strong>Scotland has its own income tax bands.</strong> Six of them, not the three used
             in the rest of the UK.
-          </p>
-          <p>
+          </ExplainText></p>
+          <p><ExplainText>
             National Insurance is the same everywhere. It is income tax that differs, and the
             crossover is around £30,000 a year.
-          </p>
-          <p>Your pay stays in your browser. <a href="#compare-pay">Compare your pay with the draft April 2027 bands</a>.</p>
+          </ExplainText></p>
+          <p><ExplainText>Your pay stays in your browser. <a href="#compare-pay">Compare your pay with the draft April 2027 bands</a>.</ExplainText></p>
         </InShort>
 
         <ContentFrame className="pt-10">
@@ -132,7 +134,7 @@ export default function TakeHomePayCalculator() {
             <Calculator />
           </Suspense>
 
-          <GuideAdvice question="Does your payslip show a different amount?">
+          <GuideAdvice guide="employment-rights-scotland" question="Does your payslip show a different amount?">
             We can help you check your tax code and deductions and work out what to ask payroll.
           </GuideAdvice>
           <PayChange />
@@ -144,7 +146,7 @@ export default function TakeHomePayCalculator() {
             eyebrow="The bit other calculators leave out"
             title="A number is not the same as enough"
           />
-          <p className="mt-6 text-[18px] leading-[1.6] text-[var(--ink-2)] max-w-[62ch]">
+          <p className="mt-6 text-[18px] leading-[1.6] text-[var(--ink-2)] max-w-[62ch]"><ExplainText>
             Every salary calculator gives you a figure and stops. What matters is whether the figure
             covers rent, council tax, energy and food where you live. On full time minimum wage in
             Glasgow it does not. Compare what&apos;s left on the minimum wage in{" "}
@@ -154,7 +156,7 @@ export default function TakeHomePayCalculator() {
                 <Link href={CITY_PAY[slug].path}>{CITY_PAY[slug].name}</Link>
               </span>
             ))}.
-          </p>
+          </ExplainText></p>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 max-w-[1000px]">
             {EXAMPLES.map((e) => {
@@ -165,23 +167,23 @@ export default function TakeHomePayCalculator() {
                   href={href}
                   className="block rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] px-5 py-5 no-underline transition-colors hover:border-[var(--brand)]"
                 >
-                  <p className="ui text-[14.5px] font-[600] text-[var(--muted)] tnum">
+                  <p className="ui text-[14.5px] font-[600] text-[var(--muted)] tnum"><ExplainText>
                     {pounds.format(e.gross)} a year
-                  </p>
-                  <p className="display-stat mt-1.5 text-[clamp(24px,2.6vw,30px)] text-[var(--ink)] tnum">
+                  </ExplainText></p>
+                  <p className="display-stat mt-1.5 text-[clamp(24px,2.6vw,30px)] text-[var(--ink)] tnum"><ExplainText>
                     {pounds.format(e.monthly)}
-                  </p>
-                  <p className="ui text-[14.5px] text-[var(--muted)]">a month, after tax and NI</p>
-                  <p className="mt-3 border-t border-[var(--rule)] pt-3 text-[14.5px] leading-[1.5] text-[var(--ink-2)] tnum">
+                  </ExplainText></p>
+                  <p className="ui text-[14.5px] text-[var(--muted)]"><ExplainText>a month, after tax and NI</ExplainText></p>
+                  <p className="mt-3 border-t border-[var(--rule)] pt-3 text-[14.5px] leading-[1.5] text-[var(--ink-2)] tnum"><ExplainText>
                     {e.diff >= 1
                       ? `${pounds.format(e.diff)} a year more than the rest of the UK`
                       : e.diff <= -1
                         ? `${pounds.format(-e.diff)} a year less than the rest of the UK`
                         : "The same as the rest of the UK"}
-                  </p>
-                  <p className="ui mt-2.5 text-[14px] font-[600] text-[var(--brand)]">
+                  </ExplainText></p>
+                  <p className="ui mt-2.5 text-[14px] font-[600] text-[var(--brand)]"><ExplainText>
                     Full breakdown <span aria-hidden="true">→</span>
-                  </p>
+                  </ExplainText></p>
                 </Link>
               );
             })}
@@ -189,16 +191,16 @@ export default function TakeHomePayCalculator() {
 
           <div id="all-salaries" className="mt-12 max-w-[1000px]">
             <h3 className="h3 mb-2">Salary after tax in Scotland ({TAX_DATA.taxYear}): £15,000 to £150,000</h3>
-            <p className="text-[15.5px] leading-[1.55] text-[var(--ink-2)]">
+            <p className="text-[15.5px] leading-[1.55] text-[var(--ink-2)]"><ExplainText>
               Every common Scottish salary on a standard S1257L tax code, with no pension or student loan.
               Click any salary for the full band-by-band breakdown, check{" "}
               <Link href="/tax-bands-scotland">all six Scottish income tax bands for 2026/27</Link>,
-              or see what could change in the{" "}
+              or see the proposals in the{" "}
               <Link href="/scottish-budget-2027-28">
-                2027/28 Scottish Budget on 3 December 2026
+                draft Scottish Budget for 2027/28
               </Link>
               .
-            </p>
+            </ExplainText></p>
             <div className="tile mt-5 overflow-x-auto">
               <table className="w-full min-w-[600px] text-[15px]">
                 <thead>
@@ -243,14 +245,14 @@ export default function TakeHomePayCalculator() {
             </div>
           </div>
 
-          <p className="mt-7 text-[18px] leading-[1.6] text-[var(--ink-2)] max-w-[66ch]">
+          <p className="mt-7 text-[18px] leading-[1.6] text-[var(--ink-2)] max-w-[66ch]"><ExplainText>
             The first of those is full time work at the legal minimum.{" "}
             <Link href="/indicators/glasgow-full-time-pay">
               See what is left of it after rent, council tax, energy and food
             </Link>{" "}
 , and why the average Glasgow pay figure you may have seen is not what a typical worker
             earns.
-          </p>
+          </ExplainText></p>
         </ContentFrame>
 
         <ContentFrame className="pt-16">
@@ -264,7 +266,7 @@ export default function TakeHomePayCalculator() {
 
         {/* ---------- Sources ---------- */}
         <ContentFrame as="section" className="mt-20 pt-8 border-t-2 border-[var(--ink)]">
-          <p className="label mb-6">Where the rates come from</p>
+          <p className="label mb-6"><ExplainText>Where the rates come from</ExplainText></p>
           <div className="grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {getSources(["scottish-tax-2026", "ni-rates-2026", "minimum-wage-2026"]).map((s) => (
               <div key={s.id} className="text-[15px] leading-[1.55] text-[var(--ink-2)]">
@@ -281,11 +283,11 @@ export default function TakeHomePayCalculator() {
               </div>
             ))}
           </div>
-          <p className="mt-6 max-w-[70ch] text-[15px] leading-[1.6] text-[var(--muted)]">
+          <p className="mt-6 max-w-[70ch] text-[15px] leading-[1.6] text-[var(--muted)]"><ExplainText>
             The tax maths behind this page is a single tested module, and it is the same one that
             produces the take home figures quoted elsewhere on this site, so the calculator and the
             written pages can never disagree.
-          </p>
+          </ExplainText></p>
         </ContentFrame>
       </Page>
 

@@ -14,6 +14,9 @@ export default function Post() {
         someone for 35 hours a week or more, unpaid, it pays up to {pounds(CSP.weekly, true)} a week.
         You also get the Scottish Carer Supplement on top, automatically.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>From 11 April 2027 the main rate would rise to £89.50 a week, the Scottish Carer Supplement to £12.10 and the extra payment for each additional qualifying person to £10.75. The weekly earnings limit would rise to £212. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/12/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <H2 id="rates">Carer support payment rates for 2026/27</H2>
       <GuideTable
@@ -89,7 +92,7 @@ export default function Post() {
         </p>
       </Aside>
 
-      <GuideAdvice question="Not sure if your hours or earnings count?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Not sure if your hours or earnings count?">
         We can help you check how work and caring fit together when you apply for Carer Support Payment.
       </GuideAdvice>
 

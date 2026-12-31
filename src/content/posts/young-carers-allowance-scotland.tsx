@@ -11,6 +11,9 @@ export default function Post() {
         is the Young Carer Grant: {pounds(YCG.yearly, true)} once a year for 16 to 19 year olds who
         look after someone. You can spend it on anything you like.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>The annual Young Carer Grant would rise to £419.30 from 1 April 2027. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/6/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <H2 id="who">Who can get the young carer grant</H2>
       <UL>

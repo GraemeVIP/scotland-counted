@@ -48,7 +48,7 @@ export default function Post() {
         25 January 2027. If you usually get paid on 4 January, the money comes on 31 December and your next date would be 1 February. Check your own payment schedule.
       </P>
 
-      <GuideAdvice question="Still waiting for a payment?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Still waiting for a payment?">
         We can help you check when it was due and how to chase it up.
       </GuideAdvice>
 

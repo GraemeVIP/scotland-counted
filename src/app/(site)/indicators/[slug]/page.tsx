@@ -145,7 +145,7 @@ const SEO_OVERRIDE: Record<string, { title?: string; description?: string }> = {
   "glasgow-life-expectancy": {
     title: "Glasgow Life Expectancy: Lowest in Scotland",
     description:
-      "Male life expectancy in Glasgow is 74.3 years for 2022 to 2024, the lowest of Scotland's 32 council areas. See when progress stopped and the full source data.",
+      "Male life expectancy in Glasgow is 74.6 years for 2023 to 2025, the lowest of Scotland's 32 council areas. See when progress stopped and the full source data.",
   },
 };
 
@@ -253,7 +253,7 @@ export default async function IndicatorPage(props: PageProps<"/indicators/[slug]
         {crumbs}
         {article}
         <Page>
-          <PageHeader eyebrow="Life expectancy" title={le.title} lede={le.summary} stat={HEADER_STAT[slug]}>
+          <PageHeader review={{ date: "2026-12-31", subject: "National Records of Scotland life tables" }} eyebrow="Life expectancy" title={le.title} lede={le.summary} stat={HEADER_STAT[slug]}>
             <div className="mt-5">
               <DirectionChip direction={le.direction} />
             </div>
@@ -452,7 +452,7 @@ export default async function IndicatorPage(props: PageProps<"/indicators/[slug]
       {crumbs}
       {article}
       <Page>
-        <PageHeader eyebrow={ind.label} title={ind.title} lede={ind.summary} stat={HEADER_STAT[slug]}>
+        <PageHeader review={isPay ? { date: "2026-12-31", subject: "Minimum wage, rent and benefit allowances" } : undefined} eyebrow={ind.label} title={ind.title} lede={ind.summary} stat={HEADER_STAT[slug]}>
           {!isPay && (
             <div className="mt-5">
               <DirectionChip direction={ind.direction} />

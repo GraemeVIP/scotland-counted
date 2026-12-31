@@ -1,121 +1,6 @@
 /* Disability support: page-local styles. Colours come only from globals.css
    tokens so light and dark themes both work. */
 
-/* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
-  max-width: 1120px;
-  margin: clamp(12px, 2vw, 22px) auto 0;
-  padding: clamp(24px, 4.4vw, 56px);
-  border-radius: var(--r-l);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits) 22%, var(--rule));
-  background:
-    radial-gradient(60% 90% at 100% 0%, color-mix(in srgb, var(--hub-benefits) 20%, transparent), transparent 70%),
-    radial-gradient(55% 80% at 0% 100%, color-mix(in srgb, var(--hub-reps) 7%, transparent), transparent 70%),
-    linear-gradient(160deg, color-mix(in srgb, var(--hub-benefits) 9%, var(--surface)), var(--surface) 70%);
-  box-shadow: var(--shadow-2);
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 8px;
-  border-radius: var(--r-pill);
-  background: color-mix(in srgb, var(--hub-benefits) 12%, var(--surface));
-  border: 1px solid color-mix(in srgb, var(--hub-benefits) 22%, transparent);
-  color: var(--hub-benefits);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-@media (max-width: 520px) {
-  .eyebrowExtra {
-    display: none;
-  }
-}
-.eyebrow svg {
-  width: 16px;
-  height: 16px;
-}
-
-.heroTitle {
-  margin: 18px 0 18px;
-  max-width: 18ch;
-  font-size: clamp(34px, 3.9vw, 54px);
-}
-
-.heroLede {
-  max-width: 46ch;
-}
-
-.panelLabel {
-  margin: 0 0 12px;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.stats {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 16px 20px;
-  border-radius: var(--r-m);
-  background: color-mix(in srgb, var(--surface) 86%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits) 16%, var(--rule));
-  box-shadow: var(--shadow-1);
-}
-.stat:first-child {
-  border-color: color-mix(in srgb, var(--bad) 30%, var(--rule));
-  background: color-mix(in srgb, var(--bad) 6%, var(--surface));
-}
-.stat:first-child .statValue {
-  color: var(--bad-text);
-}
-
-.statValue {
-  font-family: var(--font-sans);
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
-  font-size: clamp(32px, 3.2vw, 44px);
-  color: var(--hub-benefits);
-}
-
-.statLabel {
-  font-size: 15.5px;
-  line-height: 1.45;
-  color: var(--ink-2);
-}
-
-@media (max-width: 960px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* ---------- Sight loss banner ---------- */
 .sight {
   position: relative;
@@ -129,7 +14,7 @@
   border-radius: var(--r-l);
   color: var(--deep-ink);
   background:
-    radial-gradient(55% 140% at 0% 0%, color-mix(in srgb, var(--hub-benefits-bar) 30%, transparent), transparent 62%),
+    radial-gradient(55% 140% at 0% 0%, color-mix(in srgb, var(--advice-gold) 30%, transparent), transparent 62%),
     radial-gradient(45% 120% at 100% 100%, color-mix(in srgb, var(--hub-tax-bar) 26%, transparent), transparent 62%),
     linear-gradient(120deg, var(--deep-2), var(--deep));
   box-shadow: var(--shadow-3);
@@ -140,9 +25,9 @@
   width: 72px;
   height: 72px;
   border-radius: 22px;
-  background: color-mix(in srgb, var(--hub-benefits-bar) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits-bar) 40%, transparent);
-  color: var(--hub-benefits-bar);
+  background: color-mix(in srgb, var(--advice-gold) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--advice-gold) 40%, transparent);
+  color: var(--advice-gold);
 }
 .sightIcon svg {
   width: 36px;
@@ -151,11 +36,11 @@
 .sightKicker {
   margin: 0 0 6px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--hub-benefits-bar);
+  color: var(--advice-gold);
 }
 .sightTitle {
   margin: 0;
@@ -180,7 +65,7 @@
   min-height: 50px;
   padding: 12px 24px;
   border-radius: var(--r-pill);
-  background: var(--deep-ink);
+  background: var(--advice-gold);
   color: var(--deep);
   font-size: 16px;
   font-weight: 650;
@@ -191,10 +76,10 @@
 }
 .sightBtn:hover {
   transform: translateY(-1px);
-  background: color-mix(in srgb, var(--deep-ink) 90%, var(--hub-benefits-bar));
+  background: color-mix(in srgb, var(--deep-ink) 90%, var(--advice-gold));
 }
 .sightBtn:focus-visible {
-  outline: 3px solid var(--hub-benefits-bar);
+  outline: 3px solid var(--advice-gold);
   outline-offset: 3px;
 }
 @media (max-width: 860px) {
@@ -288,7 +173,7 @@
 
 .cardKicker {
   margin: 16px 0 0;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 720;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -344,7 +229,7 @@
   display: flex;
   gap: 14px;
   margin-top: 8px;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 650;
   color: var(--ink-3);
 }
@@ -493,7 +378,7 @@
 }
 .phoneSmall {
   margin: 10px 0 0;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 .phoneSmall a {
@@ -518,7 +403,7 @@
   min-height: 46px;
   padding: 10px 14px;
   border-radius: var(--r-pill);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
@@ -548,8 +433,8 @@
   gap: 16px;
   padding: 18px 22px;
   border-radius: var(--r-m);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits) 20%, var(--rule));
-  background: linear-gradient(90deg, color-mix(in srgb, var(--hub-benefits) 9%, var(--surface)), var(--surface) 75%);
+  border: 1px solid color-mix(in srgb, var(--action-text) 20%, var(--rule));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--action-text) 9%, var(--surface)), var(--surface) 75%);
   font-size: 15.5px;
   line-height: 1.55;
   color: var(--ink-2);
@@ -564,8 +449,8 @@
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: color-mix(in srgb, var(--hub-benefits) 14%, var(--surface));
-  color: var(--hub-benefits);
+  background: color-mix(in srgb, var(--action-text) 14%, var(--surface));
+  color: var(--action-text);
 }
 .noteIcon svg {
   width: 22px;

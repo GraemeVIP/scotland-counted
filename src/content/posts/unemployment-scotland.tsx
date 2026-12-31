@@ -136,8 +136,7 @@ export default function Post() {
       <P>
         A quicker, rougher measure is the claimant count: people claiming benefits because
         they&apos;re out of work, mainly Universal Credit claimants who are expected to look for a
-        job. In {CC.month} that was {n(CC.scotland.claimants)} people in Scotland,{" "}
-        {pct(CC.scotland.rate)} of residents aged 16 to 64, against {pct(CC.uk.rate)} across the UK.
+        job. The provisional count in {CC.month} was {n(CC.scotland.claimants)} people in Scotland. The seasonally adjusted claimant count rate was {pct(CC.scotland.rate)}, against {pct(CC.uk.rate)} across the UK.
       </P>
       <P>
         It isn&apos;t the same as unemployment. Some people out of work don&apos;t claim, and some

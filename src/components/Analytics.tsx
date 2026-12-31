@@ -83,7 +83,7 @@ function setClarityConsent(granted){
 }
 
 function startClarity(granted){
-  if(!clarityId)return;
+  if(!clarityId||["advice","nhs-patient-rights-scotland","benefit-or-crisis-grant-rejected-scotland"].includes(window.location.pathname.split('/')[1]))return;
   setClarityConsent(granted);
   if(clarityStarted)return;
   clarityStarted=true;

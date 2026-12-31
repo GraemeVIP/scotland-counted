@@ -11,6 +11,8 @@ if (!etag) {
 } else {
   console.table({
     "Advice accepted by Web3Forms": totals.advice_accepted ?? 0,
+    "Letter drafts started": totals.draft_started ?? 0,
+    "Letter drafts copied or saved": totals.draft_exported ?? 0,
     "Benefits checks started": totals.benefits_started ?? 0,
     "Benefits results shown": totals.benefits_completed ?? 0,
     "£100 council lookups": totals.energy_council_lookup ?? 0,

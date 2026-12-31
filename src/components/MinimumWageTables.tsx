@@ -45,7 +45,7 @@ export function MinimumWagePayTable() {
         ["Take home, a year", pounds(minimumWageNow.net, true), pounds(minimumWageNext.net, true)],
         ["Take home, a month", pounds(minimumWageNow.netMonthly, true), pounds(minimumWageNext.netMonthly, true)],
       ]}
-      caption="Scottish income tax and employee National Insurance on 2026/27 rules, standard tax code, no pension or student loan. The 2027/28 Scottish tax bands aren't set yet."
+      caption="Current Scottish tax bands for 2026/27 and proposed bands for 2027/28. Both estimates include employee National Insurance and assume the standard allowance with no pension or student loan."
     />
   );
 }

@@ -10,7 +10,7 @@
   width: min(1180px, 90%);
   margin: auto;
 }
-.shell button,
+.shell button:not(:global(.gl)),
 .top,
 .tools,
 .item,
@@ -27,7 +27,7 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.shell button {
+.shell button:not(:global(.gl)) {
   cursor: pointer;
   font-weight: 650;
   min-height: 46px;

@@ -13,6 +13,9 @@ export default function Post() {
         replaced Cold Weather Payment in Scotland, and you don&apos;t need to apply. If you get a
         qualifying benefit in the qualifying week, it arrives automatically.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>The proposed amount for winter 2027/28 is £64.15. This winter’s payment is £62. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/11/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <P>
         Need help with heating before your payment arrives?{" "}
@@ -42,7 +45,7 @@ export default function Post() {
         <LI>Support for Mortgage Interest, with a child under 5 or one of the premiums above</LI>
       </UL>
 
-      <GuideAdvice question="Does your benefit qualify you for Winter Heating Payment?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Does your benefit qualify you for Winter Heating Payment?">
         Tell us what you get and we’ll help you check which rules apply to you.
       </GuideAdvice>
 

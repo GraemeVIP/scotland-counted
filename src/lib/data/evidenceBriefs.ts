@@ -77,7 +77,7 @@ const CHILD_POVERTY_URL = "https://endchildpoverty.org.uk/child-poverty-2025/";
 const COUNCIL_TAX_URL = "https://www.gov.scot/publications/council-tax-datasets/";
 const NOMIS_URL = "https://www.nomisweb.co.uk/";
 const NRS_LIFE_URL =
-  "https://www.nrscotland.gov.uk/publications/life-expectancy-in-scotland-2022-2024/";
+  "https://www.nrscotland.gov.uk/publications/life-expectancy-in-scotland-2023-2025/";
 const LGBF_URL = "https://www.improvementservice.org.uk/benchmarking";
 
 export function evidenceBriefPath(slug: string) {
@@ -244,7 +244,7 @@ export function getCouncilEvidenceBrief(slug: string): CouncilEvidenceBrief | nu
       url: COUNCIL_TAX_URL,
     },
     {
-      title: "Life Expectancy in Scotland (2022 to 2024)",
+      title: "Life Expectancy in Scotland (2023 to 2025)",
       publisher: "National Records of Scotland",
       period: LIFE_EXPECTANCY_LATEST.period,
       url: NRS_LIFE_URL,

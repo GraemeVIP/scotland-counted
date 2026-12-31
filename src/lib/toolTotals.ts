@@ -3,7 +3,7 @@ import { getCouncil } from "./data/councils.ts";
 import type { GuideAction, ToolAction } from "./toolCount.ts";
 
 const actions = new Set<ToolAction>([
-  "advice_accepted", "benefits_started", "benefits_completed",
+  "advice_accepted", "draft_started", "draft_exported", "benefits_started", "benefits_completed",
   "energy_started", "energy_completed", "energy_council_lookup",
 ]);
 

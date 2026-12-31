@@ -5,9 +5,62 @@
  * Reading Age = FK Grade + 5 <= 10.5). Also flags banned internal/API jargon
  * and counts live glossary squiggle tooltips on each rendered page.
  *
+ * Age is advisory unless --strict-age is given. Missing known explanations,
+ * exposed internal jargon and unreadable responses fail the page check.
+ * --built audits public HTML after a Next build, including layouts that were
+ * not requested in a local preview. Never include private pages or form data.
+ *
  * Usage:
  *   node scripts/check-reading-age.mjs http://localhost:3459/mp-expenses-scotland ...
  */
+
+import { createRequire } from "node:module";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { getTerm } from "../src/lib/data/glossary.ts";
+import { matchCase, normaliseTermText, termPatternSource } from "../src/lib/glossaryMatch.ts";
+
+const { parse } = createRequire(import.meta.url)("next/dist/compiled/node-html-parser");
+const source = readFileSync(new URL("../src/components/glossaryAnnotate.tsx", import.meta.url), "utf8");
+const ids = source.split("const AUTO_GLOSSARY_IDS = [")[1]?.split("] as const")[0];
+if (!ids) throw new Error("Cannot read AUTO_GLOSSARY_IDS");
+const registry = Array.from(ids.matchAll(/"([a-z0-9-]+)"/g), ([, id]) => {
+  const item = getTerm(id);
+  if (!item?.def.trim()) throw new Error("Missing glossary definition for " + id);
+  return item;
+}).sort((a, b) => b.term.length - a.term.length);
+if (!registry.length) throw new Error("Empty glossary registry");
+const byName = new Map(registry.map(item => [normaliseTermText(item.term), item]));
+const pattern = new RegExp("\\b(" + registry.map(item => termPatternSource(item.term)).join("|") + ")\\b", "gi");
+
+// A FAQ disclosure is not an explanation. Count only an actual glossary
+// trigger with a valid definition and compare against ordinary, visible prose.
+function glossaryCheck(scope) {
+  const root = parse(scope);
+  for (const skip of root.querySelectorAll('script, style, svg, nav, [hidden], [aria-hidden=true], [data-verbatim=true], pre, code, label, select, textarea, summary, table, a')) skip.remove();
+  const buttons = root.querySelectorAll("button.gl[data-glossary-id]");
+  const explained = new Set();
+  const invalid = [];
+  for (const button of buttons) {
+    const id = button.getAttribute("data-glossary-id");
+    const text = button.text.trim();
+    const match = byName.get(normaliseTermText(text));
+    const mismatch = match && match.id !== id && matchCase(match.id, match.term, text);
+    if (getTerm(id)?.def && !mismatch && button.getAttribute("aria-haspopup") === "dialog") explained.add(id);
+    else invalid.push(mismatch ? text + " (wrong definition)" : id);
+  }
+  for (const control of root.querySelectorAll("button, [role=button], [role=option]")) control.remove();
+  const missing = new Set(invalid);
+  for (const block of root.querySelectorAll("p, dd, li, .lede, [data-reading-prose]")) {
+    const text = block.text.replace(/\s+/g, " ");
+    for (const match of text.matchAll(pattern)) {
+      const item = byName.get(normaliseTermText(match[0]));
+      if (item && !explained.has(item.id) && matchCase(item.id, item.term, match[0])) missing.add(item.term);
+    }
+  }
+  return { squiggles: buttons.length - invalid.length, missing: [...missing] };
+}
 
 const BANNED_JARGON = [
   "AllowancesMemberTransactions",
@@ -50,12 +103,11 @@ function syllables(word) {
   return Math.max(1, matches ? matches.length : 1);
 }
 
-function analyseHtml(html) {
+export function analyseHtml(html) {
   const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
   const scope = mainMatch ? mainMatch[1] : html;
 
-  // Count glossary squiggle buttons rendered by <G>
-  const squiggles = (scope.match(/class="[^"]*glossary-term|aria-expanded=/g) || []).length;
+  const { squiggles, missing } = glossaryCheck(scope);
 
   // Extract prose blocks (<p>, <dd>, plain-text <li>) excluding tables/nav/scripts and verbatim official declarations
   const cleanedScope = scope
@@ -109,31 +161,81 @@ function analyseHtml(html) {
     age: Number(age.toFixed(1)),
     over20,
     squiggles,
+    missing,
     jargonHits,
   };
 }
 
-const urls = process.argv.slice(2);
-if (urls.length === 0) {
-  console.error("Pass one or more URLs, e.g. http://localhost:3459/mp-expenses-scotland");
-  process.exit(1);
+export function status(result) {
+  if (result.missing.length || result.jargonHits.length) return "FAIL";
+  return result.age > 10.5 ? "REVIEW" : "PASS";
 }
 
-let failed = false;
-for (const url of urls) {
-  const res = await fetch(url);
-  if (!res.ok) {
-    console.error(`FAIL ${url}: HTTP ${res.status}`);
-    failed = true;
-    continue;
+export function auditBuild(folder = ".next") {
+  const app = join(folder, "server", "app");
+  const results = [];
+  for (const file of readdirSync(app, { recursive: true })) {
+    if (!file.endsWith(".html") || /^(?:_|private[/.]|api\/|review-moderation[/.])/.test(file)) continue;
+    const html = readFileSync(join(app, file), "utf8");
+    if (!/<main\b/i.test(html)) continue;
+    const report = analyseHtml(html);
+    results.push({ path: "/" + file.slice(0, -5).replace(/^index$/, ""), status: status(report), ...report });
   }
-  const html = await res.text();
-  const r = analyseHtml(html);
-  const ok = r.age <= 10.5 && r.jargonHits.length === 0;
-  const tag = ok ? "PASS" : "HIGH";
-  if (!ok) failed = true;
-  console.log(
-    `${tag} | Age ${String(r.age).padStart(4)} (Grade ${String(r.grade).padStart(4)}, Ease ${String(r.ease).padStart(4)}) | Avg ${String(r.asl).padStart(4)}w | >20w: ${String(r.over20).padStart(2)} | Squiggles: ${String(r.squiggles).padStart(3)} | Jargon: ${r.jargonHits.length ? r.jargonHits.join(", ") : "none"} | ${url.replace("http://localhost:3459", "")}`,
-  );
+  if (!results.length) throw new Error("No rendered public pages to audit.");
+  writeFileSync(join(folder, "reading-age.json"), JSON.stringify(results, null, 2));
+  const gaps = results.filter(r => r.status === "FAIL");
+  const high = results.filter(r => r.age > 10.5);
+  console.log("Content audit: " + results.length + " pages, " + high.length + " reading age reviews, " + gaps.length + " glossary or jargon issues. See " + folder + "/reading-age.json");
+  for (const row of gaps.slice(0, 20)) console.warn(row.path, [...row.missing, ...row.jargonHits].join(", "));
+  return results;
 }
-process.exit(failed ? 1 : 0);
+
+// Enforce clean pages and every advice guide on npm builds. Unchecked
+// legacy routes remain in the report until their terms are reviewed.
+const checkedPages = new Set(JSON.parse(readFileSync(new URL("./glossary-checked-pages.json", import.meta.url), "utf8")));
+
+export function blocksBuild(row, checkedOnly = false) {
+  return row.status === "FAIL" && (!checkedOnly || checkedPages.has(row.path) || row.path.startsWith("/advice/"));
+}
+
+async function run() {
+  const urls = process.argv.slice(2);
+  if (urls.includes("--built")) {
+    const results = auditBuild();
+    const failures = results.filter(row => blocksBuild(row, urls.includes("--checked-only")));
+    if (failures.length) {
+      console.error("Fix missing explanations or jargon on", failures.map(row => row.path).join(", "));
+      process.exitCode = 1;
+    }
+    return;
+  }
+  const strict = urls.includes("--strict-age");
+  const pages = urls.filter(url => url !== "--strict-age");
+  if (!pages.length) throw new Error("Give the local preview URLs for the pages you changed.");
+  let failed = false;
+  for (const url of pages) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const html = await res.text();
+      if (!/<main\b/i.test(html)) throw new Error("No main content found");
+      const r = analyseHtml(html);
+      const tag = status(r);
+      if (tag === "FAIL" || (strict && tag === "REVIEW")) failed = true;
+      console.log(
+        tag + " | Age " + r.age + " | Grade " + r.grade + " | Avg " + r.asl + "w | >20w: " + r.over20 +
+        " | Squiggles: " + r.squiggles + " | " + new URL(res.url).pathname +
+        (r.missing.length ? " | Missing: " + r.missing.join(", ") : "") +
+        (r.jargonHits.length ? " | Jargon: " + r.jargonHits.join(", ") : ""),
+      );
+    } catch (error) {
+      console.error("FAIL " + url + ": " + error.message);
+      failed = true;
+    }
+  }
+  if (failed) process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await run();
+}

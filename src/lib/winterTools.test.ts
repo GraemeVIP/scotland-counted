@@ -5,6 +5,7 @@ import { compareElectricity } from "./winterCosts.ts";
 import { creditByCouncil, studentQuestion, studentResult, creditStart, type Step, paymentAdvice, splitCredit, type Balance, type Method, type Result } from "./data/energyCredit.ts";
 import { councils } from "./data/councils.ts";
 import { calculate } from "./tax/engine.ts";
+import { compareScottishPay } from "./tax/payComparison.ts";
 import { universityEntry } from "./data/universityEntry.ts";
 
 test("early payments, including consecutive early weekly payments, keep their original cycle", () => {
@@ -158,4 +159,28 @@ test("Student flats require a property check and council-specific exclusions", (
 test("A typed pound sign is optional and invalid balances stay invalid", () => {
   for (const s of ["60", "£60", " £ 60.00 "]) assert.deepEqual(splitCredit(s),{cleared:60, credit:40});
   for (const s of ["£", "££60", "£0", "£100", "£1.256", "6£0"]) assert.equal(splitCredit(s),null);
+});
+
+test("the wage guides compare net pay using the Scottish bands for each year", () => {
+  const pay = compareScottishPay(12.71 * 37.5 * 52, 13.21 * 37.5 * 52);
+  assert.equal(pay.now.net.toFixed(2), "21404.11");
+  assert.equal(pay.next.net.toFixed(2), "22107.50");
+  assert.equal(pay.annualChange.toFixed(2), "703.39");
+  assert.equal(pay.monthlyChange.toFixed(2), "58.62");
+  assert.equal((pay.next.net - calculate(pay.next.gross, "scotland").net).toFixed(2), "1.39");
+  assert.equal(compareScottishPay(10.85 * 20 * 52, 11.27 * 20 * 52).monthlyChange.toFixed(2), "36.40");
+});
+
+test("Western Isles distinguishes bills, paid accounts and eligible exemptions", () => {
+  const area = creditByCouncil["na-h-eileanan-siar"];
+  assert.match(area.url, /council-tax\/energy-payment$/);
+  assert.match(area.timing!, /January 2027/);
+  for (const method of ["ten", "twelve", "dd"] as const)
+    assert.match(paymentAdvice(area, method, "standard").join(" "), /automatically/);
+  assert.match(paymentAdvice(area, "manual", "standard").join(" "), /next one/);
+  assert.match(paymentAdvice(area, "dd", "paid").join(" "), /2027\/28/);
+  assert.match(paymentAdvice(area, "manual", "low").join(" "), /balance/);
+  const exempt = paymentAdvice(area, "dd", "paid", "exempt").join(" ");
+  assert.match(exempt, /separately/);
+  assert.doesNotMatch(exempt, /January|Direct Debit/);
 });

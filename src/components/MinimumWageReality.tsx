@@ -1,7 +1,9 @@
 import { ExplainText } from "@/components/ExplainServer";
 
-const legalHourly = 12.71;
-const realLivingHourly = 14.1;
+import { MINIMUM_WAGE, REAL_LIVING_WAGE } from "@/lib/data/quickAnswers";
+
+const legalHourly = MINIMUM_WAGE.current.over21;
+const realLivingHourly = REAL_LIVING_WAGE.uk;
 const fullTimeHours = 37.5;
 const weeks = 52;
 
@@ -50,7 +52,7 @@ export default function MinimumWageReality({
         </Heading>
         <p className="mt-4 max-w-[68ch] text-[17px] leading-[1.6] text-[var(--ink-2)]">
           Minimum wage is an hourly rate, so there is no single yearly salary. For someone aged 21
-          or over, the legal minimum is <strong className="text-[var(--ink)]">£12.71 an hour</strong> from
+          or over, the legal minimum is <strong className="text-[var(--ink)]">{exactPounds.format(legalHourly)} an hour</strong> from
           1 April 2026. Paid for 37.5 hours every week of the year, that adds up to:
         </p>
 
@@ -68,9 +70,9 @@ export default function MinimumWageReality({
         </div>
 
         <p className="ui mt-4 max-w-[78ch] text-[15px] leading-[1.55] text-[var(--muted)]">
-          Calculation: £12.71 × 37.5 paid hours × 52 weeks = {exactPounds.format(legalAnnual)}. Fewer hours, unpaid time
-          off or a changing rota means less. Workers aged 18 to 20 can legally be paid £10.85 an
-          hour; under 18s and eligible apprentices can be paid £8.
+          Calculation: {exactPounds.format(legalHourly)} × 37.5 paid hours × 52 weeks = {exactPounds.format(legalAnnual)}. Fewer hours, unpaid time
+          off or a changing rota means less. Workers aged 18 to 20 can legally be paid {exactPounds.format(MINIMUM_WAGE.current.age18to20)} an
+          hour; under 18s and eligible apprentices can be paid {exactPounds.format(MINIMUM_WAGE.current.under18)}.
         </p>
       </div>
 
@@ -78,13 +80,13 @@ export default function MinimumWageReality({
         <Subheading className="h3 mb-3">Full time minimum wage can still leave people short</Subheading>
         <div className="max-w-[76ch] space-y-3 text-[16px] leading-[1.6] text-[var(--ink-2)]">
           <p>
-            Research on the cost of a basic, decent life found that in 2025 a single adult working
-            full time on the legal minimum reached only <strong className="text-[var(--ink)]">76%</strong> of
-            the Minimum Income Standard. A lone parent with children aged 3 and 7 reached only{" "}
-            <strong className="text-[var(--ink)]">69%</strong>.
+            Research on the cost of a basic, decent life found that in 2026 a single adult working
+            full time on the legal minimum reached only <strong className="text-[var(--ink)]">73%</strong> of
+            the Minimum Income Standard. A lone parent with two young children in private rented housing reached only{" "}
+            <strong className="text-[var(--ink)]">67%</strong>.
           </p>
           <p>
-            The independently calculated <strong className="text-[var(--ink)]">real Living Wage is £14.10 an hour</strong>{" "}
+            The independently calculated <strong className="text-[var(--ink)]">real Living Wage is {exactPounds.format(realLivingHourly)} an hour</strong>{" "}
             outside London. It is based on living costs and is voluntary. On the same 37.5 hour
             week it is {exactPounds.format(realLivingAnnual)} a year, {" "}
             <strong className="text-[var(--ink)]">{pounds.format(realLivingAnnual - legalAnnual)} more</strong>{" "}
@@ -102,7 +104,7 @@ export default function MinimumWageReality({
             Check the legal rates on GOV.UK ↗
           </a>
           <a
-            href="https://www.jrf.org.uk/a-minimum-income-standard-for-the-united-kingdom-in-2025"
+            href="https://www.jrf.org.uk/income-savings-and-debt/a-minimum-income-standard-for-the-united-kingdom-in-2026"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[var(--brand)] underline underline-offset-3"

@@ -1,3 +1,4 @@
+import { councilReview } from "@/components/ReviewStamp";
 import CouncilPlan from "@/components/trackers/CouncilPlan";
 import { DiscountOption, PaymentAmounts } from "./BillComparison";
 import Link from "@/components/IntentLink";
@@ -168,6 +169,7 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
 
         <Page>
           <PageHeader
+          review={councilReview}
             eyebrow={`${placeName} · 2026/27 · bands A to H`}
             title={`${placeName} council tax bands 2026/27`}
             lede={`Band D council tax rose by ${exact.format(d.councilTaxRise)} to ${exact.format(d.councilTax)}, ${percent.format(d.councilTaxRisePct)}%. The full Band D bill is ${pounds.format(d.total)} after Scottish Water's separate charges are added.`}
@@ -314,6 +316,7 @@ export function CouncilTaxDetail({ slug }: { slug: string }) {
 
       <Page>
         <PageHeader
+          review={councilReview}
           eyebrow={`Band ${letter} · 2026/27 · all 32 Scottish councils`}
           title={`Council tax band ${letter} Scotland: monthly and yearly cost`}
           lede={`Band ${letter} costs between ${pounds.format(cheapest.total)} and ${pounds.format(dearest.total)} a year in Scotland depending on your council, water and waste water included.`}

@@ -36,7 +36,7 @@ export default function Post() {
         See the <a href="https://www.gov.scot/publications/scottish-welfare-fund-statutory-guidance-2/pages/5/">rules on where to apply</a>.
       </P>
 
-      <GuideAdvice question="Need help before you apply for a Crisis Grant?">
+      <GuideAdvice guide="community-care-grant-scotland" question="Need help before you apply for a Crisis Grant?">
         We can help you work out what to put on the form. If you need help today, contact your council now. Don’t wait for our reply.
       </GuideAdvice>
 

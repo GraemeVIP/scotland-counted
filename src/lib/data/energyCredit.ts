@@ -2,6 +2,7 @@ export const creditChecked = "23 December 2026";
 export const creditSource = "https://www.gov.scot/publications/local-government-finance-circular-11-2026-gbp100-energy-payment-guidance-for-local-authorities/";
 
 export type LocalCredit = {
+  checked?: string;
   url: string;
   phone?: string;
   email?: string;
@@ -191,10 +192,16 @@ export const creditByCouncil: Record<string, LocalCredit> = {
     phone: "01343 563456",
   },
   "na-h-eileanan-siar": {
-    url: "https://www.cne-siar.gov.uk/news/2026/scam-warning-ps100-energy-support-payment",
-    note: "The Comhairle says it will publish details on its website and official social channels. Ignore unexpected requests for bank details.",
+    url: "https://www.cne-siar.gov.uk/council-tax-benefits-and-grants/council-tax/energy-payment",
+    checked: "31 December 2026",
+    timing: "Council tax credit in January 2027",
+    note: "The Comhairle will credit eligible accounts it can identify and send a letter. In exceptional circumstances you can ask for a bank payment through the Comhairle’s payment page.",
     phone: "01851 600501",
-    contactOnly: true,
+    dd: "The Comhairle will reduce your January Direct Debit by £100 automatically. Leave your Direct Debit in place.",
+    manual: "Once the credit appears, reduce your January payment by £100. If the instalment is less than £100, pay nothing for that instalment and deduct the rest from the next one.",
+    low: "Check your revised balance before paying. The Comhairle says unused credit on a fully paid bill goes towards 2027/28. Ask it to confirm how it will use any balance left after clearing this year’s bill.",
+    paid: "If you’ve paid your 2026/27 bill in full, the £100 comes off your 2027/28 bill.",
+    exempt: "The Comhairle will contact eligible exempt households separately to explain how they’ll receive the £100.",
   },
   "north-ayrshire": {
     url: "https://www.north-ayrshire.gov.uk/council-tax/energy-payment-council-tax-credit",

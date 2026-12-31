@@ -82,7 +82,7 @@ const GROUPS = [
     items: [
       { href: "/take-home-pay-calculator-scotland", label: "Take home pay calculator & salary table", blurb: "Calculate your pay on Scottish tax rates, plus every salary from £15,000 to £150,000" },
       { href: "/tax-bands-scotland", label: "Scottish income tax bands 2026/27", blurb: "All six bands from 19% to 48%, compared with England" },
-      { href: "/scottish-budget-2027-28", label: "Scottish Budget 2027/28 (3 December 2026)", blurb: "What Jenny Gilruth could change on Scottish income tax bands, council tax and winter help" },
+      { href: "/scottish-budget-2027-28", label: "Scottish Budget 2027/28 (3 December 2026)", blurb: "What the draft Budget proposes for income tax, council funding and benefits" },
       { href: "/minimum-wage-scotland", label: "Minimum wage in Scotland", blurb: "What full time work at the legal minimum actually pays" },
       { href: "/real-living-wage-scotland", label: "Real Living Wage versus minimum wage", blurb: "One is the law, one is voluntary. What separates them" },
       { href: "/blog/universal-credit-when-you-work-more-hours", label: "Universal Credit and extra hours", blurb: "Why more work does not always mean more money" },
@@ -164,6 +164,7 @@ export default function MoneyHub() {
 
       <Page>
         <PageHeader
+          review={{ date: "2026-12-31", subject: "Pay, income tax and energy cap" }}
           eyebrow="Your money"
           title="What you earn, what you keep and what it costs"
           lede="Free calculators and a set of plain English answers about pay, council tax, benefits and bills in Scotland. Everything you type into a calculator stays in your browser."

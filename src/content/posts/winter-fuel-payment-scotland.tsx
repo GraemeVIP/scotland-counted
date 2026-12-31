@@ -14,6 +14,9 @@ export default function Post() {
         DWP. This winter it&apos;s between {pounds(PA.min, true)} and {pounds(PA.max, true)}, and
         most people get it without applying.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>The proposed pension age payments for winter 2027/28 range from £109.25 to £327.80. The table below covers winter 2026/27. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/15/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <H2 id="who">Winter fuel payment for pensioners: who gets it</H2>
       <P>For winter 2026 to 2027 you need to have:</P>
@@ -66,7 +69,7 @@ export default function Post() {
         caption="The qualifying benefits are Pension Credit, Universal Credit, income based Jobseeker's Allowance, income related ESA and Income Support. mygov.scot has an eligibility checker for other situations, including care homes."
       />
 
-      <GuideAdvice question="Not sure how much winter fuel payment you should get?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Not sure how much winter fuel payment you should get?">
         We can help you check the amount for your household and who to contact if it looks wrong.
       </GuideAdvice>
 

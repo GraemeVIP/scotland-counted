@@ -1,3 +1,5 @@
+import { ExplainText } from "@/components/ExplainServer";
+import ReviewStamp from "@/components/ReviewStamp";
 import CreditTracker from "@/components/winter/CreditTracker";
 import WinterDigest from "@/components/winter/WinterDigest";
 import Link from "@/components/IntentLink";
@@ -130,6 +132,10 @@ export function PostView({ slug }: { slug: string }) {
       articleImage={articleCard(path, post.updated ?? post.date)}
     />
   );
+  const stamp = <ReviewStamp
+    updated={post.updated ?? post.date}
+    review={post.checked ? { date: post.checked, subject: post.checkedScope } : undefined}
+  />;
   const publication = (
     <div className="flex flex-wrap items-start justify-between gap-4 mt-8 pt-5 border-t border-[var(--rule)]">
       <div className="grid gap-2">
@@ -137,20 +143,6 @@ export function PostView({ slug }: { slug: string }) {
           <span className="whitespace-nowrap">Scotland Counted</span>{" "}
           <span className="whitespace-nowrap">· Published <time dateTime={post.date}>{fmtDate(post.date)}</time></span>{" "}
           <span className="whitespace-nowrap">· {post.readingMinutes} min read</span>
-        </p>
-        {/* Freshness, shown to readers and given to search engines as dateModified. */}
-        <p className="ui inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-[560] text-[var(--ink-2)]">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--good-text)" strokeWidth="2.6" aria-hidden="true">
-            <path d="m5 12.5 4.5 4.5L19 7.5" />
-          </svg>
-          <span>
-            Last updated <time dateTime={post.updated ?? post.date}>{fmtDate(post.updated ?? post.date)}</time>
-          </span>
-          {post.checked && (
-            <span className="whitespace-nowrap text-[var(--muted)] font-[500]">
-              · Figures checked <time dateTime={post.checked}>{fmtDate(post.checked)}</time>
-            </span>
-          )}
         </p>
       </div>
       <div className="w-[334px] max-w-full">{share}</div>
@@ -202,10 +194,10 @@ export function PostView({ slug }: { slug: string }) {
               <header className="mt-6 sm:mt-9">
                 <div className="flex flex-wrap items-center gap-3">
                   <Link href={`/blog/category/${post.category}`} className="chip no-underline">{category?.name}</Link>
-                  <span className="ui text-[15px] font-semibold text-[var(--ink-2)]">Checked {fmtDate(post.checked ?? post.date)}</span>
+                  {stamp}
                 </div>
                 <h1 className="h1 mt-4 max-w-[30ch] text-[clamp(34px,4.6vw,62px)]">{post.title}</h1>
-                <p className="mt-4 max-w-[64ch] text-[clamp(18px,2vw,21px)] leading-[1.5] text-[var(--ink-2)]">{post.standfirst}</p>
+                <p className="mt-4 max-w-[64ch] text-[clamp(18px,2vw,21px)] leading-[1.5] text-[var(--ink-2)]"><ExplainText>{post.standfirst}</ExplainText></p>
                 <nav aria-label="Payment checks" className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-[17px] font-semibold">
                   <a href="#eligibility" className="btn btn-primary">Check if I qualify <span aria-hidden="true">→</span></a>
                   <a href="#council-check" className="py-2 text-[var(--action-text)] underline underline-offset-4">Check my council’s dates</a>
@@ -221,7 +213,7 @@ export function PostView({ slug }: { slug: string }) {
                   {photo}
                   {post.quickAnswer && <div className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
                     <h2 className="text-[22px] font-semibold">£100 per home</h2>
-                    <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]">{post.quickAnswer.detail}</p>
+                    <p className="mt-2 text-[17px] leading-relaxed text-[var(--ink-2)]"><ExplainText>{post.quickAnswer.detail}</ExplainText></p>
                     <dl className="my-3 divide-y divide-[var(--rule)]">
                       {post.quickAnswer.rows?.map(({label,value}) => <div key={label} className="py-3 text-base">
                         <dt className="font-semibold">{label}</dt><dd className="mt-1 text-[var(--ink-2)]">{value}</dd>
@@ -241,10 +233,10 @@ export function PostView({ slug }: { slug: string }) {
                     <span className="text-[var(--ink-2)]">· {post.readingMinutes} min read</span>
                   </div>
                   <h1 className="mt-3 text-[clamp(35px,4.5vw,60px)] font-semibold leading-[1.04] tracking-[-0.045em] text-balance">{post.title}</h1>
-                  <p className="mt-4 text-[clamp(18px,1.6vw,21px)] leading-[1.5] text-[var(--ink-2)]">{post.standfirst}</p>
+                  <p className="mt-4 text-[clamp(18px,1.6vw,21px)] leading-[1.5] text-[var(--ink-2)]"><ExplainText>{post.standfirst}</ExplainText></p>
                   <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-[var(--ink-2)]">
                     <span>By <strong className="text-[var(--ink)]">Scotland Counted</strong></span>
-                    <span>Updated <time dateTime={post.updated ?? post.date}>{fmtDate(post.updated ?? post.date)}</time></span>
+                    {stamp}
                   </div>
                   <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <a className="btn btn-primary justify-center text-center max-sm:w-full" href="#approval-check">
@@ -288,7 +280,8 @@ export function PostView({ slug }: { slug: string }) {
                 <h1 className="h1 mt-5 max-w-[20ch] text-[clamp(38px,5.4vw,76px)]">
                   {post.title}
                 </h1>
-                <p className="lede mt-6 max-w-[62ch]">{post.standfirst}</p>
+                {stamp}
+                <p className="lede mt-5 max-w-[62ch]"><ExplainText>{post.standfirst}</ExplainText></p>
                 {post.quickTake && (
                   <div className="max-w-[76ch] [&_li>span:first-child]:text-[15px] [&_p]:text-[15px]">
                     <QuickTake
@@ -425,10 +418,10 @@ export function PostView({ slug }: { slug: string }) {
                     <span className="tnum text-[var(--muted)] mr-2">{String(index + 1).padStart(2, "0")}</span>
                     <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-[580] text-[var(--ink)]">
                       {source.title}
-                    </a>, {source.publisher}. {energyGuide ? paymentNotes[source.id] ?? source.used : source.used}
+                    </a>, <ExplainText>{source.publisher}. {energyGuide ? paymentNotes[source.id] ?? source.used : source.used}</ExplainText>
                     {source.derivation && (
                       <span className="block mt-1 text-[15px] text-[var(--muted)]">
-                        How we used it: {source.derivation}
+                        How we used it: <ExplainText>{source.derivation}</ExplainText>
                       </span>
                     )}
                   </li>

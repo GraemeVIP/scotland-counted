@@ -1,3 +1,5 @@
+import { matchCase, normaliseTermText, termPatternSource } from "@/lib/glossaryMatch";
+export { normaliseTermText, termPatternSource } from "@/lib/glossaryMatch";
 import { cloneElement, isValidElement, type ComponentType, type ReactElement, type ReactNode } from "react";
 import { getTerm } from "@/lib/data/glossary";
 
@@ -17,9 +19,145 @@ type TermComponent = ComponentType<{ t: string; children: ReactNode }>;
  * from help; ordinary words and proper names are left alone.
  */
 const AUTO_GLOSSARY_IDS = [
+  "immigration",
+  "asylum",
+  "pension-age-disability-payment",
+  "child-disability-payment",
+  "care-assessment",
+  "ct-scans",
+  "adp-dla",
+  "claimant-person",
+  "first-tier-review",
+  "case-management-discussion",
+  "notice-of-proceedings",
+  "education-appeal-committee",
+  "additional-support-needs-tribunal",
+  "working-days",
+  "calendar-days",
+  "pension-credit",
+  "charge-certificate",
+  "notice-of-rejection",
+  "formal-representations",
+  "referral",
+  "radiology",
+  "mri",
+  "ct-scan",
+  "barium-studies",
+  "non-obstetric-ultrasound",
+  "admission",
+  "state-pension-age",
+  "statutory-notice",
+
+  "adp",
+  "adult-disability-payment",
+  "community-care-grant",
+  "scottish-welfare-fund",
+  "social-security-scotland",
+  "redetermination",
+  "redeterminations",
+  "short-term-assistance",
+  "mandatory-reconsideration",
+  "sanction",
+  "hardship-payment",
+  "assessment-period",
+  "discretionary-housing-payment",
+  "housing-benefit",
+  "local-housing-allowance",
+  "assessor",
+  "local-taxation-chamber",
+  "summary-warrant",
+  "sheriff-officers",
+  "sheriff-court",
+  "first-tier-tribunal",
+  "tribunal",
+  "tribunals",
+  "lay-representative",
+  "lay-representation",
+  "lay-adviser",
+  "casework",
+  "appeal",
+  "appeals",
+  "scottish-public-services-ombudsman",
+  "ombudsman",
+  "awaabs-law",
+  "right-to-repair",
+  "repairing-standard",
+  "housing-and-property-chamber",
+  "notice-to-leave",
+  "eviction",
+  "eviction-order",
+  "private-residential-tenancy",
+  "scottish-secure-tenancy",
+  "rent-service-scotland",
+  "property-factor",
+  "tenancy-deposit",
+  "temporary-accommodation",
+  "blue-badge",
+  "self-directed-support",
+  "placing-request",
+  "co-ordinated-support-plan",
+  "mediation",
+  "adjudication",
+  "acas",
+  "early-conciliation",
+  "employment-tribunal",
+  "grievance",
+  "constructive-dismissal",
+  "unfair-dismissal",
+  "interim-relief",
+  "whistleblowing",
+  "back-billing",
+  "deadlock-letter",
+  "chargeback",
+  "section-75",
+  "financial-ombudsman",
+  "misrepresentation",
+  "simple-procedure",
+  "civil-online",
+  "respondent",
+  "jurisdiction",
+  "letter-before-action",
+  "parking-charge-notice",
+  "penalty-charge-notice",
+  "notice-to-owner",
+  "popla",
+  "ias-parking",
+  "national-living-wage",
+  "minimum-wage",
+  "personal-allowance",
+  "income-tax",
+  "tax-bands",
+  "pension-age-winter-heating-payment",
+  "carer-support-payment",
+  "best-start-grant",
+  "young-carer-grant",
+  "blind-persons-allowance",
+  "nhs",
+  "gp",
+  "simd-quintile",
+  "bank-holiday",
+  "registered-blind",
+  "direct-debit",
+  "lbtt",
+  "ads",
+  "valuation",
+  "conveyancing",
+  "outlays",
+  "buyer-relief",
+  "vat",
+  "epc",
+  "eco4",
+  "solar-pv",
+  "rural-uplift",
+  "cavity-wall",
+  "secondary-glazing",
+  "warmworks",
+  "le",
+  "welfare-fund-income-threshold",
+  "caseload",
+
   "hmie",
   "seed-code",
-  "additional-support-needs",
   "ema",
   "qualifications-scotland",
   "in-service-day",
@@ -320,12 +458,7 @@ const autoTerms = AUTO_GLOSSARY_IDS.flatMap((id) => {
   return term ? [term] : [];
 }).sort((a, b) => b.term.length - a.term.length);
 
-/** Terms that double as surnames, so a capitalised match is a name, not the term. */
-const LOWER_CASE_ONLY = new Set(["ward"]);
-
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-export const termPatternSource = (value: string) => escapeRegex(value).replace(/\s+/g, "[\\s-]+");
-export const normaliseTermText = (value: string) => value.toLowerCase().replace(/[\s-]+/g, " ").trim();
+const termsByText = new Map(autoTerms.map(term => [normaliseTermText(term.term), term]));
 const autoTermPattern = autoTerms.length
   ? new RegExp(`\\b(${autoTerms.map((term) => termPatternSource(term.term)).join("|")})\\b`, "gi")
   : null;
@@ -347,16 +480,8 @@ function annotateString(value: string, keyPrefix: string, G: TermComponent): Rea
   for (let index = 1; index < parts.length; index += 2) {
     const part = parts[index];
     const after = parts[index + 1] ?? "";
-    const found = autoTerms.find((candidate) => normaliseTermText(candidate.term) === normaliseTermText(part));
-    // Some terms are also surnames ("Melanie Ward"). Only explain those in lower case.
-    // Acronyms like ONS or DWP only count in capitals, so "add ons" is left alone.
-    const isAcronym = found ? /^[A-Z0-9]{2,6}$/.test(found.term) : false;
-    const term =
-      found &&
-      ((LOWER_CASE_ONLY.has(found.id) && /^[A-Z]/.test(part)) ||
-        (isAcronym && part !== part.toUpperCase()))
-        ? undefined
-        : found;
+    const found = termsByText.get(normaliseTermText(part));
+    const term = found && matchCase(found.id, found.term, part) ? found : undefined;
     if (!term) {
       text += part + after;
       continue;
@@ -407,6 +532,7 @@ export function annotateNode(node: ReactNode, keyPrefix: string, G: TermComponen
     role?: string;
     onClick?: unknown;
     "aria-hidden"?: boolean | "true";
+    "data-verbatim"?: boolean | "true";
   }>;
   const props = element.props;
   // Never put a button inside a link or another button. Existing glossary
@@ -430,6 +556,8 @@ export function annotateNode(node: ReactNode, keyPrefix: string, G: TermComponen
     ].includes(String(element.type)) ||
     typeof props.href === "string" ||
     typeof props.onClick === "function" ||
+    props["data-verbatim"] === true ||
+    props["data-verbatim"] === "true" ||
     props.role === "button" ||
     props.role === "option" ||
     props["aria-hidden"] === true ||

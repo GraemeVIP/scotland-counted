@@ -5,18 +5,18 @@ import { GuideTable } from "@/components/GuideTable";
 /**
  * ONS consumer price index for food and non alcoholic beverages, UK.
  * Index (2015 = 100, series D7BU) and 12 month rate (series D7G8) for each
- * September, released 21 October 2026. Checked 29 October 2026.
+ * November, released 16 December 2026. Checked 31 December 2026.
  */
 const FOOD = [
-  { year: 2021, index: 104.2, rate: 0.8 },
-  { year: 2022, index: 119.3, rate: 14.5 },
-  { year: 2023, index: 133.8, rate: 12.1 },
-  { year: 2024, index: 136.3, rate: 1.9 },
-  { year: 2025, index: 142.5, rate: 4.5 },
-  { year: 2026, index: 144.3, rate: 1.3 },
+  { year: 2021, index: 105.7, rate: 2.5 },
+  { year: 2022, index: 123.1, rate: 16.4 },
+  { year: 2023, index: 134.4, rate: 9.2 },
+  { year: 2024, index: 137.1, rate: 2.0 },
+  { year: 2025, index: 142.9, rate: 4.2 },
+  { year: 2026, index: 145.1, rate: 1.5 },
 ];
 const FOOD_PEAK = { month: "March 2023", rate: 19.1 };
-const CPI_SEPTEMBER_2026 = 3.5;
+const CPI_NOVEMBER_2026 = 3.6;
 
 const BASE = FOOD[0];
 const LATEST = FOOD[FOOD.length - 1];
@@ -29,7 +29,7 @@ export default function Post() {
     <Prose>
       <Lead>
         Food prices in Scotland are still high because inflation measures how fast prices rise, not
-        whether they fall back. UK food prices rose {LATEST.rate}% in the year to September 2026,
+        whether they fall back. UK food prices rose {LATEST.rate}% in the year to November 2026,
         but that sits on top of a {fiveYearRise.toFixed(1)}% rise over five years. A lower
         inflation rate can still mean a more expensive weekly shop.
       </Lead>
@@ -50,8 +50,8 @@ export default function Post() {
       <H2 id="numbers">Food prices in Scotland: the latest figures</H2>
       <BigStat
         value={`${fiveYearRise.toFixed(1)}% higher`}
-        label="UK food and non alcoholic drink prices in September 2026 than in September 2021"
-        exact={`Official ONS price index. Over the year to September 2026 food prices rose ${LATEST.rate}%, while prices overall rose ${CPI_SEPTEMBER_2026}%.`}
+        label="UK food and non alcoholic drink prices in November 2026 than in November 2021"
+        exact={`Official ONS price index. Over the year to November 2026 food prices rose ${LATEST.rate}%, while prices overall rose ${CPI_NOVEMBER_2026}%.`}
       />
       <P>
         There is no separate official monthly food price index for Scotland. The ONS figures cover
@@ -60,15 +60,15 @@ export default function Post() {
       </P>
       <GuideTable
         kicker="ONS consumer price index, UK"
-        title="Food price inflation each September"
-        columns={["Year to September", "Food prices rose", "What £100 of food from September 2021 cost"]}
+        title="Food price inflation each November"
+        columns={["Year to November", "Food prices rose", "What £100 of food from November 2021 cost"]}
         align={["left", "right", "right"]}
         rows={FOOD.slice(1).map((row) => [
           String(row.year),
           `${row.rate}%`,
           gbp((row.index / BASE.index) * 100),
         ])}
-        caption="The yearly rates are published by the ONS. The last column is our sum from the ONS food price index: the same food that cost £100 in September 2021 cost this much in September of each later year."
+        caption="The yearly rates are published by the ONS. The last column is our sum from the ONS food price index: the same food that cost £100 in November 2021 cost this much in November of each later year."
       />
       <P>
         Food inflation peaked at {FOOD_PEAK.rate}% in {FOOD_PEAK.month}. It has been far lower

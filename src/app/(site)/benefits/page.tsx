@@ -1,3 +1,4 @@
+import { ExplainText } from "@/components/ExplainServer";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, PageHeader, HeaderFacts, SectionHead } from "@/components/Blocks";
 import { meta } from "@/lib/seo";
@@ -109,6 +110,7 @@ export default function BenefitsPage() {
         ]} />
       <Page>
         <PageHeader
+          review={{ date: "2026-12-31", subject: "Scottish benefit rates" }}
           eyebrow="Benefits in Scotland"
           title="Benefits in Scotland"
           lede="See what you can claim, what it pays, and when it lands. Each guide gives the plain fact first, then how to claim."
@@ -125,14 +127,14 @@ export default function BenefitsPage() {
               Check who can get a Crisis Grant and how to apply.
             </Link>
           </p>
-          <section className="mb-8 grid items-center gap-5 rounded-2xl bg-[#092650] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10" aria-labelledby="benefits-check">
+          <section className="mb-8 grid items-center gap-5 rounded-2xl bg-[var(--advice-navy)] p-6 text-white sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10" aria-labelledby="benefits-check">
             <div>
               <h2 id="benefits-check" className="text-[26px] font-semibold leading-tight sm:text-[30px]">Find out what you could get</h2>
               <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-[#dbe7ff]">
-                Answer a few questions about your home, pay and health. We’ll estimate Universal Credit or Pension Credit and list other help to claim. You don’t need an account.
+                <ExplainText>Answer a few questions about your home, pay and health. We’ll estimate Universal Credit or Pension Credit and list other help to claim. You don’t need an account.</ExplainText>
               </p>
             </div>
-            <Link href="/benefits-calculator" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#ffdb82] px-6 py-3 text-[18px] font-bold text-[#092650] no-underline hover:bg-white">
+            <Link href="/benefits-calculator" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[var(--advice-gold)] px-6 py-3 text-[18px] font-bold text-[#092650] no-underline hover:bg-white">
               Check my benefits <span aria-hidden="true">→</span>
             </Link>
           </section>
@@ -155,7 +157,7 @@ export default function BenefitsPage() {
                   <summary className="cursor-pointer text-[18px] font-semibold">
                     {name}<span className="mt-2 block text-base text-[var(--action-text)]">{amount}</span>
                   </summary>
-                  <p className="my-3 text-base leading-relaxed">{detail}</p>
+                  <p className="my-3 text-base leading-relaxed"><ExplainText>{detail}</ExplainText></p>
                   <Link href={href} className="text-base font-semibold underline underline-offset-4">{action}</Link>
                 </details>
               ))}

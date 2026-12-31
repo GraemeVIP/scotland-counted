@@ -1,7 +1,7 @@
+import AdviceHeader from "@/components/AdviceHeader";
 import Link from "@/components/IntentLink";
 import { Page, ContentFrame, CTA } from "@/components/Blocks";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import { ExplainText } from "@/components/ExplainServer";
 import { meta } from "@/lib/seo";
 import ApplyDirectoryClient from "./ApplyDirectoryClient";
 import { Icon } from "./icons";
@@ -31,37 +31,17 @@ export default function WhereToApplyScotlandPage() {
         ]}
       />
       <Page>
-        <header className={styles.hero}>
-          <div className="min-w-0">
-            <p className={styles.eyebrow}>
-              <Icon name="link" />
-              Direct links · Scotland
-            </p>
-            <h1 className={`h1 ${styles.heroTitle}`}>Where to apply for help in Scotland</h1>
-            <div className={`lede ${styles.heroLede}`}>
-              <ExplainText>
-                Half of Scottish help sits on mygov.scot, half on GOV.UK, and the rest on council
-                sites. Pick a topic below to go straight to the real official form.
-              </ExplainText>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <p className={styles.panelLabel}>What is inside</p>
-            <ul className={styles.stats}>
-              {FACTS.map((f) => (
-                <li key={f.value} className={styles.stat}>
-                  <span className={styles.statValue}>{f.value}</span>
-                  <span className={styles.statLabel}>
-                    <ExplainText>{f.label}</ExplainText>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
+        <AdviceHeader
+          section="Applications in Scotland"
+          title="Where to apply for help in Scotland"
+          intro="Find the right form or phone number for a benefit, grant or travel pass. Choose what you need and go straight to the team that deals with it."
+          action={{ href: "#find-a-form", label: "Find a form" }}
+          heading="What you can find here"
+          facts={FACTS}
+        />
 
         <ContentFrame>
-          <section className="pt-10 pb-12 sm:pt-12">
+          <section id="find-a-form" className="scroll-mt-28 pb-12">
             <ApplyDirectoryClient />
           </section>
 

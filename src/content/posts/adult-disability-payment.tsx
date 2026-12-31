@@ -22,6 +22,9 @@ export default function Post() {
         disability or a long term health condition that makes everyday life harder. It isn&apos;t
         means tested, so your wages and savings don&apos;t affect it.
       </Lead>
+      <Aside title="Proposed rates for 2027/28">
+        <p>From 12 April 2027 the weekly daily living rates would rise to £79.40 and £118.60. The mobility rates would rise to £31.35 and £82.80. The <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/10/">draft regulations</a> still need parliamentary approval.</p>
+      </Aside>
 
       <H2 id="rates">Adult Disability Payment (ADP) Scotland rates for 2026/27</H2>
       <P>
@@ -70,7 +73,7 @@ export default function Post() {
         </p>
       </Aside>
 
-      <GuideAdvice question="Unsure how to describe the help you need?">
+      <GuideAdvice guide="adp-redetermination" question="Unsure how to describe the help you need?">
         We can help you put everyday examples into words for your Adult Disability Payment application.
       </GuideAdvice>
 

@@ -1,3 +1,4 @@
+import { ExplainText } from "@/components/ExplainServer";
 import Link from "@/components/IntentLink";
 import type { Post } from "@/lib/data/posts";
 import { articleTopic } from "@/lib/data/topics";
@@ -46,8 +47,8 @@ export function KeepReading({
                 <Link href={postPath(post.slug)} className="ui text-[16px] font-[620] leading-[1.4]">
                   {post.title}
                 </Link>
-                <span className="ui mt-0.5 block whitespace-nowrap text-[14px] text-[var(--muted)] sm:ml-2 sm:mt-0 sm:inline">
-                  {topic?.name} · {post.readingMinutes} min
+                <span className="ui mt-0.5 block text-[15px] text-[var(--muted)] sm:ml-2 sm:mt-0 sm:inline">
+                  <ExplainText>{topic?.name}</ExplainText> · {post.readingMinutes} min
                 </span>
               </li>
             );

@@ -151,7 +151,7 @@ export default function Post() {
         a family with two eligible pupils can expect £45 at Christmas, £10 in February and £50 at Easter.
       </P>
 
-      <GuideAdvice question="Unsure which school costs you can get help with?">
+      <GuideAdvice guide="school-appeals-scotland" question="Unsure which school costs you can get help with?">
         We can help you check the rules for meals, clothing and holiday payments in your council area.
       </GuideAdvice>
 

@@ -13,20 +13,11 @@ import {
   benefitsComparison as bc,
 } from "@/lib/data/livingCosts";
 
-/**
- * What full-time minimum wage actually leaves you with in Glasgow, and the
- * "better off on benefits" question answered with the rules.
- *
- * The second half is the delicate one. The honest finding is that Universal
- * Credit tapers at 55p in the pound, so working always raises total income, 
- * there is no threshold at which someone is better off refusing a job. We say
- * that plainly, and we do not speculate about anyone's motives or suggest that
- * people claiming for a health condition are doing so dishonestly. The serious
- * version of the complaint survives anyway, and it is more damning: the reward
- * for working is 45p in the pound, which is why it so often does not feel
- * worth it.
- */
+import { rentAreas } from "@/lib/data/rentAreas";
 
+const glasgowCap = rentAreas.find(row => row.area === "Greater Glasgow")!.cap[1];
+const supportedRent = Math.min(glasgowRent.monthly, glasgowCap);
+const housingAward = Math.max(0, universalCredit.standardAllowance + supportedRent - universalCredit.scenarios[0].taperCut);
 const pounds = new Intl.NumberFormat("en-GB", {
   style: "currency",
   currency: "GBP",
@@ -36,14 +27,14 @@ const pounds = new Intl.NumberFormat("en-GB", {
 export default function WorkDoesNotPay({ className = "" }: { className?: string }) {
   const rentPct = Math.round(rentShareOfTakeHome * 100);
   const leftOver =
-    minimumWageTakeHome.monthly - glasgowRent.monthly - councilTax.monthly - energyMonthly;
+    minimumWageTakeHome.monthly + housingAward - glasgowRent.monthly - councilTax.monthly * 0.75 - energyMonthly;
 
   return (
     <section className={className} aria-labelledby="work-does-not-pay">
       <ExplainText>
       <p className="kicker mb-3 text-[var(--action-text)]">The maths people actually live</p>
       <h2 id="work-does-not-pay" className="display-stat text-[clamp(30px,3.6vw,46px)] max-w-[18ch]">
-        Full time work at the minimum does not cover Glasgow
+        What a full time minimum wage leaves you in Glasgow
       </h2>
       <p className="mt-5 max-w-[62ch] text-[18px] leading-[1.6] text-[var(--ink-2)]">
         Waiting tables, cleaning, bar work, care work, shop work. This is what the legal minimum
@@ -54,17 +45,16 @@ export default function WorkDoesNotPay({ className = "" }: { className?: string 
       <div className="mt-8 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]" style={{ boxShadow: "var(--shadow-2)" }}>
         <div className="border-b border-[var(--rule)] bg-[var(--surface-2)] px-6 py-4">
           <p className="ui text-[15px] font-[600]">
-            One adult, working 37.5 hours a week on the legal minimum, renting a one bedroom flat
-            in Glasgow
+            One person aged 35 to 64, living alone in a one bedroom flat in Glasgow, working 37.5 paid hours a week. We assume no children, other income, savings, deductions or extra entitlements.
           </p>
         </div>
         <dl className="divide-y divide-[var(--rule)]">
           {[
             { label: "Take home pay", sub: `${pounds.format(minimumWage.annualGross)} gross, less ${pounds.format(minimumWageTakeHome.tax)} tax and ${pounds.format(minimumWageTakeHome.ni)} National Insurance`, value: minimumWageTakeHome.monthly, kind: "in" },
-            { label: "Universal Credit", sub: "Nothing is payable. With no children and no health condition there is no work allowance, so the 55p taper wipes out the £425 allowance", value: 0, kind: "in" },
+            { label: "Universal Credit", sub: `Including up to ${pounds.format(glasgowCap)} housing costs at the Greater Glasgow one bedroom rate, less the deduction for earnings`, value: housingAward, kind: "in" },
             { label: "Rent", sub: `${glasgowRent.area} average, ${glasgowRent.size}, ${glasgowRent.period} (ONS)`, value: -glasgowRent.monthly, kind: "out" },
-            { label: "Council tax and water", sub: `Band A · ${pounds.format(councilTax.councilTax2026)} council tax and ${pounds.format(councilTax.waterCombined)} water a year`, value: -councilTax.monthly, kind: "out" },
-            { label: "Gas and electricity", sub: "Ofgem cap for a typical home, from 1 October 2026", value: -energyMonthly, kind: "out" },
+            { label: "Council tax and water", sub: "Band A with the 25% single person discount, before any Council Tax Reduction", value: -councilTax.monthly * 0.75, kind: "out" },
+            { label: "Gas and electricity", sub: "January to March 2027 estimate at typical use, Direct Debit", value: -energyMonthly, kind: "out" },
           ].map((row) => (
             <div key={row.label} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 px-6 py-4">
               <div>
@@ -88,7 +78,7 @@ export default function WorkDoesNotPay({ className = "" }: { className?: string 
         </dl>
         <p className="border-t border-[var(--rule)] px-6 py-4 text-[15px] leading-[1.55] text-[var(--ink-2)]">
           That {pounds.format(leftOver)} covers food, travel, phone, clothes, toiletries, haircuts,
-          school things, a birthday, and anything that breaks. Rent alone is {rentPct}% of
+          a birthday, and anything that breaks. Rent alone is {rentPct}% of
           take home, against the 30% usually called affordable.
         </p>
       </div>
@@ -123,7 +113,7 @@ export default function WorkDoesNotPay({ className = "" }: { className?: string 
         <h3 className="h3 mb-3">Someone has already done this properly</h3>
         <p className="max-w-[62ch] text-[17px] leading-[1.6] text-[var(--ink-2)]">
           Loughborough University prices up what the public agrees a household needs for a decent
-          life: rent, food, energy, travel, a birthday present. Against that benchmark, full time
+          life: rent, food, energy, travel, a birthday present. In the 2026 study, full time
           work at the legal minimum falls short:
         </p>
         <div className="mt-6 space-y-3">
@@ -158,23 +148,20 @@ export default function WorkDoesNotPay({ className = "" }: { className?: string 
           Are people better off on benefits than working?
         </h3>
         <p className="mt-4 max-w-[62ch] text-[18px] leading-[1.6] opacity-90">
-          No, and the reason is in the rules rather than in anyone&apos;s opinion. Universal
-          Credit does not stop when you start working. It goes down by{" "}
-          <strong>{bc.taperPence}p for every £1 you earn</strong>, so you keep {bc.keptPence}p of
-          every pound. Earning more always leaves you with more.
+          It depends on your household and your costs. While the Universal Credit taper applies, each extra £1 of take home pay above any work allowance normally reduces the award by{" "}
+          <strong>{bc.taperPence}p</strong>. That leaves {bc.keptPence}p before extra travel, childcare or changes to other support.
         </p>
 
         <div className="mt-7 grid gap-4 sm:grid-cols-2">
           <div className="rounded-[var(--r-s)] border border-white/15 bg-white/[0.07] px-5 py-5">
             <p className="ui text-[14.5px] font-[580] opacity-75">
-              Not working, single, 25 or over, with the highest health element
+              Not working, single, 25 or over, with the higher health element
             </p>
             <p className="display-stat mt-2 text-[30px]">
               {pounds.format(bc.outOfWorkMaxAnnual)}
             </p>
             <p className="mt-2 text-[14.5px] leading-[1.45] opacity-75">
-              A year, plus help with rent. Universal Credit is not taxed, so this compares
-              like with like.
+              A year before help with rent. The higher health amount depends on your circumstances.
             </p>
           </div>
           <div className="rounded-[var(--r-s)] border border-white/15 bg-white/[0.07] px-5 py-5">
@@ -205,15 +192,7 @@ export default function WorkDoesNotPay({ className = "" }: { className?: string 
         </div>
 
         <p className="mt-6 max-w-[62ch] text-[18px] leading-[1.6]">
-          <strong>The real problem is not that work pays less. It is that it pays so little
-          more.</strong>{" "}
-          Above the work allowance you keep {bc.keptPence}p in the pound. Do a full extra day and
-          most of it goes back. That is why the effort so often does not feel worth it, and it is
-          a decision someone made, not a law of nature.
-        </p>
-        <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.6] opacity-75">
-          We do not publish claims about why individuals are out of work. Health assessments are
-          decided by the DWP, and we have no data on anyone&apos;s honesty.
+          <Link className="underline" href="/benefits-calculator">Check your own household</Link> before changing hours. Rent, childcare and which payments you qualify for can change the answer.
         </p>
         <Link
           href="/email-your-mp-and-msp"

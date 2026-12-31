@@ -78,7 +78,7 @@ export default function ElectricityPage() {
           <Link href="/solar-panel-grants-scotland">what solar panels cost</Link>.
         </p>
 
-        <GuideAdvice question="Still unsure why your electricity bill is so high?">
+        <GuideAdvice guide="energy-bill-complaints" question="Still unsure why your electricity bill is so high?">
           We can help you check your meter readings and rates or find support with the cost.
         </GuideAdvice>
 

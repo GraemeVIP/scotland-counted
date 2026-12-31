@@ -52,12 +52,12 @@ const ISSUES: IssuePlan[] = [
     lawPromise:
       "Scots law says your NHS care must be safe, respectful and meet your needs. You have a legal right to raise a concern without it hurting your future care.",
     officialRecord:
-      "In 12 months to September 2026, 91,717 patients waited over 12 hours in Scottish A&E departments.",
+      `From ${NHS_PERIODS.ae12m}, ${fmt(NHS_SCOTLAND_SUMMARY.ae.over12h12m)} Scottish A&E visits lasted over 12 hours.`,
     steps: [
       "Write down dates, times, ward names and what happened while it is still fresh.",
       "If you are still on a ward, ask to speak to the senior charge nurse right away.",
       "Send a formal Stage 2 complaint to your Health Board. They must normally reply within 20 working days.",
-      "Ask PASS to help you write it for free, and tell your MSP so it goes on the Holyrood record.",
+      "You can ask us or PASS for help writing it. You can also ask your MSP to follow it up.",
     ],
   },
   {
@@ -68,7 +68,7 @@ const ISSUES: IssuePlan[] = [
     lawPromise:
       "Your Health Board must tell you why your operation was cancelled and give you a clear plan for a new date. You can complain if repeated cancellations harm your health.",
     officialRecord:
-      "Scottish hospitals cancelled 7,305 planned operations in 12 months due to capacity, beds or staff shortages.",
+      `From ${NHS_PERIODS.cancelledOps12m}, hospitals cancelled ${fmt(NHS_SCOTLAND_SUMMARY.cancelledOps.cancelledByHospitalCapacity12m)} planned operations for capacity or other nonclinical reasons.`,
     steps: [
       "Ask the ward or booking team to confirm in writing that the hospital cancelled it, not you.",
       "Ask when your new date will be and whether you can go on the short-notice cancellation list.",
@@ -84,7 +84,7 @@ const ISSUES: IssuePlan[] = [
     lawPromise:
       "Scotland has a 62-day standard from urgent cancer referral to first treatment, and a 6-week standard for key scans and endoscopy tests.",
     officialRecord:
-      "Only 72.3% of urgent cancer referrals met the 62-day standard, and 46.6% of endoscopy waits passed 6 weeks.",
+      `From ${NHS_PERIODS.cancer4q}, ${NHS_SCOTLAND_SUMMARY.cancer.standard62Pct}% of eligible first treatments met the 62 day cancer standard. On ${NHS_PERIODS.diagnosticsLatest}, ${NHS_SCOTLAND_SUMMARY.diagnostics.endoscopyOver6wPct}% of endoscopy waits exceeded six weeks.`,
     steps: [
       "Ask your GP to check that your referral was marked urgent suspicion of cancer, not routine.",
       "Phone the hospital department to check your referral arrived and has not been lost in admin.",
@@ -114,14 +114,14 @@ const ISSUES: IssuePlan[] = [
     title: "Health Board brushed off your complaint",
     short: "Escalate to the independent Scottish Ombudsman.",
     lawPromise:
-      "If your Health Board gives a weak reply or misses deadlines, you have a legal right to take your case to the SPSO. It is free and fully independent of the NHS.",
+      "If you are unhappy with the final reply, ask the SPSO to consider your complaint. It is free and independent of the NHS.",
     officialRecord:
-      "NHS Scotland received 34,220 complaints in a year. The SPSO upholds or partly upholds most health cases it fully investigates.",
+      `NHS Scotland received ${fmt(NHS_SCOTLAND_SUMMARY.accountability.nhsComplaintsAnnual)} complaints in ${NHS_SCOTLAND_SUMMARY.accountability.complaintsPeriod}. The SPSO decides separately whether it can investigate a complaint.`,
     steps: [
       "Wait for your Health Board's final Stage 2 written reply (or chase them if 20 working days have passed).",
       "Contact PASS on 0800 917 2127 if you want free help checking the Health Board's reply.",
-      "Send your complaint and the Health Board's final letter to the SPSO within 12 months.",
-      "The SPSO can order the Health Board to apologise, fix unsafe systems and review your care.",
+      "Normally contact the SPSO within 12 months of first knowing about the problem. If the board is taking too long, ask the SPSO for help now.",
+      "The SPSO can recommend an apology, changes to services or a review of your care.",
     ],
   },
 ];
@@ -137,9 +137,9 @@ export default function NhsRightsFinder() {
     <div className={s.explorer} id="rights-checker">
       <div className={s.explorerTop}>
         <div>
-          <p className={s.cardKicker} style={{ color: "var(--hub-benefits)" }}>
+          <p className={s.cardKicker} style={{ color: "var(--action-text)" }}><ExplainText>
             Step-by-step rights checker
-          </p>
+          </ExplainText></p>
           <h2 className={s.explorerTitle}>Pick what is going wrong today</h2>
         </div>
 
@@ -187,22 +187,22 @@ export default function NhsRightsFinder() {
       </div>
 
       <div className={s.planBox} aria-live="polite">
-        <p className={s.cardKicker} style={{ color: "var(--hub-benefits)" }}>
+        <p className={s.cardKicker} style={{ color: "var(--action-text)" }}><ExplainText>
           Your rights and next steps
-        </p>
+        </ExplainText></p>
         <h3 className={s.cardHeading} style={{ marginTop: 6, fontSize: 22 }}>
           {issue.title}
         </h3>
 
         <div className={s.planGrid}>
           <div className={s.metricTile}>
-            <p className={s.metricLabel}>What Scots law promises</p>
+            <p className={s.metricLabel}><ExplainText>What Scots law promises</ExplainText></p>
             <p className={s.cardText}>
               <ExplainText>{issue.lawPromise}</ExplainText>
             </p>
           </div>
           <div className={s.metricTile}>
-            <p className={s.metricLabel}>What the official NHS record shows</p>
+            <p className={s.metricLabel}><ExplainText>What the official NHS record shows</ExplainText></p>
             <p className={s.cardText}>
               <ExplainText>{issue.officialRecord}</ExplainText>
             </p>

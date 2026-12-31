@@ -26,7 +26,7 @@ export default function NudgeTracker() {
     if (pathname !== "/advertise") resetAdvertPlacement();
     const advicePage = pathname === "/advice";
     if (!advicePage) resetAdviceEntry();
-    const adviceSelector = advicePage ? "#advice-heading, #advice-message" : 'a[href="/advice"]';
+    const adviceSelector = advicePage ? "#advice-heading, #advice-message" : 'a[href="/advice"], a[href="/advice#question"]';
     const seen = new Set<string>();
     const visible = new Set<HTMLElement>();
     const recordViews = () => {

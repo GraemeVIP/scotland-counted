@@ -7,7 +7,7 @@ import MinimumWageCheckerClient from "@/components/MinimumWageCheckerClient";
 import ToolCTA from "@/components/ToolCTA";
 import { minimumWageTakeHome } from "@/lib/data/livingCosts";
 import { MINIMUM_WAGE, REAL_LIVING_WAGE, pounds } from "@/lib/data/quickAnswers";
-import { CITY_ORDER, CITY_PAY, FULL_TIME, PAY_HELP, minimumWageNext, minimumWageNow } from "@/lib/data/money";
+import { CITY_ORDER, CITY_PAY, FULL_TIME, PAY_HELP, PRIVATE_RENTS, minimumWageNext, minimumWageNow } from "@/lib/data/money";
 import { calculate } from "@/lib/tax/engine";
 
 const money = new Intl.NumberFormat("en-GB", {
@@ -104,7 +104,7 @@ export default function Post() {
         minimum for their age.
       </P>
 
-      <GuideAdvice question="Think you’re being paid less than the minimum wage?">
+      <GuideAdvice guide="employment-rights-scotland" question="Think you’re being paid less than the minimum wage?">
         We can help you check your hours and rate of pay, then work out what to ask your employer.
       </GuideAdvice>
 
@@ -198,8 +198,7 @@ export default function Post() {
         caption="After tax means after 2026/27 Scottish income tax and employee National Insurance, on a standard 1257L tax code with no pension or student loan. Paid for 52 weeks."
       />
       <P>
-        Below £12,570 a year there is no income tax or National Insurance to pay, which is why
-        the 16 hour row keeps every penny. For a fixed salary, see{" "}
+        With regular weekly pay and the standard tax allowance, the 16 hour example falls below the tax and employee National Insurance thresholds. National Insurance depends on each pay period, so a busy week can still trigger a deduction. For a fixed salary, see{" "}
         <Link href="/25000-after-tax-scotland">£25,000 after tax in Scotland</Link> or the{" "}
         <Link href="/average-salary-scotland">average salary in Scotland</Link>.
       </P>
@@ -251,12 +250,10 @@ export default function Post() {
       <H2 id="underpaid">What to do if you are paid below the minimum wage</H2>
       <UL>
         <LI>
-          Work out your hourly rate: pay before tax for the pay period, divided by the paid hours in
-          that period.
+          Check the hours that count for minimum wage, including required training and time worked before or after your shift. Compare them with the pay that counts for the same period.
         </LI>
         <LI>
-          Take off anything you had to buy for the job and were not paid back for, such as a
-          uniform or tools. That counts against your pay when the minimum wage is checked.
+          Required spending on uniforms or tools can reduce the pay that counts. Check the <a href="https://www.gov.uk/am-i-getting-minimum-wage">official minimum wage calculator</a> if your employer makes deductions.
         </LI>
         <LI>Keep payslips, rotas and messages about your hours.</LI>
         <LI>
@@ -265,7 +262,7 @@ export default function Post() {
         </LI>
         <LI>
           <a href={PAY_HELP.complainUrl}>Complain through GOV.UK</a>. Minimum wage complaints go to
-          HMRC, which can make the employer pay back arrears straight away. The employer also faces
+          HMRC, which can investigate and recover arrears. The employer also faces
           a fine and can be named by the government.
         </LI>
       </UL>
@@ -273,8 +270,7 @@ export default function Post() {
       <H2 id="cities">Minimum wage in Glasgow and other Scottish cities</H2>
       <P>
         The legal minimum is the same in every part of Scotland. What changes from city to city is
-        rent, so the same wage stretches further in some places than others. Average one bedroom
-        rents from the ONS for September 2026:
+        rent, so the same wage stretches further in some places than others. These are the ONS averages for a one bedroom home in {PRIVATE_RENTS.month}.
       </P>
       <UL>
         {CITY_ORDER.map((slug) => {
@@ -291,9 +287,8 @@ export default function Post() {
       <H2 id="enough">Is it enough to live on?</H2>
       <P>
         A legal wage can still be below the cost of a decent basic life. Minimum Income Standard
-        research found that a single adult working full time at the legal minimum reached only 76%
-        of the amount the public considered necessary in 2025. A lone parent with two young
-        children reached 69%.
+        research found that a single adult working full time at the legal minimum reached only 73%
+        of the amount the public considered necessary in 2026. A lone parent renting privately with two young children reached 67%.
       </P>
       <P>
         That is the difference between &ldquo;the employer obeyed the wage law&rdquo; and &ldquo;the

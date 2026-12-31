@@ -1,3 +1,4 @@
+import ReviewStamp, { type Review } from "@/components/ReviewStamp";
 import Link from "@/components/IntentLink";
 import type { HTMLAttributes, ReactNode } from "react";
 import type { Direction } from "@/lib/data/indicators";
@@ -217,6 +218,8 @@ export function HeaderFacts({
  * order. Headline size and spacing are the same on every page.
  */
 export function PageHeader({
+  review,
+  updated,
   eyebrow,
   title,
   lede,
@@ -224,6 +227,8 @@ export function PageHeader({
   stat,
   panel,
 }: {
+  review?: Review;
+  updated?: string;
   eyebrow?: string;
   title: string;
   lede?: ReactNode;
@@ -238,7 +243,10 @@ export function PageHeader({
     <p className="eyebrow mb-5"><span><ExplainText>{eyebrow}</ExplainText></span></p>
   );
   const titleSize = "text-[clamp(34px,3.9vw,54px)]";
-  const ledeEl = lede && <div className="lede max-w-[52ch]"><ExplainText>{lede}</ExplainText></div>;
+  const ledeEl = <>
+    {lede && <div className="lede max-w-[52ch]"><ExplainText>{lede}</ExplainText></div>}
+    <ReviewStamp updated={updated} review={review} />
+  </>;
 
   return (
     <header className="pt-8 pb-8 sm:pt-12 lg:pt-14">

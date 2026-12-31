@@ -141,8 +141,7 @@ export default function Post() {
 
       <H2 id="check">If your pay doesn&apos;t go up</H2>
       <P>
-        The new rates start on 1 April 2027. If you&apos;re paid monthly, it can take a payslip to
-        show, depending on when your pay period starts. If it still hasn&apos;t appeared after that,
+        The increase applies from the first pay period starting on or after 1 April 2027. If your pay period runs from the 15th to the 14th, the new rate starts on 15 April. If it still hasn&apos;t appeared after that,
         ask your employer first. It&apos;s often a payroll slip rather than anything deliberate.
       </P>
       <Aside title="Still not sorted?">

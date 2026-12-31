@@ -253,7 +253,7 @@ export const indicators: Indicator[] = [
       "Gross weekly pay can include overtime, bonuses, shift premiums and allowances. ONS normally defines full time as more than 30 paid hours a week, with a separate rule for teaching jobs.",
       "Figures are in cash, not adjusted for inflation. Compare the lines against each other within a year. That comparison is valid. Do not read the upward slope as people getting better off; most of it is price rises.",
     ],
-    sourceIds: ["ashe", "ashe-guide", "glasgow-labour-profile", "minimum-wage-2026", "mis-2025", "real-living-wage", "ashe-scotland-2025", "lpc-remit", "ons-low-pay-2025", "ons-pipr-2026-10"],
+    sourceIds: ["ashe", "ashe-guide", "glasgow-labour-profile", "minimum-wage-2026", "mis-2026", "real-living-wage", "ashe-scotland-2025", "lpc-remit", "ons-low-pay-2025", "ons-pipr-2026-12", "ons-cpi-food-nov-2026", "ofgem-cap-jan-2027", "uc-what-youll-get", "uc-earnings", "lha-2026", "scottish-water-2026", "council-tax-scotland"],
   },
 ];
 
@@ -263,18 +263,18 @@ export const lifeExpectancy = {
   label: "Life expectancy",
   title: "Life expectancy in Glasgow stalled, then fell, and is only now recovering",
   summary:
-    "People in Glasgow were living longer until about 2012. Then progress stopped and fell back through the pandemic years. Men in Glasgow can now expect 74.3 years, the highest yet, but still the lowest in Scotland.",
+    "People in Glasgow were living longer until about 2012. Then progress stopped and fell back through the pandemic years. Male life expectancy at birth in Glasgow is 74.6 years, the highest yet, but still the lowest in Scotland.",
   direction: "stalled" as Direction,
   x: [
     "2001-03", "2002-04", "2003-05", "2004-06", "2005-07", "2006-08", "2007-09", "2008-10",
     "2009-11", "2010-12", "2011-13", "2012-14", "2013-15", "2014-16", "2015-17", "2016-18",
-    "2017-19", "2018-20", "2019-21", "2020-22", "2021-23", "2022-24",
+    "2017-19", "2018-20", "2019-21", "2020-22", "2021-23", "2022-24", "2023-25",
   ],
-  glaM: [69.1, 69.3, 69.9, 70.4, 70.7, 70.7, 71.1, 71.7, 72.1, 72.6, 73.0, 73.3, 73.4, 73.4, 73.3, 73.3, 73.6, 73.1, 72.9, 72.9, 73.6, 74.3],
-  scoM: [73.5, 73.8, 74.2, 74.6, 74.8, 75.0, 75.4, 75.8, 76.2, 76.5, 76.8, 77.1, 77.1, 77.1, 77.0, 77.1, 77.2, 76.8, 76.6, 76.5, 76.8, 77.2],
-  glaF: [76.4, 76.4, 76.6, 76.9, 77.0, 77.1, 77.4, 77.9, 78.2, 78.5, 78.5, 78.7, 78.8, 78.8, 78.6, 78.5, 78.3, 78.1, 77.8, 77.9, 78.3, 78.7],
-  scoF: [78.9, 79.0, 79.2, 79.5, 79.7, 79.8, 80.0, 80.3, 80.6, 80.7, 80.9, 81.1, 81.1, 81.1, 81.1, 81.1, 81.1, 80.9, 80.8, 80.7, 80.8, 81.1],
-  sourceIds: ["nrs-life-expectancy-2022-2024"],
+  glaM: [69.1, 69.3, 69.9, 70.4, 70.7, 70.7, 71.1, 71.7, 72.1, 72.6, 73.0, 73.3, 73.4, 73.4, 73.3, 73.3, 73.6, 73.1, 72.9, 72.9, 73.6, 74.3, 74.6],
+  scoM: [73.5, 73.8, 74.2, 74.6, 74.8, 75.0, 75.4, 75.8, 76.2, 76.5, 76.8, 77.1, 77.1, 77.1, 77.0, 77.1, 77.2, 76.8, 76.6, 76.5, 76.8, 77.2, 77.4],
+  glaF: [76.4, 76.4, 76.6, 76.9, 77.0, 77.1, 77.4, 77.9, 78.2, 78.5, 78.5, 78.7, 78.8, 78.8, 78.6, 78.5, 78.3, 78.1, 77.8, 77.9, 78.3, 78.7, 79.1],
+  scoF: [78.9, 79.0, 79.2, 79.5, 79.7, 79.8, 80.0, 80.3, 80.6, 80.7, 80.9, 81.1, 81.1, 81.1, 81.1, 81.1, 81.1, 80.9, 80.8, 80.7, 80.8, 81.1, 81.4],
+  sourceIds: ["nrs-life-expectancy-2023-2025"],
 };
 
 /** Neighbourhood deprivation: a two point comparison, not a series. */

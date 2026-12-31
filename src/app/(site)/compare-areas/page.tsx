@@ -99,6 +99,7 @@ export default async function CompareAreasPage({
         ]} />
       <Page>
         <PageHeader
+          review={{ date: "2026-12-31", subject: "Life expectancy figures" }}
           eyebrow="Your area · Compare"
           title="Compare areas in Scotland"
           lede="Pick any two council areas, or type two postcodes, and see them side by side: pay, homes, jobs, crime, poverty, health, schools and how the council performs. Every figure is the latest official one, with its source."

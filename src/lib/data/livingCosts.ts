@@ -10,11 +10,12 @@
 
 import { calculate } from "@/lib/tax/engine";
 import { councilTaxByBand, waterCharges2026 } from "@/lib/data/councilTax";
-import { CITY_PAY, PRIVATE_RENTS } from "@/lib/data/money";
+import { MINIMUM_WAGE } from "@/lib/data/quickAnswers";
+import { CITY_PAY, PRIVATE_RENTS, FULL_TIME } from "@/lib/data/money";
 
-const HOURLY = 12.71;
-const HOURS = 37.5;
-const WEEKS = 52;
+const HOURLY = MINIMUM_WAGE.current.over21;
+const HOURS = FULL_TIME.hours;
+const WEEKS = FULL_TIME.weeks;
 
 export const minimumWage = {
   hourly: HOURLY,
@@ -59,7 +60,7 @@ export const glasgowRent = {
   size: "one bedroom",
   area: CITY_PAY["glasgow-city"].rentArea,
   period: PRIVATE_RENTS.month,
-  sourceId: "ons-pipr-2026-10",
+  sourceId: "ons-pipr-2026-12",
 };
 
 /** Rent as a share of gross pay, before a penny of tax comes off. */
@@ -79,26 +80,17 @@ export const leftAfterRentMonthly = minimumWageTakeHome.monthly - glasgowRent.mo
 export const minimumIncomeStandard = [
   {
     household: "A single adult",
-    covers: 76,
-    note: "Working full time at the legal minimum still left them a quarter short of a basic, decent standard of living.",
+    covers: 73,
+    note: "Working full time at the legal minimum still left them 27% short of a basic, decent standard of living.",
   },
   {
-    household: "A lone parent with children aged 3 and 7",
-    covers: 69,
-    note: "Nearly a third short, even in full time work at the legal minimum.",
+    household: "A lone parent renting privately with two young children",
+    covers: 67,
+    note: "A third short in the 2026 study, even in full time work at the legal minimum.",
   },
 ];
 
-/**
- * The "better off on benefits" question, answered with the rules rather than
- * with assertion either way.
- *
- * The decisive fact is structural: Universal Credit tapers at 55p in the
- * pound, so earnings never reduce total income. There is no point at which
- * someone is financially better off not working. What is true, and is the
- * serious version of the complaint, is that the reward for working can be
- * thin, 45p of every pound above the work allowance.
- */
+/** Earnings taper and 2026/27 Universal Credit allowances. */
 export const benefitsComparison = {
   taperPence: 55,
   keptPence: 45,
@@ -126,19 +118,19 @@ export const benefitsComparison = {
 export const costsThenAndNow = [
   {
     what: "Energy",
-    now: "£1,723 a year",
-    detail: "Ofgem cap for a typical dual fuel home paying by direct debit, from 1 October 2026, on Ofgem's updated typical use",
-    change: "4% higher",
-    against: "than July to September 2026 (£1,663 on the same typical use)",
-    sourceId: "ofgem-cap-oct-2026",
+    now: "£2,166 a year from January 2027",
+    detail: "Ofgem cap for a typical dual fuel home paying by direct debit, January to March 2027",
+    change: "26% higher",
+    against: "than October to December 2026 (£1,723 on the same typical use)",
+    sourceId: "ofgem-cap-jan-2027",
   },
   {
     what: "Food",
-    now: "38.6% dearer",
-    detail: "The price of food and non alcoholic drinks across the UK, November 2020 to November 2025",
-    change: "31.6% in three and a half years",
-    against: "against 9.5% across the whole decade before it",
-    sourceId: "ons-food-prices",
+    now: "37.3% dearer",
+    detail: "The price of food and non alcoholic drinks across the UK, November 2021 to November 2026",
+    change: "1.5% higher in a year",
+    against: "from November 2025 to November 2026",
+    sourceId: "ons-cpi-food-nov-2026",
   },
 ];
 
@@ -168,37 +160,36 @@ export const councilTax = {
 };
 
 /** The Ofgem cap, as a monthly figure for the budget. */
-export const energyMonthly = 1723 / 12;
+export const energyMonthly = 2166 / 12;
 
-/**
- * Universal Credit actually payable on a full-time minimum wage.
- *
- * Worked from the published rules rather than a calculator. The single-adult
- * result is the one that surprises people: with no children and no health
- * condition there is no work allowance at all, so the taper bites from the
- * first pound and the standard allowance is wiped out several times over.
- */
+/** Monthly examples use the same net earnings as the pay guide. */
+const netEarnings = Math.round(minimumWageTakeHome.monthly * 100) / 100;
+const taper = benefitsComparison.taperPence / 100;
+const single = benefitsComparison.singleOver25Monthly;
+const allowance = benefitsComparison.workAllowanceWithHousing;
+const child = 303.94;
+const childAward = single + 2 * child - (netEarnings - allowance) * taper;
 export const universalCredit = {
-  taper: 0.55,
-  standardAllowance: 424.9,
-  childElement: 303.94,
-  workAllowanceWithHousing: 427,
+  taper,
+  standardAllowance: single,
+  childElement: child,
+  workAllowanceWithHousing: allowance,
   scenarios: [
     {
-      who: "Single adult, no children",
+      who: "Single adult aged 25 or over, no children or housing costs",
       workAllowance: 0,
-      maxUcBeforeHousing: 424.9,
-      taperCut: 1783.77 * 0.55,
-      award: 0,
-      note: "No work allowance applies, so 55p is taken from the first pound earned. The cut is £981 against a £425 allowance, so nothing is payable unless housing support of more than £556 a month is due.",
+      maxUcBeforeHousing: single,
+      taperCut: netEarnings * taper,
+      award: Math.max(0, single - netEarnings * taper),
+      note: "Without a work allowance, the deduction for earnings exceeds the standard allowance. If you pay rent you could still qualify for help.",
     },
     {
-      who: "Single parent, two children",
-      workAllowance: 427,
-      maxUcBeforeHousing: 424.9 + 303.94 * 2,
-      taperCut: (1783.77 - 427) * 0.55,
-      award: 424.9 + 303.94 * 2 - (1783.77 - 427) * 0.55,
-      note: "A work allowance and two child elements apply, so £287 a month is payable before any help with rent, around £3,439 a year.",
+      who: "Single parent aged 25 or over, two children and help with rent",
+      workAllowance: allowance,
+      maxUcBeforeHousing: single + 2 * child,
+      taperCut: (netEarnings - allowance) * taper,
+      award: childAward,
+      note: "This is what remains of the standard allowance and two ordinary child elements after the earnings deduction. Add the eligible housing amount separately.",
     },
   ],
   sourceIds: ["uc-what-youll-get", "uc-earnings"],

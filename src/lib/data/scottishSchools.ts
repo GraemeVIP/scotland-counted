@@ -46,7 +46,11 @@ export const SCHOOLS_DATA_META = {
   },
 } as const;
 
-export const scottishSchools: ScottishSchool[] = rawSchools as ScottishSchool[];
+// The source uses zero for class sizes outside the primary school measure.
+// Keep unavailable figures out of search results, rankings and profiles.
+export const scottishSchools: ScottishSchool[] = (rawSchools as ScottishSchool[]).map(school =>
+  school.classSize === 0 ? { ...school, classSize: null } : school,
+);
 
 const bySlug = new Map<string, ScottishSchool>();
 const byCouncil = new Map<string, ScottishSchool[]>();
@@ -123,9 +127,9 @@ export const scotlandSchoolTotals = {
   combined: scottishSchools.filter((s) => s.sector === "Primary & Secondary").length,
   gaelic: scottishSchools.filter((s) => s.gaelic).length,
   totalPupils: scottishSchools.reduce((sum, s) => sum + (s.roll ?? 0), 0),
-  avgPrimaryClassSize: mean(scottishSchools.filter((s) => s.sector === "Primary").map((s) => s.classSize)) ?? 23.2,
-  avgPtr: mean(scottishSchools.map((s) => s.ptr)) ?? 13.5,
-  avgAsnPct: mean(scottishSchools.map((s) => s.asnPct)) ?? 39.0,
+  avgPrimaryClassSize: mean(scottishSchools.filter((s) => s.sector === "Primary").map((s) => s.classSize)),
+  avgPtr: mean(scottishSchools.map((s) => s.ptr)),
+  avgAsnPct: mean(scottishSchools.map((s) => s.asnPct)),
 };
 
 /** Compact search across school name, address, postcode, council name, or SEED code. */

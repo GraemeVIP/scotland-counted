@@ -2,7 +2,7 @@
  * Figures for the "who represents you" and "your area" guides: councillors,
  * MSPs, life expectancy in Glasgow, unemployment and Glasgow crime.
  *
- * Every block carries its own source, read on 29 October 2026. Small on
+ * Each block carries its own source and reporting period. Small on
  * purpose: posts.ts reads the quick answers from here, and posts.ts reaches
  * some client bundles, so nothing heavy (the Holyrood snapshot, the council
  * index) is imported into this file. The post bodies import those directly.
@@ -122,13 +122,13 @@ export const TOTAL_MSPS = SCOTTISH_PARLIAMENT.constituencyMsps + SCOTTISH_PARLIA
 type MenWomen = { men: number; women: number };
 
 /**
- * National Records of Scotland, Life Expectancy in Scotland 2022 to 2024,
- * published 10 December 2025. Council figures come from abridged life tables
+ * National Records of Scotland, Life Expectancy in Scotland 2023 to 2025,
+ * published 10 December 2026. Council figures come from abridged life tables
  * (Table 5), so Scotland is compared on the same abridged basis (Table 3).
  * The national headline from full life tables (Table 1) is kept separately.
  */
 export const LIFE_EXPECTANCY = {
-  published: "10 December 2025",
+  published: "10 December 2026",
   /** Life expectancy at birth, three year periods, Glasgow City and Scotland. Oldest first; the last row is the latest. */
   trend: [
     { period: "2001 to 2003", glasgow: { men: 69.1, women: 76.4 }, scotland: { men: 73.5, women: 78.9 } },
@@ -138,73 +138,74 @@ export const LIFE_EXPECTANCY = {
     { period: "2020 to 2022", glasgow: { men: 72.9, women: 77.9 }, scotland: { men: 76.5, women: 80.7 } },
     { period: "2021 to 2023", glasgow: { men: 73.6, women: 78.3 }, scotland: { men: 76.8, women: 80.8 } },
     { period: "2022 to 2024", glasgow: { men: 74.3, women: 78.7 }, scotland: { men: 77.2, women: 81.1 } },
+    { period: "2023 to 2025", glasgow: { men: 74.6, women: 79.1 }, scotland: { men: 77.4, women: 81.4 } },
   ] as { period: string; glasgow: MenWomen; scotland: MenWomen }[],
-  /** NRS headline national figures, full life tables, 2022 to 2024. */
-  scotlandHeadline: { men: 77.12, women: 81.06 } as MenWomen,
-  /** Further years expected at age 65, 2022 to 2024 (abridged tables). */
-  at65: { glasgow: { men: 15.8, women: 18.1 }, scotland: { men: 17.8, women: 19.8 } },
-  /** All 32 council areas at birth, 2022 to 2024, lowest male figure first. */
+  /** NRS headline national figures, full life tables, 2023 to 2025. */
+  scotlandHeadline: { men: 77.31, women: 81.36 } as MenWomen,
+  /** Further years expected at age 65, 2023 to 2025 (abridged tables). */
+  at65: { glasgow: { men: 16.0, women: 18.3 }, scotland: { men: 18.0, women: 20.1 } },
+  /** All 32 council areas at birth, 2023 to 2025, lowest male figure first. */
   councils: [
-    { slug: "glasgow-city", men: 74.3, women: 78.7 },
-    { slug: "north-ayrshire", men: 75.0, women: 79.7 },
-    { slug: "west-dunbartonshire", men: 75.0, women: 79.7 },
-    { slug: "north-lanarkshire", men: 75.2, women: 78.9 },
-    { slug: "dundee-city", men: 75.3, women: 79.6 },
-    { slug: "inverclyde", men: 75.6, women: 79.6 },
-    { slug: "east-ayrshire", men: 75.7, women: 78.9 },
-    { slug: "clackmannanshire", men: 75.9, women: 80.3 },
-    { slug: "falkirk", men: 76.3, women: 80.0 },
-    { slug: "renfrewshire", men: 76.5, women: 80.9 },
-    { slug: "na-h-eileanan-siar", men: 76.8, women: 80.8 },
-    { slug: "south-ayrshire", men: 76.8, women: 81.3 },
-    { slug: "south-lanarkshire", men: 76.8, women: 80.5 },
-    { slug: "dumfries-and-galloway", men: 77.2, women: 81.2 },
-    { slug: "aberdeen-city", men: 77.3, women: 81.3 },
-    { slug: "fife", men: 77.3, women: 80.9 },
-    { slug: "west-lothian", men: 77.3, women: 80.8 },
-    { slug: "highland", men: 77.7, women: 82.0 },
-    { slug: "moray", men: 77.7, women: 82.2 },
-    { slug: "midlothian", men: 77.8, women: 82.0 },
-    { slug: "angus", men: 78.1, women: 81.7 },
-    { slug: "argyll-and-bute", men: 78.1, women: 81.9 },
-    { slug: "city-of-edinburgh", men: 78.3, women: 82.2 },
-    { slug: "stirling", men: 78.5, women: 82.2 },
-    { slug: "east-lothian", men: 78.7, women: 82.6 },
-    { slug: "scottish-borders", men: 79.0, women: 82.7 },
-    { slug: "perth-and-kinross", men: 79.1, women: 82.8 },
-    { slug: "orkney-islands", men: 79.3, women: 82.8 },
-    { slug: "aberdeenshire", men: 79.5, women: 82.9 },
-    { slug: "shetland-islands", men: 79.5, women: 83.9 },
-    { slug: "east-dunbartonshire", men: 80.3, women: 84.2 },
-    { slug: "east-renfrewshire", men: 81.5, women: 84.9 },
+    { slug: "glasgow-city", men: 74.6, women: 79.1 },
+    { slug: "north-ayrshire", men: 74.8, women: 79.9 },
+    { slug: "dundee-city", men: 75.1, women: 79.6 },
+    { slug: "inverclyde", men: 75.2, women: 80.4 },
+    { slug: "north-lanarkshire", men: 75.2, women: 79.2 },
+    { slug: "west-dunbartonshire", men: 75.2, women: 79.8 },
+    { slug: "east-ayrshire", men: 75.3, women: 79.2 },
+    { slug: "clackmannanshire", men: 75.8, women: 79.9 },
+    { slug: "falkirk", men: 76.7, women: 80.6 },
+    { slug: "renfrewshire", men: 76.9, women: 81.2 },
+    { slug: "south-ayrshire", men: 76.9, women: 81.3 },
+    { slug: "south-lanarkshire", men: 77.1, women: 80.9 },
+    { slug: "aberdeen-city", men: 77.2, women: 81.2 },
+    { slug: "fife", men: 77.4, women: 81.2 },
+    { slug: "west-lothian", men: 77.6, women: 80.9 },
+    { slug: "dumfries-and-galloway", men: 77.8, women: 81.8 },
+    { slug: "na-h-eileanan-siar", men: 77.8, women: 81.3 },
+    { slug: "angus", men: 78.1, women: 82.1 },
+    { slug: "highland", men: 78.1, women: 82.8 },
+    { slug: "moray", men: 78.2, women: 82.0 },
+    { slug: "argyll-and-bute", men: 78.4, women: 82.5 },
+    { slug: "midlothian", men: 78.4, women: 82.7 },
+    { slug: "city-of-edinburgh", men: 78.5, women: 82.4 },
+    { slug: "stirling", men: 78.7, women: 82.4 },
+    { slug: "east-lothian", men: 78.9, women: 83.2 },
+    { slug: "shetland-islands", men: 79.2, women: 83.3 },
+    { slug: "perth-and-kinross", men: 79.5, women: 83.2 },
+    { slug: "scottish-borders", men: 79.5, women: 83.0 },
+    { slug: "aberdeenshire", men: 79.6, women: 83.0 },
+    { slug: "orkney-islands", men: 80.3, women: 84.4 },
+    { slug: "east-dunbartonshire", men: 80.7, women: 84.4 },
+    { slug: "east-renfrewshire", men: 81.8, women: 84.8 },
   ] as ({ slug: string } & MenWomen)[],
   /**
    * Inside Glasgow, by local deprivation fifth: 1 is the most deprived 20% of
    * Glasgow's own neighbourhoods, 5 the least. Five year period, published
-   * 25 March 2026.
+   * 10 December 2026.
    */
   glasgowByDeprivation: {
-    period: "2020 to 2024",
+    period: "2021 to 2025",
     rows: [
-      { fifth: 1, men: 67.6, women: 74.0 },
-      { fifth: 2, men: 71.0, women: 76.2 },
-      { fifth: 3, men: 72.8, women: 77.6 },
-      { fifth: 4, men: 76.8, women: 80.6 },
-      { fifth: 5, men: 80.9, women: 84.0 },
+      { fifth: 1, men: 68.5, women: 74.6 },
+      { fifth: 2, men: 71.6, women: 76.6 },
+      { fifth: 3, men: 73.5, women: 77.7 },
+      { fifth: 4, men: 77.3, women: 81.1 },
+      { fifth: 5, men: 81.3, women: 84.5 },
     ],
   },
-  /** Scotland's most and least deprived tenths (national SIMD deciles), 2022 to 2024. */
+  /** Scotland's most and least deprived tenths (national SIMD deciles), 2023 to 2025. */
   scotlandByDeprivation: {
-    mostDeprived: { men: 69.8, women: 75.3 } as MenWomen,
-    leastDeprived: { men: 83.0, women: 85.8 } as MenWomen,
+    mostDeprived: { men: 70.2, women: 75.7 } as MenWomen,
+    leastDeprived: { men: 83.2, women: 86.0 } as MenWomen,
   },
   source: {
     publisher: "National Records of Scotland",
-    url: "https://nrscotland.gov.uk/publications/life-expectancy-in-scotland-2022-2024",
+    url: "https://nrscotland.gov.uk/publications/life-expectancy-in-scotland-2023-2025/",
   } satisfies Source,
   deprivationSource: {
     publisher: "National Records of Scotland",
-    url: "https://nrscotland.gov.uk/media/rxznc42q/life-expectancy-in-council-areas-by-local-simd-quintile.xlsx",
+    url: "https://www.nrscotland.gov.uk/media/ys5npvoh/life-expectancy-in-council-areas-by-local-simd-quintile-2021-to-2025.xlsx",
   } satisfies Source,
 };
 
@@ -221,12 +222,12 @@ export function years(value: number) {
 
 /**
  * ONS Labour Force Survey, Scotland (dataset HI11) and the regional bulletin,
- * both published 20 October 2026. Seasonally adjusted. Unemployment is for
+ * both published 15 December 2026. Seasonally adjusted. Unemployment is for
  * people aged 16 and over; employment and inactivity are for ages 16 to 64.
  */
 export const LABOUR_MARKET = {
-  published: "20 October 2026",
-  nextRelease: "17 November 2026",
+  published: "15 December 2026",
+  nextRelease: "19 January 2027",
   /** June to August in each year, so the months match. Oldest first; the last row is the latest. */
   junToAug: [
     { year: 2008, rate: 4.6, employment: 73.8 },
@@ -248,16 +249,18 @@ export const LABOUR_MARKET = {
     { months: "March to May", rate: 4.7 },
     { months: "April to June", rate: 5.1 },
     { months: "May to July", rate: 5.1 },
+    { months: "June to August", rate: 4.3 },
+    { months: "July to September", rate: 4.7 },
   ],
   scotland: {
-    /** People aged 16 and over, unemployed, June to August 2026. */
-    unemployed: 118_940,
-    inactivity: 22.6,
+    /** People aged 16 and over, unemployed, August to October 2026. */
+    unemployed: 122_372,
+    inactivity: 22.2,
   },
-  uk: { rate: 4.7, changeOnYear: -0.1, employment: 75.3, inactivity: 20.9 },
+  uk: { rate: 4.7, changeOnYear: -0.4, employment: 75.3, inactivity: 20.9 },
   source: {
     publisher: "Office for National Statistics",
-    url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/regionallabourmarket/october2026",
+    url: "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/bulletins/regionallabourmarket/december2026",
   } satisfies Source,
   datasetSource: {
     publisher: "Office for National Statistics",
@@ -265,15 +268,14 @@ export const LABOUR_MARKET = {
   } satisfies Source,
 };
 
-const junToAugLatest = LABOUR_MARKET.junToAug[LABOUR_MARKET.junToAug.length - 1];
-const junToAugYearBefore = LABOUR_MARKET.junToAug[LABOUR_MARKET.junToAug.length - 2];
-
+// December HI11 release. The earlier trend above compares June to August each year.
 export const LABOUR_MARKET_LATEST = {
-  period: "June to August 2026",
-  ...junToAugLatest,
-  /** Percentage points against the same months a year earlier, from the rounded rates. */
-  rateChangeOnYear: Math.round((junToAugLatest.rate - junToAugYearBefore.rate) * 10) / 10,
-  employmentChangeOnYear: Math.round((junToAugLatest.employment - junToAugYearBefore.employment) * 10) / 10,
+  period: "August to October 2026",
+  year: 2026,
+  rate: 4.4,
+  employment: 74.3,
+  rateChangeOnYear: 0.5,
+  employmentChangeOnYear: -0.6,
 };
 
 /**
@@ -331,12 +333,12 @@ export const COUNCIL_UNEMPLOYMENT = {
   source: { publisher: "ONS model based estimates of unemployment, via Nomis", url: "https://www.nomisweb.co.uk/datasets/umb" } satisfies Source,
 };
 
-/** ONS Claimant Count via Nomis, not seasonally adjusted, share of residents aged 16 to 64. */
+/** Scottish Government, Labour Market Trends. Seasonally adjusted claimant count. */
 export const CLAIMANT_COUNT = {
-  month: "September 2026",
-  scotland: { claimants: 108_760, rate: 3.1 },
-  uk: { rate: 3.9 },
-  source: { publisher: "ONS Claimant Count, via Nomis", url: "https://www.nomisweb.co.uk/datasets/ucjsa" } satisfies Source,
+  month: "November 2026",
+  scotland: { claimants: 110_700, rate: 3.8 },
+  uk: { rate: 4.4 },
+  source: { publisher: "Scottish Government", url: "https://www.gov.scot/publications/labour-market-trends-december-2026/pages/claimant-count/" } satisfies Source,
 };
 
 /** "4.3%", with one decimal place always shown. */

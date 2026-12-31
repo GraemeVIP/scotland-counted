@@ -1,3 +1,4 @@
+import AdviceHeader from "@/components/AdviceHeader";
 import Link from "@/components/IntentLink";
 import type { CSSProperties } from "react";
 import { Page, ContentFrame, SectionHead, CTA } from "@/components/Blocks";
@@ -64,8 +65,8 @@ const EXTRA_HELP: { title: string; body: string; icon: IconName; color: string; 
 
 export default function DisabilitySupportScotlandPage() {
   const heroFacts = [
-    { value: `${adpStats.claimsRefusedPct}%`, label: "of new claims turned down, April to October 2026." },
-    { value: `${adpStats.waitWorkingDays}`, label: "working days was the usual wait after sending Part 2, in October 2026." },
+    { value: `${adpStats.claimsRefusedPct}%`, label: "of new claims were turned down from April to October 2026." },
+    { value: `${adpStats.waitWorkingDays}`, label: "working days was the median wait after Part 2 in October 2026." },
     { value: `£${ADP.dailyLiving.enhanced.toFixed(2)}`, label: "top weekly care rate in 2026/27." },
   ];
 
@@ -79,37 +80,15 @@ export default function DisabilitySupportScotlandPage() {
         ]}
       />
       <Page>
-        <header className={styles.hero}>
-          <div className="min-w-0">
-            <p className={styles.eyebrow}>
-              <Icon name="shield" />
-              Disability in Scotland
-              <span className={styles.eyebrowExtra}> · Data and rights</span>
-            </p>
-            <h1 className={`h1 ${styles.heroTitle}`}>
-              Disability help, benefits and rights in Scotland
-            </h1>
-            <div className={`lede ${styles.heroLede}`}>
-              <ExplainText>
-                About 2 in 3 new Adult Disability Payment claims were turned down between April and
-                October 2026. See what proof counts and where to get free help with the form.
-              </ExplainText>
-            </div>
-          </div>
-          <div className="min-w-0">
-            <p className={styles.panelLabel}>Real ADP numbers</p>
-            <ul className={styles.stats}>
-              {heroFacts.map((f) => (
-                <li key={f.value} className={styles.stat}>
-                  <span className={styles.statValue}>{f.value}</span>
-                  <span className={styles.statLabel}>
-                    <ExplainText>{f.label}</ExplainText>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
+        <AdviceHeader
+          section="Disability support in Scotland"
+          title="Disability help, benefits and rights in Scotland"
+          intro="Find out what you can claim and what proof to send. If you need help with an Adult Disability Payment claim, we can help you fill in the form or ask for a review."
+          review={{ date: "2026-12-31", subject: "Adult Disability Payment rates and decisions" }}
+          action={{ href: "#disability-payments", label: "Check the payments" }}
+          heading="Adult Disability Payment"
+          facts={heroFacts}
+        />
 
         <ContentFrame>
           {/* Sight loss prominent cross-link */}
@@ -119,12 +98,12 @@ export default function DisabilitySupportScotlandPage() {
                 <Icon name="eye" />
               </span>
               <div className="min-w-0">
-                <p className={styles.sightKicker}>Sight loss hub</p>
+                <p className={styles.sightKicker}><ExplainText>Sight loss hub</ExplainText></p>
                 <h2 className={styles.sightTitle}>Losing your sight or blind in Scotland?</h2>
-                <p className={styles.sightBody}>
+                <p className={styles.sightBody}><ExplainText>
                   Open our Sight Loss page. It has one tap high contrast dark and big text mode, a
                   tax savings checker, and direct Scottish phone lines.
-                </p>
+                </ExplainText></p>
               </div>
               <Link href="/sight-loss-scotland" className={styles.sightBtn}>
                 Open Sight Loss guide
@@ -144,8 +123,8 @@ export default function DisabilitySupportScotlandPage() {
                 <span className={styles.iconChip}>
                   <Icon name="chart" />
                 </span>
-                <p className={styles.cardKicker}>Yes vs no</p>
-                <p className={styles.bigFig}>{adpStats.claimsAwardedPct}% yes</p>
+                <p className={styles.cardKicker}><ExplainText>Yes vs no</ExplainText></p>
+                <p className={styles.bigFig}><ExplainText>{adpStats.claimsAwardedPct}% yes</ExplainText></p>
                 <div aria-hidden="true">
                   <div className={styles.split}>
                     <span className={styles.splitYes} />
@@ -170,8 +149,8 @@ export default function DisabilitySupportScotlandPage() {
                 <span className={styles.iconChip}>
                   <Icon name="clipboard" />
                 </span>
-                <p className={styles.cardKicker}>Why claims fail</p>
-                <p className={styles.cardHeading}>Daily life beats a label</p>
+                <p className={styles.cardKicker}><ExplainText>Why claims fail</ExplainText></p>
+                <p className={styles.cardHeading}><ExplainText>Daily life beats a label</ExplainText></p>
                 <p className={styles.cardText}>
                   <ExplainText>
                     Naming an illness is not enough. Say what goes wrong on bad days, how long tasks
@@ -184,8 +163,8 @@ export default function DisabilitySupportScotlandPage() {
                 <span className={styles.iconChip}>
                   <Icon name="phone" />
                 </span>
-                <p className={styles.cardKicker}>Free form help</p>
-                <p className={styles.cardHeading}>VoiceAbility Scotland</p>
+                <p className={styles.cardKicker}><ExplainText>Free form help</ExplainText></p>
+                <p className={styles.cardHeading}><ExplainText>VoiceAbility Scotland</ExplainText></p>
                 <p className={styles.cardText}>
                   <ExplainText>
                     Scotland funds VoiceAbility to help you fill in ADP forms for free. Call 0300
@@ -197,7 +176,7 @@ export default function DisabilitySupportScotlandPage() {
           </section>
 
           {/* Section 2: Main Scottish disability benefits 2026/27 */}
-          <section className="pb-14">
+          <section id="disability-payments" className="scroll-mt-28 pb-14">
             <SectionHead
               eyebrow="2026/27 Scottish payments"
               title="Main disability and carer payments in Scotland"
@@ -211,7 +190,7 @@ export default function DisabilitySupportScotlandPage() {
                   <h3 className={styles.payTitle}>Adult Disability Payment (ADP)</h3>
                 </div>
                 <div className={styles.payBody}>
-                  <p className={styles.cardText}>For ages 16 to pension age. Tax free, no means test.</p>
+                  <p className={styles.cardText}><ExplainText>For ages 16 to pension age. Tax free, no means test.</ExplainText></p>
                   <ul className={styles.rates}>
                     <li className={styles.rate}>
                       <span>Daily care is</span>
@@ -247,14 +226,14 @@ export default function DisabilitySupportScotlandPage() {
                   <h3 className={styles.payTitle}>Carer Support Payment</h3>
                 </div>
                 <div className={styles.payBody}>
-                  <p className={styles.leadFig}>
+                  <p className={styles.leadFig}><ExplainText>
                     <strong className={styles.fig}>£{CSP.weekly.toFixed(2)}</strong> a week in
                     2026/27.
-                  </p>
-                  <p className={styles.cardText}>
+                  </ExplainText></p>
+                  <p className={styles.cardText}><ExplainText>
                     For people who care for someone for at least {CSP.hours} hours a week and earn £
                     {CSP.earningsLimit} or less a week after tax and some other costs.
-                  </p>
+                  </ExplainText></p>
                 </div>
                 <Link href="/carer-support-payment" className={styles.cardLink}>
                   See Carer Support Payment guide
@@ -269,10 +248,10 @@ export default function DisabilitySupportScotlandPage() {
                   </span>
                   <h3 className={styles.payTitle}>Child and Pension Age payments</h3>
                 </div>
-                <p className={`${styles.cardText} ${styles.payBody}`}>
+                <p className={`${styles.cardText} ${styles.payBody}`}><ExplainText>
                   Child Disability Payment helps under 16s. Pension Age Disability Payment helps
                   older Scots who need care or watching over.
-                </p>
+                </ExplainText></p>
                 <div className={styles.linkRow}>
                   <a
                     href="https://www.mygov.scot/child-disability-payment/how-to-apply"
@@ -291,9 +270,9 @@ export default function DisabilitySupportScotlandPage() {
                     Apply for an older person <Icon name="arrow" />
                   </a>
                 </div>
-                <p className={styles.phoneSmall}>
+                <p className={styles.phoneSmall}><ExplainText>
                   Or phone <a href={SSS.phoneHref}>{SSS.phone}</a>
-                </p>
+                </ExplainText></p>
               </div>
 
               <div
@@ -307,13 +286,13 @@ export default function DisabilitySupportScotlandPage() {
                   <h3 className={styles.payTitle}>Turned down? You have 42 days</h3>
                 </div>
                 <div className={styles.payBody}>
-                  <p className={styles.leadFig}>
+                  <p className={styles.leadFig}><ExplainText>
                     You get <strong className={styles.fig}>42 days</strong>
-                  </p>
-                  <p className={styles.cardText}>
+                  </ExplainText></p>
+                  <p className={styles.cardText}><ExplainText>
                     from your letter to ask for a fresh look. Call Citizens Advice or VoiceAbility
                     first so you can send clear proof.
-                  </p>
+                  </ExplainText></p>
                 </div>
               </div>
             </div>
@@ -329,7 +308,7 @@ export default function DisabilitySupportScotlandPage() {
                     <Icon name={item.icon} />
                   </span>
                   <h3 className={styles.miniTitle}>{item.title}</h3>
-                  <p className={styles.miniText}>{item.body}</p>
+                  <p className={styles.miniText}><ExplainText>{item.body}</ExplainText></p>
                   <div className={styles.helpActions}>
                     {item.actions.map((action, i) => (
                       <a
@@ -353,11 +332,11 @@ export default function DisabilitySupportScotlandPage() {
               <span className={styles.noteIcon}>
                 <Icon name="info" />
               </span>
-              <p>
+              <p><ExplainText>
                 <strong>Plain note:</strong> Figures come from Social Security Scotland and
                 mygov.scot for 2026/27. This is public guide info, not personal legal advice. For
                 free form help call VoiceAbility on <a href="tel:03003031660">0300 303 1660</a>.
-              </p>
+              </ExplainText></p>
             </div>
           </section>
 

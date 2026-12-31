@@ -226,7 +226,7 @@ export function EvidenceAndDemographics() {
                 </span>
                 <p className={`${styles.label} ${styles.labelBlue}`}>The Scottish numbers</p>
               </div>
-              <p>{active.scottishFact}</p>
+              <p><ExplainText>{active.scottishFact}</ExplainText></p>
             </div>
             <div className={styles.factBox}>
               <div className={styles.factHead}>
@@ -235,7 +235,7 @@ export function EvidenceAndDemographics() {
                 </span>
                 <p className={styles.label}>What medical tests show works</p>
               </div>
-              <p>{active.whatTrialsShow}</p>
+              <p><ExplainText>{active.whatTrialsShow}</ExplainText></p>
             </div>
           </div>
 
@@ -247,7 +247,7 @@ export function EvidenceAndDemographics() {
                   <span className={styles.num} aria-hidden="true">
                     {index + 1}
                   </span>
-                  <span>{move}</span>
+                  <span><ExplainText>{move}</ExplainText></span>
                 </li>
               ))}
             </ol>

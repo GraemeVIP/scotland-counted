@@ -1,14 +1,14 @@
 /*
  * Suicide statistics and support page.
- * Calm and quiet by design: teal and blue washes, no alarm colours, no motion.
+ * Calm and quiet by design: blue washes, no alarm colours, no motion.
  * Every colour comes from a theme token so dark mode follows automatically.
  */
 
 .page {
-  --calm: var(--hub-benefits);
-  --calm-wash: color-mix(in srgb, var(--hub-benefits) 9%, var(--surface));
-  --calm-wash-2: color-mix(in srgb, var(--hub-benefits) 15%, var(--surface));
-  --calm-line: color-mix(in srgb, var(--hub-benefits) 32%, var(--rule));
+  --calm: var(--action-text);
+  --calm-wash: color-mix(in srgb, var(--action-text) 9%, var(--surface));
+  --calm-wash-2: color-mix(in srgb, var(--action-text) 15%, var(--surface));
+  --calm-line: color-mix(in srgb, var(--action-text) 32%, var(--rule));
   --blue: var(--brand);
   --blue-wash: color-mix(in srgb, var(--brand) 8%, var(--surface));
   --blue-line: color-mix(in srgb, var(--brand) 28%, var(--rule));
@@ -30,11 +30,8 @@
   border-radius: var(--r-l);
   padding: clamp(22px, 3.6vw, 40px);
   color: var(--deep-ink);
-  background:
-    radial-gradient(70% 120% at 0% 0%, color-mix(in srgb, var(--hub-benefits-bar) 20%, transparent), transparent 62%),
-    radial-gradient(60% 90% at 100% 100%, color-mix(in srgb, var(--hero-1) 26%, transparent), transparent 60%),
-    linear-gradient(150deg, var(--deep-2) 0%, var(--deep) 70%);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits-bar) 30%, transparent);
+  background: var(--advice-navy);
+  border: 1px solid color-mix(in srgb, var(--advice-gold) 30%, transparent);
   box-shadow: var(--shadow-3);
 }
 
@@ -52,9 +49,9 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  color: var(--hub-benefits-bar);
-  background: color-mix(in srgb, var(--hub-benefits-bar) 16%, transparent);
-  border: 1px solid color-mix(in srgb, var(--hub-benefits-bar) 30%, transparent);
+  color: var(--advice-gold);
+  background: color-mix(in srgb, var(--advice-gold) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--advice-gold) 30%, transparent);
 }
 
 .crisisKicker {
@@ -63,7 +60,7 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--hub-benefits-bar);
+  color: var(--advice-gold);
 }
 
 .crisisTitle {
@@ -87,7 +84,7 @@
   color: var(--deep-ink);
   font-weight: 760;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--hub-benefits-bar) 70%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--advice-gold) 70%, transparent);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
@@ -130,7 +127,7 @@
   font-weight: 760;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--hub-benefits-bar);
+  color: var(--advice-gold);
 }
 
 .callBtn {
@@ -140,18 +137,18 @@
   min-height: 68px;
   padding: 11px 14px 11px 11px;
   border-radius: 16px;
-  background: var(--hub-benefits-bar);
+  background: var(--advice-gold);
   color: var(--deep);
   font-size: 18px;
   font-weight: 800;
   line-height: 1.2;
   letter-spacing: -0.01em;
   text-decoration: none;
-  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--hub-benefits-bar) 90%, transparent);
+  box-shadow: 0 12px 26px -16px color-mix(in srgb, var(--advice-gold) 90%, transparent);
 }
 
 .callBtn:hover {
-  background: color-mix(in srgb, var(--hub-benefits-bar) 82%, var(--deep-ink));
+  background: color-mix(in srgb, var(--advice-gold) 82%, var(--deep-ink));
   text-decoration: none;
 }
 
@@ -190,7 +187,7 @@
   height: 42px;
   border-radius: 12px;
   background: var(--deep);
-  color: var(--hub-benefits-bar);
+  color: var(--advice-gold);
 }
 
 .lineDesc {
@@ -239,7 +236,7 @@
 }
 
 .lineLink:hover {
-  text-decoration-color: var(--hub-benefits-bar);
+  text-decoration-color: var(--advice-gold);
 }
 
 /* Four across: tighten the call button so every number stays on one line */

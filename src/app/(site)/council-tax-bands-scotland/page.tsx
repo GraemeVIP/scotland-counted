@@ -1,3 +1,4 @@
+import { councilReview } from "@/components/ReviewStamp";
 import GuideAdvice from "@/components/GuideAdvice";
 import Link from "@/components/IntentLink";
 import { Page, PageHeader, HeaderFacts, InShort } from "@/components/Blocks";
@@ -113,6 +114,7 @@ export default function CouncilTaxPage() {
 
       <Page>
         <PageHeader
+          review={councilReview}
           eyebrow="Scotland · all 32 councils · bands A to H"
           title="Council tax bands Scotland 2026/27"
           lede="Find your council’s 2026/27 charges, including Scottish Water. Enter a Scottish postcode or choose your council."
@@ -147,7 +149,7 @@ export default function CouncilTaxPage() {
 
         <CouncilTaxLookup />
 
-        <GuideAdvice question="Need help making sense of your council tax bill?">
+        <GuideAdvice guide="council-tax-disputes-scotland" question="Need help making sense of your council tax bill?">
           We can help you check your band, water charges and any discounts you might be missing.
         </GuideAdvice>
 

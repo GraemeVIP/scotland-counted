@@ -132,6 +132,7 @@ export function G({ t, children }: { t: string; children: ReactNode }) {
         ref={btnRef}
         type="button"
         className="gl"
+        data-glossary-id={term.id}
         aria-expanded={open}
         aria-controls={open ? tooltipId : undefined}
         aria-haspopup="dialog"

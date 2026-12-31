@@ -73,6 +73,7 @@ export default function WhyGlasgow() {
 
       <Page>
         <PageHeader
+          review={{ date: "2026-12-31", subject: "Minimum wage and living standards" }}
           eyebrow="Glasgow · Four clear reasons"
           title="Why poverty is worse in Glasgow"
           lede="More than 1 in 3 Glasgow children are growing up in poverty. That is the worst rate in Scotland, and it rose faster here than anywhere else. Glasgow keeps its own detailed record so those facts are never watered down."
@@ -188,9 +189,9 @@ export default function WhyGlasgow() {
                     At 37.5 paid hours every week, that is about £24,785 a year before tax. Fewer
                     or changing hours mean less.
                   </Note>
-                  <Note label="Single adult, full time legal minimum" value="76%">
-                    That was how much of a basic, decent living standard the pay covered in 2025.
-                    For a lone parent with children aged 3 and 7 it covered 69%.
+                  <Note label="Single adult, full time legal minimum" value="73%">
+                    That was how much of a basic, decent living standard the pay covered in 2026.
+                    For a lone parent with two young children in private rented housing it covered 67%.
                   </Note>
                 </div>
               }
@@ -222,9 +223,9 @@ export default function WhyGlasgow() {
                   note: "£12.71 an hour at 37.5 hours · fewer hours means less",
                 },
                 {
-                  value: "76%",
+                  value: "73%",
                   label: "of a basic, decent life that covers",
-                  note: "69% for a lone parent with two children · JRF",
+                  note: "67% for a lone parent with two children · JRF",
                 },
               ].map((stat) => (
                 <div
@@ -361,7 +362,7 @@ export default function WhyGlasgow() {
           </div>
         </section>
 
-        <SourceStrip ids={["gcph", "scotpho", "nrs-drug-deaths-2024", "minimum-wage-2026", "mis-2025", "ashe", "ashe-guide", "jobs-density", "housing", "migration", "ug"]} />
+        <SourceStrip ids={["gcph", "scotpho", "nrs-drug-deaths-2024", "minimum-wage-2026", "mis-2026", "ashe", "ashe-guide", "jobs-density", "housing", "migration", "ug"]} />
       </Page>
 
       <CTA

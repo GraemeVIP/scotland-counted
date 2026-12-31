@@ -1,3 +1,4 @@
+import ReviewStamp from "@/components/ReviewStamp";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { ExplainText } from "@/components/ExplainServer";
@@ -35,6 +36,7 @@ export default function InvestigationHeader({ post, date, share }: {
             )}
           </h1>
           <p>{post.standfirst}</p>
+          <ReviewStamp updated={post.updated ?? post.date} review={post.checked ? { date: post.checked, subject: post.checkedScope } : undefined} />
           <div className={styles.byline}>
             <strong>Scotland Counted</strong>
             <time dateTime={post.date}>{date}</time>

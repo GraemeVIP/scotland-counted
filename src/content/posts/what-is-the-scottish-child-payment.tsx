@@ -75,12 +75,12 @@ export default function Post() {
         {pounds(Math.round((SCP.weekly * 2 * 52) / 100) * 100)} a year, before any other help.
       </P>
 
-      <H2 id="increase">Scottish Child Payment increase 2026</H2>
+      <H2 id="increase">Scottish Child Payment increases in 2026 and 2027</H2>
       <P>
         The payment rose from {pounds(SCP.previous, true)} to {pounds(SCP.weekly, true)} a week in{" "}
-        {SCP.from}, in line with inflation. The Scottish Government also plans a higher rate of{" "}
+        {SCP.from}. Under the <a href="https://www.gov.scot/publications/draft-social-security-up-rating-miscellaneous-amendments-scotland-regulations-2027-policy-note/pages/8/">draft regulations</a> the standard rate would rise to £29.20 a week from 1 April 2027. The Scottish Government also proposes a higher rate of{" "}
         {pounds(SCP.babyRate)} a week for eligible children under one from{" "}
-        <a href="https://www.gov.scot/news/scottish-budget-2027-28/">{SCP.babyFrom}</a>. This is the planned total weekly rate, not an extra payment.
+        <a href="https://www.gov.scot/publications/scottish-child-payment-draft-amendment-regulations-2027/">{SCP.babyFrom}</a>. That would be the total each week. Both changes still need parliamentary approval.
       </P>
 
       <H2 id="who-can-get-it">Who qualifies for Scottish Child Payment</H2>
@@ -114,7 +114,7 @@ export default function Post() {
         </p>
       </Aside>
 
-      <GuideAdvice question="Not sure if you can claim Scottish Child Payment?">
+      <GuideAdvice guide="missing-benefits-scotland" question="Not sure if you can claim Scottish Child Payment?">
         Ask us how a change in your benefits, work or family circumstances affects your claim.
       </GuideAdvice>
 
@@ -189,7 +189,7 @@ export default function Post() {
 
       <H2 id="who-decides">Who decides it</H2>
       <P>
-        The Scottish Parliament in Edinburgh. It is <G t="reserved">devolved</G>, which means your{" "}
+        The Scottish Parliament in Edinburgh. It is <G t="devolved">devolved</G>, which means your{" "}
         <strong>MSP</strong> is the person to ask about it, how much it is worth, and whether every
         family entitled to it is actually getting it.
       </P>

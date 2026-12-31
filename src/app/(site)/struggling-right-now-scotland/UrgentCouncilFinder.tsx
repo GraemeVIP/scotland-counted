@@ -1,5 +1,6 @@
 "use client";
 
+import { ExplainText } from "@/components/Glossary";
 import { useState } from "react";
 import Link from "@/components/IntentLink";
 import { CRISIS_GRANT_LINES, SOCIAL_SECURITY_SCOTLAND, telHref } from "@/lib/data/benefits";
@@ -217,7 +218,7 @@ export default function UrgentCouncilFinder() {
               1
             </span>
             <div>
-              <p className={s.stepKicker}>Step 1 · Your council</p>
+              <p className={s.stepKicker}><ExplainText>Step 1 · Your council</ExplainText></p>
               <h2 className={s.stepTitle}>
                 Get your council Crisis Grant number and real 2025/26 odds
               </h2>
@@ -241,14 +242,14 @@ export default function UrgentCouncilFinder() {
             <Icon name="building" size={24} />
           </span>
           <div className="min-w-0">
-            <p className={s.directLabel}>Direct {selected.council} Crisis Grant form</p>
-            <p className={s.directLead}>
+            <p className={s.directLabel}><ExplainText>Direct {selected.council} Crisis Grant form</ExplainText></p>
+            <p className={s.directLead}><ExplainText>
               <Link href="/crisis-grant-scotland#approval-check" className="font-semibold underline underline-offset-4">
                 Work out how much you’re short and write your Crisis Grant application.
               </Link>{" "}
               If the form won’t open, phone the council and ask for a reference number.
-            </p>
-            <p className={s.directPhone}>
+            </ExplainText></p>
+            <p className={s.directPhone}><ExplainText>
               {councilLine?.phone ? (
                 <>
                   Council phone: <strong className="text-[var(--ink)]">{councilLine.phone}</strong>
@@ -258,7 +259,7 @@ export default function UrgentCouncilFinder() {
               ) : (
                 "Online application only for this council."
               )}
-            </p>
+            </ExplainText></p>
           </div>
           <div className={s.directActions}>
             {councilLine?.url && (
@@ -293,38 +294,38 @@ export default function UrgentCouncilFinder() {
         {/* 3 verified 2025/26 Scottish Government stats */}
         <div className={s.stats}>
           <div className={s.stat}>
-            <p className={`m-0 ${s.statTop}`}>
+            <p className={`m-0 ${s.statTop}`}><ExplainText>
               <span className={s.chip}>
                 <Icon name="checkCircle" size={18} />
               </span>
               Approval rate (2025/26)
-            </p>
-            <p className={`figure-num ${s.statValue}`}>{selected.acceptanceRate}%</p>
-            <p className={s.statNote}>
+            </ExplainText></p>
+            <p className={`figure-num ${s.statValue}`}><ExplainText>{selected.acceptanceRate}%</ExplainText></p>
+            <p className={s.statNote}><ExplainText>
               Rank #{selected.rank} of 32. {gapWord} (65%).
-            </p>
+            </ExplainText></p>
           </div>
           <div className={s.stat}>
-            <p className={`m-0 ${s.statTop}`}>
+            <p className={`m-0 ${s.statTop}`}><ExplainText>
               <span className={s.chip}>
                 <Icon name="pound" size={18} />
               </span>
               Average grant paid
-            </p>
-            <p className={`figure-num ${s.statValue}`}>£{selected.averageAward}</p>
-            <p className={s.statNote}>
+            </ExplainText></p>
+            <p className={`figure-num ${s.statValue}`}><ExplainText>£{selected.averageAward}</ExplainText></p>
+            <p className={s.statNote}><ExplainText>
               {selected.awards.toLocaleString("en-GB")} grants paid in 2025/26.
-            </p>
+            </ExplainText></p>
           </div>
           <div className={s.stat}>
-            <p className={`m-0 ${s.statTop}`}>
+            <p className={`m-0 ${s.statTop}`}><ExplainText>
               <span className={s.chip}>
                 <Icon name="clock" size={18} />
               </span>
               Decision speed
-            </p>
-            <p className={`figure-num ${s.statValue}`}>{selected.processedByNextWorkingDay}%</p>
-            <p className={s.statNote}>answered by the next working day.</p>
+            </ExplainText></p>
+            <p className={`figure-num ${s.statValue}`}><ExplainText>{selected.processedByNextWorkingDay}%</ExplainText></p>
+            <p className={s.statNote}><ExplainText>answered by the next working day.</ExplainText></p>
           </div>
         </div>
 
@@ -332,14 +333,14 @@ export default function UrgentCouncilFinder() {
         {selected.acceptanceRate < crisisGrantScotland.acceptanceRate && (
           <div className={s.warn}>
             <Icon name="alert" size={20} />
-            <p className="m-0">
+            <p className="m-0"><ExplainText>
               <strong>Heads up for {selected.council}:</strong> {refusalRate}% of Crisis Grants
               were turned down here in 2025/26 (above the 35% Scottish average). If they say no, you
               have 20 working days to ask for a free review.{" "}
               <Link href="/benefit-or-crisis-grant-rejected-scotland" className="font-[700]">
                 Open free refusal builder →
               </Link>
-            </p>
+            </ExplainText></p>
           </div>
         )}
 
@@ -362,16 +363,16 @@ export default function UrgentCouncilFinder() {
             2
           </span>
           <div>
-            <p className={s.stepKicker}>Step 2 · Build your today plan</p>
+            <p className={s.stepKicker}><ExplainText>Step 2 · Build your today plan</ExplainText></p>
             <h2 className={s.stepTitle}>
               Tick what is hitting you today to build a tailored {selected.council} plan
             </h2>
           </div>
         </div>
-        <p className={s.stepIntro}>
+        <p className={s.stepIntro}><ExplainText>
           Every box you tick adds the exact phone number, link, and papers to gather into your plan
           on the right. Nothing leaves your screen.
-        </p>
+        </ExplainText></p>
 
         <div className={s.builder}>
           {/* Left: Multi-select crisis toggles */}
@@ -404,19 +405,19 @@ export default function UrgentCouncilFinder() {
           <div className={s.plan}>
             <div className={s.planHead}>
               <div>
-                <p className={s.planLabel}>Your action plan · {selected.council}</p>
-                <p className={s.planCount}>
+                <p className={s.planLabel}><ExplainText>Your action plan · {selected.council}</ExplainText></p>
+                <p className={s.planCount}><ExplainText>
                   {activeSteps.length === 0
                     ? "Tick at least 1 box on the left"
                     : `${activeSteps.length} ${activeSteps.length === 1 ? "step" : "steps"} ready to follow today`}
-                </p>
+                </ExplainText></p>
               </div>
               <div className={s.planBtns}>
                 <button
                   type="button"
                   onClick={copyPlan}
                   disabled={activeSteps.length === 0}
-                  className={s.tealBtn}
+                  className={s.primaryBtn}
                 >
                   <Icon name={copied ? "check" : "copy"} size={16} />
                   {copied ? "Copied plan" : "Copy plan"}
@@ -449,19 +450,19 @@ export default function UrgentCouncilFinder() {
                         {index + 1}
                       </span>
                       <div className="min-w-0">
-                        <p className={s.stepHeading}>
+                        <p className={s.stepHeading}><ExplainText>
                           <span className="sr-only">{index + 1}. </span>
                           {step.heading}
-                        </p>
-                        <p className={s.stepAction}>{step.action}</p>
-                        <p className={s.ready}>
+                        </ExplainText></p>
+                        <p className={s.stepAction}><ExplainText>{step.action}</ExplainText></p>
+                        <p className={s.ready}><ExplainText>
                           <Icon name="clipboard" size={16} />
                           <span>
                             <strong className="text-[var(--ink)]">Have ready:</strong>{" "}
                             {step.haveReady}
                           </span>
-                        </p>
-                        <p className={s.stepLink}>
+                        </ExplainText></p>
+                        <p className={s.stepLink}><ExplainText>
                           {step.isExternal ? (
                             <a href={step.contactHref} target="_blank" rel="noopener noreferrer" className="cta-link">
                               {step.contactLabel} →
@@ -469,12 +470,12 @@ export default function UrgentCouncilFinder() {
                           ) : (
                             <Link href={step.contactHref} className="cta-link">{step.contactLabel} →</Link>
                           )}
-                        </p>
+                        </ExplainText></p>
                         {step.phoneNote && (
-                          <p className={s.phoneNote}>
+                          <p className={s.phoneNote}><ExplainText>
                             <Icon name="phone" size={14} />
                             <span>{step.phoneNote}</span>
-                          </p>
+                          </ExplainText></p>
                         )}
                       </div>
                     </li>

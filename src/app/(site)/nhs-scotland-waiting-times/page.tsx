@@ -1,3 +1,4 @@
+import AdviceHeader from "@/components/AdviceHeader";
 import type { CSSProperties } from "react";
 import Link from "@/components/IntentLink";
 import InvestigationFeature from "@/components/InvestigationFeature";
@@ -25,7 +26,7 @@ import s from "./nhs.module.css";
 export const metadata = meta({
   title: "NHS Scotland Waiting Times, Hospital Data & Buried Figures (2026)",
   description:
-    "Official Public Health Scotland CSV data for all 14 Health Boards: 91,717 over 12 hours in A&E, 96,339 waits over 12 weeks for inpatient or day-case treatment, 585,953 removed without treatment, cancer waits and delayed discharges.",
+    `NHS Scotland waiting times by health board. In the year to October 2026, ${S.ae.over12h12m.toLocaleString("en-GB")} A&E visits lasted over 12 hours. Compare hospitals, treatment delays and cancellations.`,
   path: "/nhs-scotland-waiting-times",
   type: "article",
   modified: NHS_TRACKER_UPDATED.iso,
@@ -40,18 +41,15 @@ export default function NhsScotlandWaitingTimesPage() {
   const heroFacts = [
     {
       value: fmt(S.ae.over12h12m),
-      label: "A&E visits with waits over 12 hours in 12 months.",
-      alert: true,
+      label: `A&E visits lasting over 12 hours, ${NHS_PERIODS.ae12m}.`,
     },
     {
       value: fmt(S.waitingLists.inpatientOver12w),
       label: `inpatient or day-case waits over 12 weeks, as at ${NHS_PERIODS.sotLatest}.`,
-      alert: false,
     },
     {
       value: fmt(S.delayedDischarges.bedDaysLost12m),
-      label: "hospital bed days lost to delayed discharge.",
-      alert: false,
+      label: `bed days lost to delayed discharge, ${NHS_PERIODS.delayedDischarges12m}.`,
     },
   ];
 
@@ -74,42 +72,15 @@ export default function NhsScotlandWaitingTimesPage() {
         ]}
       />
       <Page>
-        <header className={s.hero}>
-          <div className="min-w-0">
-            <p className={s.eyebrow}>
-              <Icon name="hospital" />
-              NHS Scotland
-              <span className={s.eyebrowExtra}> · Official PHS data</span>
-            </p>
-            <h1 className={`h1 ${s.heroTitle}`}>
-              NHS Scotland waiting times and the numbers they bury
-            </h1>
-            <div className={`lede ${s.heroLede}`}>
-              <ExplainText>
-                Health Boards publish raw CSV files each month. Few people ever open them. Here is
-                what Public Health Scotland data shows on A&amp;E waits, planned treatment delays,
-                blocked beds and waits removed from lists.
-              </ExplainText>
-            </div>
-            <p className="ui mt-4 text-sm text-[var(--muted)]">
-              Last updated <time dateTime={NHS_TRACKER_UPDATED.iso}>{NHS_TRACKER_UPDATED.label}</time>
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <p className={s.panelLabel}>Key waiting-time figures</p>
-            <ul className={s.stats}>
-              {heroFacts.map((f) => (
-                <li key={f.value} className={`${s.stat} ${f.alert ? s.statAlert : ""}`}>
-                  <span className={s.statValue}>{f.value}</span>
-                  <span className={s.statLabel}>
-                    <ExplainText>{f.label}</ExplainText>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </header>
+        <AdviceHeader
+          section="NHS Scotland"
+          title="NHS Scotland waiting times and the numbers they bury"
+          intro="See how long people wait for care in your area. Compare A&E waits, cancelled operations and delays in getting home from hospital."
+          updated={NHS_TRACKER_UPDATED.iso} review={{ date: "2026-12-31", subject: "Waiting times, operations and delayed discharge" }}
+          action={{ href: "#board-checker", label: "Check my health board" }}
+          heading="Waiting times in Scotland"
+          facts={heroFacts}
+        />
 
         <ContentFrame>
           {/* Prominent cross-link to Patient Rights */}
@@ -122,8 +93,7 @@ export default function NhsScotlandWaitingTimesPage() {
                 <p className={s.bannerKicker}>Your legal rights</p>
                 <h2 className={s.bannerTitle}>Stuck on an NHS list or treated badly?</h2>
                 <p className={s.bannerBody}>
-                  Scots law gives you clear rights. See the 12-week rule, how to get your medical
-                  notes free, and how to use PASS and the Ombudsman.
+                  <ExplainText>Check the 12 week rule and find out how to get your notes. See how PASS and the Ombudsman can help.</ExplainText>
                 </p>
               </div>
               <Link href="/nhs-patient-rights-scotland" className={s.bannerBtn}>
@@ -149,21 +119,16 @@ export default function NhsScotlandWaitingTimesPage() {
                 <span className={s.iconChip}>
                   <Icon name="alert" />
                 </span>
-                <p className={s.cardKicker}>Removed without care</p>
+                <p className={s.cardKicker}>Waiting list removals</p>
                 <p className={`${s.bigFig} ${s.bigFigBad}`}>
                   {fmt(S.removalsWithoutTreatment.totalRemovedWithoutTreatment)}
                 </p>
-                <h3 className={s.cardHeading}>Waits cleared without treatment</h3>
+                <h3 className={s.cardHeading}>Waits that ended without attendance</h3>
                 <p className={s.cardText}>
                   <ExplainText>
-                    In 12 months, over half a million outpatient and inpatient waits ended with no
-                    hospital care. {fmt(S.removalsWithoutTreatment.outpatientSentBackToGp)} clinic
-                    waits were sent back to a GP.{" "}
-                    {fmt(
-                      S.removalsWithoutTreatment.outpatientOtherReasons +
-                        S.removalsWithoutTreatment.inpatientOtherReasons,
-                    )}{" "}
-                    were listed as other reasons, which can include death or moving away.
+                    From {NHS_PERIODS.removals4q}, more than half a million waits ended without a recorded visit or stay.
+                    Staff sent {fmt(S.removalsWithoutTreatment.outpatientSentBackToGp)} cases back to a GP. They gave other reasons for {fmt(S.removalsWithoutTreatment.outpatientOtherReasons + S.removalsWithoutTreatment.inpatientOtherReasons)} more.
+                    These can include a death or a move away.
                   </ExplainText>
                 </p>
               </div>
@@ -175,13 +140,12 @@ export default function NhsScotlandWaitingTimesPage() {
                 <p className={s.cardKicker}>Cancelled by the hospital</p>
                 <p className={s.bigFig}>{fmt(S.cancelledOps.cancelledByHospitalCapacity12m)}</p>
                 <h3 className={s.cardHeading}>
-                  {S.cancelledOps.dailyHospitalCapacityCancellations} ops scrapped each day
+                  {S.cancelledOps.dailyHospitalCapacityCancellations} hospital cancellations a day on average
                 </h3>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Hospitals cancelled {fmt(S.cancelledOps.totalCancelled12m)} planned operations
-                    in 12 months. {fmt(S.cancelledOps.cancelledByHospitalCapacity12m)} were axed due
-                    to no bed, no staff or theatre delays, not because the patient was unwell.
+                    From {NHS_PERIODS.cancelledOps12m}, staff and patients called off {fmt(S.cancelledOps.totalCancelled12m)} planned operations.
+                    Hospitals called off {fmt(S.cancelledOps.cancelledByHospitalCapacity12m)} for lack of space, staff or other nonclinical reasons.
                   </ExplainText>
                 </p>
               </div>
@@ -192,12 +156,11 @@ export default function NhsScotlandWaitingTimesPage() {
                 </span>
                 <p className={s.cardKicker}>Delayed discharge</p>
                 <p className={s.bigFig}>{fmt(S.delayedDischarges.averageDailyBedsBlocked)}</p>
-                <h3 className={s.cardHeading}>Beds blocked every single day</h3>
+                <h3 className={s.cardHeading}>Beds occupied each day on average</h3>
                 <p className={s.cardText}>
                   <ExplainText>
-                    Nearly 2,000 hospital beds hold people who are fit to leave. They wait for home
-                    care or a care home place. That cost {fmt(S.delayedDischarges.bedDaysLost12m)}{" "}
-                    bed days in 12 months and clogs up A&amp;E corridors.
+                    Some people are well enough to leave but still need care. In {NHS_PERIODS.delayedDischargesLatest} they used {fmt(S.delayedDischarges.averageDailyBedsBlocked)} beds a day on average.
+                    From {NHS_PERIODS.delayedDischarges12m} the total was {fmt(S.delayedDischarges.bedDaysLost12m)} bed days.
                   </ExplainText>
                 </p>
               </div>
@@ -206,16 +169,13 @@ export default function NhsScotlandWaitingTimesPage() {
                 <span className={s.iconChip}>
                   <Icon name="scale" />
                 </span>
-                <p className={s.cardKicker}>Complaints and harm payouts</p>
-                <p className={s.bigFig}>£{S.accountability.cnorisAnnualPayoutsM}m</p>
-                <h3 className={s.cardHeading}>
-                  {fmt(S.accountability.nhsComplaintsAnnual)} NHS complaints a year
-                </h3>
+                <p className={s.cardKicker}>NHS complaints</p>
+                <p className={s.bigFig}>{fmt(S.accountability.nhsComplaintsAnnual)}</p>
+                <h3 className={s.cardHeading}>Complaints received in {S.accountability.complaintsPeriod}</h3>
                 <p className={s.cardText}>
                   <ExplainText>
-                    NHS Scotland pays around £{S.accountability.cnorisAnnualPayoutsM} million a year
-                    through CNORIS when poor care harms patients. Total future claim costs sit near
-                    £{S.accountability.cnorisLiabilityProvisionBn} billion.
+                    NHS boards got {fmt(S.accountability.boardComplaints)} complaints. Other services, such as GP practices and pharmacies, got {fmt(S.accountability.independentComplaints)}.
+                    We count each complaint, whatever the outcome.
                   </ExplainText>
                 </p>
               </div>
@@ -229,9 +189,8 @@ export default function NhsScotlandWaitingTimesPage() {
               title={`${fmt(S.waitingLists.totalOngoing)} waits on hospital lists across Scotland`}
             />
             <p className="mb-5 text-[var(--ink-2)]">
-              Public Health Scotland estimates that {fmt(S.waitingLists.estimatedIndividuals)} people
-              were on at least one new outpatient, inpatient or day-case list. Someone on more than
-              one list can be counted more than once in the waits total.
+              <ExplainText>Public Health Scotland puts the number of people at {fmt(S.waitingLists.estimatedIndividuals)}.
+              You can be on more than one list. If you’re on two lists, that counts as two waits.</ExplainText>
             </p>
             <div className={s.grid3}>
               <div className={s.card} style={colorVar("var(--bad-text)")}>
@@ -246,8 +205,8 @@ export default function NhsScotlandWaitingTimesPage() {
                   <ExplainText>
                     {fmt(S.waitingLists.inpatientOver12w)} of{" "}
                     {fmt(S.waitingLists.inpatientOngoing)} ongoing inpatient or day-case waits
-                    exceeded 12 weeks. This is a count of waits, not individually established
-                    breaches of the legal guarantee.
+                    lasted more than 12 weeks. The legal guarantee only covers certain types of care.
+                    We can’t tell from these figures how many times it was broken.
                   </ExplainText>
                 </p>
               </div>
@@ -310,18 +269,15 @@ export default function NhsScotlandWaitingTimesPage() {
                   ))}
                 </tbody>
               </table>
-              <figcaption className="mt-4 text-sm text-[var(--ink-2)]">
+              <figcaption className="mt-4 text-[15px] text-[var(--ink-2)]">
                 <p>
-                  The most deprived fifth had fewer year-long waits per resident for a first
-                  outpatient appointment, but more for inpatient or day-case treatment. The
-                  treatment gap narrowed from {previousTreatment.most - previousTreatment.least} to{" "}
-                  {currentTreatment.most - currentTreatment.least} waits per 100,000 over the year
-                  as both rates fell.
+                  <ExplainText>We compared the poorest fifth of areas with the least deprived fifth.
+                  In the poorest areas, there were fewer long waits per 100,000 for a first outpatient visit.
+                  There were more long waits for inpatient or day case care. The gap fell from {previousTreatment.most - previousTreatment.least} to {currentTreatment.most - currentTreatment.least} waits per 100,000 in a year. Both rates fell.</ExplainText>
                 </p>
                 <p className="mt-3">
-                  These figures count waits, not individual people. They use the whole resident
-                  population, not only people on a waiting list. They do not tell you your chance
-                  of waiting a year after referral or by themselves establish unfair access to care.
+                  <ExplainText>We count waits. One person can have more than one. The rate is per 100,000 people who live there.
+                  It can’t tell you how long you’ll wait after a referral. The gap alone can’t tell us why the waits differ.</ExplainText>
                 </p>
                 <p className="mt-3">
                   Source: <a className="underline" href={PLANNED_CARE_DEPRIVATION.source}>
@@ -340,9 +296,10 @@ export default function NhsScotlandWaitingTimesPage() {
             />
             <p className={s.cardText} style={{ maxWidth: "66ch", marginTop: 8 }}>
               <ExplainText>
-                The national target is 95% seen within 4 hours. Across Scotland, main A&amp;E units
-                hit {S.ae.type1Within4hPct}%, with {S.ae.dailyOver12h} people waiting over 12 hours
-                every single day.
+                The aim is for 95% of visits to end within four hours.
+                By then, staff should have sent you home, moved you to another unit or admitted you to hospital.
+                The main A&amp;E units met that time in {S.ae.type1Within4hPct}% of visits.
+                On average, {Math.round(S.ae.type1Over12h12m / 365)} visits a day lasted over 12 hours.
               </ExplainText>
             </p>
             <div className={s.rankList}>
@@ -382,14 +339,12 @@ export default function NhsScotlandWaitingTimesPage() {
             />
             <p className={s.cardText} style={{ maxWidth: "66ch", marginTop: 8 }}>
               <ExplainText>
-                {fmt(S.cancer.standard62TreatedWithin)} of {fmt(S.cancer.standard62Eligible)} eligible
-                patients ({S.cancer.standard62Pct}%) started their first cancer treatment within 62
-                days of an eligible referral. {fmt(S.cancer.standard62Missed)} took longer. The
-                separate 31-day standard starts at the decision to treat, not at diagnosis. On
-                that measure, {fmt(S.cancer.standard31TreatedWithin)} of {fmt(S.cancer.standard31Eligible)}{" "}
-                eligible patients ({S.cancer.standard31Pct}%) started within 31 days. Both standards
-                aim for {S.cancer.standard62TargetPct}%. These figures cover patients who started
-                treatment, not those still waiting.
+                The NHS uses two clocks. One starts with an eligible referral.
+                Of {fmt(S.cancer.standard62Eligible)} people, {fmt(S.cancer.standard62TreatedWithin)} started care within 62 days ({S.cancer.standard62Pct}%).
+                The other {fmt(S.cancer.standard62Missed)} waited longer.
+                The second clock starts when the team agrees to treat you.
+                Of {fmt(S.cancer.standard31Eligible)} people, {fmt(S.cancer.standard31TreatedWithin)} started within 31 days ({S.cancer.standard31Pct}%).
+                Both targets are {S.cancer.standard62TargetPct}%. People still waiting for care aren’t in these figures.
               </ExplainText>
             </p>
 
@@ -434,7 +389,7 @@ export default function NhsScotlandWaitingTimesPage() {
                 <span className={s.iconChip}>
                   <Icon name="scan" />
                 </span>
-                <p className={s.cardKicker}>Radiology (MRI, CT, barium studies and non-obstetric ultrasound)</p>
+                <p className={s.cardKicker}><ExplainText>Radiology (MRI, CT scans, barium studies and non-obstetric ultrasound)</ExplainText></p>
                 <p className={s.bigFig}>{fmt(S.diagnostics.imagingOver6w)}</p>
                 <p className={s.cardText}>
                   <ExplainText>
@@ -473,8 +428,7 @@ export default function NhsScotlandWaitingTimesPage() {
               <h2 className={s.cardHeading}>Check the raw CSV files yourself</h2>
               <p className={s.cardText} style={{ marginTop: 6 }}>
                 <ExplainText>
-                  Every number on this page comes straight from official Public Health Scotland open
-                  data CSVs and statutory reports.
+                  We use full months of data from Public Health Scotland. Some people get care outside the 14 local boards. Their waits, cancer care and cancelled operations count in the Scottish totals too.
                 </ExplainText>
               </p>
               <ul className={s.sourceList}>

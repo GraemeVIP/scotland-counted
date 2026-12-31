@@ -1,7 +1,7 @@
 // Only fixed action names and public guide options may cross this boundary.
 // No cookie, run ID, page URL, calculator answers or form values.
 export type ToolAction =
-  | "advice_accepted"
+  | "advice_accepted" | "draft_started" | "draft_exported"
   | "benefits_started" | "benefits_completed"
   | "energy_started" | "energy_completed" | "energy_council_lookup";
 export type GuideKind = "home" | "family" | "work" | "housing" | "charity" | "bins";
