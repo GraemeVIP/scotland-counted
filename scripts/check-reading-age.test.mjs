@@ -100,3 +100,19 @@ test("builds enforce glossary coverage on checked pages and new advice routes wi
   assert.equal(blocksBuild({ path: "/legacy", status: "FAIL" }, true), false);
   assert.equal(blocksBuild({ path: "/legacy", status: "FAIL" }), true);
 });
+
+test("audit the Next deployment adapter's route cache and apply checks to the public path", () => {
+  const folder = mkdtempSync(join(tmpdir(), "sc-content-test-"));
+  try {
+    const cache = join(folder, "server", "route-cache", "APP_PAGE", "a".repeat(64), "$");
+    for (const group of ["advice", "private"]) {
+      mkdirSync(join(cache, group), { recursive: true });
+      writeFileSync(join(cache, group, "example.html"), "<main><p>ADP</p></main>");
+    }
+    const rows = auditBuild(folder);
+    assert.deepEqual(rows.map(row => row.path), ["/advice/example"]);
+    assert.ok(blocksBuild(rows[0], true));
+  } finally {
+    rmSync(folder, { recursive: true });
+  }
+});

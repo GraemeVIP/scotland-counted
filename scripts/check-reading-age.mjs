@@ -15,7 +15,7 @@
  */
 
 import { createRequire } from "node:module";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { getTerm } from "../src/lib/data/glossary.ts";
@@ -172,14 +172,22 @@ export function status(result) {
 }
 
 export function auditBuild(folder = ".next") {
-  const app = join(folder, "server", "app");
   const results = [];
-  for (const file of readdirSync(app, { recursive: true })) {
-    if (!file.endsWith(".html") || /^(?:_|private[/.]|api\/|review-moderation[/.])/.test(file)) continue;
-    const html = readFileSync(join(app, file), "utf8");
-    if (!/<main\b/i.test(html)) continue;
-    const report = analyseHtml(html);
-    results.push({ path: "/" + file.slice(0, -5).replace(/^index$/, ""), status: status(report), ...report });
+  // Next's deployment adapter stores HTML under APP_PAGE/<owner hash>/$/
+  // while a standard Next build writes route-relative files under app/.
+  const cache = join(folder, "server", "route-cache", "APP_PAGE");
+  for (const dir of [join(folder, "server", "app"), cache]) {
+    if (!existsSync(dir)) continue;
+    for (const file of readdirSync(dir, { recursive: true })) {
+      if (!file.endsWith(".html")) continue;
+      const relative = file.replaceAll("\\", "/");
+      const route = dir === cache ? relative.match(/^[^/]+\/\$\/(.+)$/)?.[1] : relative;
+      if (!route || /^(?:_|private[/.]|api\/|review-moderation[/.])/.test(route)) continue;
+      const html = readFileSync(join(dir, file), "utf8");
+      if (!/<main\b/i.test(html)) continue;
+      const report = analyseHtml(html);
+      results.push({ path: "/" + route.slice(0, -5).replace(/^index$/, ""), status: status(report), ...report });
+    }
   }
   if (!results.length) throw new Error("No rendered public pages to audit.");
   writeFileSync(join(folder, "reading-age.json"), JSON.stringify(results, null, 2));
