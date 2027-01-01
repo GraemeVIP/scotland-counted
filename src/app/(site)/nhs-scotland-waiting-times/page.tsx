@@ -280,9 +280,11 @@ export default function NhsScotlandWaitingTimesPage() {
                   It can’t tell you how long you’ll wait after a referral. The gap alone can’t tell us why the waits differ.</ExplainText>
                 </p>
                 <p className="mt-3">
-                  Source: <a className="underline" href={PLANNED_CARE_DEPRIVATION.source}>
-                    Public Health Scotland, planned care waiting times and inequalities
-                  </a> (15 December 2026; official statistics in development).
+                  <ExplainText>
+                    Source: <a className="underline" href={PLANNED_CARE_DEPRIVATION.source}>
+                      Public Health Scotland, planned care waiting times and inequalities
+                    </a> (15 December 2026; official statistics in development).
+                  </ExplainText>
                 </p>
               </figcaption>
             </figure>
