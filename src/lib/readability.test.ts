@@ -147,6 +147,8 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
 
   it("keeps our MP and MSP investigation articles within UK tabloid Reading Age 8 to 10 (<= 10.5)", () => {
     const articles = [
+      "src/content/posts/glasgow-city-council-dmarc-email-spoofing.tsx",
+      "src/content/posts/scottish-government-homelessness-statistics-error.tsx",
       "src/content/posts/scottish-government-nhs-grampian-redaction-failure.tsx",
       "src/content/posts/snp-ministerial-cars-scotland.tsx",
       "src/content/posts/maree-todd-miami-car-hire.tsx",

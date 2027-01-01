@@ -451,6 +451,21 @@ const AUTO_GLOSSARY_IDS = [
   "whipple",
   "post-mortem",
   "anonymous",
+  "section-28",
+  "metadata",
+  "dmarc",
+  "spf",
+  "spoofing",
+  "phishing",
+  "dns",
+  "subdomain",
+  "ncsc",
+  "mail-check",
+  "official-statistics",
+  "spreadsheet",
+  "formula",
+  "code-of-practice",
+  "osr",
 ] as const;
 
 const autoTerms = AUTO_GLOSSARY_IDS.flatMap((id) => {

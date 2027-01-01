@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "@/components/IntentLink";
+import { ExplainText } from "@/components/Glossary";
 import { usePathname } from "next/navigation";
 import { adviceTopic, inlineAdvicePaths, skipAdvicePromotion } from "@/lib/adviceTopics";
 import { POST_PATHS } from "@/lib/routeMap";
@@ -54,7 +55,7 @@ export default function AdvicePromotion({ inline = false }: { inline?: boolean }
             <h2 className="h2 text-[clamp(26px,2.6vw,34px)]">{topic?.question ?? "Free, confidential advice for anyone in Scotland"}</h2>
           )}
           <p className={home ? "mt-4 max-w-[54ch] text-[17px] leading-relaxed" : "mt-3 max-w-[66ch] text-[17px] leading-relaxed"}>
-            {topic?.help ?? "Worried about money, your home, work or family? Tell us what’s going on."}{" "}
+            <ExplainText>{topic?.help ?? "Worried about money, your home, work or family? Tell us what’s going on."}</ExplainText>{" "}
             We’ll reply in confidence within 48 hours, often much sooner. <strong>Keep in touch as often as you need. It’s always free.</strong>
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">

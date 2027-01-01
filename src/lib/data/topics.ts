@@ -83,6 +83,7 @@ export const topics: Topic[] = [
     line: "What your council charges, what it spends and how to pay less.",
     hue: "tax",
     slugs: [
+      "glasgow-city-council-dmarc-email-spoofing",
       "scottish-councils-school-taxi-spending",
       "best-performing-councils-scotland",
       "how-council-tax-works-scotland",
@@ -99,6 +100,7 @@ export const topics: Topic[] = [
     line: "Rent, help with housing costs and people without a home.",
     hue: "homes",
     slugs: [
+      "scottish-government-homelessness-statistics-error",
       "how-to-cut-homelessness-in-scotland",
       "rough-sleeping-scotland-christmas",
       "scotland-rent-gap-investigation",
@@ -120,6 +122,7 @@ export const topics: Topic[] = [
     line: "Hospital waits, patient safety and how long people live.",
     hue: "investigations",
     slugs: [
+      "scottish-government-nhs-grampian-redaction-failure",
       "scotland-drug-deaths-worst-in-europe",
       "scotland-ae-waiting-times",
       "nhs-grampian-cancer-surgery",

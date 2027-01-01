@@ -1,3 +1,5 @@
+import GlasgowCouncilDmarc from "./glasgow-city-council-dmarc-email-spoofing";
+import HomelessnessStatsError from "./scottish-government-homelessness-statistics-error";
 import DrugDeathsInvestigation from "./scotland-drug-deaths-worst-in-europe";
 import GrampianRedactionFailure from "./scottish-government-nhs-grampian-redaction-failure";
 import HomelessnessScotland from "./how-to-cut-homelessness-in-scotland";
@@ -97,6 +99,8 @@ import ChristmasSuicideMythNewYearsDayScotland from "./christmas-suicide-myth-ne
  * to src/lib/data/posts.ts.
  */
 export const postBodies: Record<string, ComponentType> = {
+  "glasgow-city-council-dmarc-email-spoofing": GlasgowCouncilDmarc,
+  "scottish-government-homelessness-statistics-error": HomelessnessStatsError,
   "scottish-government-nhs-grampian-redaction-failure": GrampianRedactionFailure,
   "scotland-drug-deaths-worst-in-europe": DrugDeathsInvestigation,
   "how-to-cut-homelessness-in-scotland": HomelessnessScotland,

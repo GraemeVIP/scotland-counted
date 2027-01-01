@@ -1907,6 +1907,75 @@ export const terms: Term[] = [
     def: "You don’t have to give your name. An email address or other details can still give away who you are.",
     tech: "Under UK GDPR and ICO rules, removing a name is not enough if rare medical details still allow someone to be recognised.",
   },
+  {
+    id: "dmarc",
+    term: "DMARC",
+    def: "A public email safety rule set by an organisation. It tells Gmail, Outlook and other mail apps whether to block, bin or let through fake emails sent in its name.",
+    tech: "Stands for Domain-based Message Authentication, Reporting and Conformance. Policies are set to none (monitor only), quarantine (send to spam) or reject (block outright).",
+  },
+  {
+    id: "spf",
+    term: "SPF",
+    def: "A public list showing which mail servers are allowed to send email for an organisation. A soft fail (~all) only flags a fake email rather than telling mail apps to block it.",
+    tech: "Stands for Sender Policy Framework. Works alongside DKIM and DMARC to stop forged emails.",
+  },
+  {
+    id: "spoofing",
+    term: "Spoofing",
+    def: "Faking the sender address on an email so it looks as if it came from a real council, bank or government office.",
+  },
+  {
+    id: "phishing",
+    term: "Phishing",
+    def: "A scam message designed to trick you into paying money, clicking a fake link or handing over bank or login details.",
+  },
+  {
+    id: "dns",
+    term: "DNS",
+    def: "The internet’s public address book. It stores the rules that tell computers where a website lives and how to check its email.",
+    tech: "Stands for Domain Name System. Anyone can inspect public DNS TXT records for SPF and DMARC.",
+  },
+  {
+    id: "subdomain",
+    term: "Subdomain",
+    def: "An extra web or email address built onto a main one, such as payments.glasgow.gov.uk instead of glasgow.gov.uk.",
+  },
+  {
+    id: "ncsc",
+    term: "NCSC",
+    def: "The National Cyber Security Centre. It is the UK’s official cyber safety agency and sets security rules for councils and government.",
+  },
+  {
+    id: "mail-check",
+    term: "Mail Check",
+    def: "A free email security checking tool that the UK cyber agency ran for councils and government bodies before retiring it.",
+  },
+  {
+    id: "official-statistics",
+    term: "Official statistics",
+    def: "Numbers published by government or public bodies that must follow UK rules on accuracy, fairness and open corrections.",
+  },
+  {
+    id: "spreadsheet",
+    term: "Spreadsheet",
+    def: "A grid of rows and columns, such as an Excel file, used to store numbers and work out totals or percentages automatically.",
+  },
+  {
+    id: "formula",
+    term: "Formula",
+    def: "A built-in calculation inside a spreadsheet cell, such as dividing one number by another, so totals update and check themselves automatically.",
+  },
+  {
+    id: "code-of-practice",
+    term: "Code of Practice for Statistics",
+    def: "The UK rulebook for government statistics. It says mistakes must be corrected openly and never hidden with silent edits.",
+  },
+  {
+    id: "osr",
+    term: "Office for Statistics Regulation",
+    def: "The independent UK watchdog that checks whether government departments follow the rules on honest, accurate statistics.",
+    tech: "Shortened to OSR. Part of the UK Statistics Authority.",
+  },
 ];
 
 export const termsById: Record<string, Term> = Object.fromEntries(
