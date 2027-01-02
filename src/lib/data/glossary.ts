@@ -1946,6 +1946,11 @@ export const terms: Term[] = [
     def: "The National Cyber Security Centre. It is the UK’s official cyber safety agency and sets security rules for councils and government.",
   },
   {
+    id: "cyber-attack",
+    term: "Cyber attack",
+    def: "When criminals break into computers or online systems to steal information, cause damage or stop them working.",
+  },
+  {
     id: "mail-check",
     term: "Mail Check",
     def: "A free email security checking tool that the UK cyber agency ran for councils and government bodies before retiring it.",

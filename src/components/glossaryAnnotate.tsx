@@ -460,6 +460,7 @@ const AUTO_GLOSSARY_IDS = [
   "dns",
   "subdomain",
   "ncsc",
+  "cyber-attack",
   "mail-check",
   "official-statistics",
   "spreadsheet",

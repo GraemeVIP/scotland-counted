@@ -68,7 +68,7 @@ export default function ScotlandCouncilsDmarc() {
     >
       <div className="bg-[#071b3b] px-5 py-6 text-white sm:px-7">
         <p className="text-[14px] font-bold uppercase tracking-wider text-[#9ec5ff]">
-          Checked live on 1 January 2027
+          All 32 Scottish councils checked
         </p>
         <h3 id="dmarc-checker-title" className="mt-1 text-[22px] font-bold leading-snug sm:text-[26px]">
           31 Scottish councils protect their email. Glasgow does not.
@@ -149,7 +149,7 @@ export default function ScotlandCouncilsDmarc() {
 
         <div className="mt-5 overflow-x-auto">
           <table className="w-full border-collapse text-left text-[15.5px]">
-            <caption className="sr-only">Email protection rules for all 32 Scottish councils on 1 January 2027</caption>
+            <caption className="sr-only">Email protection rules for all 32 Scottish councils</caption>
             <thead>
               <tr className="border-y border-[var(--rule-strong)] bg-[var(--surface-2)] text-[var(--ink)]">
                 <th scope="col" className="px-3 py-3 font-semibold">Council</th>
@@ -216,7 +216,7 @@ export default function ScotlandCouncilsDmarc() {
         )}
 
         <p className="mt-4 text-[15px] text-[var(--ink-2)]">
-          All 32 records were pulled straight from public mail rules on 1 January 2027.
+          All 32 records were pulled straight from public mail rules in January 2027.
         </p>
       </div>
     </section>
