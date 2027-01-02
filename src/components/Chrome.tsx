@@ -205,6 +205,9 @@ export function Header({ investigations }: { investigations: Hub }) {
         <div className={styles.actions}>
           <SearchButton />
           <ThemeToggle />
+          <Link href="/the-count" className={styles.count}>
+            Free email
+          </Link>
           <Link href="/blog" className={styles.guides}>
             All guides <span aria-hidden="true">→</span>
           </Link>
@@ -343,9 +346,19 @@ export function Footer() {
                 Every guide, lesson and tool is free to use, with no paywalls or adverts.
               </p>
             </div>
-            <div>
-              <p className="ui mb-3 text-[16px] font-semibold text-white">Follow us for updates</p>
-              <FollowLinks placement="footer" />
+            <div className="flex flex-col gap-4 sm:items-end">
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/the-count"
+                  className="ui inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ffda80] px-5 py-2.5 text-[15.5px] font-[700] text-[#061d46] no-underline transition-colors hover:bg-[#ffe6ac]"
+                >
+                  Join The Count free <span aria-hidden="true">→</span>
+                </Link>
+                <FollowLinks placement="footer" />
+              </div>
+              <p className="ui text-[14.5px] text-[var(--deep-muted)]">
+                One short weekly email on Scotland&rsquo;s pay, bills, benefits and councils.
+              </p>
             </div>
           </div>
 

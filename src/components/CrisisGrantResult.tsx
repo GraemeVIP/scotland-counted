@@ -1,5 +1,6 @@
 import { type checkCrisisGrant, type CrisisGrantAnswers, type GrantQuestion } from "@/lib/crisisGrantCheck";
 import { CRISIS_GRANT_SOURCE_URL, crisisGrantScotland, getCrisisGrantCouncil } from "@/lib/data/crisisGrants";
+import WinterDigest from "@/components/winter/WinterDigest";
 
 const link = "font-semibold text-[var(--action-text)] underline underline-offset-2";
 
@@ -99,6 +100,15 @@ export default function CrisisGrantResult({ answers, result, onEdit, children }:
       )}
       {feedback(questions, "Details to check before you apply")}
       {children}
+      <WinterDigest
+        title="Crisis Grant Scotland"
+        path="/crisis-grant-scotland"
+        result
+        variant="inline"
+        compact
+        anchorId={false}
+        placementOverride="crisis_result"
+      />
       {estimate !== null && <GrantMethod />}
     </div>
   );

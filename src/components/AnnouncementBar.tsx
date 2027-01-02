@@ -65,12 +65,12 @@ export default function AnnouncementBar() {
           </span>
           <span className="ml-auto shrink-0 font-semibold text-[#ffda80] underline-offset-4 group-hover:underline sm:ml-1">Free advice →</span>
         </Link>
-        <a
-          className="hidden shrink-0 items-center text-[15px] font-semibold text-white underline underline-offset-4 hover:text-[#ffda80] lg:inline-flex"
-          href="#the-count"
+        <Link
+          className="hidden shrink-0 items-center rounded-full border border-[#ffda80]/55 bg-[#ffda80]/12 px-3 py-1 text-[14px] font-semibold text-[#ffda80] no-underline transition-colors hover:bg-[#ffda80]/22 md:inline-flex"
+          href="/the-count"
         >
-          The Count
-        </a>
+          Free weekly email
+        </Link>
         <div className="hidden shrink-0 items-center gap-2 text-[#c6d6f3] xl:flex">
           <FollowLinks placement="banner" />
           <span aria-hidden="true" className="h-4 w-px bg-white/25" />

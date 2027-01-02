@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 type TocItem = { id: string; label: string };
 
 function Links({ items }: { items: TocItem[] }) {
@@ -20,28 +22,35 @@ function Links({ items }: { items: TocItem[] }) {
   );
 }
 
-export default function ArticleToc({ items }: { items: TocItem[] }) {
-  if (items.length === 0) return null;
+export default function ArticleToc({ items, sidebarExtra }: { items: TocItem[]; sidebarExtra?: ReactNode }) {
+  if (items.length === 0 && !sidebarExtra) return null;
 
   return (
     <>
-      <details className="lg:hidden rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface-2)] p-5 mb-8">
-        <summary className="ui cursor-pointer text-[16px] font-[600] text-[var(--ink)]">
-          On this page
-        </summary>
-        <nav aria-label="Article contents">
-          <Links items={items} />
-        </nav>
-      </details>
+      {items.length > 0 && (
+        <details className="lg:hidden rounded-[var(--r-s)] border border-[var(--rule)] bg-[var(--surface-2)] p-5 mb-8">
+          <summary className="ui cursor-pointer text-[16px] font-[600] text-[var(--ink)]">
+            On this page
+          </summary>
+          <nav aria-label="Article contents">
+            <Links items={items} />
+          </nav>
+        </details>
+      )}
 
       <aside className="hidden lg:block min-w-0 lg:col-start-2 lg:row-start-1">
-        <nav
-          aria-label="Article contents"
-          className="sticky top-24 rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface-2)] p-5"
-        >
-          <p className="ui text-[15px] font-[620] text-[var(--ink)]">On this page</p>
-          <Links items={items} />
-        </nav>
+        <div className="sticky top-24">
+          {items.length > 0 && (
+            <nav
+              aria-label="Article contents"
+              className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface-2)] p-5"
+            >
+              <p className="ui text-[15px] font-[620] text-[var(--ink)]">On this page</p>
+              <Links items={items} />
+            </nav>
+          )}
+          {sidebarExtra}
+        </div>
       </aside>
     </>
   );

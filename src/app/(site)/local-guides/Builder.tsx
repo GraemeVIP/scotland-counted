@@ -101,7 +101,7 @@ export default function Builder({ slug, areaRequest }: { slug:string; areaReques
 
   useEffect(() => {
     if (!invite) return;
-    const panel = document.getElementById("the-count");
+    const panel = document.getElementById("the-count-modal");
     if (!panel) return;
     const previous = host.current?.shadowRoot?.activeElement ?? document.activeElement;
     const overflow = document.body.style.overflow;

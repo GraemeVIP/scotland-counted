@@ -113,7 +113,7 @@ export default function Privacy() {
               },
               {
                 t: "The Count and weekly emails",
-                b: "When you start the form, hCaptcha checks for automated submissions. Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep requests in our inbox. Registering interest only asks us to let you know if The Count launches. If you sign up after downloading a local guide, you’re asking us to send you a weekly email on your chosen topics when The Count launches. We’ll only use your address for the request you make. We won’t spam you, try to sell you anything or pass your details to others for their own use. You can ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it, what kind of file you download and whether you register. We leave your email address and topic choices out of those reports." : ""),
+                b: "Web3Forms sends us your email address, any topics you tick and, on articles, the title and link. Vercel checks for bots and stores a private code made from your address so we can count it once. Only the total is public. We keep requests in our inbox. Signing up asks us to send you The Count weekly email on your chosen topics (or all Scottish updates if you leave topics blank). We’ll only use your address for The Count. We won’t spam you, try to sell you anything or pass your details to others for their own use. You can unsubscribe or ask us to remove your address at any time." + (GA4_ON ? " If you allow visit counts, we record where the invitation appears, when you see or open it, what kind of file you download and whether you sign up. We leave your email address and topic choices out of those reports." : ""),
               },
             ].map((row) => (
               <div
@@ -261,8 +261,7 @@ export default function Privacy() {
               <tbody>
                 {[
                   ["Vercel", "Hosts the site and measures visits without cookies", "Server logs include IP addresses. Visit statistics include page paths, approximate location, device and referral information"],
-                  ["hCaptcha", "Checks for automated submissions to The Count", "IP address, browser and device information and how you interact with the check"],
-                  ["Web3Forms", "Sends advice enquiries, contact notes and requests for The Count to our inbox", "For advice, your email address, question, type of help and any topics, organisation or deadline you provide. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
+                  ["Web3Forms", "Sends advice enquiries, contact notes and sign ups for The Count to our inbox", "For advice, your email address, question, type of help and any topics, organisation or deadline you provide. For The Count, your address, topics, request and any article title and link. For the contact form, your name, email address, topic and message"],
                   ...(GA4_ON ? [["Google Analytics", "Measures visits and existing tool actions", "Page paths, device details, approximate location, referral information and limited action events"]] : []),
                   ...(CLARITY_ON ? [["Microsoft Clarity", "Helps find usability problems", "Page interaction and session recordings with private form fields masked"]] : []),
                   ["postcodes.io", "Turns a postcode into a council area", "The postcode you entered"],

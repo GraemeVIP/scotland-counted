@@ -191,6 +191,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: site.url + guidePath(slug), changeFrequency: "monthly" as const,
       priority: 0.8, lastModified: new Date(adviceGuides[slug].updated),
     })),
+    { url: `${site.url}/the-count`, changeFrequency: "monthly", priority: 0.9, lastModified: new Date("2027-01-02T00:00:00Z") },
     { url: `${site.url}/contact`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/corrections`, changeFrequency: "monthly", priority: 0.3 },
     { url: `${site.url}/accessibility`, changeFrequency: "yearly", priority: 0.3, lastModified: repositioning },

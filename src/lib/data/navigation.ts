@@ -559,6 +559,7 @@ export const EVIDENCE: NavItem[] = [
 /** Footer and phone menu links. */
 export const ABOUT: NavItem[] = [
   { href: "/about", label: "About Scotland Counted" },
+  { href: "/the-count", label: "The Count" },
   { href: "/for-organisations", label: "For organisations" },
   { href: "/advice", label: "Free confidential advice" },
   { href: "/contact", label: "Contact" },

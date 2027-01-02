@@ -22,7 +22,7 @@
 .bar > a { display: flex; }
 .bar a, .bar button { text-decoration: none; white-space: nowrap; }
 .navigation { display: none; }
-.actions, .icon, .guides, .advertise, .navigation button, .navigation a {
+.actions, .icon, .guides, .count, .advertise, .navigation button, .navigation a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -48,6 +48,22 @@
 }
 .icon { width: 40px; padding: 0; }
 .advertise { margin-right: 4px; color: var(--action-text); font-weight: 600; }
+.count {
+  gap: 6px;
+  margin-left: 4px;
+  padding: 0 13px;
+  height: 40px;
+  color: var(--action-text);
+  background: var(--action-tint);
+  border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent);
+  border-radius: 11px;
+  font-weight: 650;
+  transition: background .15s, border-color .15s;
+}
+.count:hover {
+  background: color-mix(in srgb, var(--brand) 16%, var(--surface));
+  border-color: var(--brand);
+}
 .guides {
   gap: 8px;
   margin-left: 8px;
@@ -69,12 +85,14 @@
   .navigation button, .navigation a { padding-inline: 5px; gap: 2px; }
   .navigation .hub { gap: 2px; padding-inline: 5px; }
   .navigation button svg { width: 12px; }
+  .count { padding-inline: 10px; margin-left: 2px; font-size: 14px; }
   .guides { padding-inline: 12px; margin-left: 4px; gap: 5px; }
   .icon { width: 36px; }
 }
 @media (min-width: 1280px) and (max-width: 1320px) {
   .guides span { display: none; }
   .guides { padding-inline: 10px; }
+  .count { padding-inline: 9px; }
   .advertise { padding-inline: 4px; }
 }
 @media (min-width: 1440px) {
@@ -84,8 +102,10 @@
 @media (max-width: 639px) {
   .bar { height: 56px; padding-inline: 13px 6px; border-radius: 15px; gap: 3px; }
   .guides { display: none; }
+  .count { height: 36px; padding-inline: 10px; margin-left: 2px; font-size: 13.5px; border-radius: 9px; }
   .advertise { padding-inline: 4px; margin-right: 0; }
 }
 @media (max-width: 389px) {
   .advertise { display: none; }
+  .count { padding-inline: 8px; font-size: 13px; }
 }

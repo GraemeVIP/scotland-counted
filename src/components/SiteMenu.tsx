@@ -362,6 +362,10 @@ export function HubPanel({ hub, onNavigate }: { hub: Hub; onNavigate: () => void
           </Link>
         ))}
         <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-1">
+          <Link href="/the-count" onClick={onNavigate} className="ui text-[15px] font-[650] text-[var(--action-text)] no-underline transition-colors hover:underline underline-offset-4">
+            The Count (free email)
+          </Link>
+          <span aria-hidden="true" className="h-3.5 w-px bg-[var(--rule-strong)]" />
           <Link href={ABOUT[0].href} onClick={onNavigate} className="ui text-[15px] font-[550] text-[var(--ink-2)] no-underline transition-colors hover:text-[var(--ink)]">
             About us
           </Link>
@@ -392,9 +396,6 @@ export function MobileMenu({
   onClose: () => void;
 }) {
   const [open, setOpen] = useState<HubId | null>(null);
-  // The benefits calculator only shows the form with its results.
-  const [countHref] = useState(() =>
-    typeof document === "undefined" || document.getElementById("the-count") ? "#the-count" : "/#the-count");
 
   // Keep the expanded heading in view when a taller section above it closes.
   const expandedRow = useRef<HTMLDivElement>(null);
@@ -603,7 +604,14 @@ export function MobileMenu({
             </Link>
           </div>
 
-          <a href={countHref} onClick={onNavigate} className="ui block rounded-lg bg-[var(--action-tint)] p-4 text-[17px] font-semibold text-[var(--action-text)]">The Count · Register your interest →</a>
+          <Link
+            href="/the-count"
+            onClick={onNavigate}
+            className="ui flex items-center justify-between rounded-[var(--r-m)] bg-[#082459] px-4 py-4 text-[16.5px] font-[650] text-white no-underline"
+          >
+            <span>The Count: free weekly email</span>
+            <span aria-hidden="true" className="text-[#ffda80]">→</span>
+          </Link>
           <div className="flex justify-center">
             <FollowLinks placement="menu" />
           </div>

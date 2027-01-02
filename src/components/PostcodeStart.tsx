@@ -1,6 +1,7 @@
 "use client";
 
 import { HomeBins } from "@/components/bins/CouncilFinder";
+import WinterDigest from "@/components/winter/WinterDigest";
 
 import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
@@ -551,6 +552,17 @@ export default function PostcodeStart({
               Write the emails
             </button>
           </div>
+
+          <WinterDigest
+            title=""
+            path={`/areas/${lookup.council.slug}`}
+            result
+            variant="inline"
+            compact
+            anchorId={false}
+            placementOverride="home_postcode"
+            heading={`Want free weekly updates on ${lookup.council.name}, bills and benefits?`}
+          />
 
           <p className="ui mt-4 text-[15px] leading-[1.5] text-[var(--muted)]">
             Representatives from {lookup.holyrood.source.name}

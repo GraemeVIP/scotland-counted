@@ -1,3 +1,4 @@
+import Link from "@/components/IntentLink";
 import { site } from "@/lib/site";
 import { facebookPath, tiktokPath } from "./socialIcons";
 
@@ -74,7 +75,13 @@ export function FollowPanel({
         <h2 className="h3">Follow Scotland Counted</h2>
         <p className="mt-2 text-[17px] leading-[1.55] text-[var(--ink-2)]">{children}</p>
       </div>
-      <div className="lg:shrink-0">
+      <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
+        <Link
+          href="/the-count"
+          className="ui inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#082459] px-5 py-3 text-[15px] font-[650] text-white no-underline transition-colors hover:bg-[#0c3174]"
+        >
+          Get The Count free <span aria-hidden="true">→</span>
+        </Link>
         <FollowLinks placement={placement} />
       </div>
     </section>

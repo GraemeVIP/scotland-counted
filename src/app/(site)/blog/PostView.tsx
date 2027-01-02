@@ -207,7 +207,7 @@ export function PostView({ slug }: { slug: string }) {
               <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
                 <div className="min-w-0">
                   <CreditTracker />
-                  <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+                  <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} variant="featured" />
                 </div>
                 <aside className="grid min-w-0 gap-5 lg:mt-7" aria-label="Quick answer">
                   {photo}
@@ -306,12 +306,17 @@ export function PostView({ slug }: { slug: string }) {
           {!energyGuide && !grantGuide && !grampian && photo}
 
           {!energyGuide && !grantGuide && !grampian && (
-            <p className="mx-auto mt-4 max-w-[1120px] text-base">
-              Would you read a free email from us?{" "}
-              <a href="#the-count" className="font-semibold text-[var(--action-text)] underline underline-offset-4">
-                Register your interest in The Count
-              </a>
-            </p>
+            <div className="mx-auto mt-6 max-w-[1120px] lg:hidden">
+              <WinterDigest
+                key={`${post.slug}-top`}
+                title={post.title}
+                path={path}
+                variant="inline"
+                compact
+                anchorId={false}
+                placementOverride="article_top"
+              />
+            </div>
           )}
 
           <div className="grid gap-x-12 xl:gap-x-20 gap-y-8 lg:grid-cols-[minmax(0,760px)_minmax(240px,280px)] mt-10 sm:mt-12 max-w-[1120px] mx-auto">
@@ -324,9 +329,29 @@ export function PostView({ slug }: { slug: string }) {
                       {post.toc.map((item) => <a className="underline-offset-4 hover:underline" key={item.id} href={`#${item.id}`}>{item.label}</a>)}
                     </nav>
                   </div>
+                  <WinterDigest
+                    key={`${post.slug}-sidebar`}
+                    title={post.title}
+                    path={path}
+                    variant="sidebar"
+                    anchorId={false}
+                  />
                 </div>
               </aside>
-            ) : <ArticleToc items={post.toc} />}
+            ) : (
+              <ArticleToc
+                items={post.toc}
+                sidebarExtra={
+                  <WinterDigest
+                    key={`${post.slug}-sidebar`}
+                    title={post.title}
+                    path={path}
+                    variant="sidebar"
+                    anchorId={false}
+                  />
+                }
+              />
+            )}
             <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <Body />
             </div>
@@ -347,7 +372,7 @@ export function PostView({ slug }: { slug: string }) {
           </div>
           {!energyGuide && (
             <div className="mx-auto max-w-[1120px]">
-              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} compact />
+              <WinterDigest key={post.slug} title={post.title} path={postPath(post.slug)} variant="featured" />
             </div>
           )}
         </article>

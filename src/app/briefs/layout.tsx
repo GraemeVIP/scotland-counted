@@ -1,3 +1,4 @@
+import Link from "@/components/IntentLink";
 import { BrandLogo } from "@/components/BrandLogo";
 import styles from "./briefs.module.css";
 
@@ -9,18 +10,21 @@ export default function BriefsLayout({ children }: { children: React.ReactNode }
       </a>
       <header className={`${styles.header} no-print`}>
         <div className={styles.headerInner}>
-          <a href="/for-organisations" className={styles.brandLink}>
+          <Link href="/for-organisations" className={styles.brandLink}>
             <BrandLogo tone="adaptive" height={24} />
             <span className={styles.briefPill}>Local Evidence Brief</span>
             <span className={styles.brandUrl}>scotlandcounted.org.uk</span>
-          </a>
+          </Link>
           <nav className={styles.headerNav} aria-label="Evidence brief navigation">
-            <a href="/for-organisations#evidence-briefs" className={styles.navPill}>
+            <Link href="/the-count" className={styles.navPill}>
+              Free weekly email
+            </Link>
+            <Link href="/for-organisations#evidence-briefs" className={styles.navPill}>
               All 32 councils
-            </a>
-            <a href="/" className={styles.navPill}>
+            </Link>
+            <Link href="/" className={styles.navPill}>
               Main site
-            </a>
+            </Link>
           </nav>
         </div>
       </header>

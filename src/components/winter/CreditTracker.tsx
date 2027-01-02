@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { creditByCouncil, localStep, withoutLocalAnswers, creditStart, creditMethods, creditBalances, type Step, type Method, type Balance, type Result, creditChecked, creditSource, paymentAdvice, splitCredit, hallsNote } from "@/lib/data/energyCredit";
 import { councils } from "@/lib/data/councils";
 import SharePage from "@/components/SharePage";
+import WinterDigest from "@/components/winter/WinterDigest";
 import { trackEvent } from "@/lib/analytics";
 import s from "./tools.module.css";
 
@@ -102,6 +103,16 @@ function Payment({ area, result }: { area: Area; result?: Result }) {
       text={`Here’s what we know about the £100 payment in ${area.name}.`}
       path={`/100-energy-payment-scotland#credit-${area.slug}`}
       label="Share this council update" className="mt-4 [&_a]:text-[16px] [&_span]:text-[16px]" />
+    <WinterDigest
+      title="When will you get the £100 energy payment in Scotland?"
+      path="/100-energy-payment-scotland"
+      result
+      variant="inline"
+      compact
+      anchorId={false}
+      placementOverride="energy_result"
+      heading={`Want updates when energy help and bills change in ${area.name}?`}
+    />
   </div>;
 }
 

@@ -3,6 +3,7 @@
 import Link from "@/components/IntentLink";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import { trackEvent } from "@/lib/analytics";
 import PortraitLightbox from "@/components/PortraitLightbox";
 import { YourMpExpenses, YourMspStory } from "@/components/ExpenseNudges";
@@ -357,6 +358,8 @@ export default function RepresentativeLookup() {
                   className="mt-4"
                 />
               ))}
+
+            <CountAfterResult />
 
             {/*
               The rest of the local record.

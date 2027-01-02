@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Link from "@/components/IntentLink";
+import { CountAfterResult } from "@/components/NewsletterSignup";
 import CouncilPicker from "@/components/CrisisGrantCouncil";
 import { CRISIS_GRANT_LINES } from "@/lib/data/benefits";
 import { benefits, fundingAdvice, work, type Answers } from "@/lib/funding/check";
@@ -128,6 +129,7 @@ export default function FundingCheck() {
         {answers.tenure === "owner" && (answers.job === "solar" || answers.job === "pump") &&
           <a className="cta-link" href={sources.installer}>Find a certified local firm</a>}
       </div>
+      <CountAfterResult />
     </div>}
   </section>;
 }
