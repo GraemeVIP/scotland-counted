@@ -168,27 +168,30 @@ export default function ScottishMpsLondonHomes152SittingDays() {
       <QuickTake
         items={[
           <>
-            The Commons sat on just <strong>152 days</strong> in 2025/26. Those are the days MPs
-            meet in London to debate and vote.
+            The House of Commons sat on just <strong>152 days</strong> across 2025/26, the days MPs
+            actually assemble in London to debate and vote.
           </>,
           <>
-            Taxpayers paid <strong>£2.91 million</strong> to house and fly the 55 Scottish MPs
-            still in Parliament who served all of 2025/26, and their families, to London. Or <strong>£19,173</strong> for every day the Commons sat.
+            Taxpayers spent <strong>£2.91 million</strong> housing and flying the 55 Scottish MPs
+            still in Parliament who served all of 2025/26, along with their families, working out at{" "}
+            <strong>£19,173</strong> for every single sitting day.
           </>,
           <>
-            One Scottish MP had <strong>295 London nights</strong> paid for across 152 open days.
+            One Scottish MP had <strong>295 London nights</strong> paid for on expenses across those
+            152 sitting days.
           </>,
           <>
-            Ordinary MPs cost up to <strong>£3,007</strong> for each day they stood up and spoke.
-            Top was <Link href={mp("ayr-carrick-and-cumnock")}>Elaine Stewart</Link> (Labour).
+            Backbench MPs cost up to <strong>£3,007</strong> for every day they actually stood up
+            and spoke, topped by Labour&apos;s{" "}
+            <Link href={mp("ayr-carrick-and-cumnock")}>Elaine Stewart</Link>.
           </>,
         ]}
       />
 
       <P>
-        That daily figure covers all 55 MPs together. Five sitting days cost £95,867, more than a
-        whole year of one MP&apos;s pay in 2025/26 (£93,904). And it leaves out their pay, Scottish
-        offices and £13.11 million in staff pay.
+        That daily figure covers all 55 MPs together. Five sitting days cost £95,867, which is more
+        than a full year of an MP&apos;s 2025/26 pay (£93,904). And that leaves out their wages,
+        Scottish offices and £13.11 million in staff pay.
       </P>
 
       <CaseCard
@@ -199,13 +202,12 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         ]}
       >
         <p>
-          Her London flat and travel bill came to <strong>£57,135</strong>. She spoke in the
-          Commons on <strong>19 days</strong> all year.
+          Her London flat and travel claims came to <strong>£57,135</strong> across the year, while
+          she spoke in the Commons on <strong>19 days</strong> in total.
         </p>
         <p>
-          Split across those days, no Scottish MP cost more, apart from ministers, whips and PPS
-          aides.{" "}
-          <a href="#price-of-presence">See the top ten</a>.
+          Split across those days, no Scottish MP cost more once ministers, whips and unpaid PPS
+          aides are left out. <a href="#price-of-presence">See the top ten</a>.
         </p>
       </CaseCard>
 
@@ -215,13 +217,13 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         What the bill pays for
       </Finding>
       <P>
-        Most people in Scotland pay their own way to work. If your boss wants you in three days a
-        week, nobody rents you a £3,500 a month flat all year. And they certainly don&apos;t cover
-        your council tax, gas, taxis, car park or your kids&apos; flights.
+        Almost everyone in Scotland pays their own commute to work. If your boss wants you in three
+        days a week, nobody rents you a £3,500 a month flat all year round. And they certainly
+        don&apos;t cover your council tax, heating, taxis, airport parking or your kids&apos; flights.
       </P>
       <P>
-        The 55 Scottish MPs still in Parliament who served all of 2025/26 get the lot, paid by
-        taxpayers through IPSA (the body that pays MPs&apos; expenses):
+        Yet the 55 Scottish MPs still in Parliament who served all of 2025/26 get the lot, paid for
+        by taxpayers through IPSA (the body that handles MPs&apos; expenses):
       </P>
 
       <ChartFrame
@@ -263,22 +265,23 @@ export default function ScottishMpsLondonHomes152SittingDays() {
       </Expand>
 
       <P>
-        Two Scottish MPs who sat all year are left out because they have since left the Commons:{" "}
-        <a href="https://members.parliament.uk/member/4735">Stephen Flynn</a> (£74,101) and{" "}
-        <a href="https://members.parliament.uk/member/4434">Stephen Gethins</a> (£76,714). Add them
-        back and the 57 seats cost <strong>£3,065,164</strong>, or £20,166 a day.
+        Two Scottish MPs who sat all year aren&apos;t in the 55 because they have since left
+        Westminster: <a href="https://members.parliament.uk/member/4735">Stephen Flynn</a>{" "}
+        (£74,101) and <a href="https://members.parliament.uk/member/4434">Stephen Gethins</a>{" "}
+        (£76,714). Add them back and all 57 Scottish seats cost <strong>£3,065,164</strong>, or
+        £20,166 per sitting day.
       </P>
       <P>
-        Planes take a big slice of the travel money. Energy Minister{" "}
-        <Link href={mp("rutherglen")}>Michael Shanks</Link> put 92% of his own London travel money
-        on flights, as{" "}
+        Flights eat up a big chunk of the travel budget too. Energy Minister{" "}
+        <Link href={mp("rutherglen")}>Michael Shanks</Link> put 92% of his own London travel spend
+        on planes, as{" "}
         <Link href="/blog/energy-minister-michael-shanks-flights-rutherglen">
           our Energy Minister flights story
         </Link>{" "}
         shows.
       </P>
 
-      <P>Three of the biggest bills buried inside that £2.91 million:</P>
+      <P>Here are three of the standout bills tucked inside that £2.91 million:</P>
 
       <Spotlight
         person={{ name: "Melanie Ward", href: mp("cowdenbeath-and-kirkcaldy"), p: "Labour", place: "Cowdenbeath and Kirkcaldy" }}
@@ -292,7 +295,8 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         ]}
       >
         <p>
-          The biggest family travel bill of any Scottish MP that year. IPSA signed off every penny.
+          The highest family travel bill claimed by any Scottish MP that year, with IPSA approving
+          every penny of it.
         </p>
       </Spotlight>
 
@@ -303,7 +307,7 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         headline="His taxi bill. No Scottish MP billed more."
       >
         <p>
-          And his family&apos;s flights came to another <strong>£6,232</strong>.
+          On top of that, his family&apos;s flights came to another <strong>£6,232</strong>.
         </p>
         <p>
           <Link href="/blog/gregor-poynton-mp-four-tv-licences-livingston" className="font-[660] text-[#8bb8ff] underline underline-offset-4">
@@ -321,7 +325,7 @@ export default function ScottishMpsLondonHomes152SittingDays() {
           { meta: "Accommodation · Council tax", what: "Council tax associated costs 2025 to 2026", amount: "£4,093.21" },
         ]}
       >
-        <p>The biggest council tax bill any Scottish MP put on expenses in 2025/26.</p>
+        <p>The largest second home council tax claim submitted by any Scottish MP in 2025/26.</p>
       </Spotlight>
 
       {/* ------------------------------------------------------------ 2 */}
@@ -329,19 +333,19 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         What did we get for the money?
       </Finding>
       <P>
-        Up to £85,000 a year goes on housing and flying one MP to London. So the obvious question
-        is: <strong>what did they actually do down there?</strong>
+        When up to £85,000 a year goes into housing and flying one MP to London, the obvious
+        question is: <strong>what did they actually do down there?</strong>
       </P>
       <P>
-        It&apos;s easy to check. Every speech is saved in Hansard (the official record of the
-        Commons), and every written question and Aye or No vote goes online.
+        It&apos;s easy enough to check. Every speech goes into Hansard (the official record of the
+        Commons), and every written question and vote sits online.
       </P>
       <P>
-        So we took each ordinary MP&apos;s London flat and travel bill. We left out ministers, whips
-        (the MPs who organise their party&apos;s votes) and unpaid PPS aides (MPs who help a
-        minister) like <Link href={mp("motherwell-wishaw-and-carluke")}>Pamela Nash</Link>.
-        Opposition spokespeople stay in, as they hold no government job. Split by the days they
-        spoke, it comes to <strong>£1,794 to £3,007 each day they spoke</strong>:
+        To keep things fair, we took each backbench MP&apos;s London flat and travel bill, leaving
+        out ministers, whips (who organise party votes) and unpaid PPS aides (who help a minister)
+        like <Link href={mp("motherwell-wishaw-and-carluke")}>Pamela Nash</Link>. Opposition
+        spokespeople stay in because they hold no government job. Split by the days they spoke, the
+        cost runs from <strong>£1,794 to £3,007 for each day they spoke</strong>:
       </P>
 
       <ChartFrame
@@ -371,8 +375,8 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         Paying for London homes all year, when it was shut for 213 days
       </Finding>
       <P>
-        The Commons sat on 152 days. For the other <strong>213 days</strong> it was shut for
-        weekends, recess, Easter and Christmas.
+        Across the full year, the Commons sat on 152 days and stayed shut for the remaining{" "}
+        <strong>213 days</strong> across weekends, recess, Easter and Christmas.
       </P>
 
       <Tiles
@@ -384,12 +388,10 @@ export default function ScottishMpsLondonHomes152SittingDays() {
       />
 
       <P>
-        In 2025/26, 49 of the 55 claimed rent on a London home. Rent keeps running whether the
-        Commons sits or not.
-      </P>
-      <P>
-        August when it&apos;s on break, Christmas, every weekend: the rent still runs. IPSA prints
-        it as one total for the year. It never says how many nights an MP actually slept there.
+        In 2025/26, 49 of those 55 Scottish MPs claimed rent on a London flat. That means the rent
+        keeps running right through August recess, Christmas and every weekend whether Parliament
+        sits or not. And because IPSA prints yearly rent totals rather than night counts, nobody
+        knows how often an MP actually slept there.
       </P>
       <P>
         Only one Scottish MP lets us count each night:{" "}
@@ -426,8 +428,8 @@ export default function ScottishMpsLondonHomes152SittingDays() {
             title: "295 London nights paid for, vs 152 open days",
             children: (
               <>
-                His London stays cost taxpayers <strong>£37,359</strong>. He had 143 more nights
-                than open days, which works out at £246 for each open day.
+                His London stays billed taxpayers <strong>£37,359</strong> across 295 nights, 143
+                more nights than the Commons sat, working out at £246 for every sitting day.
               </>
             ),
           },
@@ -435,9 +437,9 @@ export default function ScottishMpsLondonHomes152SittingDays() {
             title: "Before his top job (April to July 2025)",
             children: (
               <>
-                Westminster opened on <strong>60 days</strong>, but{" "}
-                <strong>123 London nights</strong> went on expenses. More than twice as many. And in
-                those four months he spoke on <strong>11 days</strong> and asked{" "}
+                Westminster sat on <strong>60 days</strong> during those four months while{" "}
+                <strong>123 London nights</strong> went onto expenses, more than double the sitting
+                days, during a spell where he spoke on <strong>11 days</strong> and tabled{" "}
                 <strong>zero written questions</strong>.
               </>
             ),
@@ -446,9 +448,9 @@ export default function ScottishMpsLondonHomes152SittingDays() {
             title: "After he became a health minister (6 Sept 2025)",
             children: (
               <>
-                A minister works in London on weekdays, so more nights make sense. But five of his
-                seven monthly flat bills as a minister still covered <strong>28 nights or more</strong>,
-                weekends included. See{" "}
+                Ministers are needed in London on weekdays so extra nights are understandable, yet
+                five of his seven monthly flat claims as a minister still billed{" "}
+                <strong>28 nights or more</strong>, weekends included. See{" "}
                 <Link href="/blog/worst-scottish-mp-expenses#hotel-nights">all 14 of his hotel claims</Link>
                 .
               </>
@@ -462,29 +464,30 @@ export default function ScottishMpsLondonHomes152SittingDays() {
         They proved remote voting works in Covid, then binned it
       </Finding>
       <P>
-        MPs will tell you they do lots of unseen work, helping local people with housing, benefits
-        and visas. And they do. But that proves the point: <strong>helping people in Ayr, Stirling or
-        Glasgow happens in Scotland, not in a £3,500 a month London flat.</strong>
+        MPs will rightly point out that a big chunk of their job happens away from the chamber,
+        helping local residents with housing, benefits and visas. That&apos;s true, and it proves
+        our point:{" "}
+        <strong>helping people in Ayr, Stirling or Glasgow happens in Scotland, not inside a £3,500 a month London flat.</strong>
       </P>
       <P>
-        Many workplaces have used video calls since 2020. Westminster itself ran remote votes and
-        video talks in 2020 and 2021. MPs voted from their local office in 30 seconds flat,
-        without a plane or a hotel in sight.
+        Countless workplaces have run on video calls since 2020, and Westminster itself ran remote
+        votes and video debates right through 2020 and 2021. MPs voted from their local office in
+        30 seconds flat, without a flight or hotel anywhere in sight. Then Parliament binned the
+        system the minute lockdown ended.
       </P>
-      <P>Then it binned remote votes the minute lockdown ended.</P>
       <P>
-        So Scots keep paying £19,173 for every day the Commons sits. The money rents flats that
-        keep costing when the Commons is shut. It covers council tax, heating, taxis and car parks, and flies
-        MPs&apos; kids down too. All so some of them can speak on 19 days a year, at £3,007 a day,
-        and walk through a door to say Aye or No.
+        So Scottish taxpayers keep paying £19,173 for every sitting day. That covers flats that sit
+        empty during recess, plus council tax, heating, taxis, car parks and family flights. All so
+        some MPs can speak on 19 days a year at £3,007 a day and walk through a lobby to vote Aye
+        or No.
       </P>
 
       <Aside title="How we kept it fair">
         <p>
-          Ministers, whips (who organise their party&apos;s votes) and unpaid PPS aides (like{" "}
+          Ministers, whips (who organise party votes) and unpaid PPS aides (like{" "}
           <Link href={mp("motherwell-wishaw-and-carluke")}>Pamela Nash</Link>) are left out of the
-          cost per day spoken list because their roles limit speeches. Every number comes straight from IPSA,
-          Hansard and Commons vote logs.
+          cost per speaking day list because their jobs limit speeches. Every figure comes straight
+          from IPSA, Hansard and Commons vote logs.
         </p>
       </Aside>
 

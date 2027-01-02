@@ -128,18 +128,21 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
         items={[
           <>
             Motherwell MP <Link href={NASH.href}>Pamela Nash</Link> claimed{" "}
-            <strong>£3,182</strong> at IKEA and DFS (£2,937 left after a £245 refund).
+            <strong>£3,182</strong> at IKEA and DFS, leaving £2,937 on the books after a £245
+            refund.
           </>,
           <>
-            Seven bills worth <strong>£7,203</strong> went in during the <strong>last seven days</strong>{" "}
-            of the budget year: a carpet, building work, DFS, two IKEA bills and two Amazon orders.
+            Seven bills worth <strong>£7,203</strong> went in during the{" "}
+            <strong>last seven days</strong> of the budget year, covering a new carpet, building
+            work, DFS, two IKEA orders and two Amazon orders.
           </>,
           <>
-            MP shop bills jumped <strong>seven times</strong> in that last week of March. Only one
-            UK MP spent more than her.
+            Across Westminster, MP shop and repair bills jumped <strong>seven times</strong> in
+            that final week of March, and only one UK MP spent more than she did.
           </>,
           <>
-            Out of all 650 MPs in five years, she is the <strong>only one</strong> to claim DFS.
+            Out of all 650 MPs across five years of records, she is the <strong>only one</strong>{" "}
+            to put DFS on expenses.
           </>,
         ]}
       />
@@ -156,7 +159,9 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
           { meta: "31 March 2026", what: "IKEA LTD SHOP ONLINE [200013613-2955]", amount: "£245.00" },
         ]}
       >
-        <p>Three of the four bills hit on 30 and 31 March. IKEA paid back £245 in April.</p>
+        <p>
+          Three of those four bills landed on 30 and 31 March, though IKEA refunded £245 in April.
+        </p>
       </Spotlight>
 
       {/* ------------------------------------------------------------ 1 */}
@@ -164,13 +169,14 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
         Seven bills in the last seven days of the year
       </Finding>
       <P>
-        An MP&apos;s office pot resets on 1 April, and spare cash does not normally carry over.
-        Hers had £6,000 of start up money rolled in from her first year.
+        An MP&apos;s office budget resets on 1 April each year, and unused cash doesn&apos;t
+        normally roll over, though Nash&apos;s pot already had £6,000 of start up money carried in
+        from her first year.
       </P>
       <P>
-        In the last seven days of March 2026, Labour MP <Link href={NASH.href}>Pamela Nash</Link>{" "}
-        put seven shop and building bills through IPSA. They came to <strong>£7,202.80</strong>: a
-        £2,750 carpet, £2,250 of building work, £1,208 at DFS, two IKEA bills (£395 and £245) and
+        In the final seven days of March 2026, Labour MP <Link href={NASH.href}>Pamela Nash</Link>{" "}
+        put seven shop and building bills through IPSA totalling <strong>£7,202.80</strong>: a
+        £2,750 carpet, £2,250 of building work, £1,208 at DFS, two IKEA orders (£395 and £245) and
         two Amazon orders (£230.71 and £124.09).
       </P>
 
@@ -218,12 +224,13 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
       />
 
       <P>
-        Another <strong>£350</strong> for the same work went in during April, taking it to £2,600.
-        Back in April 2025 she had already spent £2,742 at IKEA, Argos and Amazon to kit out the
-        room.
+        Another <strong>£350</strong> for the same refurbishment work followed in April, bringing
+        that job to £2,600, even though back in April 2025 she had already spent £2,742 at IKEA,
+        Argos and Amazon fitting the office out.
       </P>
       <P>
-        The file never says what she bought at DFS for £1,208.
+        Nowhere in IPSA&apos;s public file does it actually say what she bought from DFS for
+        £1,208.
       </P>
 
       <Expand summary="See the proof: every furniture line, word for word">
@@ -251,9 +258,9 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
           footer="Wording as printed by IPSA, 2026/27 file. The £350 for more refurbishment works (24 April 2026, code 200013634-171) sits in the 2025/26 file."
         />
         <p className="text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
-          Her 2025/26 office furniture came to £4,589.87, the second most of Scotland&apos;s 57 MPs.
-          Only <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> billed more
-          (£5,854.90).
+          Her 2025/26 office furniture came to £4,589.87, which was the second highest among
+          Scotland&apos;s 57 MPs behind{" "}
+          <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> at £5,854.90.
         </p>
       </Expand>
 
@@ -262,13 +269,14 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
         The end of year spending spike across Westminster
       </Finding>
       <P>
-        This is not just Motherwell. Look at all 650 UK MPs&apos; office kit and repair bills week
-        by week and a huge spike jumps off the page.
+        This isn&apos;t just a Motherwell story either. Chart office kit and repair bills for all
+        650 UK MPs week by week, and a massive March spike jumps straight off the page.
       </P>
       <P>
-        In a normal week, all 650 MPs spend about <strong>£18,900</strong>. In the last seven days
-        of March, that shot up to <strong>£138,464</strong>, over seven times higher. One pound in
-        every eight spent all year went out in one week.
+        In an ordinary week, all 650 MPs combined spend roughly <strong>£18,900</strong>, yet in
+        the last seven days of March that figure shot up more than sevenfold to{" "}
+        <strong>£138,464</strong>, meaning one pound in every eight spent across the whole year
+        went out in a single week.
       </P>
 
       <ChartFrame
@@ -296,8 +304,8 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
       </ChartFrame>
 
       <P>
-        <strong>135 MPs</strong> went to the shops in that last week. Pamela Nash&apos;s £7,203 was
-        second top in the whole UK.
+        Across Westminster, <strong>135 MPs</strong> put shop or repair bills through in that final
+        week, and Pamela Nash&apos;s £7,203 total was the second highest in the whole UK.
       </P>
 
       <ChartFrame
@@ -320,8 +328,8 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
       </ChartFrame>
 
       <P>
-        Over the whole year, her £10,295 kit and repair spend was second in Scotland behind{" "}
-        <Link href={mp("angus-and-perthshire-glens")}>Dave Doogan</Link>.
+        Looking at the full year, her £10,295 spend on office kit and repairs put her second in
+        Scotland behind <Link href={mp("angus-and-perthshire-glens")}>Dave Doogan</Link>.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -329,8 +337,8 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
         The rest of her £84,680 bill (and £1,544 Tattoo tickets)
       </Finding>
       <P>
-        Not counting staff wages, she claimed <strong>£84,680</strong> in 2025/26 (£241,357 with
-        staff):
+        Leaving staff wages aside, she claimed <strong>£84,680</strong> in 2025/26, or £241,357
+        once staff pay is included:
       </P>
 
       <PointList
@@ -338,36 +346,36 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
           {
             key: "flat",
             title: "£28,547 rent on a London flat (2025/26)",
-            children: <>Plus £1,791 in council tax.</>,
+            children: <>Plus another £1,791 in council tax.</>,
           },
           {
             key: "flights",
             title: "£22,864 on flights (2025/26)",
-            children: <>Her own trips between Scotland and London.</>,
+            children: <>Covering her own trips between Scotland and London.</>,
           },
         ]}
       />
 
-      <P>A few more bills sit in her 2026/27 budget instead:</P>
+      <P>A few more notable bills sit in her 2026/27 budget instead:</P>
 
       <PointList
         items={[
           {
             key: "power",
             title: "£1,154 power bill for the London flat (January 2026)",
-            children: <>Dated January 2026, but billed to the next year&apos;s budget.</>,
+            children: <>Dated January 2026, though billed against the next year&apos;s budget.</>,
           },
           {
             key: "postage",
             title: "£1,440 for one month of post",
-            children: <>A single bill for &ldquo;Postage (March 2026)&rdquo;.</>,
+            children: <>Logged as a single bill for &ldquo;Postage (March 2026)&rdquo;.</>,
           },
           {
             key: "tv",
             title: "£174.50 for a TV licence (May 2026)",
             children: (
               <>
-                One of{" "}
+                Making her one of{" "}
                 <Link href="/blog/scottish-mps-tv-licence-expenses">29 Scottish MPs</Link> billing
                 taxpayers for a local office licence.
               </>
@@ -377,9 +385,9 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
       />
 
       <P>
-        From September 2025 to June 2026 she was a PPS (an unpaid aide to a minister). In August
-        2026, the Royal Navy gave her £1,544 of free Tattoo seats and drinks on the Royal Yacht
-        Britannia.
+        From September 2025 to June 2026 she also served as a PPS (an unpaid aide to a minister),
+        and in August 2026 the Royal Navy gave her £1,544 worth of free Tattoo seats and drinks on
+        the Royal Yacht Britannia.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -387,11 +395,11 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
         Four questions left by the March dash
       </Finding>
       <P>
-        An MP needs desks and chairs to work. IPSA lets MPs buy them, and she still finished
-        £15,445 under her £41,930 office cap.
+        Every MP obviously needs desks and chairs to run an office, IPSA allows those purchases,
+        and to be fair she still came in £15,445 under her £41,930 office cap.
       </P>
       <P>
-        Still, sending seven big bills in during the last week of March leaves four clear
+        Even so, pushing seven large bills through in the final week of March leaves four obvious
         questions:
       </P>
 
@@ -400,22 +408,22 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
           {
             key: "dfs",
             title: "What did DFS sell her for £1,208?",
-            children: <>Only the shop name shows up. No item, no room, no note.</>,
+            children: <>Only the shop name appears in the record, with no item, room or note.</>,
           },
           {
             key: "carpet",
             title: "Why buy a new carpet five days before the year closed?",
-            children: <>The £2,750 bill went in on 26 March 2026.</>,
+            children: <>That £2,750 bill went in on 26 March 2026.</>,
           },
           {
             key: "works",
             title: "What was the £2,600 building work?",
-            children: <>Two bills, with no word on what work was done.</>,
+            children: <>Two bills went through without a single word explaining what was done.</>,
           },
           {
             key: "more",
             title: "Why buy more furniture a year after kitting the room out?",
-            children: <>You had already paid £2,742 for office kit in April 2025.</>,
+            children: <>Taxpayers had already covered £2,742 worth of office kit back in April 2025.</>,
           },
         ]}
       />
@@ -425,14 +433,15 @@ export default function PamelaNashMpFurnitureExpensesMotherwell() {
           Compare Motherwell with Kilmarnock, where{" "}
           <Link href={mp("kilmarnock-and-loudoun")}>Lillian Jones</Link> ran up{" "}
           <Link href="/blog/kilmarnock-mp-23437-electricity-bill">a £23,437 power bill in one day</Link>.
-          See <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link> or{" "}
-          <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
+          You can also read our{" "}
+          <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link> or
+          compare <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
         </p>
       </Aside>
 
       <PostCTA
         title="See every bill Pamela Nash has claimed"
-        body="Open our live search tool on Pamela Nash. Copy any bill for TikTok or WhatsApp, or email her direct."
+        body="Open our live search tool on Pamela Nash to copy any bill for TikTok or WhatsApp, or email her direct."
         href="/mp-expenses-scotland/search?mp=motherwell-wishaw-and-carluke"
         cta="See her bills"
       />

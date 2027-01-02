@@ -116,21 +116,22 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       <QuickTake
         items={[
           <>
-            Highland MP <Link href={MACDONALD.href}>Angus MacDonald</Link> took{" "}
-            <strong>£3,000</strong> from his <strong>staff pot</strong> for a speech skills class.
+            Highland MP <Link href={MACDONALD.href}>Angus MacDonald</Link> drew{" "}
+            <strong>£3,000</strong> out of his <strong>staff pot</strong> for a personal speech
+            skills workshop.
           </>,
           <>
-            You also paid <strong>£546</strong> to clean the drains at his London second home.{" "}
-            <strong>No other UK MP</strong> has put that on expenses.
+            Taxpayers also paid <strong>£546</strong> to clean the drains at his London second
+            home, something <strong>no other UK MP</strong> has put on expenses.
           </>,
           <>
-            He claims £0 rent on that flat. Yet he billed <strong>£3,314</strong> for its power and
-            water in one year, top in Scotland.
+            Although he claims £0 rent on that flat, he billed <strong>£3,314</strong> for its
+            power and water in a single year, the highest in Scotland.
           </>,
           <>
-            He lists over <strong>£70,000 in bank shares</strong> and an office building in Stirling
-            with rental income.{" "}
-            <strong>£0</strong> paid back.
+            His Register of Interests lists over <strong>£70,000 in bank shares</strong> and an
+            office building in Stirling bringing in rental income, and <strong>£0</strong> has been
+            paid back.
           </>,
         ]}
       />
@@ -142,8 +143,8 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
         headline="£3,000 for lessons in how to give a speech."
       >
         <p>
-          Logged as a &ldquo;personalised presentation and speech skills workshop&rdquo;. Speaking
-          up for voters is the whole job.
+          Logged as a &ldquo;personalised presentation and speech skills workshop&rdquo;, even
+          though speaking up for voters is the job itself.
         </p>
       </Spotlight>
 
@@ -152,11 +153,12 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
         Six months&apos; office rent, spent on one speech class
       </Finding>
       <P>
-        An MP&apos;s staff pot pays the team who help local people with housing, benefits and bills.
+        An MP&apos;s staff budget is there to pay the people who help local residents deal with
+        housing, benefits and everyday problems.
       </P>
       <P>
         In July 2025, Highland Lib Dem MP <Link href={MACDONALD.href}>Angus MacDonald</Link> took
-        £3,000 straight out of that pot for a speech class for himself.
+        £3,000 straight out of that pot to pay for a speech class for himself.
       </P>
 
       <Tiles
@@ -167,8 +169,8 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       />
 
       <P>
-        That one class cost more than six months&apos; rent on his local office. IPSA&apos;s file
-        never says who got the £3,000 or how long it lasted.
+        That single class cost more than six months&apos; rent on his local office, yet IPSA&apos;s
+        file never tells you who received the £3,000 or how long the workshop lasted.
       </P>
 
       {/* ------------------------------------------------------------ 2 */}
@@ -176,12 +178,12 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
         Only one MP in the UK beat it, and he is a Lib Dem too
       </Finding>
       <P>
-        Out of all 650 MPs over five years, his £3,000 is the top speech claim in Scotland. It is
-        joint second in the whole UK.
+        Across all 650 MPs over five years, his £3,000 claim is the biggest speech bill in Scotland
+        and joint second across the entire UK.
       </P>
       <P>
-        Labour MP Stephen Kinnock paid £660 for public speaking training for his office in 2025.
-        MacDonald&apos;s bill was more than four times that.
+        By comparison, Labour MP Stephen Kinnock spent £660 on public speaking training for his
+        office in 2025, meaning MacDonald&apos;s bill came to more than four times as much.
       </P>
 
       <ChartFrame
@@ -211,11 +213,11 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       >
         <p>
           Surrey Lib Dem Chris Coghlan has billed <strong>£34,000</strong> for &ldquo;speech
-          consultancy&rdquo; across 14 claims since October 2024.
+          consultancy&rdquo; across 14 separate claims since October 2024.
         </p>
         <p>
-          Put him and Angus MacDonald together and two Lib Dem MPs have billed taxpayers{" "}
-          <strong>£37,000</strong> for speech help.
+          Add him and Angus MacDonald together and two Lib Dem MPs have put{" "}
+          <strong>£37,000</strong> of speech coaching onto taxpayers.
         </p>
       </CaseCard>
 
@@ -233,8 +235,8 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
         No rent claimed, yet £546 to jet wash the drains
       </Finding>
       <P>
-        MacDonald claims <strong>£0 in rent</strong> on his London flat. Sounds thrifty, until you
-        read the running bills he sends you instead.
+        MacDonald claims <strong>£0 in rent</strong> on his London flat, which sounds thrifty at
+        first glance until you look at the running bills he sends taxpayers instead.
       </P>
 
       <Receipt
@@ -257,8 +259,8 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       />
 
       <P>
-        Out of all 650 MPs since 2022, <strong>not a single other MP</strong> put second home drain
-        cleaning on expenses.
+        Across all 650 MPs since 2022, <strong>not a single other MP</strong> has put second home
+        drain cleaning on expenses.
       </P>
 
       <ChartFrame
@@ -286,43 +288,45 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       </ChartFrame>
 
       <P>
-        His £3,314 power and water bill was <strong>top in Scotland</strong> and eighth in the UK.
+        His £3,314 power and water bill was <strong>top in Scotland</strong> and eighth highest in
+        the UK.
       </P>
       <P>
-        On 24 March 2026 came <strong>£3,027.12</strong> for council tax (in his 2026/27 pot). That
-        includes the &ldquo;second home premium&rdquo; councils put on second homes. You pay that
-        too.
+        Then on 24 March 2026 came a <strong>£3,027.12</strong> council tax claim (logged in his
+        2026/27 pot), which includes the &ldquo;second home premium&rdquo; councils charge on
+        second homes, and taxpayers cover that as well.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
       <Finding n={4} id="why-ipsa-paid">
         Two cameras, bank shares, and rules that pay for drains
       </Finding>
-      <P>Four other big bills sit in his file since July 2024:</P>
+      <P>Four other big bills stand out in his file since July 2024:</P>
 
       <PointList
         items={[
           {
             key: "cameras",
             title: "£1,126 for two cameras on the same day",
-            children: <>£562.98 each on 27 March 2025. One for London, one for the Highlands.</>,
+            children: <>£562.98 each on 27 March 2025, one for London and one for the Highlands.</>,
           },
           {
             key: "legal",
             title: "£3,064 in legal fees",
-            children: <>For his Inverness office, March 2025.</>,
+            children: <>Claimed for his Inverness office in March 2025.</>,
           },
           {
             key: "furniture",
             title: "£2,182 on office desks and chairs",
-            children: <>Two bills from Kings Office Furniture, March and May 2025.</>,
+            children: <>Across two bills from Kings Office Furniture in March and May 2025.</>,
           },
           {
             key: "rail",
             title: "£19,942 on his own train fares in one year",
             children: (
               <>
-                Top in the UK in 2025/26, though the Highlands is a long trip to London.
+                Top in the UK in 2025/26, though to be fair the Highlands is a long journey down to
+                London.
               </>
             ),
           },
@@ -330,13 +334,15 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
       />
 
       <P>
-        To be fair, some bills make sense. Vandals broke his windows, a ceiling collapsed at his
-        Fort William office, and local papers list his surgeries. Nobody minds paying for that.
+        In fairness, plenty of his other bills make complete sense: vandals smashed his windows, a
+        ceiling came down at his Fort William office, and local papers carry his surgery dates.
+        Nobody is going to begrudge paying for that.
       </P>
       <P>
-        The £3,000 speech class and £546 drain clean are not the same. His Register of Interests
-        lists over £70,000 in Hampden and Co bank shares, plus an office building in Stirling with
-        rental income. He is not short of cash, yet IPSA&apos;s rules still make you pay for his drains.
+        A £3,000 speech workshop and a £546 drain clean are a very different matter. His Register
+        of Interests lists over £70,000 in Hampden and Co bank shares along with an office building
+        in Stirling bringing in rental income, so he isn&apos;t short of cash, yet IPSA&apos;s
+        rules still leave taxpayers paying for his drains.
       </P>
 
       <PointList
@@ -344,17 +350,17 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
           {
             key: "who-ran-it",
             title: "Who got paid £3,000 for the class?",
-            children: <>No firm and no coach is named in IPSA&apos;s log.</>,
+            children: <>Neither a firm nor a coach is named anywhere in IPSA&apos;s log.</>,
           },
           {
             key: "why-staff",
             title: "Why take it out of the staff pot?",
-            children: <>IPSA allowed it. But that same pot pays the staff who help local voters.</>,
+            children: <>IPSA allowed it, even though that same budget pays the staff who help local voters.</>,
           },
           {
             key: "drains",
             title: "Why did you pay to clear his drains?",
-            children: <>Not one other MP out of 650 sent that bill to the public.</>,
+            children: <>Not one other MP out of 650 sent that sort of bill to the public.</>,
           },
         ]}
       />
@@ -400,13 +406,13 @@ export default function AngusMacdonaldMpSpeechCoachDrainsExpenses() {
               amount: "£3,064.00",
             },
           ]}
-          footer="Wording as printed by IPSA. Speech workshop claim number: 60316967-1 (2025/26). Every line is marked Paid. £0 repaid."
+          footer="Wording as printed by IPSA. Speech workshop claim number: 60316967-1 (2025/26). Every line is marked Paid, with £0 repaid."
         />
       </Expand>
 
       <PostCTA
         title="See every claim Angus MacDonald has made"
-        body="Open our live Receipt Finder on the Highland MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Highland MP to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=inverness-skye-and-west-ross-shire"
         cta="See his receipts"
       />

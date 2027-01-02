@@ -113,17 +113,18 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        The rise is real, but the public data checked here do not establish who caused it. Recorded
-        sexual assaults in Glasgow City went up {Math.round(sexualAssault.changePct)}%, from{" "}
-        {sexualAssault.before} to {sexualAssault.after}, in April to December 2024 against the same
-        months of 2023. Rapes went up {Math.round(rape.changePct)}%. The police reports do not
-        explain the sexual assault rise.
+        The rise is real, but the public data we checked don&apos;t establish who caused it.
+        Recorded sexual assaults in Glasgow City rose {Math.round(sexualAssault.changePct)}%, from{" "}
+        {sexualAssault.before} to {sexualAssault.after}, between April and December 2024 compared
+        with the same months of 2023. Rapes went up {Math.round(rape.changePct)}%, and Police
+        Scotland&apos;s own reports still don&apos;t explain the jump in sexual assaults.
       </Lead>
 
       <P>
-        A social media post says Glasgow had a &ldquo;30% increase in sexual assaults, driven by the migrants
-        that linger around at night&rdquo;. We pulled the police records, the census and the Home
-        Office files. Here is what they show. Every number links to a public document.
+        A viral social media post claimed Glasgow saw a &ldquo;30% increase in sexual assaults,
+        driven by the migrants that linger around at night&rdquo;. We went straight to the police
+        records, the census and the Home Office files to see what actually stacks up. Every figure
+        below links back to a public document.
       </P>
 
       <div className="not-prose my-8 rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-6">
@@ -163,16 +164,16 @@ export default function Post() {
       <H2 id="number">Glasgow sexual assault figures: the number is real</H2>
 
       <P>
-        Police Scotland reported it to Glasgow&apos;s Safe Glasgow Partnership on 13 March 2025. It
-        covers April to December 2024, against the same months in 2023.
+        Police Scotland put those figures before Glasgow&apos;s Safe Glasgow Partnership on 13
+        March 2025, comparing April to December 2024 against the same nine months in 2023.
       </P>
 
       <Table label="Crimes recorded in Glasgow City, April to December 2023 and 2024">
         <thead>
           <tr>
             <th className={head}>Crime in Glasgow City</th>
-            <th className={headRight}>Apr–Dec 2023</th>
-            <th className={headRight}>Apr–Dec 2024</th>
+            <th className={headRight}>Apr to Dec 2023</th>
+            <th className={headRight}>Apr to Dec 2024</th>
             <th className={headRight}>Change</th>
           </tr>
         </thead>
@@ -195,15 +196,15 @@ export default function Post() {
       </Receipt>
 
       <P>
-        So the post has the size about right. It missed something bigger. Rape went up more than
-        sexual assault. And it was not only Glasgow. Across Scotland, rape and attempted rape went
-        up 15% in the full 2024/25 financial year. In England and Wales, all recorded sexual offences
-        went up 11% over that financial year.
+        So the social media post gets the rough size of the jump right, though it missed something
+        bigger: rape actually went up more than sexual assault. And it wasn&apos;t just Glasgow.
+        Across Scotland, rape and attempted rape rose 15% over the full 2024/25 financial year. In
+        England and Wales, all recorded sexual offences rose 11% over that same year.
       </P>
 
       <P>
-        Glasgow still stood out. Sexual assaults fell 4% across the rest of Scotland while
-        Glasgow&apos;s went up 28%. That needs explaining.
+        Even with that wider picture, Glasgow still stood out. Sexual assaults fell 4% across the
+        rest of Scotland while Glasgow&apos;s rose 28%. A gap like that needs explaining.
       </P>
 
       <Figure
@@ -268,7 +269,10 @@ export default function Post() {
 
       <H2 id="changed">Two things changed in April 2024</H2>
 
-      <P>The rise is visible in the April to June 2024 quarter. Two changes need to be considered when comparing these records.</P>
+      <P>
+        The jump shows up right away in the April to June 2024 quarter. Two big changes kicked in
+        at that exact point, and you need to keep both in mind when comparing the numbers.
+      </P>
 
       <Figure
         n={3}
@@ -305,10 +309,10 @@ export default function Post() {
 
       <H3>1. The rule for what counts as evidence changed</H3>
       <P>
-        A recent account of an attack, together with distress observed by another person, can help
-        corroborate the account. Police Scotland told Glasgow councillors the guidance &ldquo;came into effect
-        in April 2024&rdquo; and applies to &ldquo;not only domestics but all incidents&rdquo;. It
-        gave this as the reason domestic abuse cases rose.
+        A recent account of an attack, backed up by distress seen by another person, can now help
+        corroborate the account. Police Scotland told Glasgow councillors that this guidance
+        &ldquo;came into effect in April 2024&rdquo; and applies to &ldquo;not only domestics but
+        all incidents&rdquo;, pointing to it as the reason domestic abuse cases climbed.
       </P>
       <Receipt>
         <a href="https://onlineservices.glasgow.gov.uk/councillorsandcommittees/viewSelectedDocument.asp?c=P62AFQDNNTNTNT0G0G">
@@ -317,11 +321,12 @@ export default function Post() {
         .
       </Receipt>
 
-      <H3>2. The police got a new computer system for recording crime</H3>
+      <H3>2. The police switched to a new computer system for recording crime</H3>
       <P>
-        It is called UNIFI. Police Scotland say it was &ldquo;fully rolled out across all Police
-        Scotland divisions as of 5 December 2023&rdquo;. It replaced the old systems of eight former
-        forces. From 1 April 2024 all crime figures come from it.
+        It&apos;s called UNIFI. Police Scotland say it was &ldquo;fully rolled out across all
+        Police Scotland divisions as of 5 December 2023&rdquo;, replacing the separate old systems
+        left over from the eight former forces. From 1 April 2024, every crime figure comes off
+        UNIFI.
       </P>
       <Receipt>
         <a href="https://www.scotland.police.uk/access-to-information/freedom-of-information/disclosure-log/disclosure-log-2024/march/24-0634-crime-recording-software-unifi-language-system-architecture/">
@@ -335,15 +340,18 @@ export default function Post() {
       </Receipt>
 
       <P>
-        Police Scotland has explained the domestic abuse rise by the new evidence rule, and says the
-        rape rise reflects more reporting. The reports checked here give no explanation for the
-        sexual assault rise and do not attribute it to migration. They do not measure how much of
-        that rise came from the evidence rule or the recording system change.
+        Police Scotland put the domestic abuse rise down to that new evidence rule, and says the
+        jump in rape reflects more people reporting. The reports we checked give no explanation for
+        the sexual assault rise and don&apos;t blame it on migration. They also don&apos;t measure
+        how much came from the evidence rule or the new recording system.
       </P>
 
       <H2 id="kind">What kind of crimes went up</H2>
 
-      <P>A &ldquo;detected&rdquo; crime has an identified accused and enough evidence to justify consideration of proceedings. It is not a conviction.</P>
+      <P>
+        A &ldquo;detected&rdquo; crime means police have an identified accused and enough evidence
+        to justify considering charges. It isn&apos;t the same thing as a conviction.
+      </P>
 
       <Table label="Recorded and detected rapes and sexual assaults, Glasgow City, April to December 2023 and 2024">
         <thead>
@@ -371,15 +379,16 @@ export default function Post() {
       </Receipt>
 
       <P>
-        Rape detections doubled. Recorded crimes are counted when the report is raised; detections
-        are counted when the crime is detected. A detection in 2024 can therefore concern a crime
-        recorded earlier. These totals do not show how many of the newly recorded crimes were
-        detected, or whether the accused were partners, strangers or recent arrivals.
+        Rape detections doubled, though there&apos;s a big catch in how police count them.
+        Recorded crimes are logged when a report comes in, while detections are logged when police
+        solve the case. So a detection in 2024 can relate to a crime reported years earlier. Those
+        totals can&apos;t tell us how many of the newly reported crimes were solved, or whether
+        the accused were partners, strangers or recent arrivals.
       </P>
       <P>
-        The smaller increase in sexual assault detections does not tell us how many of the extra
-        recorded assaults had a known suspect. An undetected crime can also have a suspect without
-        enough evidence to meet the detection threshold.
+        The smaller rise in sexual assault detections doesn&apos;t tell us how many extra assaults
+        had a named suspect either. A crime stays undetected if police have a suspect but not
+        enough evidence to meet the threshold.
       </P>
       <Receipt>
         <a href="https://www.scotland.police.uk/about-us/how-we-do-it/crime-data/">
@@ -391,11 +400,14 @@ export default function Post() {
       <H2 id="caught">What the accused records show</H2>
 
       <P>
-        UNIFI provides a searchable nationality field for recent crime reports. The box is not
-        compulsory. In the published tables, nationality is unknown or unrecorded for about half
-        the accused entries.
+        UNIFI does include a searchable nationality box for recent crime reports, but filling it in
+        isn&apos;t mandatory. In the published tables, nationality is unknown or left blank on
+        roughly half of all accused entries.
       </P>
-      <P>Greater Glasgow, 2025: {allEntries} accused entries linked to the detected rape related crimes listed in the disclosure.</P>
+      <P>
+        In Greater Glasgow in 2025, there were {allEntries} accused entries tied to the detected
+        rape related crimes released under FOI.
+      </P>
 
       <Table label="Nationality of accused linked to the disclosed detected rape related crimes, Greater Glasgow division, 2025">
         <thead>
@@ -447,23 +459,23 @@ export default function Post() {
       </div>
 
       <P>
-        Nationality and place of birth are different things, and half the forms are blank. If every
-        blank form were a foreign national, the non British share would be 63%. If every blank form
-        were British, it would be 10%. So this table cannot settle whether migrants are over or
-        under represented. Most entries with a known nationality were British; that does not tell
-        us the nationality of the missing entries.
+        Nationality and country of birth aren&apos;t the same thing, and half the forms are blank.
+        If every blank form were a foreign national, the non British share would hit 63%. If every
+        blank form were British, it would drop to 10%. So this table can&apos;t settle whether
+        migrants are over or under represented. Most filled in entries were British, which tells
+        us nothing about the blank half.
       </P>
       <P>
-        A second table gives 153 accused–crime entries for Greater Glasgow rapes recorded in 2024,
-        excluding restricted records. Ethnicity is recorded for 125 entries; 92 were White Scottish
-        or White British. These are not unique people.
+        A second FOI table lists 153 accused crime entries for Greater Glasgow rapes recorded in
+        2024, leaving out restricted records. Ethnicity is logged for 125 of them, and 92 were
+        White Scottish or White British. Again, these are entries rather than unique people.
       </P>
       <P>
-        Scotland wide, for sexual crimes recorded from January 2024 to May 2025, 19% of accused
-        entries with a known nationality were non British. The census says 10% of residents were
-        born outside the UK. Those measure different things and cannot establish an offending rate
-        comparison. Nationality was unknown or unrecorded for 54% of entries, and no age or sex
-        adjustment has been made.
+        Across Scotland, for sexual crimes logged from January 2024 to May 2025, 19% of accused
+        entries with a known nationality were non British. The census puts residents born outside
+        the UK at 10%. Those two figures measure different things and can&apos;t compare offending
+        rates. Nationality was blank or unknown on 54% of entries, with no adjustment for age or
+        sex.
       </P>
       <Receipt>
         <a href="https://www.scotland.police.uk/access-to-information/freedom-of-information/disclosure-log/disclosure-log-2025/april/25-0272-crime-stats-rape-ethnicity-suspects-inc-glasgow-2024/">
@@ -477,10 +489,11 @@ export default function Post() {
         .
       </Receipt>
       <P>
-        These tables do not provide a comparable nationality breakdown for 2023 and 2024. Police
-        Scotland refused requests for 2023 because producing the figures would require a manual
-        review of legacy records beyond the FOI cost limit. That does not mean the information was
-        never recorded. Asylum status is not a readily searchable field either.
+        We also don&apos;t have a matching nationality breakdown for 2023 and 2024 to compare
+        against. Police Scotland turned down FOI requests for 2023 because digging the numbers out
+        of older systems by hand would breach the FOI cost limit. That doesn&apos;t mean the
+        details were never noted down, just that they aren&apos;t easily searchable. Asylum status
+        isn&apos;t a readily searchable field either.
       </P>
       <Receipt>
         <a href="https://www.scotland.police.uk/access-to-information/freedom-of-information/disclosure-log/disclosure-log-2024/july/24-1614-crime-stats-rape-accused-nationality-2023/">
@@ -500,15 +513,16 @@ export default function Post() {
       <H2 id="arrivals">Could new arrivals have done it?</H2>
 
       <P>
-        First, the dates. The 28% is for April to December 2024. Anyone who arrived in Glasgow after
-        that cannot have caused it. So the question for the 2024 rise is who was here in 2024.
+        Start with the dates. That 28% rise covers April to December 2024, so anyone who moved to
+        Glasgow after that couldn&apos;t possibly have caused it. For the 2024 jump, the question
+        is purely who was already in the city in 2024.
       </P>
       <P>
-        Glasgow housed about 4,000 asylum seekers then, and it still does. The Home Office count was
-        3,939 in December 2023, 4,193 in December 2024 and 3,938 in June 2026. What did jump was
-        refugees who had just been given the right to stay, leaving Home Office housing and asking
-        the council for a home. Most of them already lived in Glasgow. The council says 1,048
-        households in 2024/25 came to Glasgow from elsewhere after being granted status.
+        Glasgow housed around 4,000 asylum seekers then, and it still does. The Home Office count
+        was 3,939 in December 2023, 4,193 in December 2024 and 3,938 in June 2026. What did shoot
+        up was refugees who had just won the right to stay, leaving Home Office housing and
+        applying to the council as homeless. Most already lived in Glasgow. The council says 1,048
+        households in 2024/25 came to Glasgow from elsewhere after getting status.
       </P>
       <Receipt>
         <a href="https://www.gov.uk/government/statistical-data-sets/asylum-and-resettlement-datasets">
@@ -522,10 +536,11 @@ export default function Post() {
       </Receipt>
 
       <P>
-        Now the sums. Glasgow recorded {arithmetic.extraCrimes} more rapes, attempted rapes and
-        sexual assaults in 2024/25 than the year before. Glasgow has about{" "}
-        {Math.round(arithmetic.menOver16 / 1000).toLocaleString("en-GB")},000 men aged 16 and over.
-        The city&apos;s rate is {arithmetic.cityRatePer1000Men} of these crimes per 1,000 men a year.
+        Now look at the basic sums. Glasgow recorded {arithmetic.extraCrimes} more rapes,
+        attempted rapes and sexual assaults in 2024/25 than the year before. The city has roughly{" "}
+        {Math.round(arithmetic.menOver16 / 1000).toLocaleString("en-GB")},000 men aged 16 and
+        over, which puts the city rate at {arithmetic.cityRatePer1000Men} of these crimes per
+        1,000 men a year.
       </P>
 
       <Table label="Offending rate the extra crimes would need if committed by new arrivals">
@@ -550,26 +565,30 @@ export default function Post() {
         <a href="https://www.gov.scot/publications/recorded-crime-scotland-2025-26/">
           Scottish Government, Recorded Crime in Scotland 2025-26, Table 1
         </a>
-        ; National Records of Scotland, mid-2025 population estimates.
+        ; National Records of Scotland, mid 2025 population estimates.
       </Receipt>
       <P>
-        These are scenarios, not measurements. The group sizes are assumptions, the city rate counts
-        records rather than offenders, and one person can be behind several records. Even so, at
-        five times the city rate the men in the new households would account for about 7% of the
-        rise, and every man among the asylum seekers about 18%.
+        These are rough scenarios rather than exact counts. The group sizes are estimates, the city
+        rate counts crime records rather than people, and one person can be behind several
+        records. Even so, at five times the city rate, men in those new households would explain
+        only about 7% of the rise. Every man among the asylum seekers would explain about 18%.
       </P>
 
       <H2 id="last-year">The last 12 months: a second test</H2>
 
       <P>
-        A lot of people believe Glasgow has had a big wave of migrants in the past year. The records
-        say the wave is one particular group: refugees who have been granted the right to stay and
-        then turn up homeless. The council expected about 3,500 refugee households to apply as
-        homeless in 2025/26, up from 2,750 the year before. About 900 of them travelled to Glasgow
-        after being granted status somewhere else. By March 2026, refugee households were 44% of new
+        A lot of people feel Glasgow has seen a big wave of migrants over the past year. What the
+        records actually show is a jump in one group: refugees granted the right to stay who then
+        apply as homeless. The council expected around 3,500 refugee households to apply as
+        homeless in 2025/26, up from 2,750 the year before. About 900 came to Glasgow after
+        getting status somewhere else. By March 2026, refugee households made up 44% of new
         homeless cases and half of the live caseload.
       </P>
-      <P>These measures cover different dates and populations. Support counts and homelessness applications are not direct counts of new arrivals; the small boat figures cover the whole UK.</P>
+      <P>
+        Keep in mind these counts cover different dates and groups. Support numbers and homeless
+        claims aren&apos;t direct counts of brand new arrivals, and the small boat numbers cover
+        the whole UK.
+      </P>
 
       <Table label="Migration and support measures, with their different reporting periods">
         <thead>
@@ -619,9 +638,9 @@ export default function Post() {
       </Receipt>
 
       <P>
-        The later figures provide another comparison, but they cannot identify who caused the
-        earlier rise. More homelessness applications do not necessarily mean more people newly
-        arriving in Glasgow. Here is what happened to recorded crime in the year to June 2026.
+        These newer figures give us a second check, though they can&apos;t tell us who caused the
+        earlier jump. More homeless claims don&apos;t automatically mean more new arrivals in
+        Glasgow either. Here is what happened to recorded crime in the year to June 2026.
       </P>
 
       <Table label="Recorded sexual crimes in Glasgow City, year to June 2025 and year to June 2026, with the Scotland change">
@@ -655,23 +674,24 @@ export default function Post() {
       </Receipt>
 
       <P>
-        Rape did not go up. Sexual assault moved by the same 3% as the rest of Scotland. The 9% rise
-        in all sexual crimes is online offences, mainly &ldquo;causing to view sexual images&rdquo;
-        (+93) and &ldquo;communicating indecently&rdquo; (+67). Glasgow&apos;s latest year looks like
-        Scotland&apos;s.
+        Rape didn&apos;t rise at all, and sexual assault moved by the exact same 3% as the rest of
+        Scotland. The 9% bump across all sexual crimes comes from online offences, mainly
+        &ldquo;causing to view sexual images&rdquo; (+93) and &ldquo;communicating
+        indecently&rdquo; (+67). Put simply, Glasgow&apos;s latest year looks just like the rest
+        of Scotland&apos;s.
       </P>
       <P>
-        Single cases in the news are real, and each one matters to the person it happened to. But a
-        case is not a rate. The records above are the rate.
+        Individual cases in the headlines are real and every single one matters to the victim, but
+        one case isn&apos;t a rate. The figures above are the rate.
       </P>
 
       <H2 id="england">The England test</H2>
 
       <P>
-        Here is a test with far more places in it. England and Wales count crime under one set of
-        rules. Some councils have no asylum seekers on Home Office support. Some have 8 per 1,000
-        people, more than Glasgow&apos;s 6 per 1,000. If asylum seekers drive sex crime, the councils
-        with more of them should show bigger rises.
+        To test the wider claim properly, we looked at a much larger sample. England and Wales log
+        crime under one shared set of rules. Some councils house zero asylum seekers on Home Office
+        support, while others house 8 per 1,000 people, higher than Glasgow&apos;s 6 per 1,000. If
+        asylum seekers drive sex crime, councils housing more of them should show bigger rises.
       </P>
 
       <figure className="not-prose my-8 rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-7">
@@ -710,12 +730,12 @@ export default function Post() {
       </figure>
 
       <P>
-        The result is mixed. A straight line comparison across the councils finds a small link:
-        councils with more asylum seekers at the end of 2023 had slightly bigger rises on average.
-        That comes mostly from a few high asylum councils with big rises. But councils whose asylum
-        numbers went up during 2024 did not see bigger rises than councils whose numbers went down.
-        And the test that follows the {`${ew.councils} councils`} quarter by quarter
-        does not establish a clear association. The sums are in the next section.
+        What we found is mixed. A straight line check across all the councils picks up a small
+        link: councils housing more asylum seekers at the end of 2023 saw slightly bigger rises on
+        average. That comes mainly from a few high asylum areas with sharp jumps. Yet councils
+        whose asylum numbers grew during 2024 didn&apos;t see bigger rises than councils whose
+        numbers fell. And tracking the {`${ew.councils} councils`} quarter by quarter shows no
+        clear link either. All the workings sit below.
       </P>
       <Receipt>
         <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">
@@ -727,56 +747,60 @@ export default function Post() {
       <H2 id="sums">How we did the sums</H2>
 
       <P>
-        Three bits of maths sit behind this article. Here they are without the jargon. The full
-        workings are in the downloads.
+        Three bits of maths sit behind this piece. Here is how they work in plain English, and you
+        can download the full script and results below.
       </P>
 
       <H3>1. Was Glasgow&apos;s jump just luck?</H3>
       <P>
-        Imagine every sexual assault recorded in Scotland in those nine months of 2023 and 2024 is a
-        marble. Glasgow had 495 then 634. The rest of Scotland had 3,402 then 3,280. If Glasgow were
-        really following the same trend as everywhere else, how often would you get a split that
-        lopsided by chance? The test is called Fisher&apos;s exact test. Answer: about one time in
-        84,000 under that simple model. Glasgow&apos;s recorded counts did move differently, but this
-        is not the real world odds that luck or a particular cause explains the change. The test
-        assumes independent records and does not account for local effects of recording changes.
+        Picture every sexual assault logged in Scotland over those nine months of 2023 and 2024 as
+        a marble. Glasgow had 495 then 634, while the rest of Scotland had 3,402 then 3,280. If
+        Glasgow were really following the same trend as everywhere else, how often would pure
+        chance give a split that lopsided? Fisher&apos;s exact test puts it at about one time in
+        84,000 under that simple model. Glasgow&apos;s counts did move differently, though that
+        isn&apos;t the real world odds of luck or any single cause. The test assumes independent
+        records and can&apos;t strip out local effects from recording changes.
       </P>
       <P>
-        We also asked how unusual it was for Glasgow. We had seven earlier years where the same
-        April to December comparison could be made. In none of them did Glasgow pull away from the
-        rest of Scotland by anything like this much. Under the old pattern, a gap this size would
-        happen about once in 190 tries under the model&apos;s assumptions. With only seven earlier
-        comparisons, archive gaps and recording changes, that is an illustrative check rather than
-        reliable odds about underlying offending or migrant responsibility.
+        We also checked how unusual this was for Glasgow over time. We had seven earlier years
+        with the same April to December split, and Glasgow never pulled away from the rest of
+        Scotland by anything like this much. Under that past pattern, a gap this big would turn up
+        about once in 190 tries under the model&apos;s assumptions. With only seven prior years,
+        archive gaps and recording shifts in play, treat this as a sense check rather than hard
+        odds about real offending or migrants.
       </P>
 
       <H3>2. Do more asylum seekers mean more sex crime?</H3>
       <P>
-        A correlation is a number from &minus;1 to +1. Zero means no straight line relationship;
-        other patterns can still exist. Across the {`${englandCrossSection.councils} English and Welsh councils`}, the correlation
-        between how many asylum seekers a council houses and how much its sexual offences rose was{" "}
+        A correlation runs from &minus;1 to +1, where zero means no straight line link (other
+        patterns can still exist). Across the{" "}
+        {`${englandCrossSection.councils} English and Welsh councils`}, the link between how many
+        asylum seekers a council houses and how much its sexual offences rose was{" "}
         {englandCrossSection.corrLevel.toFixed(2)}. Between the change in asylum seekers and the
-        change in offences it was {englandCrossSection.corrChange.toFixed(2)}. Both are small, but the
-        first is not zero. A straight line through the councils slopes slightly upwards, and that
-        slope passes the usual test for chance (p = {englandCrossSection.levelPWeighted.toFixed(3)}).
-        It stays when London is left out and when councils are compared only with others in the
-        same police force. It is a comparison between places, and places differ in many ways.
+        change in offences it was {englandCrossSection.corrChange.toFixed(2)}. Both are small,
+        though the first isn&apos;t zero. A straight line through the councils tilts slightly up
+        and passes the usual test for chance (p ={" "}
+        {englandCrossSection.levelPWeighted.toFixed(3)}). It holds up without London and when
+        comparing councils inside the same police force. Still, that compares different places,
+        and places differ in lots of ways.
       </P>
       <P>
-        Then the within council version. We used the available observations from {`${ew.councils} councils`} across 14 quarters. We let every
-        council have its own normal level, so a big city is not compared with a village. We let
-        every quarter have its own shared effect. That accounts for common changes, but a law or
-        recording change can still affect places differently. Then we asked: when a council&apos;s asylum numbers
-        go up, do its sexual offences go up more than everyone else&apos;s that quarter?
+        So we also ran a within council check using available data from{" "}
+        {`${ew.councils} councils`} over 14 quarters. Every council keeps its own normal level, so
+        a big city isn&apos;t compared with a village. Every quarter also gets its own shared
+        shift (though a law or recording change can still hit places unevenly). Then we asked:
+        when a council&apos;s asylum numbers go up, do its sexual offences rise faster than
+        everyone else&apos;s that quarter?
       </P>
       <P>
-        The answer was +{ew.pctPerAsylumSeekerPer1000.toFixed(1)}% in offences for each extra asylum
-        seeker per 1,000 residents, and the honest range around that answer runs from{" "}
-        {ew.low.toFixed(1)}% to +{ew.high.toFixed(1)}%. That range includes zero. In plain terms: no
-        clear evidence of an association within councils over time, not proof of no effect. The same test on Scotland&apos;s 32 councils gives{" "}
-        {panelResults.scotlandAll.pctPerAsylumSeekerPer1000.toFixed(1)}% with Glasgow included and{" "}
-        {panelResults.scotlandWithoutGlasgow.pctPerAsylumSeekerPer1000.toFixed(1)}% without. Both
-        ranges include zero too.
+        The answer came back at +{ew.pctPerAsylumSeekerPer1000.toFixed(1)}% in offences for each
+        extra asylum seeker per 1,000 people. The honest range around that runs from{" "}
+        {ew.low.toFixed(1)}% to +{ew.high.toFixed(1)}%, which crosses zero. Put plainly, there is
+        no clear sign of a link within councils over time, though that isn&apos;t proof of zero
+        effect. The exact same test on Scotland&apos;s 32 councils gives{" "}
+        {panelResults.scotlandAll.pctPerAsylumSeekerPer1000.toFixed(1)}% with Glasgow and{" "}
+        {panelResults.scotlandWithoutGlasgow.pctPerAsylumSeekerPer1000.toFixed(1)}% without it.
+        Both ranges cross zero too.
       </P>
       <Aside title="For the statisticians">
         <p>
@@ -791,7 +815,7 @@ export default function Post() {
           {englandCrossSection.levelPForceFixedEffects.toFixed(3)}); the change in density is not
           associated with the change in offences (p = {englandCrossSection.changePWeighted.toFixed(2)}).
           The divergence test is a two sided Fisher exact test on the 2×2 table of
-          Glasgow and rest of Scotland counts (p = 0.000012); the historical check is a Student-t
+          Glasgow and rest of Scotland counts (p = 0.000012); the historical check is a Student&apos;s t
           prediction interval from seven earlier April to December relative changes (p = 0.0053).
           The script and every result are in the downloads.
         </p>
@@ -799,44 +823,48 @@ export default function Post() {
 
       <H3>3. Could the new arrivals have done it?</H3>
       <P>
-        This one is division. Take the 266 extra rapes, attempted rapes and sexual assaults. Divide
-        by the number of men in the group being blamed. Compare with the city&apos;s own rate of 3.8
-        per 1,000 men. The group would need to offend at 28 to 70 times the city rate. The group
-        sizes are assumptions, so treat this as a scale check, not a measurement.
+        This last check is straightforward division. Take the 266 extra rapes, attempted rapes and
+        sexual assaults, divide by the number of men in the group being blamed, and set it against
+        the city&apos;s own rate of 3.8 per 1,000 men. That group would have to offend at 28 to 70
+        times the city rate to explain the whole jump. Because the group sizes are assumptions,
+        read this as a scale check rather than an exact measurement.
       </P>
 
-      <H2 id="unknown">What we still do not know</H2>
+      <H2 id="unknown">What we still don&apos;t know</H2>
 
       <P>
-        We do not know why Glasgow&apos;s rise was bigger than the rest of Scotland&apos;s. Police
-        Scotland has not explained it. Here is what they should be asked.
+        We still don&apos;t know why Glasgow&apos;s jump was so much bigger than the rest of
+        Scotland&apos;s, because Police Scotland hasn&apos;t explained it. Here are the three
+        questions they need to answer:
       </P>
       <UL>
         <LI>
-          Why do officers leave the nationality box blank on half of crime reports?{" "}
-          <a href="https://www.mygov.scot/arrested/when-youre-arrested">The Scottish Government says</a>{" "}
+          Why are officers leaving the nationality box blank on half of crime reports when{" "}
+          <a href="https://www.mygov.scot/arrested/when-youre-arrested">the Scottish Government says</a>{" "}
           an arrested person &ldquo;must tell the police your name, address, date and place of birth
-          and nationality&rdquo;.
+          and nationality&rdquo;?
         </LI>
-        <LI>How much of Glasgow&apos;s 2024 rise came from the April 2024 evidence rule and the new computer system?</LI>
-        <LI>How many of the extra rapes were by partners or ex partners?</LI>
+        <LI>How much of Glasgow&apos;s 2024 jump came from the April 2024 evidence rule and the new computer system?</LI>
+        <LI>How many of those extra rapes were carried out by partners or ex partners?</LI>
       </UL>
 
       <BigStat
         value="139 vs 18"
         label="extra sexual assaults recorded in Glasgow in April to December 2024, against extra ones solved"
-        exact="Recorded crimes and detections are counted on different dates and can concern different cases. These increases cannot tell us what share of the additional recorded assaults had an identified accused."
+        exact="Recorded crimes and detections are counted on different dates and can involve different cases, so these increases can't tell us what share of the extra recorded assaults had an identified accused."
       />
 
       <P>
-        Until police answer, anyone who says they know who did it, in either direction, is guessing.
-        Those are the facts. What you make of them is up to you.
+        Until Police Scotland answers those questions, anyone claiming they know for sure who is
+        behind the rise, in either direction, is guessing. Those are the facts as they stand, and
+        what you make of them is up to you.
       </P>
 
       <H2 id="download">Check every number</H2>
       <P>
-        Every figure on this page can be checked. Download the data, the workings and the script
-        results, or open the original documents through the source list below.
+        You don&apos;t have to take our word for any of this. Every figure on this page can be
+        verified directly: download the data, our workings and the script results below, or open
+        the original public documents from the source list.
       </P>
       <div className="not-prose my-8 grid gap-3 sm:grid-cols-2">
         {downloads.map((file) => (

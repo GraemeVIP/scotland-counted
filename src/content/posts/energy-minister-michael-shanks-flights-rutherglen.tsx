@@ -54,24 +54,24 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
       <QuickTake
         items={[
           <>
-            Michael Shanks is the UK&apos;s <strong>Energy Minister</strong>. In 2025/26, taxpayers
-            paid £11,753 for his London flights and £955 for his trains.
+            Michael Shanks is the UK&apos;s <strong>Energy Minister</strong>, yet in 2025/26
+            taxpayers paid £11,753 for his London flights compared with just £955 for trains.
           </>,
           <>
-            His job is cutting the UK&apos;s carbon. His own department says a UK flight puts out more than{" "}
-            <strong>six times</strong> the carbon of a train.
+            His job is cutting the UK&apos;s carbon, and his own department&apos;s figures say a
+            domestic flight puts out more than <strong>six times</strong> the carbon of a train.
           </>,
           <>
-            That&apos;s <strong>92%</strong> of his London travel money on planes. His own staff
-            did the opposite: most of their money went on trains.
+            That puts <strong>92%</strong> of his London travel spend on planes, whereas his own
+            staff did the complete opposite and spent most of their travel money on trains.
           </>,
           <>
-            Bathgate and Linlithgow MP Kirsteen Sullivan put <strong>£18,342 on planes and £0 on trains</strong>.
-            Every penny on flights.
+            Bathgate and Linlithgow MP Kirsteen Sullivan put <strong>£18,342 on planes and £0 on trains</strong>,
+            meaning every single penny went on flying.
           </>,
           <>
-            Labour MPs in the same cities took the train. Tracy Gilbert in Leith spent £10,481 on trains
-            and £529 on planes.
+            Fellow Labour MPs travelling from the exact same cities took the train instead, with
+            Tracy Gilbert in Leith spending £10,481 on rail and just £529 on flights.
           </>,
         ]}
       />
@@ -89,8 +89,8 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         ]}
       >
         <p>
-          His job is the UK&apos;s move to clean power. Rutherglen is a few minutes by train from
-          Glasgow Central, where trains leave for London all day.
+          His brief is steering the UK towards clean power, and Rutherglen sits just a few minutes
+          by rail from Glasgow Central, where direct London trains run all day.
         </p>
       </Spotlight>
 
@@ -99,18 +99,15 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         What the Energy Minister is there to do
       </Finding>
       <P>
-        Michael Shanks has been an energy minister since July 2024. He works in the government
-        department for Energy Security and Net Zero.
+        Michael Shanks has been an energy minister since July 2024 in the UK department for Energy
+        Security and Net Zero. Net zero is the UK&apos;s legal pledge to stop adding to climate
+        change by 2050, and his own brief is clean power: the plan to make all of the UK&apos;s
+        electricity clean by 2030.
       </P>
       <P>
-        Net zero is the UK&apos;s legal promise to stop adding to climate change by 2050. To get there,
-        the UK has to cut the carbon it puts into the air. His part of that job is clean power: the
-        plan to make all of the UK&apos;s electricity clean by 2030.
-      </P>
-      <P>
-        His own department also writes the official carbon sums that UK businesses use. They say a UK
-        flight puts out more than <strong>six times</strong> the carbon of a train, for each person, mile
-        for mile.
+        His own department also publishes the official carbon figures UK firms use. Those numbers
+        show that a UK flight puts out more than <strong>six times</strong> as much carbon as a
+        train per person, mile for mile.
       </P>
       <Tiles
         items={[
@@ -120,9 +117,8 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         ]}
       />
       <P>
-        So the minister whose job is cutting the UK&apos;s carbon picked the way of travelling his own
-        department says is more than six times worse. And he put 92% of his London travel money
-        on it.
+        So the minister whose job is cutting UK carbon picked the mode of travel his own department
+        says is over six times worse. And he put 92% of his London travel spend on it.
       </P>
 
       {/* ------------------------------------------------------------ 2 */}
@@ -130,17 +126,19 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         The Energy Minister&apos;s travel bill
       </Finding>
       <P>
-        Every Scottish MP can claim for getting between home and Westminster. IPSA, the body that pays
-        MPs&apos; expenses, publishes what each one spent on planes and trains in a year.
+        Every Scottish MP can claim for trips between home and Westminster. IPSA (the body that
+        pays MPs&apos; expenses) publishes yearly totals showing what each MP spent on planes and
+        trains.
       </P>
       <P>
-        Michael Shanks spent <strong>£11,753</strong> of your money on London flights in 2025/26, and{" "}
-        <strong>£955</strong> on trains. The year before it was £7,138 on planes and £1,039 on trains.
+        In 2025/26, Michael Shanks spent <strong>£11,753</strong> of public money on London flights
+        and just <strong>£955</strong> on trains. The year before it was £7,138 on planes and £1,039
+        on trains.
       </P>
       <P>
-        His staff made the same trip mostly by rail: <strong>£1,879 on trains</strong> and £666 on
-        planes. So the people who work for him take the train. The minister whose job is clean power
-        flies.
+        His own staff did the same journey mostly by rail, billing <strong>£1,879 on trains</strong>{" "}
+        and £666 on planes. So the people working for him take the train, while the clean power
+        minister flies.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -159,17 +157,15 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         ]}
       >
         <p>
-          Linlithgow is about 20 minutes from Edinburgh Waverley by train. The year before, she put
-          £15,190 on planes and £192 on trains.
+          Linlithgow is about 20 minutes by train from Edinburgh Waverley. Even the year before,
+          she put £15,190 on planes and just £192 on rail.
         </p>
       </Spotlight>
       <P>
-        Her staff spent £1,052 on London trains in 2025/26. She spent nothing.
-      </P>
-      <P>
-        On 8 January 2025, in a debate in Parliament, she talked about getting people to make the
-        &ldquo;shift from their cars to public transport&rdquo;. Her own London travel was all by
-        plane.
+        Her staff spent £1,052 on London trains in 2025/26, while she didn&apos;t claim a single
+        rail ticket. Back on 8 January 2025, speaking in Parliament, she talked about getting
+        people to make the &ldquo;shift from their cars to public transport&rdquo;. Her own London
+        travel was 100% by plane.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -177,9 +173,9 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         Their neighbours take the train
       </Finding>
       <P>
-        This isn&apos;t about distance. Labour MPs from the same towns and cities make the same trip
-        mostly by train. Here&apos;s how much of each MP&apos;s own London plane and train money went
-        on planes in 2025/26.
+        You can&apos;t blame distance here, because Labour MPs from the exact same towns and cities
+        make the trip mostly by rail. Here is the share of each MP&apos;s London plane and train
+        spend that went on flights in 2025/26.
       </P>
 
       <RankList
@@ -202,8 +198,9 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
       />
 
       <P>
-        If Tracy Gilbert can get from Leith to London by train, so can an MP 20 minutes up the line. If
-        John Grady can do it from Glasgow East, so can the Energy Minister from Rutherglen.
+        If Tracy Gilbert can get from Leith to London by train, there&apos;s no real reason an MP 20
+        minutes up the line can&apos;t do the same. And if John Grady can take the rail route from
+        Glasgow East, so can the UK&apos;s Energy Minister from Rutherglen.
       </P>
 
       {/* ------------------------------------------------------------ 5 */}
@@ -211,19 +208,16 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
         Why nobody spotted this until now
       </Finding>
       <P>
-        As far as we can find, this has never been reported. Not by a paper, not by a TV channel, not
-        by anyone.
+        As far as we can find, nobody has reported this before, not a paper and not a TV channel.
+        That isn&apos;t by accident either. IPSA used to publish travel claim by claim, but it
+        stopped. Now each MP gets one yearly sum per ticket type, buried inside a{" "}
+        <strong>59,503 line</strong> spreadsheet for 2025/26 alone, with no flights versus trains
+        table unless you build it yourself.
       </P>
       <P>
-        That&apos;s not an accident. IPSA used to publish MPs&apos; travel claim by claim. It
-        doesn&apos;t any more. Now each MP gets one yearly total for each kind of ticket, buried in a
-        spreadsheet of <strong>59,503 lines</strong> for 2025/26 alone. There&apos;s no
-        &ldquo;planes against trains&rdquo; table. You have to build it yourself.
-      </P>
-      <P>
-        Most journalists don&apos;t have the hours to do that. We&apos;re not journalists. Scotland
-        Counted goes through the public data line by line, for every Scottish MP, and puts the numbers
-        side by side. That&apos;s how this turned up.
+        Most newsrooms don&apos;t have the hours to dig that out. We aren&apos;t traditional
+        journalists: we just go through the public files line by line for every Scottish MP and put
+        the numbers side by side. That&apos;s how this turned up.
       </P>
 
       <PointList
@@ -232,20 +226,20 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
             key: "trips",
             title: "Does this count trips?",
             children: (
-              <>No. IPSA only gives a yearly total for each type of ticket, so we compare money, not journeys.</>
+              <>No. IPSA only publishes an annual total for each ticket type, so we can compare spending rather than individual journeys.</>
             ),
           },
           {
             key: "minister",
             title: "Is any of this his minister travel?",
             children: (
-              <>No. These are his trips between home and Westminster, paid through IPSA. Government trips are paid by his department.</>
+              <>No. These figures cover trips between home and Westminster claimed through IPSA, whereas ministerial travel is paid separately by his department.</>
             ),
           },
           {
             key: "staff",
             title: "Are staff or family trips included?",
-            children: <>No. Only the MP&apos;s own trips. We show staff trips separately.</>,
+            children: <>No. The main percentages cover only the MP&apos;s own trips, and we show staff travel separately.</>,
           },
         ]}
       />
@@ -253,19 +247,20 @@ export default function EnergyMinisterMichaelShanksFlightsRutherglen() {
       <Expand summary="How we worked this out">
         <div className="space-y-3 text-[16px] leading-[1.6] text-[var(--ink-2)]">
           <p>
-            Every figure comes from IPSA&apos;s published claims for 2024/25 and 2025/26. We used the
-            MP&apos;s own travel only (IPSA&apos;s &ldquo;MP Travel&rdquo;) for trips between London
-            and home. Staff trips come from &ldquo;Staff Travel&rdquo;, for the same journeys.
+            Every figure comes straight from IPSA&apos;s published claims for 2024/25 and 2025/26.
+            We pulled the MP&apos;s own travel only (IPSA&apos;s &ldquo;MP Travel&rdquo;) for trips
+            between London and their constituency, and took staff trips from &ldquo;Staff Travel&rdquo;
+            on the exact same route.
           </p>
           <p>
-            The share is the plane money divided by plane plus train money. Taxis, parking and car
-            miles are left out.
+            The flight share is simply plane spend divided by combined plane and train spend, leaving
+            taxis, airport parking and car mileage to one side.
           </p>
           <p>
-            The carbon figures are the UK government&apos;s 2025 conversion factors, from his own
-            department. A UK flight is 0.229 kg of carbon dioxide (and the gases like it) per person per
-            kilometre, counting the extra warming planes cause high up. A national rail trip is 0.035.
-            That is about 6.5 times more for the flight.
+            The carbon comparison uses the UK government&apos;s 2025 conversion factors published by
+            his own department. A domestic flight produces 0.229 kg of carbon dioxide equivalent per
+            person per kilometre once you include the extra warming effect at altitude, compared with
+            0.035 kg for national rail, which works out at roughly 6.5 times higher for flying.
           </p>
         </div>
       </Expand>

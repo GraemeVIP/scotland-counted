@@ -50,9 +50,10 @@ function ExtremeHistory() {
       </div>
 
       <figcaption className="mt-6 border-t border-[var(--rule)] pt-4 text-[15px] leading-[1.6] text-[var(--ink-2)]">
-        Inverclyde&apos;s published rate was 77% to 89% in every year shown. Midlothian&apos;s was 49% to
-        57%. That persistence makes the gap an accountability question, but it still does not identify
-        the cause. Source: Scottish Government, Table 28.
+        Inverclyde&apos;s rate sat between 77% and 89% in every year shown, while Midlothian&apos;s
+        stayed between 49% and 57%. A gap that lasts five years straight deserves a straight answer,
+        even though the table on its own can&apos;t prove what causes it. Source: Scottish
+        Government, Table 28.
       </figcaption>
     </figure>
   );
@@ -117,21 +118,21 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        In 2025/26, the share of decided Crisis Grant applications resulting in an award ranged from
-        89% in Inverclyde to 52% in Midlothian, against {crisisGrantScotland.acceptanceRate}% across
-        Scotland. Yet a person facing an emergency applies to the same Scottish Welfare Fund scheme
-        wherever they live.
+        In 2025/26, the share of Crisis Grant claims that ended in a payout ran from 89% in
+        Inverclyde all the way down to 52% in Midlothian, compared with{" "}
+        {crisisGrantScotland.acceptanceRate}% across Scotland. Yet someone in a money crisis is
+        applying to the exact same Scottish Welfare Fund scheme no matter where they live.
       </Lead>
 
       <P>
-        That 37 point gap is real and it is large. It also appeared across thousands of decisions and
-        has persisted for five years. The official statistics do not tell us that applicants in every
-        area had identical circumstances. They do tell us that &quot;it is only a few unusual cases&quot; is
-        not an adequate explanation.
+        That 37 point gap is real and it isn&apos;t small. It shows up across thousands of
+        decisions and it has lasted five years straight. Official figures can&apos;t prove every
+        applicant was in the exact same boat. What they do rule out is brushing this off as a
+        handful of odd cases.
       </P>
 
       <P>
-        Applying for help now?{" "}
+        Need to apply right now?{" "}
         <Link href="/crisis-grant-scotland#approval-check">Check your council’s rules and draft your Crisis Grant application</Link>.
       </P>
 
@@ -153,144 +154,149 @@ export default function Post() {
 
       <Aside title="The clearest honest conclusion">
         <p>
-          The figures prove a persistent postcode difference in outcomes. They do not prove that one
-          council is compassionate, another is ruthless, or that every application should have been
-          decided the same way. Those are claims about causes and decision quality, and they need
-          evidence the national table does not contain.
+          The numbers prove there is a lasting postcode gap in who gets paid out. They don&apos;t
+          prove that one council is kind, another is harsh, or that every claim should have got the
+          same answer. To say whether decisions were fair or unfair, you need case files the
+          national table simply doesn&apos;t have.
         </p>
       </Aside>
 
       <H2 id="every-council">Crisis Grant acceptance rates: every council compared</H2>
       <P>
-        The official measure is the proportion of decided applications that resulted in an award.
-        &quot;Application&quot; matters: these are not 258,490 different people. Somebody can apply more than
-        once, and the scheme normally limits awards to three in a rolling 12 months unless an exception
-        is justified.
+        The official stat measures how many decided claims led to a grant. And the word
+        &quot;claim&quot; matters here: these aren&apos;t 258,490 separate people. One person can
+        apply more than once, though the rules normally cap awards at three in any rolling 12
+        months unless there is a clear exception.
       </P>
 
       <CouncilTable />
 
       <P>
-        The range is not simply one high council and one low council. Angus and Dundee City were also
-        well above Scotland, at 79% and 78%. Highland was next to the bottom at 53%. Fifteen councils
-        were above Scotland&apos;s 65%, one matched it and sixteen were below it when using the published
-        whole percentage rates.
+        This isn&apos;t just one council sitting out on its own at each end either. Angus and
+        Dundee City were both well above Scotland, at 79% and 78%. Highland sat second from bottom
+        on 53%. On the published whole percentages, 15 councils were above Scotland&apos;s 65%,
+        one matched it, and 16 came in below.
       </P>
 
       <H2 id="persistent">Why one year is not enough</H2>
       <P>
-        A single year can be distorted by a change in demand, a backlog or a small number of cases.
-        The two councils at the ends of the 2025/26 table do not fit that easy explanation. Inverclyde
-        stayed high and Midlothian stayed low in every year from 2021/22 to 2025/26.
+        A single year&apos;s numbers can easily be thrown off by a sudden surge in claims, a
+        backlog or a small tally. The two councils at opposite ends of the 2025/26 table
+        don&apos;t fit that excuse. Inverclyde stayed high and Midlothian stayed low in every year
+        from 2021/22 to 2025/26.
       </P>
 
       <ExtremeHistory />
 
       <P>
-        Nor are these tiny samples. The latest annual table records about 1,980 decisions in Inverclyde
-        and 7,320 in Midlothian. Different applicant circumstances may still matter, but the persistence
-        and volume make the gap a legitimate question about how the scheme operates locally.
+        These aren&apos;t tiny samples either. The latest yearly table logs roughly 1,980
+        decisions in Inverclyde and 7,320 in Midlothian. Differences between applicants may still
+        matter. Even so, five straight years across thousands of cases raises a real question
+        about how the fund runs on the ground.
       </P>
 
       <H2 id="explanations">What might explain the gap</H2>
       <P>
-        Councils administer the scheme under national statutory guidance, but they assess individual
-        applications and manage local demand. Several explanations could move a council&apos;s rate. The
-        national statistics do not separate their effects.
+        Councils run the fund under the same national guidance, yet local teams still judge each
+        claim and juggle local demand. A few different factors can push a council&apos;s rate up
+        or down, and the national stats can&apos;t split them apart:
       </P>
 
       <UL>
-        <LI><strong>Different applications.</strong> The mix of emergencies, household resources, repeat applications and evidence available may vary by area.</LI>
-        <LI><strong>Different local practice.</strong> Staff may ask questions, seek evidence, interpret priority and record outcomes differently while working inside the same guidance.</LI>
-        <LI><strong>What happens before an application is counted.</strong> Advice, referral or informal screening can affect who reaches a recorded decision.</LI>
-        <LI><strong>Budget pressure.</strong> The Scottish Government&apos;s publication says pressure on available budgets weighed on award rates before additional funding was provided. That is a national observation, not proof of what caused one council&apos;s rate.</LI>
-        <LI><strong>Reviews and data quality.</strong> Refusals can be changed on review, but the workbook warns that review data can be incomplete for councils that have not supplied all records.</LI>
+        <LI><strong>Different claims coming through the door.</strong> The mix of emergencies, cash left in the bank, repeat claims and paperwork can vary from area to area.</LI>
+        <LI><strong>Different local habits.</strong> Teams working under the exact same guidance may ask different questions, ask for more proof, weigh priority differently or log outcomes differently.</LI>
+        <LI><strong>What happens before a claim is even logged.</strong> Advice, signposting or informal checks on the phone can shape who makes it into the official decision count.</LI>
+        <LI><strong>Tight budgets.</strong> The Scottish Government&apos;s own report notes that budget squeeze pulled award rates down before extra cash was put in. That&apos;s a national point rather than proof of why one council sits where it does.</LI>
+        <LI><strong>Reviews and missing returns.</strong> Refusals can be overturned on review, though the official workbook warns that review totals can be patchy where councils haven&apos;t sent in full records.</LI>
       </UL>
 
       <P>
-        That is precisely why the disparity is a story rather than a verdict. A 37 point gap should
-        trigger disclosure and comparison. It should not be filled with a motive that has not been
-        evidenced.
+        That&apos;s exactly why this gap is a story rather than an open and shut verdict. A 37
+        point spread should force councils to open their books and explain it, not invite people
+        to guess motives without proof.
       </P>
 
       <H2 id="limits">What the figures cannot prove</H2>
       <UL>
-        <LI>They do not show whether applications in different councils had the same facts or urgency.</LI>
-        <LI>They do not tell us how many people were discouraged, diverted or helped before a formal decision.</LI>
-        <LI>They do not measure whether an award was enough to resolve the emergency.</LI>
-        <LI>A high rate is not automatically proof of better decisions, and a low rate is not automatically proof of cruelty or illegality.</LI>
-        <LI>The rank is an outcome comparison, not a league table of council quality.</LI>
+        <LI>They can&apos;t tell us whether people applying in different councils faced the same urgency or facts.</LI>
+        <LI>They don&apos;t show how many people were put off, pointed elsewhere or helped before a formal decision was logged.</LI>
+        <LI>They don&apos;t measure whether the grant paid out was actually enough to get someone through the crisis.</LI>
+        <LI>A high approval rate doesn&apos;t automatically mean better decisions, and a low rate doesn&apos;t automatically mean cruelty or rule breaking.</LI>
+        <LI>This table compares outcomes across councils; it isn&apos;t a simple good or bad council scoreboard.</LI>
       </UL>
 
       <Aside title="Speed is a separate question">
         <p>
-          Crisis Grant decisions should be made by the end of the next working day. Nationally, 98%
-          met that deadline in January to March 2026. Local rates ranged from 67% in Shetland to 100%
-          in nine councils. A fast refusal and a slow award answer different accountability questions,
-          so the table keeps speed and award rate separate.
+          Crisis Grant claims are supposed to be decided by the end of the next working day.
+          Across Scotland, 98% met that mark in January to March 2026, though local rates ran from
+          67% in Shetland up to 100% in nine councils. A quick no and a slow yes raise two
+          different questions, so our table keeps speed separate from the payout rate.
         </p>
       </Aside>
 
       <H2 id="questions">The questions every council should answer</H2>
       <P>
-        A useful response needs more than &quot;every case is considered on its merits&quot;. Councils should
-        publish evidence that lets residents see why their outcomes differ from the rest of Scotland.
+        Saying &quot;every case is judged on its own merits&quot; doesn&apos;t cut it here.
+        Councils should put out the real evidence so local people can see why their area looks so
+        different from the rest of Scotland.
       </P>
 
       <H3>Questions for the council</H3>
       <UL>
-        <LI>Why is your award rate above or below the Scotland rate, and what analysis supports that explanation?</LI>
-        <LI>What local guidance, priority rules and evidence requirements do decision makers use?</LI>
-        <LI>How many potential applicants are advised or redirected before a formal application is recorded?</LI>
-        <LI>How do budget pressure and remaining funds affect decisions during the year?</LI>
-        <LI>How many refusals are reviewed, how many are changed and is the review data complete?</LI>
-        <LI>What quality checks test whether different staff make consistent decisions on similar facts?</LI>
-        <LI>Will the council publish anonymised reasons for awards and refusals in a form that can be compared nationally?</LI>
+        <LI>Why does your award rate sit above or below the Scottish average, and what local checks back that up?</LI>
+        <LI>What local notes, priority rules and proof checks are staff actually using day to day?</LI>
+        <LI>How many people get turned away or pointed elsewhere before a formal claim is logged?</LI>
+        <LI>How do tight budgets and cash left in the pot affect decisions as the year goes on?</LI>
+        <LI>How many refusals go to review, how many get overturned, and are your review figures complete?</LI>
+        <LI>What checks make sure two staff members give the same answer on two very similar claims?</LI>
+        <LI>Will you publish anonymous reasons for approvals and refusals in a format people can compare across Scotland?</LI>
       </UL>
 
       <P>
-        Scotland Counted will add a clearly labelled response from any council and correct any figure
-        that does not match the official source. The question is not whether staff can defend one
-        application in isolation. It is why a national safety net produces such different aggregate
-        outcomes depending on the council receiving it.
+        Scotland Counted will publish a clear reply from any council that comes back to us, and
+        we&apos;ll fix any number that doesn&apos;t match the official file. The issue isn&apos;t
+        whether staff can defend one single refusal on its own. It&apos;s why one national safety
+        net gives you very different odds depending on which council picks up the phone.
       </P>
 
       <H2 id="refused">If your Crisis Grant application was refused</H2>
       <P>
-        Ask for the written reason and request a first tier review from the council. The statutory
-        guidance says this should normally be requested within 20 working days of the decision. A
-        Crisis Grant review should be decided within two working days, and a review cannot reduce or
-        take away an award already made. Councils changed 36% of the decisions they reviewed in 2025/26.{" "}
+        Ask for the refusal reason in writing and put in for a first tier review with the council.
+        Under the rules, you normally have 20 working days from the decision to ask. A Crisis
+        Grant review should be decided within two working days. Asking can never cut or take away
+        a grant you&apos;ve already been given. Councils overturned 36% of the decisions they
+        checked in 2025/26.{" "}
         <Link href="/blog/crisis-grant-refused-review-scotland">See how often each council changed its mind</Link>.
       </P>
       <P>
-        Explain what was misunderstood, supply missing evidence and describe the immediate harm in
-        concrete terms. The <Link href="/crisis-grant-scotland">Crisis Grant application guide</Link> has
-        a plain English checklist, and each <Link href="/councils">council accountability page</Link> now shows the local
-        rate beside Scotland and the five year history. To reach your council&apos;s team, use the{" "}
-        <Link href="/crisis-grant-scotland#numbers">Crisis Grant phone number</Link> list for every council.
+        Spell out anything they got wrong, send over missing proof, and be blunt about the
+        immediate harm if you don&apos;t get help. Our{" "}
+        <Link href="/crisis-grant-scotland">Crisis Grant application guide</Link> has a plain
+        English checklist. Each <Link href="/councils">council page</Link> also puts the local
+        rate next to Scotland&apos;s with the five year trend. To reach your local team, use our{" "}
+        <Link href="/crisis-grant-scotland#numbers">Crisis Grant phone number</Link> list covering
+        every council.
       </P>
 
       <H2 id="data">Download the data and check the method</H2>
       <P>
-        The Scottish Government published this update on 28 July 2026. Scotland Counted extracted
-        Tables 6, 18, 24, 28 and 36 from the official workbook. Rankings use the published whole
-        percentages, highest to lowest, with tied councils sharing a rank. Differences and annual
-        changes are percentage points, not percent changes.
+        The Scottish Government put out this update on 28 July 2026. We pulled Tables 6, 18, 24,
+        28 and 36 straight from the official workbook. Councils are ranked highest to lowest on
+        the published whole percentages, with ties sharing a place. All gaps and yearly shifts are
+        percentage points rather than percent changes.
       </P>
       <P>
-        Council counts are rounded independently to the nearest five, so awards plus rejections can
-        differ slightly from decisions and the 32 councils do not always add exactly to the separately
-        published Scotland total. The latest quarter processing figures may also be revised as pending
-        cases and delayed records are resolved. Nothing here substitutes a local rate for case level
-        evidence.
+        Each council&apos;s counts are rounded to the nearest five on their own. That&apos;s why
+        awards plus refusals can sit slightly off the decision total, and why the 32 councils
+        don&apos;t always add up to the exact Scotland total. Latest quarter speeds can also shift
+        once late cases are logged. Nothing here replaces the facts of a single case.
       </P>
 
       <div className="not-prose my-8 grid gap-4 sm:grid-cols-2">
         <a href={CRISIS_GRANT_CSV_URL} download className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 no-underline hover:border-[var(--brand)]">
           <span className="label">Prepared CSV · 32 councils</span>
           <strong className="mt-2 block text-[19px] leading-[1.3]">Download the journalist ready table</strong>
-          <span className="mt-2 block text-[15px] leading-[1.5] text-[var(--ink-2)]">Five years of rates, decisions, awards, spending, average awards and latest processing performance.</span>
+          <span className="mt-2 block text-[15px] leading-[1.5] text-[var(--ink-2)]">Five years of rates, decisions, awards, spending, average awards and latest processing speed.</span>
           <span className="ui mt-4 block text-[15px] font-[560] text-[var(--brand)]">Download CSV ↓</span>
         </a>
         <a href={CRISIS_GRANT_TABLES_URL} className="rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 no-underline hover:border-[var(--brand)]">
@@ -302,14 +308,15 @@ export default function Post() {
       </div>
 
       <P>
-        The publication and its commentary are available on the <a href={CRISIS_GRANT_SOURCE_URL}>Scottish Government website</a>.
-        If you use the prepared file, cite Scottish Government as the data source and Scotland Counted
-        for the extraction and ranking.
+        You can read the full release and official notes on the{" "}
+        <a href={CRISIS_GRANT_SOURCE_URL}>Scottish Government website</a>. If you use our cleaned
+        spreadsheet, please credit the Scottish Government for the data and Scotland Counted for
+        the table and ranking.
       </P>
 
       <PostCTA
         title="Ask your council to explain its rate"
-        body="Open the local accountability page, compare the five year outcome with Scotland and use the questions above. The purpose of the ranking is to secure an evidenced explanation, not to guess one."
+        body="Open your council's page, set its five year trend next to Scotland's and put the questions above to them. The point of this table is to get a proper backed up answer, not to guess one."
         href="/councils"
         cta="Choose a council"
       />

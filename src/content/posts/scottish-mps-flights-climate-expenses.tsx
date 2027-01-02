@@ -247,19 +247,19 @@ export default function ScottishMpsFlightsClimateExpenses() {
         items={[
           <>
             Across Scotland, 55 current MPs claimed <strong>£868,378</strong> for London flights
-            and <strong>£150,170</strong> for trains in 2025/26. That&apos;s{" "}
-            <strong>85% of their London travel money on planes</strong>.
+            and <strong>£150,170</strong> for trains in 2025/26. That means{" "}
+            <strong>85% of their London travel money went on planes</strong>.
           </>,
           <>
             In Edinburgh, <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> spent{" "}
-            <strong>£529 on planes</strong> and <strong>£10,481 on trains</strong>. In the same
-            city, <Link href={JARDINE.href}>Christine Jardine</Link> spent{" "}
+            <strong>£529 on planes</strong> and <strong>£10,481 on trains</strong>. In the exact
+            same city, <Link href={JARDINE.href}>Christine Jardine</Link> spent{" "}
             <strong>£20,789 on planes</strong> and £871 on trains.
           </>,
           <>
             In Glasgow, <Link href={mp("glasgow-east")}>John Grady</Link> spent{" "}
             <strong>£9,270 on trains</strong>. Across the same city,{" "}
-            <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> spent{" "}
+            <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> billed{" "}
             <strong>£19,233 on planes</strong> and <strong>£0 on trains</strong>.
           </>,
           <>
@@ -276,7 +276,7 @@ export default function ScottishMpsFlightsClimateExpenses() {
         person={JARDINE}
         kicker="2025/26 London travel · Same city contrast"
         amount="£20,789"
-        headline="£20,789 on planes from Edinburgh. Two MPs in the same city spent £529 and £680."
+        headline="£20,789 on planes from Edinburgh, while two MPs in the same city spent £529 and £680."
         lines={[
           { meta: "Christine Jardine · Edinburgh West", what: "London flights £20,789 vs trains £871", amount: "96.0% air" },
           { meta: "Dr Scott Arthur · Edinburgh South West", what: "London flights £680 vs trains £8,908", amount: "7.1% air" },
@@ -289,7 +289,7 @@ export default function ScottishMpsFlightsClimateExpenses() {
             &ldquo;I have consistently raised airport noise, opposition to the expansion of
             Heathrow&rdquo;
           </a>
-          . Her own flights over four years came to <strong>£71,282</strong> from public funds.
+          . Over four years, her own flights came to <strong>£71,282</strong> from public funds.
         </p>
       </Spotlight>
 
@@ -298,24 +298,25 @@ export default function ScottishMpsFlightsClimateExpenses() {
         Same city, 40 times the flight bill
       </Finding>
       <P>
-        Ask MPs why they fly to London and you hear the same reason. Trains take too long. Votes
-        finish late. Flying is the only way to do the job.
+        Ask MPs why they fly down to London and you usually get the same answer: trains take too
+        long, votes finish late, and flying is the only practical way to get the job done.
       </P>
       <P>
-        Then look at the five MPs who represent Edinburgh. They live in the same city. Fast trains
-        leave Waverley and Haymarket for London every half hour.
+        That sounds fair enough until you look at the five MPs who represent Edinburgh. They all
+        work out of the same city, with fast trains leaving Waverley and Haymarket for London
+        every half hour.
       </P>
       <P>
         In 2025/26, <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> spent{" "}
-        <strong>£529 on planes</strong> and <strong>£10,481 on trains</strong> for London trips.{" "}
-        <Link href={mp("edinburgh-south-west")}>Dr Scott Arthur</Link> spent{" "}
+        <strong>£529 on planes</strong> and <strong>£10,481 on trains</strong> for her London
+        trips, while <Link href={mp("edinburgh-south-west")}>Dr Scott Arthur</Link> spent{" "}
         <strong>£680 on planes</strong> and <strong>£8,908 on trains</strong>.
       </P>
       <P>
-        Both did the exact same London job by rail. Yet{" "}
-        <Link href={JARDINE.href}>Christine Jardine</Link> (Edinburgh West) billed{" "}
-        <strong>£20,789 on planes</strong> and just <strong>£871 on trains</strong>. It&apos;s nearly
-        40 times Tracy Gilbert&apos;s flight bill from the same city.
+        Both of them managed the exact same London job by rail. Yet{" "}
+        <Link href={JARDINE.href}>Christine Jardine</Link> in Edinburgh West billed{" "}
+        <strong>£20,789 on planes</strong> and just <strong>£871 on trains</strong>, which works
+        out at nearly 40 times Tracy Gilbert&apos;s flight bill from the same city.
       </P>
 
       <ChartFrame
@@ -339,11 +340,11 @@ export default function ScottishMpsFlightsClimateExpenses() {
       </ChartFrame>
 
       <P>
-        Over four years (2022/23 to 2025/26), her own flight bills hit <strong>£71,282</strong>.
-        Add staff and family planes and the sum hits £94,464.
+        Stretch that out over four years (2022/23 to 2025/26) and her own flight bills come to{" "}
+        <strong>£71,282</strong>, rising to £94,464 once you add planes for her staff and family.
       </P>
       <P>
-        Want to see what else she billed? We also looked at her{" "}
+        If you want to see what else went through her expenses, we also looked into her{" "}
         <Link href="/blog/christine-jardine-mp-christmas-lunch-expenses">
           £510.11 office Christmas lunch claim
         </Link>
@@ -355,17 +356,18 @@ export default function ScottishMpsFlightsClimateExpenses() {
         Glasgow: John Grady £9,270 on trains, Patricia Ferguson £0
       </Finding>
       <P>
-        Glasgow shows the exact same split. Fast trains run from Glasgow Central to London all day.
+        You see the exact same split in Glasgow, where fast trains run out of Glasgow Central to
+        London right through the day.
       </P>
       <P>
-        In 2025/26, <Link href={mp("glasgow-east")}>John Grady</Link> (Glasgow East) spent{" "}
-        <strong>£9,270 on trains</strong> and £2,782 on planes.{" "}
-        <Link href={mp("glasgow-north")}>Martin Rhodes</Link> (Glasgow North) also spent more on
-        trains (£6,977) than planes (£6,276).
+        In 2025/26, <Link href={mp("glasgow-east")}>John Grady</Link> in Glasgow East spent{" "}
+        <strong>£9,270 on trains</strong> against £2,782 on planes, and{" "}
+        <Link href={mp("glasgow-north")}>Martin Rhodes</Link> in Glasgow North also put more on
+        trains (£6,977) than on flights (£6,276).
       </P>
       <P>
-        Across the same city, <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> (Glasgow
-        West) billed <strong>£19,233 on planes</strong> and <strong>£0 on trains</strong>.
+        Across the very same city, <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> in
+        Glasgow West billed <strong>£19,233 on planes</strong> and <strong>£0 on trains</strong>.
       </P>
 
       <ChartFrame
@@ -393,14 +395,14 @@ export default function ScottishMpsFlightsClimateExpenses() {
         85% of their London travel money went on planes
       </Finding>
       <P>
-        Step back to the whole country. In 2025/26, the 55 current Scottish MPs in IPSA&apos;s
-        files spent <strong>£868,378 on London planes</strong> and{" "}
-        <strong>£150,170 on trains</strong>. That&apos;s{" "}
-        <strong>85% of their London travel money on planes</strong>.
+        Zoom out to the whole country and the pattern is just as clear. Across 2025/26, the 55
+        current Scottish MPs in IPSA&apos;s files spent <strong>£868,378 on London planes</strong>{" "}
+        compared with <strong>£150,170 on trains</strong>, so{" "}
+        <strong>85% of their London travel money went on planes</strong>.
       </P>
       <P>
-        Add other UK and European trips and those 55 MPs spent <strong>£912,655 on planes</strong>{" "}
-        against £161,123 on trains.
+        Once you include other UK and European trips, those 55 MPs put{" "}
+        <strong>£912,655 on planes</strong> against £161,123 on trains.
       </P>
 
       <Tiles
@@ -412,14 +414,16 @@ export default function ScottishMpsFlightsClimateExpenses() {
       />
 
       <P>
-        Be fair to island and far north MPs. Seats like Orkney, Shetland and the Western Isles have
-        no real train option to London.
+        To be fair to island and far north MPs, seats like Orkney, Shetland and the Western Isles
+        don&apos;t have a realistic train option to London, so flying is unavoidable there.
       </P>
       <P>
-        So we took out all 18 island, Highland, north east and rural south seats. That leaves{" "}
+        To keep the comparison honest, we stripped out all 18 island, Highland, north east and
+        rural south seats. That leaves{" "}
         <strong>39 seats around Glasgow, Edinburgh, Fife, Ayrshire and Lanarkshire</strong>. Even
-        there, MPs billed <strong>£521,119 on London planes</strong> against £104,553 on trains.
-        That&apos;s <strong>83% of their London travel money on planes</strong>.
+        across that central belt, MPs billed <strong>£521,119 on London planes</strong> against
+        £104,553 on trains, which is still{" "}
+        <strong>83% of their London travel money on planes</strong>.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -427,25 +431,26 @@ export default function ScottishMpsFlightsClimateExpenses() {
         The Energy Minister and the MPs who spent £0 on trains
       </Finding>
       <P>
-        Three Scottish MPs put nothing at all on London trains in 2025/26. Every penny of their London
-        travel went on planes.
+        Three Scottish MPs spent nothing at all on London trains in 2025/26, so every single penny
+        of their London travel went on planes.
       </P>
       <P>
-        One is <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> in Glasgow West, above.
-        Another is <Link href={mp("argyll-bute-and-south-lochaber")}>Brendan O&apos;Hara</Link> in
-        Argyll, Bute and South Lochaber. His seat is one of the 18 island, Highland and rural seats we took
-        out above.
+        One is <Link href={mp("glasgow-west")}>Patricia Ferguson</Link> in Glasgow West, covered
+        above. Another is{" "}
+        <Link href={mp("argyll-bute-and-south-lochaber")}>Brendan O&apos;Hara</Link> in Argyll,
+        Bute and South Lochaber, one of the 18 island, Highland and rural seats we excluded from
+        the central belt total.
       </P>
       <P>
-        The third is <Link href={mp("bathgate-and-linlithgow")}>Kirsteen Sullivan</Link> in Bathgate
-        and Linlithgow, about 20 minutes by train from Edinburgh. She put{" "}
+        The third is <Link href={mp("bathgate-and-linlithgow")}>Kirsteen Sullivan</Link> in
+        Bathgate and Linlithgow, roughly 20 minutes by train from Edinburgh, who put{" "}
         <strong>£18,342 on planes</strong>. UK Energy Minister{" "}
-        <Link href={mp("rutherglen")}>Michael Shanks</Link> flies too. His Rutherglen seat
-        is a few minutes from Glasgow Central, and he put <strong>£11,753 on planes</strong> and £955
-        on trains.
+        <Link href={mp("rutherglen")}>Michael Shanks</Link> flies regularly too. His Rutherglen
+        seat is only a few minutes from Glasgow Central, yet he billed{" "}
+        <strong>£11,753 on planes</strong> alongside £955 on trains.
       </P>
       <P>
-        We&apos;ve told their story in full:{" "}
+        We&apos;ve pulled their full numbers together in a separate piece:{" "}
         <Link href={SHANKS_STORY}>the Energy Minister who flies while his staff take the train</Link>.
       </P>
 
@@ -469,14 +474,17 @@ export default function ScottishMpsFlightsClimateExpenses() {
 
       <Aside title="What the files show, and what they hide">
         <p>
-          For MP safety, IPSA hides single UK flight dates and prints one yearly spend figure per
-          MP. These numbers show <strong>ticket costs</strong>, not how many trips each MP took.
+          For MP safety, IPSA strips out individual UK flight dates and only publishes one yearly
+          spend figure per MP, so these totals show <strong>ticket costs</strong> rather than how
+          many trips each MP took.
         </p>
         <p>
-          None of these MPs broke the rules. IPSA lets any Scottish MP fly and pays the bill. The
-          test is plain. <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> and{" "}
-          <Link href={mp("edinburgh-south-west")}>Dr Scott Arthur</Link> do the job from Edinburgh by
-          train. Why is another MP in the same city billing you over £20,000 a year for planes?
+          None of these MPs broke the rules, because IPSA lets any Scottish MP fly and picks up the
+          tab. But the real world test is pretty straightforward: if{" "}
+          <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> and{" "}
+          <Link href={mp("edinburgh-south-west")}>Dr Scott Arthur</Link> can do the job from
+          Edinburgh by train, why is another MP in the same city billing taxpayers over £20,000 a
+          year for planes?
         </p>
       </Aside>
 
@@ -521,7 +529,7 @@ export default function ScottishMpsFlightsClimateExpenses() {
 
       <PostCTA
         title="Check what your own MP spent on flights and trains"
-        body="Put your Scottish postcode into our free Receipt Finder to inspect every IPSA claim since 2022, in plain English."
+        body="Put your Scottish postcode into our free Receipt Finder to look through every IPSA claim since 2022, in plain English."
         href="/mp-expenses-scotland/search"
         cta="Open the Receipt Finder"
       />

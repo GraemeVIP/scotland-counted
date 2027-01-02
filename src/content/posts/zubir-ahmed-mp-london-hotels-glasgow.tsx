@@ -227,22 +227,22 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         title="What we found"
         items={[
           <>
-            IPSA listed <strong>£67,519</strong> under London hotels for Glasgow South West MP{" "}
-            <Link href={AHMED.href}>Dr Zubir Ahmed</Link> across 25 claims from July 2024 to
+            IPSA logged <strong>£67,519</strong> under London hotels for Glasgow South West MP{" "}
+            <Link href={AHMED.href}>Dr Zubir Ahmed</Link> across 25 claims between July 2024 and
             April 2026.
           </>,
           <>
-            Dr Ahmed told The Bell those were flats booked through Airbnb by the month. IPSA
-            files short lets under London hotels rather than rent.
+            Dr Ahmed told The Bell that those were flats booked by the month through Airbnb, which
+            IPSA files under London hotels rather than rent.
           </>,
           <>
-            In 2025/26 his London bill came to <strong>£37,359</strong>. The 56 UK MPs who
-            rented flats on the same budget spent <strong>£36,859</strong> on average, including
-            bills.
+            In 2025/26, his full London bill came to <strong>£37,359</strong>, compared with an
+            average of <strong>£36,859</strong> including bills across the 56 UK MPs who rented
+            flats on the same budget.
           </>,
           <>
             In a separate IPSA category, his office spent <strong>£25,897</strong> on staff travel
-            in 2025/26, the second highest bill in the UK.
+            in 2025/26, which was the second highest bill in the UK.
           </>,
         ]}
       />
@@ -251,24 +251,24 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         What Dr Ahmed told The Bell about the £67,519
       </Finding>
       <P>
-        When we first ran this story, we compared claims in IPSA&apos;s London hotel figures.
-        That left out the rent other MPs paid for their flats.
+        When we first ran this story, we only looked at claims sitting inside IPSA&apos;s London
+        hotel figures. That meant leaving out the rent other MPs paid for their flats.
       </P>
       <P>
         Dr Ahmed told{" "}
         <a href="https://www.glasgowbell.co.uk/highest-mp-hotel-expenses-zubir-ahmed-glasgow/">The Bell</a>{" "}
-        he booked flats through Airbnb in monthly blocks. IPSA files short lets under{" "}
-        <strong>London hotels</strong>. A normal lease goes under rent.
+        that he booked flats through Airbnb in monthly blocks. Under IPSA&apos;s rules, short lets
+        go under <strong>London hotels</strong>, while a normal lease goes under rent.
       </P>
       <P>
-        So we checked full London costs for 2025/26, counting rent, council tax and other bills.
-        Across 56 UK MPs who rented on the same £46,380 budget, the average was{" "}
-        <strong>£36,859</strong>. Dr Ahmed claimed <strong>£37,359</strong>, which is £499 above
-        that average.
+        To make it a fair test, we went back and checked full London housing costs for 2025/26,
+        counting rent, council tax and bills together. Across the 56 UK MPs who rented on the same
+        £46,380 budget, the average was <strong>£36,859</strong>. Dr Ahmed&apos;s{" "}
+        <strong>£37,359</strong> was £499 above that.
       </P>
       <P>
-        Among the nine Scottish MPs on that same budget, he sits dead in the middle. Four spent
-        more than him and four spent less.
+        Among the nine Scottish MPs on that exact same budget, he sits dead in the middle: four
+        spent more than he did and four spent less.
       </P>
 
       <ChartFrame
@@ -303,7 +303,7 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         ]}
       >
         <p>
-          His largest claim came to <strong>£172.86 a night</strong> for four weeks.
+          His largest single claim worked out at <strong>£172.86 a night</strong> over four weeks.
         </p>
       </Spotlight>
 
@@ -338,8 +338,8 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
 
       <Aside title="What IPSA paid">
         <p>
-          IPSA paid all 25 London claims in full. Its records show no repayments on those claims.
-          In 2025/26 Dr Ahmed came in £9,021 under his London budget.
+          IPSA paid all 25 London claims in full, and its records show no repayments on any of
+          them. Across 2025/26, Dr Ahmed finished £9,021 under his London budget.
         </p>
       </Aside>
 
@@ -347,9 +347,10 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         What the 295 nights actually show
       </Finding>
       <P>
-        The 14 claims for 2025/26 covered <strong>295 nights</strong>. The Commons sat on 152
-        days that year. A flat booked for a month costs the same even if the MP goes home each
-        weekend. The claims do not show how many nights Dr Ahmed spent in London.
+        The 14 claims for 2025/26 covered <strong>295 nights</strong>, while the Commons sat on
+        152 days that year. That doesn&apos;t mean he slept in London every night, though. A flat
+        booked by the month costs the same whether an MP goes home at the weekend or not, and
+        IPSA&apos;s records don&apos;t show how many nights Dr Ahmed was actually there.
       </P>
 
       <Finding n={3} id="staff-travel">
@@ -357,14 +358,15 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
       </Finding>
       <P>
         We also checked staff travel in{" "}
-        <a href="https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications">IPSA&apos;s 2025/26 files</a>.
-        Dr Ahmed&apos;s office spent <strong>£25,897</strong>, second highest in the UK behind{" "}
+        <a href="https://www.theipsa.org.uk/mp-staffing-business-costs/annual-publications">IPSA&apos;s 2025/26 files</a>,
+        where Dr Ahmed&apos;s office spent <strong>£25,897</strong>. That was the second highest
+        total in the UK behind{" "}
         <Link href="/blog/graeme-downie-mp-dinner-expenses-dunfermline">Graeme Downie</Link> at
-        £31,098. His own travel came to £8,770.
+        £31,098, while Dr Ahmed&apos;s own travel came to £8,770.
       </P>
       <P>
-        The other five Glasgow MPs averaged <strong>£9,204</strong> on staff travel. IPSA paid
-        every claim under its rules.
+        By comparison, the other five Glasgow MPs averaged <strong>£9,204</strong> on staff travel,
+        though again IPSA paid every claim under its rules.
       </P>
 
       <ChartFrame
@@ -405,9 +407,10 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
         £34,709 to run his Glasgow office in 2025/26
       </Finding>
       <P>
-        Dr Ahmed had the highest office costs of Glasgow&apos;s six MPs. His office rent came to
-        £18,000, compared with an average of £11,445 for the other five. Take rent out and his
-        other office costs came to just <strong>£70 more</strong> than their average.
+        Dr Ahmed also had the highest office running costs of Glasgow&apos;s six MPs, largely
+        because his office rent came to £18,000 against an average of £11,445 for the other five.
+        Take rent out of the picture and his remaining office costs were only{" "}
+        <strong>£70 more</strong> than their average.
       </P>
 
       <Receipt
@@ -460,7 +463,7 @@ export default function ZubirAhmedMpLondonHotelsGlasgow() {
 
       <PostCTA
         title="Check every receipt your MP claimed"
-        body="Put your Glasgow or Scottish postcode into our free Receipt Finder to see every IPSA claim since 2022, in plain English."
+        body="Put your Glasgow or Scottish postcode into our free Receipt Finder to look through every IPSA claim since 2022, in plain English."
         href="/mp-expenses-scotland/search"
         cta="Open the Receipt Finder"
       />

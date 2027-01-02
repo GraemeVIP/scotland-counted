@@ -100,41 +100,41 @@ export default function HomelessnessScotland() {
         <p className="mt-1"><Link className={link} href="/blog/rough-sleeping-scotland-christmas">Read Part 1</Link> for the rise in rough sleeping claims and the figures we checked at Holyrood.</p>
       </nav>
 
-      <Lead>Your sister splits up with her partner. You tell her she can stay for a few weeks. Six months later she’s still in your son’s room. You need it back on Friday.</Lead>
+      <Lead>Picture an ordinary family crisis. Your sister splits up with her partner, stays for a few weeks, and six months later is still in your son’s room when you need it back on Friday.</Lead>
       <P>Who do you phone on Monday to make sure she has somewhere safe to go?</P>
-      <P>Most plans to cut homelessness start with building homes. We need them, but they take years and your sister has until Friday. So we looked at who knows first that a place to stay is about to fall through. It might be the person who offered it.</P>
-      <P>We’d put that question on the front of every council’s housing page.</P>
+      <P>Most plans for tackling homelessness start with building homes. We need those homes, of course, but building takes years and your sister has until Friday. So we asked who finds out first that a place to stay is about to fall through, and very often it is the person who offered the room.</P>
+      <P>That is the question we would put straight onto the front page of every Scottish council’s housing site.</P>
 
       <aside className={box}>
         <strong className="block text-lg">Need help tonight?</strong>
-        <p className="mt-2">You can be <Source id="hidden">homeless on a mate’s sofa</Source>. You don’t need to sleep out first. <Source id="emergency">Ring your council day or night</Source>, and see <Source id="refusal">what to do if they say no</Source>. If you’re <Source id="safety">leaving abuse</Source>, staff can’t ring the abuser or make you call police.</p>
+        <p className="mt-2">You can be <Source id="hidden">homeless on a mate’s sofa</Source>. You don’t need to sleep outside first. <Source id="emergency">Ring your council day or night</Source>, and check <Source id="refusal">what to do if they say no</Source>. If you are <Source id="safety">leaving abuse</Source>, staff cannot ring the abuser or force you to call police.</p>
       </aside>
 
       <H2 id="causes">What made people leave?</H2>
-      <P>In <Source id="tables">41,443 applications</Source>, the most common reason was being asked to leave. That came up 10,382 times. A dispute or split with no violence recorded came up 7,277 times.</P>
-      <P>That’s <strong>17,659 applications, or 43%</strong>. The form doesn’t tell us who asked them to go or whether it was safe to stay.</P>
+      <P>Across <Source id="tables">41,443 homelessness applications</Source> in 2025/26, the top reason was being asked to leave at 10,382. Next came a dispute or split with no violence recorded at 7,277.</P>
+      <P>Put those two together and you get <strong>17,659 applications, or 43% of the total</strong>. The form still does not tell us who asked them to leave or whether staying was safe.</P>
       <ReasonChart />
-      <P>A separate count looks at the <strong>35,002 households assessed as homeless</strong>. Of those, 8,757 came from a family home and 6,589 from friends or partners. That’s nearly 44% of that group. We can’t add the two sets of figures together.</P>
-      <P>Rent arrears were the main reason in just 762 applications. Does that mean money was a problem for fewer than 2%? Look at the <Source id="why">next question</Source>.</P>
-      <P>Of the 31,065 who answered it, 4,330 mentioned debt, money worries or lost work. Lack of help from friends or family came up 4,963 times. Mental health came up 7,947 times. People could give more than one answer.</P>
+      <P>A separate count tracks the <strong>35,002 households assessed as homeless</strong>. Of those, 8,757 came from a family home and 6,589 from friends or partners, nearly 44% of that group. You cannot add the two datasets together.</P>
+      <P>Rent arrears look tiny as the main reason at just 762 applications, or under 2%. Look at the <Source id="why">follow up question</Source> on the same form, though, and the real picture comes out.</P>
+      <P>Out of 31,065 people who answered it, 4,330 mentioned debt, money worries or lost work. Lack of help from friends or family came up 4,963 times, and mental health came up 7,947 times, as people could pick more than one answer.</P>
 
       <H2 id="early">Who could have made the first call?</H2>
-      <P><Source id="case">Crisis spoke to 15 people in Scotland</Source>. Between them, they’d been in touch with at least 80 services before they became homeless. It’s a small study. But it made us wonder how many times someone had the chance to help.</P>
+      <P>When <Source id="case">Crisis spoke to 15 people in Scotland</Source>, those 15 had been in touch with at least 80 services before becoming homeless. It is a small study, yet it makes you wonder how many early chances to help were missed.</P>
       <H3>The person putting you up</H3>
-      <P>You love your sister. You want your house back. You might put off that call for weeks if you think it means throwing her out.</P>
-      <P>Let the host ask for advice without giving a name. Give the guest a private way to get help too. Ask each of them what would have to change by Friday.</P>
-      <P>Say your sister has found a flat. She can afford the rent but she’s six days short of payday. Would the landlord take a written guarantee for the deposit? Get an answer while the flat is still hers to take.</P>
-      <P>If the rent is £250 more than she can afford each month, that won’t work. She’s £3,000 short each year. Check what help she’s due and what else she can rent.</P>
-      <P><strong>Check safety first.</strong> Violence or abuse at home was the main reason in 5,358 applications. Never contact an abuser or try to talk someone into staying. Agree a safe way to call and get help to leave.</P>
+      <P>You care about your sister, and you also need your house back. If calling the council feels like putting her on the street, most people will put it off for weeks.</P>
+      <P>Let the host ask for advice without giving a name, and give the guest a private route to get help too. Ask both of them straight what needs to change before Friday.</P>
+      <P>Say your sister has found a flat she can afford, only she is six days short of payday for the deposit. Would the landlord take a written council guarantee? Get that answer while the flat is still hers to take.</P>
+      <P>If the rent is £250 a month more than she can afford, a deposit guarantee won’t fix a £3,000 yearly gap. That is the time to check what support she is due and what else she can rent.</P>
+      <P><strong>Safety always comes first.</strong> Violence or abuse at home was the main reason in 5,358 applications. Staff must never contact an abuser or try to talk someone into staying; agree a safe way to call and help them get out.</P>
       <H3>The boss cutting shifts</H3>
-      <P>Put an offer of paid time for a private money advice call in every letter cutting hours. That way nobody has to tell their boss they can’t pay the rent. Let the worker pick a time before their next shift. The adviser tells the boss nothing.</P>
-      <P>There’s a reason to make the offer direct. In <Source id="stigma">two US trials</Source>, people sent details of rent help were 52% more likely to ask for a form than those sent nothing. That gets the first conversation started. We still need to check where they end up living.</P>
+      <P>Put paid time for a private money advice call in every letter cutting someone’s hours. That way nobody has to tell their boss they cannot pay rent, the worker picks a slot before their next shift, and the adviser tells the boss nothing.</P>
+      <P>There is good evidence for making the offer direct. In <Source id="stigma">two US trials</Source>, people sent details of rent help were 52% more likely to ask for a form than those sent nothing. That starts the first conversation, though we still need to check where people end up living.</P>
       <H3>The landlord thinking of selling</H3>
-      <P>Offer owners a named contact to help agree dates for viewings and a move. Ask if the new owner would keep the tenant. Give the tenant their own adviser before they sign anything.</P>
-      <P>Other people know when a home is due to end too. In 2,005 cases the person left prison, hospital, care or another institution. A further 1,211 applications cited leaving asylum housing. As soon as staff know the date, check where the person can sleep. An old address on a form won’t do.</P>
+      <P>Give landlords a named contact to agree viewings and move dates, ask if the buyer would keep the tenant on, and give the tenant their own adviser before signing anything.</P>
+      <P>Public bodies know ahead of time when other stays end too. In 2,005 cases the person left prison, hospital, care or another institution, and 1,211 cited leaving asylum housing. As soon as staff know the date, check where they will actually sleep rather than putting an old address on a form.</P>
 
       <H2 id="missed">Six ways help can fall through</H2>
-      <P>In 2025/26 councils logged <Source id="prevention">48,397 requests for housing advice</Source> through Housing Options. One household can ask more than once.</P>
+      <P>In 2025/26, councils logged <Source id="prevention">48,397 requests for housing advice</Source> through Housing Options. One household can ask more than once.</P>
       <figure className={dark}>
         <figcaption className="text-xl font-bold">What was the most help logged?</figcaption>
         <p className="mt-2 text-[#d4e4f9]">Highest level of help recorded for each request in 2025/26.</p>
@@ -147,15 +147,15 @@ export default function HomelessnessScotland() {
           ))}
         </dl>
       </figure>
-      <P>Of the 48,177 cases closed that year, 23,403 ended with a homeless application. That can be the right step. In <strong>3,823 closed cases</strong>, staff lost contact or the outcome was unknown. We can’t tell how many found a home.</P>
-      <P>Here are six things we’d check on every case where help fell through.</P>
+      <P>Out of 48,177 closed cases that year, 23,403 moved on to a homeless application, which can be the right step. Yet in <strong>3,823 closed cases</strong>, staff lost contact or logged an unknown outcome, so nobody knows how many found a home.</P>
+      <P>Here are the six breakdown points we would check on every case where help fell through.</P>
       <MissedChances />
-      <P>In parts of Glasgow, <Source id="field">GP staff could book a money adviser</Source> at the surgery. We’d use the same idea elsewhere. “Can I book you in for Tuesday on your lunch break?” is a lot more use than a number to ring when you’re at work.</P>
-      <P>If someone needs a home and long term help, keep that route open too. Scotland’s <Source id="housing-first">Housing First figures</Source> put the share still housed after a year at 84%.</P>
+      <P>In parts of Glasgow, <Source id="field">GP staff could book a money adviser</Source> straight into the surgery. Asking someone if you can book them in on Tuesday at lunch beats handing them a number to ring while they are at work.</P>
+      <P>For people who need a settled home and long term help, keep that route open too. Scotland’s <Source id="housing-first">Housing First figures</Source> put the share still housed after a year at 84%.</P>
 
       <H2 id="bill">What happens when help comes too late?</H2>
-      <P>Councils have to offer homeless people somewhere to stay while they look for a settled home. In 2025/26 they <Source id="stays">failed to do that 21,800 times</Source>. The year before it was 16,460. The Scottish Government says a council is acting unlawfully when this happens.</P>
-      <P><strong>Glasgow and Edinburgh made up 97% of those failures.</strong> In Edinburgh the number more than doubled in a year.</P>
+      <P>Councils have a legal duty to offer homeless households temporary accommodation while they wait for a settled home. In 2025/26 they <Source id="stays">failed to do that 21,800 times</Source>, up from 16,460 the year before, which the Scottish Government says is unlawful.</P>
+      <P><strong>Glasgow and Edinburgh made up 97% of those failures.</strong> In Edinburgh the total more than doubled in a single year.</P>
       <figure className={dark}>
         <figcaption className="text-xl font-bold">How often councils failed to offer a place</figcaption>
         <p className="mt-2 text-[#d4e4f9]">Times in 2025/26, with the year before underneath. One household can be counted more than once.</p>
@@ -169,16 +169,16 @@ export default function HomelessnessScotland() {
           ))}
         </dl>
       </figure>
-      <P>It costs a lot of money too. Scottish Labour used freedom of information requests to find out what councils spend on hostels and B&amp;Bs. <Source id="hostel-bill">STV reported the total</Source> as <strong>£100.4 million</strong> in 2024/25. Four years earlier it was £44 million. We haven’t seen the replies from each council ourselves.</P>
-      <P>In 2023, <Source id="promise">ministers pledged to cut the use of temporary homes</Source>. From March 2023 to March 2026 the number of households in them rose by 26%, from 15,039 to <strong>19,004</strong>. There were <strong>10,715 children</strong> in temporary homes at the last count.</P>
+      <P>Waiting until crisis point costs a fortune too. Scottish Labour used freedom of information requests to check hostel and B&amp;B bills, with <Source id="hostel-bill">STV reporting a total</Source> of <strong>£100.4 million</strong> in 2024/25, up from £44 million four years earlier. We haven’t seen the individual council replies ourselves.</P>
+      <P>Back in 2023, <Source id="promise">ministers pledged to cut the use of temporary homes</Source>. Instead, between March 2023 and March 2026, households in them rose 26% from 15,039 to <strong>19,004</strong>, with <strong>10,715 children</strong> at the last count.</P>
 
       <H2 id="homes">Don’t we just need more homes?</H2>
-      <P>We do. An early call can’t give someone a flat that doesn’t exist.</P>
-      <P>When cases closed in 2025/26, households who’d been in temporary homes had <Source id="stays">spent 237 days there on average</Source>. In Edinburgh it was 517 days, or about 17 months.</P>
-      <P>So build the homes. But if a call on Monday means your sister can stay somewhere safe until her own place is ready, that’s one fewer household waiting in a B&amp;B. We can start on that now.</P>
+      <P>Yes, of course we do. An early call cannot create a flat that does not exist.</P>
+      <P>When cases closed in 2025/26, households placed in temporary housing had <Source id="stays">spent 237 days there on average</Source>. In Edinburgh that average hit 517 days, or roughly 17 months.</P>
+      <P>So build the homes. That being said, if a call on Monday keeps your sister somewhere safe until her own flat is ready, that is one fewer household in a B&amp;B, and we can start on that now.</P>
 
       <H2 id="cities">Where more people reported sleeping rough</H2>
-      <P>Scotland logged 2,949 claims where someone slept rough the night before. That’s 485 more in one year, even though all claims rose by just 197.</P>
+      <P>Across Scotland, councils logged 2,949 claims where someone slept rough the night before. That is 485 more in one year, even though total claims rose by just 197.</P>
       <figure className={dark}>
         <figcaption className="text-xl font-bold">About 450 of the 485 extra reports came from three cities</figcaption>
         <p className="mt-2 text-[#d4e4f9]">Change from 2024/25 to 2025/26. Council figures round to five.</p>
@@ -191,14 +191,14 @@ export default function HomelessnessScotland() {
           ))}
         </dl>
       </figure>
-      <P>Look at Glasgow. Total applications <strong>fell by 450</strong>, yet reports of sleeping rough the night before <strong>rose by about 210</strong>. If we judged the service on fewer applications alone, we’d miss that.</P>
-      <P>Pick your area below to see your council’s figures. <Source id="prevention-note">Councils log advice in different ways</Source>. Use these counts to ask your council what happens next.</P>
+      <P>Look at Glasgow to see why raw claim numbers can mislead. Total applications <strong>fell by 450</strong>, yet reports of sleeping rough the night before <strong>rose by about 210</strong>. Judge the system on fewer applications alone and you miss that completely.</P>
+      <P>Pick your area below to see your council’s figures. <Source id="prevention-note">Councils log advice in different ways</Source>, so use these counts to ask your councillors what actually happens next.</P>
       <CouncilHousing />
 
       <H2 id="money">Would early help save £86.6 million?</H2>
-      <P>A <Source id="alma">study for Crisis</Source> puts the public costs Scotland could avoid in 2029 at £112 million. Its middle estimate puts running costs at £25.3 million. Using the sums before rounding, the authors give a net gain of £86.6 million. That doesn’t mean cash comes back to the council.</P>
-      <P>Turn to page 38. The authors assume 84.5% of people given help would have become homeless without it. They use the share of homeless applications that lead to a homeless assessment.</P>
-      <P>Why would someone a nurse spots months earlier face the same risk? And how many would keep a home thanks to that help alone?</P>
+      <P>A <Source id="alma">study for Crisis</Source> puts the public costs Scotland could avoid in 2029 at £112 million, against £25.3 million in running costs, giving a net gain of £86.6 million before rounding. Even on paper, though, avoided costs do not land back in a council’s bank account as spare cash.</P>
+      <P>Turn to page 38 and you see the big assumption. The authors assume 84.5% of people given help would have become homeless without it, using the share of homeless applications that lead to a homeless assessment.</P>
+      <P>Someone a nurse spots months ahead of trouble doesn’t automatically face the same odds as someone at the council desk. We need to check how many keep a home specifically because of that help.</P>
       <div className={box}>
         <p className="text-lg font-bold">What if fewer people need that help to keep a home?</p>
         <dl className="mt-3 divide-y divide-[var(--rule)]">
@@ -211,25 +211,25 @@ export default function HomelessnessScotland() {
           ))}
         </dl>
       </div>
-      <P>We took £112 million, multiplied it by each share above, divided by 84.5% and took off £25.3 million. It takes about 19 in 100 to cover that year’s running costs.</P>
+      <P>We took £112 million, multiplied it by each rate above, divided by 84.5% and took off £25.3 million. On those numbers, early help needs to work for roughly 19 in every 100 people just to cover its running costs.</P>
 
       <H2 id="test">Start with 180 cases</H2>
-      <P>Give Glasgow, Edinburgh and Aberdeen 30 days. In each city, look at 30 cases where someone slept rough and 30 where someone faced a similar problem but had a safe place to stay. Ask street teams to speak to people who never applied too.</P>
-      <P>Work back from the last safe night. Who knew first? What did they do? Where did it go wrong? When it worked, what made the difference?</P>
-      <P>Try the most useful changes with ten households in each city. If a £60 train fare took three days to approve, give the duty worker the power to decide. Test that before hiring anyone.</P>
+      <P>Give Glasgow, Edinburgh and Aberdeen 30 days to check 180 real cases. In each city, pull 30 cases where someone slept rough alongside 30 similar cases where someone stayed housed, and ask street teams to speak to people who never applied too.</P>
+      <P>Work back from the last safe night. Who knew first, what did they do, where did the chain break, and when it worked, what made the difference?</P>
+      <P>Test the simplest fixes with ten households in each city first. If a £60 train fare took three days to sign off, let the duty worker approve it on the spot before hiring anyone new.</P>
       <H3>What would a proper trial cost?</H3>
-      <P>If those checks show it’s worth trying, offer the extra help to 1,500 households at risk. Compare them with 1,500 who get the usual help. We’d cap it at <strong>£900,000</strong> for the year, which is £600 for each household offered the extra help.</P>
-      <P>Most of that pays for nine workers who can chase things up and agree small payments. Joining is a choice. Anyone who needs a bed tonight, urgent care or help they’re due by law gets it straight away.</P>
+      <P>If those reviews show clear gaps, offer the extra help to 1,500 at risk households and compare them with 1,500 getting usual support. We would cap it at <strong>£900,000</strong> for the year, or £600 per household offered the extra help.</P>
+      <P>Most of that pays for nine workers who can chase agencies and approve small payments. Taking part is voluntary, and anyone needing a bed tonight, urgent care or help due by law gets it straight away.</P>
       <H3>How would we know it worked?</H3>
-      <P>Ask both groups where they slept over the next 90 days. We’d want to see <strong>at least a third fewer</strong> households with a night outside in the group offered extra help. We’d also want more of them in safe homes six months later.</P>
-      <P>Here’s a made up example. Say 9 in every 100 households getting the usual help spend a night outside. With the extra help it’s 6. That’s 45 fewer households, at £20,000 for each one. We don’t know the real numbers yet, so check those before deciding how many households to include.</P>
-      <P>Why a third? That’s our choice. It’s a big enough change to matter to people, and in our example a trial this size would have a good chance of picking it up. A much smaller drop could be missed.</P>
-      <P>If the gap could be down to chance or missing answers, don’t expand it. And if someone moves from the street to a dangerous sofa, that’s a failure.</P>
-      <P><a href={brief} className={link} download>The costs and rules are in our plan (PDF)</a>.</P>
+      <P>Check where both groups slept over the next 90 days. We want <strong>at least a third fewer</strong> households spending a night outside in the group offered extra help, plus more of them in safe homes six months later.</P>
+      <P>Here is a simple example. Say 9 in 100 households on usual help spend a night outside, against 6 in 100 with extra help. That is 45 fewer households on the street at £20,000 each, though we need the real baseline numbers before setting final trial sizes.</P>
+      <P>Why a third? That is our bar: it is big enough to matter in real life, and a trial this size has a solid chance of spotting it cleanly instead of losing it in noise.</P>
+      <P>If the gap could be down to chance or missing answers, do not expand it. And moving someone from the pavement onto a dangerous sofa is a failure, not a win.</P>
+      <P><a href={brief} className={link} download>The full costs and rules are in our plan (PDF)</a>.</P>
 
       <H2 id="action">Who can make the first move?</H2>
-      <P>The <Source id="statute">new law</Source> gives public bodies duties to ask about housing risks and act. They’re <Source id="duty">due to start by November 2028</Source>. The three cities can review their cases now.</P>
-      <P>On <Source id="gov">9 December</Source>, <Link className={link} href="/representatives/msps/constituencies/dunfermline">Shirley-Anne Somerville</Link> told MSPs £5 million was set aside for prevention in 2027/28. Our limit is 18% of that. Ask ministers how much is free. The trial would need separate approval and funding.</P>
+      <P>Scotland’s <Source id="statute">new law</Source> gives public bodies duties to ask about housing risks and act, though they are not <Source id="duty">due to start until November 2028</Source>. The three cities can review their cases right now.</P>
+      <P>On <Source id="gov">9 December</Source>, <Link className={link} href="/representatives/msps/constituencies/dunfermline">Shirley-Anne Somerville</Link> told MSPs £5 million was set aside for prevention in 2027/28. Our cap is 18% of that pot, so ask ministers how much is still free, accepting any trial needs separate sign off and funding.</P>
 
       <div className="rounded-xl border-l-4 border-[var(--action)] bg-[var(--action-tint)] p-5 text-lg leading-relaxed sm:p-6">
         <h3 className="text-xl font-bold">Ask your local reps before 21 January</h3>

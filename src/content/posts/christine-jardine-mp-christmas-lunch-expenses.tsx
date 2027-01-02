@@ -135,20 +135,20 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
           <>
             Six days before Christmas 2025, Edinburgh West MP{" "}
             <Link href={JARDINE.href}>Christine Jardine</Link> claimed <strong>£510</strong> for
-            her office do.
+            her office Christmas outing.
           </>,
           <>
             <strong>£250.80</strong> went down as{" "}
-            <strong>&ldquo;lunch staff team training Christmas&rdquo;</strong>. A &ldquo;team
-            building event&rdquo; the same day cost <strong>£259.31</strong>.
+            <strong>&ldquo;lunch staff team training Christmas&rdquo;</strong>, alongside{" "}
+            <strong>£259.31</strong> for a &ldquo;team building event&rdquo; on the very same day.
           </>,
           <>
-            One year prior, IPSA told another MP a festive meal was &ldquo;Not claimable&rdquo;.
-            Hers was paid in full.
+            Exactly a year earlier, IPSA refused another MP&apos;s festive meal as &ldquo;Not
+            claimable&rdquo;, yet hers was paid in full.
           </>,
           <>
-            She also put a <strong>TV licence on expenses five years in a row</strong> (£842). She
-            paid back <strong>£0</strong> across 605 claims.
+            She also claimed a <strong>TV licence five years in a row</strong> (£842) and paid
+            back <strong>£0</strong> across 605 claims.
           </>,
         ]}
       />
@@ -164,7 +164,8 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         ]}
       >
         <p>
-          Most people pay for their own work Christmas lunch. IPSA paid both claims in full.
+          Most people have to pay for their own work Christmas lunch, but IPSA paid both of these
+          claims in full.
         </p>
       </Spotlight>
 
@@ -173,17 +174,18 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         A Christmas lunch, claimed as training
       </Finding>
       <P>
-        At a normal job, you pay for your own Christmas lunch or the boss pays out of firm cash.
-        Not in Edinburgh West.
+        In an ordinary job, you either pay for your own Christmas lunch or the company picks up the
+        tab out of its own profits. Things work differently in Edinburgh West.
       </P>
       <P>
         On <strong>19 December 2025</strong>, IPSA paid two food and drink bills for Lib Dem MP{" "}
-        <Link href={JARDINE.href}>Christine Jardine</Link>&apos;s local office. One was £250.80 for
-        &ldquo;lunch staff team training Christmas&rdquo;. The next was £259.31 for a &ldquo;team
+        <Link href={JARDINE.href}>Christine Jardine</Link>&apos;s local office: £250.80 for
+        &ldquo;lunch staff team training Christmas&rdquo;, and another £259.31 for a &ldquo;team
         building event&rdquo;.
       </P>
       <P>
-        It was not a one off. Her December food and drink bill went up three years in a row.
+        And it wasn&apos;t a one off either, because her December food and drink bill climbed three
+        years running.
       </P>
 
       <ChartFrame
@@ -211,8 +213,8 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
       </ChartFrame>
 
       <P>
-        Over 2025/26, her food and drink bills hit <strong>£697.75</strong>. That was top in
-        Scotland, and top ten of all 650 UK MPs.
+        Over the whole of 2025/26, her food and drink bills reached <strong>£697.75</strong>,
+        putting her top in Scotland and inside the top ten out of all 650 UK MPs.
       </P>
 
       <Expand summary="See the proof: her December lines, word for word">
@@ -236,13 +238,13 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         One MP told no. She got paid £510.
       </Finding>
       <P>
-        We checked five years of bills for all 650 UK seats. Hardly any MPs even try to claim a
-        staff Christmas meal.
+        We checked five years of bills across all 650 UK seats, and very few MPs even try putting a
+        staff Christmas meal on expenses.
       </P>
       <P>
-        On its own, her <strong>£250.80</strong> lunch was second only to a £300 meal. Add her
-        £259.31 team day from the same date, and her <strong>£510</strong> is the biggest festive
-        spend we found in the UK.
+        Taken on its own, her <strong>£250.80</strong> lunch was second only to a £300 meal. Add
+        the £259.31 team day from the exact same date, and her <strong>£510</strong> combined spend
+        is the biggest festive bill we found anywhere in the UK.
       </P>
 
       <ChartFrame
@@ -273,9 +275,9 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
       </ChartFrame>
 
       <P>
-        Look at two dates, one year apart. On <strong>19 December 2024</strong>, IPSA turned down
-        the Newbury MP&apos;s £204.95 &ldquo;Festive team meal&rdquo; as &ldquo;Not
-        claimable&rdquo;. On <strong>19 December 2025</strong>, IPSA paid Christine Jardine&apos;s
+        Compare two claims dated exactly a year apart. On <strong>19 December 2024</strong>, IPSA
+        turned down the Newbury MP&apos;s £204.95 &ldquo;Festive team meal&rdquo; as &ldquo;Not
+        claimable&rdquo;, yet on <strong>19 December 2025</strong> it paid Christine Jardine&apos;s
         £510 bills in full.
       </P>
 
@@ -287,8 +289,8 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
       />
 
       <P>
-        Did the word &ldquo;training&rdquo; get it paid? We can&apos;t tell, because IPSA&apos;s
-        file gives no facts past those five words.
+        Did putting the word &ldquo;training&rdquo; in the description get it waved through? There
+        is no way to tell from the public file, because IPSA gives nothing past those five words.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -296,8 +298,8 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         TV licences, £21,735 on flights, and a wall knocked down then rebuilt
       </Finding>
       <P>
-        Her 2025/26 bills hit <strong>£349,032</strong> with staff pay. Look past wages and these
-        bills jump out:
+        Including staff pay, her 2025/26 bills came to <strong>£349,032</strong>. Once you look
+        past wages, a handful of other claims jump straight out:
       </P>
 
       <Tiles
@@ -329,9 +331,9 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
             title: "£21,735 on flights, while other Edinburgh MPs take the train",
             children: (
               <>
-                That was just her own flights in 2025/26. In the same city,{" "}
+                That covers her own flights alone in 2025/26. In the exact same city,{" "}
                 <Link href={mp("edinburgh-south-west")}>Scott Arthur</Link> spent £680 on flights
-                and £9,467 on trains.{" "}
+                and £9,467 on trains, while{" "}
                 <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> spent £529 on
                 flights and £11,268 on trains.
               </>
@@ -340,15 +342,15 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
           {
             key: "taxis",
             title: "£2,411 on taxis (2025/26)",
-            children: <>Fourth highest of any Scottish MP that year.</>,
+            children: <>The fourth highest taxi bill of any Scottish MP that year.</>,
           },
           {
             key: "papers",
             title: "£3,358 on papers since 2022",
             children: (
               <>
-                A £269 Telegraph bill each April since 2024, plus The Times, The Herald and The
-                Economist.
+                Includes a £269 Telegraph bill each April since 2024, alongside The Times, The
+                Herald and The Economist.
               </>
             ),
           },
@@ -357,9 +359,9 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
             title: "A wall knocked down, then put back up",
             children: (
               <>
-                March 2025: £760.80 for &ldquo;Internal office wall knocked down&rdquo;. May 2026:
-                £1,100 &ldquo;For materials to build an internal wall/glass door&rdquo;. June 2026:
-                £1,250 to wrap up the job.
+                £760.80 in March 2025 for &ldquo;Internal office wall knocked down&rdquo;, followed
+                in May 2026 by £1,100 &ldquo;For materials to build an internal wall/glass
+                door&rdquo; and another £1,250 in June 2026 to finish the job.
               </>
             ),
           },
@@ -368,21 +370,22 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
             title: "£1,590 on office lights in five weeks",
             children: (
               <>
-                Two £264 call outs in October 2025. Then £1,062 for new LED lights the next month.
+                Two £264 call outs in October 2025, followed by £1,062 for new LED lights the very
+                next month.
               </>
             ),
           },
           {
             key: "rent",
             title: "£22,200 rent for her London flat (2025/26)",
-            children: <>Plus £763 in council tax.</>,
+            children: <>Plus another £763 in council tax.</>,
           },
         ]}
       />
 
       <P>
-        On top of expenses, Scottish Rugby gave her £1,298 in free match seats and meals in
-        November 2025 and April 2026. Both sit on her Register of Interests.
+        On top of her expenses, Scottish Rugby gave her £1,298 worth of free match seats and meals
+        in November 2025 and April 2026, both logged on her Register of Interests.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -390,27 +393,30 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
         605 bills sent in, 605 paid
       </Finding>
       <P>
-        No one cares about a £10 bag of office tea or coffee. A £510 Christmas lunch and team day
-        six days before Christmas is a whole other thing.
+        Nobody is going to lose sleep over a £10 bag of office tea or coffee, but putting a £510
+        Christmas lunch and team day on taxpayers six days before Christmas is a different story.
       </P>
       <P>
-        All 605 of her claims since 2022 were paid in full. Across Scotland, MPs paid back just 91
-        of 20,879 claims, as our{" "}
+        Every single one of her 605 claims since 2022 was paid in full. That fits the wider picture
+        across Scotland, where MPs have paid back just 91 of 20,879 claims, as our{" "}
         <Link href="/blog/worst-scottish-mp-expenses">Scottish MP expenses roundup</Link> shows.
       </P>
-      <P>Three plain questions for <Link href={JARDINE.href}>Christine Jardine</Link> and IPSA:</P>
+      <P>
+        That leaves three straightforward questions for{" "}
+        <Link href={JARDINE.href}>Christine Jardine</Link> and IPSA:
+      </P>
 
       <PointList
         items={[
           {
             key: "training",
             title: "What training took place at the Christmas lunch?",
-            children: <>The bill puts &ldquo;training&rdquo; in the title, with no proof of what was taught.</>,
+            children: <>The bill puts &ldquo;training&rdquo; in the description, without a word on what was taught.</>,
           },
           {
             key: "event",
             title: "What was the £259.31 team day?",
-            children: <>No venue, no firm and no facts show in the log.</>,
+            children: <>No venue, no supplier and no details appear in the log.</>,
           },
           {
             key: "refused",
@@ -432,7 +438,7 @@ export default function ChristineJardineMpChristmasLunchExpenses() {
 
       <PostCTA
         title="See her food and drink bills (or check your own MP)"
-        body="Open our live Receipt Finder on Christine Jardine's food and drink claims. Copy any receipt for TikTok or WhatsApp, or email her direct."
+        body="Open our live Receipt Finder on Christine Jardine's food and drink claims to copy any receipt for TikTok or WhatsApp, or email her direct."
         href="/mp-expenses-scotland/search?mp=edinburgh-west&q=hospitality"
         cta="See the receipts"
       />

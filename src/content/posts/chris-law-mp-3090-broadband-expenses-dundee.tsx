@@ -134,19 +134,20 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         items={[
           <>
             Dundee SNP MP <Link href={LAW.href}>Chris Law</Link> billed taxpayers{" "}
-            <strong>£3,090</strong> to set up home 5G broadband in one go.
+            <strong>£3,090</strong> in a single claim to set up home 5G broadband.
           </>,
           <>
-            A typical MP setup claim is <strong>£90</strong>. His was <strong>34 times</strong>{" "}
-            bigger, and more than seven times any other MP&apos;s home internet claim in the UK
-            (£431).
+            A typical MP setup claim comes in at <strong>£90</strong>, meaning his was{" "}
+            <strong>34 times</strong> higher and more than seven times any other MP&apos;s home
+            internet claim in the UK (£431).
           </>,
           <>
-            He also ran up the UK&apos;s <strong>biggest MP parking bill</strong> in 2025/26:{" "}
-            <strong>£6,292</strong>, or £121 every week of the year.
+            He also ran up the UK&apos;s <strong>biggest MP parking bill</strong> in 2025/26 at{" "}
+            <strong>£6,292</strong>, which works out at £121 every single week of the year.
           </>,
           <>
-            And <strong>26 nights in European hotels</strong> in one year, top of all 650 MPs.
+            On top of that, he logged <strong>26 nights in European hotels</strong> in one year,
+            the most of all 650 MPs.
           </>,
         ]}
       />
@@ -156,8 +157,8 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
           Logged by IPSA as <strong>&ldquo;Home 5G mobile broadband installation&rdquo;</strong>.
         </p>
         <p>
-          He was MP for Dundee West at the time. The record never says which home it was for, or who
-          got the money.
+          He represented Dundee West at the time, and the public record never says which property
+          it was for or who got the money.
         </p>
       </CaseCard>
 
@@ -166,13 +167,13 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         £3,090 for a plug in 5G box
       </Finding>
       <P>
-        5G home broadband works off the exact same phone masts as your mobile. You take a router
-        out of a cardboard box, plug it into the wall, and you&apos;re online. Nobody digs up the
-        road.
+        5G home broadband runs off the exact same phone masts as your mobile: you take a router out
+        of a cardboard box, plug it into the wall, and you&apos;re online without anyone digging up
+        the street.
       </P>
       <P>
-        Yet in July 2022, Dundee SNP MP <Link href={LAW.href}>Chris Law</Link> put £3,090 on his
-        office budget to install it. IPSA paid the lot, and £0 has come back.
+        Yet in July 2022, Dundee SNP MP <Link href={LAW.href}>Chris Law</Link> put £3,090 through
+        his office budget to install it. IPSA paid the whole lot, and £0 has ever come back.
       </P>
 
       <Tiles
@@ -184,9 +185,9 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
       />
 
       <P>
-        Even a Starlink satellite dish for a farm in the middle of nowhere cost £529 back then.
-        Ofcom says 99% of homes in Dundee could already get superfast fixed broadband that same
-        year.
+        To put that figure in perspective, even a Starlink satellite dish for a remote farm cost
+        £529 back then, and Ofcom&apos;s own data shows 99% of homes in Dundee could already get
+        superfast fixed broadband that same year.
       </P>
 
       <Expand summary="See the proof: the IPSA line, word for word">
@@ -204,9 +205,9 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
           footer="Wording as printed by IPSA. IPSA claim number 60124158-1 (2022/23), filed under his old seat."
         />
         <p className="text-[15.5px] leading-[1.6] text-[var(--ink-2)]">
-          How we got £90: it is the middle claim out of all 1,149 phone and internet setup claims
-          by UK MPs since 2022. For Scottish MPs alone it is also £90, once IPSA&apos;s lumped
-          yearly totals are left out.
+          How we got £90: it is the middle claim across all 1,149 phone and internet setup claims
+          by UK MPs since 2022, and for Scottish MPs alone it is also £90 once IPSA&apos;s lumped
+          yearly totals are taken out.
         </p>
       </Expand>
 
@@ -215,12 +216,13 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         Seven times any other MP&apos;s home internet claim in the UK
       </Finding>
       <P>
-        Out of 650 MPs over five years, nothing in home internet comes within £2,600 of him.
+        Across all 650 MPs over five years, no other home internet claim comes within £2,600 of
+        him.
       </P>
       <P>
-        Second place across the entire UK was £430.64, covering two months of BT bills. Only one
-        setup claim of any kind in the UK was bigger (£3,954 for a brand new office phone line in
-        Yeovil), and that was for a full office, not a home.
+        Second place across the entire UK was £430.64 for two months of BT bills. Only one setup
+        claim of any kind in the UK was higher (£3,954 for a brand new office phone line in
+        Yeovil), and that was for a full constituency office rather than a home.
       </P>
 
       <ChartFrame
@@ -248,8 +250,8 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         £121 a week on parking, and 26 nights in Europe
       </Finding>
       <P>
-        The broadband is not a one off. His travel bills put him right at the top of Westminster
-        too.
+        The broadband bill isn&apos;t a one off either, because his travel claims put him right at
+        the top of Westminster as well.
       </P>
 
       <ChartFrame
@@ -278,9 +280,9 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
       </ChartFrame>
 
       <P>
-        In 2025/26, his <strong>£6,292</strong> parking tab crushed second place in the UK (£3,587).
-        Over four years he has put <strong>£16,554</strong> of car parking on taxpayers, number one
-        in the UK.
+        In 2025/26, his <strong>£6,292</strong> parking bill easily cleared second place in the UK
+        (£3,587), and over four years he has billed taxpayers <strong>£16,554</strong> for car
+        parking, putting him number one in the UK.
       </P>
 
       <Spotlight
@@ -290,7 +292,7 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         headline="More nights in European hotels than any other MP in the UK."
       >
         <p>
-          No other MP out of 650 topped 16 nights. His European trips that year cost{" "}
+          No other MP out of 650 topped 16 nights, and his European trips that year came to{" "}
           <strong>£6,191.92</strong>:
         </p>
         <ul className="space-y-1 text-[16px]">
@@ -311,7 +313,7 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
             key: "staff-hotels",
             title: "£10,996 on London hotels for his staff",
             children: (
-              <>73 nights in 2025/26, the highest staff hotel bill in London of all 650 UK MPs.</>
+              <>73 nights across 2025/26, the highest London staff hotel bill of all 650 UK MPs.</>
             ),
           },
           {
@@ -319,9 +321,9 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
             title: "£68,044 on travel in one year",
             children: (
               <>
-                Him, his staff and his family in 2025/26. Only{" "}
-                <Link href={mp("dunfermline-and-dollar")}>Graeme Downie</Link> (£72,286) spent more
-                in the entire UK.
+                Covering him, his staff and his family in 2025/26, with only{" "}
+                <Link href={mp("dunfermline-and-dollar")}>Graeme Downie</Link> (£72,286) spending
+                more in the entire UK.
               </>
             ),
           },
@@ -330,14 +332,15 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
             title: "£28,200 for his London flat",
             children: (
               <>
-                Rent in 2025/26. He went over his housing cap two years running and paid back £266.
+                Rent in 2025/26, after going over his housing cap two years running and paying back
+                £266.
               </>
             ),
           },
           {
             key: "family",
             title: "£2,000 for family travel",
-            children: <>£1,999.75 in 2025/26, mostly flights between Scotland and London.</>,
+            children: <>£1,999.75 in 2025/26, mostly on flights between Scotland and London.</>,
           },
         ]}
       />
@@ -347,12 +350,14 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
         Three questions we&apos;d like answered
       </Finding>
       <P>
-        Dundee is a trek from Westminster, so travel and airport parking are part of the job. To his
-        credit, he did pay back £266 when he nudged over his housing cap.
+        Dundee is a fair trek from Westminster, so travel and airport parking are part and parcel
+        of the job, and to his credit he did pay back £266 when he went slightly over his housing
+        cap.
       </P>
       <P>
-        None of that explains a £3,090 home broadband claim that no other MP in the UK came close
-        to matching. IPSA signed it off under home office setup, leaving three gaps in the record:
+        None of that explains a £3,090 home broadband claim that no other MP in the UK came
+        anywhere close to matching. IPSA waved it through under home office setup, leaving three
+        clear gaps in the public record:
       </P>
 
       <PointList
@@ -360,12 +365,12 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
           {
             key: "which-home",
             title: "Which home got the £3,090 broadband?",
-            children: <>His house in Dundee, or the London flat taxpayers rent for him?</>,
+            children: <>Was it his house in Dundee, or the London flat taxpayers rent for him?</>,
           },
           {
             key: "who-paid",
             title: "Who received the £3,090?",
-            children: <>No company or fitter is named anywhere in IPSA&apos;s log.</>,
+            children: <>No company or installer is named anywhere in IPSA&apos;s log.</>,
           },
           {
             key: "what",
@@ -380,14 +385,15 @@ export default function ChrisLawMp3090BroadbandExpensesDundee() {
           Across Scotland&apos;s 57 MPs we also found{" "}
           <Link href="/blog/kilmarnock-mp-23437-electricity-bill">a £23,437 power bill paid in one day</Link>{" "}
           and <Link href="/blog/scottish-mps-tv-licence-expenses">29 MPs claiming TV licences</Link>.
-          See <Link href="/blog/worst-scottish-mp-expenses">standout MP expense claims</Link> or compare{" "}
+          You can also check our{" "}
+          <Link href="/blog/worst-scottish-mp-expenses">standout MP expense claims</Link> or compare{" "}
           <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
         </p>
       </Aside>
 
       <PostCTA
         title="See every claim Chris Law has made"
-        body="Open our live Receipt Finder on the Dundee Central MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Dundee Central MP to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=dundee-central"
         cta="See his receipts"
       />

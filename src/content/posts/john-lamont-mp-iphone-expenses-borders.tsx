@@ -129,19 +129,19 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         items={[
           <>
             Borders MP <Link href={LAMONT.href}>John Lamont</Link> claimed{" "}
-            <strong>two iPhones</strong> in under three years: <strong>£1,098</strong> (2022) and{" "}
-            <strong>£1,248</strong> (2025).
+            <strong>two iPhones</strong> in under three years, costing taxpayers{" "}
+            <strong>£1,098</strong> in 2022 and <strong>£1,248</strong> in 2025.
           </>,
           <>
-            Eight months after getting his next iPhone, he voted <strong>twice</strong> to keep the
-            two child limit on poor homes.
+            Eight months after getting that second iPhone, he voted <strong>twice</strong> to keep
+            the two child limit on poorer families.
           </>,
           <>
-            Over five years he spent <strong>£49,568 on ads</strong>. That is top of all 650 UK
-            MPs, and nearly twice the next one.
+            Over five years he has spent <strong>£49,568 on ads</strong>, putting him top of all
+            650 UK MPs and nearly twice as high as second place.
           </>,
           <>
-            He also paid a PR firm <strong>£35,792</strong> out of his staff pot.
+            He also paid a PR firm <strong>£35,792</strong> straight out of his staff budget.
           </>,
         ]}
       />
@@ -165,8 +165,8 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         ]}
       >
         <p>
-          <strong>£2,346</strong> on two phones. Other Scottish MPs bought used phones for under
-          £600. £0 paid back.
+          That comes to <strong>£2,346</strong> on two handsets while other Scottish MPs bought
+          refurbished phones for under £600, with £0 paid back.
         </p>
       </Spotlight>
 
@@ -180,7 +180,10 @@ export default function JohnLamontMpIphoneExpensesBorders() {
           { meta: "17 July 2025", what: "Kelso Life - surgery advert (9 months)", amount: "£1,382.40" },
         ]}
       >
-        <p>201 ad bills in five years, putting his name in local papers on your cash.</p>
+        <p>
+          That covers 201 separate ad bills in five years, keeping his name in local papers at your
+          expense.
+        </p>
       </Spotlight>
 
       {/* ------------------------------------------------------------ 1 */}
@@ -188,13 +191,15 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         Two £1,000+ iPhones, while his peers bought cheaper
       </Finding>
       <P>
-        Most people keep a phone until the screen breaks or it dies. Not Borders Tory MP{" "}
-        <Link href={LAMONT.href}>John Lamont</Link>.
+        Most people hold onto a phone until the screen smashes or the battery gives up, but Borders
+        Conservative MP <Link href={LAMONT.href}>John Lamont</Link> upgraded a bit quicker than
+        that.
       </P>
       <P>
-        A claim dated 9 August 2022 was for £1,098 for &ldquo;iPhone purchase - John
-        Lamont&rdquo;. Under three years on, you bought him a new one with a case for £1,248. On top came a £39.90 mic
-        and £17 to £30 a month for his office phone plan.
+        A claim dated 9 August 2022 put £1,098 on expenses for &ldquo;iPhone purchase - John
+        Lamont&rdquo;, and less than three years later taxpayers bought him another handset with a
+        case for £1,248. Alongside those sat a £39.90 microphone and £17 to £30 a month for his
+        office phone plan.
       </P>
 
       <Tiles
@@ -206,15 +211,15 @@ export default function JohnLamontMpIphoneExpensesBorders() {
       />
 
       <P>
-        Other Scottish MPs spent far less. His Tory neighbour{" "}
-        <Link href={mp("dumfriesshire-clydesdale-and-tweeddale")}>David Mundell</Link> paid £426 for
-        a Samsung. <Link href={mp("na-h-eileanan-an-iar")}>Torcuil Crichton</Link> (£596 at Back
-        Market) and <Link href={mp("rutherglen")}>Michael Shanks</Link> (£570 at Music Magpie) both
-        bought used phones.
+        Plenty of other Scottish MPs managed for far less. His Conservative neighbour{" "}
+        <Link href={mp("dumfriesshire-clydesdale-and-tweeddale")}>David Mundell</Link> paid £426
+        for a Samsung, while <Link href={mp("na-h-eileanan-an-iar")}>Torcuil Crichton</Link> (£596
+        at Back Market) and <Link href={mp("rutherglen")}>Michael Shanks</Link> (£570 at Music
+        Magpie) both went for used phones.
       </P>
       <P>
-        Of today&apos;s 57 Scottish MPs, just one other has a bill naming a phone over £1,000:{" "}
-        <Link href={mp("glasgow-north-east")}>Maureen Burke</Link>, once, at £1,199.
+        Across all 57 sitting Scottish MPs, only one other has a claim naming a phone above £1,000,
+        and that was <Link href={mp("glasgow-north-east")}>Maureen Burke</Link>, once, at £1,199.
       </P>
 
       <Expand summary="See the proof: both iPhone lines, word for word">
@@ -248,13 +253,14 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         One of just three MPs in the UK to claim two £1,000+ iPhones
       </Finding>
       <P>
-        At least <strong>23 MPs</strong> named an iPhone on expenses since 2022 (and more hide
-        behind shop names like Apple or Currys).
+        At least <strong>23 MPs</strong> named an iPhone directly on expenses since 2022, and the
+        real number will be higher because plenty of claims only list a shop name like Apple or
+        Currys.
       </P>
       <P>
-        Only <strong>three MPs out of 650</strong> put through two iPhones over £1,000 each: John
-        Lamont, Fabian Hamilton and Ian Liddell-Grainger. Lamont&apos;s £1,248 bill sits sixth
-        dearest in the UK.
+        Even so, only <strong>three MPs out of 650</strong> put through two iPhones costing more
+        than £1,000 each: John Lamont, Fabian Hamilton and Ian Liddell-Grainger, with Lamont&apos;s
+        £1,248 bill sitting sixth dearest in the UK.
       </P>
 
       <ChartFrame
@@ -282,27 +288,28 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         £49,568 on ads and £35,792 for a PR firm
       </Finding>
       <P>
-        In our <Link href="/mp-expenses-scotland/search">Receipt Finder</Link>, his 690 bills add up
-        to <strong>£165,521</strong>. That is top in Scotland, in part because IPSA prints his bills
-        one by one instead of in yearly lumps.
+        In our <Link href="/mp-expenses-scotland/search">Receipt Finder</Link>, his 690 individual
+        bills add up to <strong>£165,521</strong>. That puts him top in Scotland, partly because
+        IPSA prints his bills line by line rather than bundling them into yearly lumps.
       </P>
-      <P>Two things eat most of that cash: a PR firm and local paper ads.</P>
+      <P>Two things eat up the lion&apos;s share of that money: a PR firm and local paper ads.</P>
 
       <CaseCard kicker="13 bills, September 2022 to December 2023" figure="£35,792" people={[LAMONT]}>
         <p>
           <strong>Paid to PR firm Peach Partners</strong> for speeches, press notes and social
-          posts. One bill hit <strong>£9,125</strong> for &ldquo;additional hours&rdquo;.
+          media posts, including a single bill of <strong>£9,125</strong> for &ldquo;additional
+          hours&rdquo;.
         </p>
         <p>
-          All of it came out of his staff pot. Add four unnamed bills at the same £2,083.33 rate and
-          it hits <strong>£44,125</strong> across 17 bills.
+          Every penny came out of his staff budget, and if you include four unnamed bills at the
+          exact same £2,083.33 rate, the total climbs to <strong>£44,125</strong> across 17 bills.
         </p>
       </CaseCard>
 
       <P>
-        Next come the ads: <strong>£49,568</strong> in five years. Most were drop in dates in local
-        papers, like £1,224 at a time to the Hawick Paper and £1,382.40 to Kelso Life. No MP in the
-        UK came close.
+        Then come the adverts: <strong>£49,568</strong> over five years, mostly local paper
+        listings for his surgeries such as £1,224 at a time to the Hawick Paper and £1,382.40 to
+        Kelso Life. No other MP in the UK came anywhere near that figure.
       </P>
 
       <ChartFrame
@@ -330,28 +337,28 @@ export default function JohnLamontMpIphoneExpensesBorders() {
             title: "£9,395 for one summer newsletter (2025)",
             children: (
               <>
-                £3,990 to print a &ldquo;Parliamentary update leaflet&rdquo;, £4,348.70 to post it,
-                and £1,056 for a surgery tour letter.
+                Broken down into £3,990 to print a &ldquo;Parliamentary update leaflet&rdquo;,
+                £4,348.70 to post it out, and £1,056 for a surgery tour letter.
               </>
             ),
           },
           {
             key: "filming",
             title: "£4,500 for filming (2022)",
-            children: <>Two £2,250 bills to &ldquo;Westminster Digital filming&rdquo;.</>,
+            children: <>Two £2,250 bills paid to &ldquo;Westminster Digital filming&rdquo;.</>,
           },
           {
             key: "folder",
             title: "£2,040 for a letter folding machine (February 2025)",
-            children: <>Bought for his Hawick office to stuff envelopes.</>,
+            children: <>Bought for his Hawick office to fold mail and stuff envelopes.</>,
           },
           {
             key: "year",
             title: "£111,342 in 2025/26, not counting staff wages",
             children: (
               <>
-                13th highest of all 650 UK MPs (£370,136 with staff). He spent £34,974 of his
-                £35,930 office pot.
+                That ranked 13th highest of all 650 UK MPs (£370,136 with staff), and he used
+                £34,974 of his £35,930 office pot.
               </>
             ),
           },
@@ -359,8 +366,8 @@ export default function JohnLamontMpIphoneExpensesBorders() {
       />
 
       <P>
-        Credit where it is due: he shares his London flat with another MP, splitting the rent and
-        saving taxpayers money.
+        Credit where it&apos;s due: he shares his London flat with another MP, splitting the rent
+        and keeping housing costs down for taxpayers.
       </P>
 
       <Expand summary="See the Peach Partners bills and the newsletter, word for word">
@@ -416,38 +423,39 @@ export default function JohnLamontMpIphoneExpensesBorders() {
         What IPSA rules allow, and four questions we&apos;d like answered
       </Finding>
       <P>
-        None of this broke IPSA&apos;s rules. Work phones, PR firms and local ads are all allowed.
+        None of this broke IPSA&apos;s rules, because work phones, outside PR firms and local
+        newspaper adverts are all permitted under the scheme.
       </P>
-      <P>The public records still leave four plain questions we&apos;d like answered:</P>
+      <P>Even so, the public records still leave four plain questions we&apos;d like answered:</P>
 
       <PointList
         items={[
           {
             key: "phone",
             title: "Why buy a new iPhone in under three years?",
-            children: <>Did the first £1,098 phone break, or just get old?</>,
+            children: <>Did the first £1,098 phone actually break, or was it simply upgraded?</>,
           },
           {
             key: "price",
             title: "Why pay £1,248 when other Scots MPs paid £426 to £596?",
-            children: <>Other MPs got by on less than half the cost.</>,
+            children: <>Other MPs did the exact same job on handsets costing less than half as much.</>,
           },
           {
             key: "pr",
             title: "Why pay a PR firm £35,792 on top of office staff?",
-            children: <>That cash came straight from his staff pot.</>,
+            children: <>That money came straight out of his staff budget.</>,
           },
           {
             key: "ads",
             title: "Why spend twice as much as other MPs on ads?",
-            children: <>£49,568 in five years, top of all 650 seats.</>,
+            children: <>At £49,568 over five years, he sits top of all 650 seats.</>,
           },
         ]}
       />
 
       <Aside title="See the rest of Scotland's phone and perk bills">
         <p>
-          Phones are only the start. See a{" "}
+          Phones are only the start. You can also see a{" "}
           <Link href="/blog/worst-scottish-mp-expenses">£24,515 mobile phone tab</Link>,{" "}
           <Link href="/blog/scottish-mps-tv-licence-expenses">29 Scottish MPs claiming TV licences</Link>{" "}
           or compare <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
@@ -456,7 +464,7 @@ export default function JohnLamontMpIphoneExpensesBorders() {
 
       <PostCTA
         title="See every bill John Lamont has claimed"
-        body="Open our live Receipt Finder on John Lamont. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on John Lamont to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=berwickshire-roxburgh-and-selkirk"
         cta="See his receipts"
       />

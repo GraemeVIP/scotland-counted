@@ -14,33 +14,33 @@ const currentStatus = [
     name: "Peter Murrell",
     status: "Convicted",
     tone: "var(--bad)",
-    body: "Admitted embezzling £400,310.65 from the SNP between August 2010 and October 2022. Sentenced to five years and three months.",
+    body: "Admitted stealing £400,310.65 from the SNP between August 2010 and October 2022. Jailed for five years and three months.",
   },
   {
     name: "Nicola Sturgeon",
     status: "Not charged",
     tone: "var(--good-text)",
-    body: "Arrested in 2023, but no longer under investigation in Operation Branchform since 20 March 2025. A separate 2026 complaint has not publicly named her as a suspect.",
+    body: "Arrested in 2023, then cleared of any further inquiry under Operation Branchform on 20 March 2025. A separate 2026 complaint has not named her as a suspect.",
   },
   {
     name: "Colin Beattie",
     status: "Not charged",
     tone: "var(--good-text)",
-    body: "Arrested in 2023, then released without charge. Police ended their investigation of him on 20 March 2025.",
+    body: "Arrested in 2023 and released without charge. Police closed their inquiry into him on 20 March 2025.",
   },
   {
     name: "The SNP",
-    status: "Victim organisation",
+    status: "Victim party",
     tone: "var(--brand)",
-    body: "The party was the organisation Murrell stole from; it was not prosecuted. An Electoral Commission review of past filings remains separate and was still open at the last update.",
+    body: "Murrell stole from the party, so the SNP wasn't prosecuted. A separate Electoral Commission check on past filings was still open at the last update.",
   },
 ] as const;
 
 const courtFigures = [
   ["£400,310.65", "total embezzled"],
   ["12+ years", "August 2010 to October 2022"],
-  ["383", "unauthorised Amazon purchases"],
-  ["238", "other unauthorised retailer purchases"],
+  ["383", "Amazon buys without permission"],
+  ["238", "other shop buys without permission"],
 ] as const;
 
 export default function Post() {
@@ -48,9 +48,9 @@ export default function Post() {
     <Prose>
       <Lead>
         Peter Murrell stole £400,310.65 from the Scottish National Party. Nicola Sturgeon and
-        Colin Beattie were investigated but not charged. This Operation Branchform timeline is
-        the complete, sourced story of how questions about referendum donations became a
-        court case, and what remains unfinished.
+        Colin Beattie were both looked at by police, and neither was charged. This Operation
+        Branchform timeline sets out the full story: how questions over party funds led to a High
+        Court jail term, and what is still live.
       </Lead>
 
       <div className="not-prose rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--deep)] p-6 text-[var(--deep-ink)] sm:p-8">
@@ -62,31 +62,31 @@ export default function Post() {
           First published: 2 August 2026 · Next scheduled court date: 8 February 2027 (Proceeds of Crime hearing)
         </p>
         <p className="mt-3 max-w-[58ch] text-[16px] leading-[1.6] opacity-80">
-          Updated after the 7 December 2026 High Court Proceeds of Crime hearing was adjourned to
-          8 February 2027 so both sides could check outstanding bank transactions. Event dates and
-          the dates facts became public are kept distinct throughout.
+          Updated after the 7 December 2026 High Court hearing was pushed back to 8 February 2027
+          so both sides could check bank payments. On this page, we keep the date an event took
+          place apart from the date the public found out.
         </p>
       </div>
 
       <H2 id="short-answer">Operation Branchform: the whole story in one minute</H2>
       <P>
-        Supporters gave the SNP money in appeals for another independence referendum. The party
-        first described the receipts as <strong>ring fenced</strong>, then explained that the
-        money was pooled with its normal cash and tracked as an internal commitment. Concern
-        about that gap between ordinary expectations and the accounting treatment led to police
-        complaints in 2021.
+        Supporters chipped in money to SNP appeals for another vote on independence. At first,
+        the party told people the cash was <strong>ring fenced</strong>. Later, it said the cash
+        went into the main pot and was tracked on paper as a promise to spend the same sum on
+        campaign work. That gap between what donors thought and how the party booked the cash led
+        to police complaints in 2021.
       </P>
       <P>
-        The investigation then uncovered something more direct and much older: chief executive
-        Peter Murrell had been using money from the party&apos;s main bank account without
-        authority since 2010. He concealed personal spending through false invoices, misleading
-        account codes and expense claims. In 2026 he admitted one charge of embezzlement.
+        Once officers started digging, they found something much simpler and far older. Chief
+        executive Peter Murrell had been taking cash out of the party&apos;s main bank account for
+        himself since 2010. He hid his buys behind fake invoices, false account tags and bogus
+        expense claims. In 2026, he pleaded guilty to one charge of embezzlement.
       </P>
       <P>
-        That does <strong>not</strong> make the appeal total and the stolen total interchangeable.
-        Prosecutors said the main account contained money principally from membership fees,
-        donations and legacies. The agreed court record does not say which individual stolen
-        pounds came from the referendum appeals.
+        That does <strong>not</strong> mean the appeal money and the stolen cash are the same pot.
+        Prosecutors said the main account held funds mostly from member fees, gifts and legacies.
+        The agreed court facts don&apos;t tie specific stolen pounds straight to the referendum
+        appeals.
       </P>
 
       <div className="not-prose my-8 grid gap-4 sm:grid-cols-2">
@@ -107,18 +107,19 @@ export default function Post() {
 
       <Aside title="Why this is not called “Sturgeon stole the money”">
         <p>
-          No court found that Nicola Sturgeon stole money, and prosecutors did not charge her.
-          Senior Scottish prosecutors decided that no charge or further inquiry was required; a
-          second, independent senior lawyer reached the same conclusion. Her name belongs in the story
-          because she led the party, was married to Murrell at the time, made public statements
-          about the finances and was arrested before being cleared, not because guilt can be
-          transferred from one person to another.
+          No court found that Nicola Sturgeon took a penny, and prosecutors chose not to charge
+          her. Senior Scottish prosecutors decided no charge or further inquiry was needed, and a
+          second senior lawyer checked the file and agreed. She stays in the story because she led
+          the party, was married to Murrell at the time, spoke publicly about the party&apos;s
+          books and was arrested before being cleared, not because one person&apos;s guilt rubs
+          off on another.
         </p>
       </Aside>
 
       <H2 id="money">Three money figures people often mix up</H2>
       <P>
-        Much of the confusion disappears when three different figures are kept apart.
+        Most of the online confusion clears up straight away once you keep three separate sums
+        apart.
       </P>
 
       <div className="not-prose my-7 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]">
@@ -128,8 +129,9 @@ export default function Post() {
             <p className="text-[18px] font-[600]">Raised by independence appeals through 2020</p>
             <p className="mt-2 text-[16px] leading-[1.55] text-[var(--ink-2)]">
               <ExplainText>
-                The SNP&apos;s own 2020 accounts said £51,760 had been applied and the rest was
-                internally earmarked. This was a party statement in a regulated filing.
+                The SNP&apos;s 2020 accounts said £51,760 had been spent and the rest was
+                earmarked inside the books. That was the party&apos;s own figure in a filed
+                return.
               </ExplainText>
             </p>
           </div>
@@ -141,21 +143,21 @@ export default function Post() {
               <G t="embezzled">Embezzled</G> by Murrell
             </p>
             <p className="mt-2 text-[16px] leading-[1.55] text-[var(--ink-2)]">
-              This is the final court proved amount taken from the party&apos;s principal account
-              over more than 12 years.
+              The final sum proved in court, taken out of the party&apos;s main bank account over
+              more than 12 years.
             </p>
           </div>
         </div>
         <div className="grid gap-1 p-5 sm:grid-cols-[165px_1fr] sm:gap-6 sm:p-6">
           <p className="display-stat text-[25px] text-[var(--good-text)]">£2,248,353</p>
           <div>
-            <p className="text-[18px] font-[600]">Public grants for party policy research, 2010–22</p>
+            <p className="text-[18px] font-[600]">Public grants for party policy research, 2010 to 2022</p>
             <p className="mt-2 text-[16px] leading-[1.55] text-[var(--ink-2)]">
               <ExplainText>
-                These grants are public money paid to eligible parties for policy research and
-                development; they are separate from referendum donations. The Electoral Commission
-                said its annual checks found no evidence they were misused. It is separately
-                reviewing past party filings after the conviction.
+                Public grants paid to parties for policy work, completely separate from referendum
+                donations. The Electoral Commission said its yearly checks found no sign those
+                grants were misused, though it is now checking past party filings after the
+                conviction.
               </ExplainText>
             </p>
           </div>
@@ -164,33 +166,35 @@ export default function Post() {
 
       <H3>“Ring fenced” did not mean a separate bank account</H3>
       <P>
-        In 2017 the SNP publicly said appeal money was ring fenced. In October 2020, treasurer
-        Colin Beattie said £593,501 could be deployed “instantaneously”, even though it was woven
-        through the party&apos;s general income. The 2020 accounts later said there was no
-        separate fund: donor wishes were recorded internally and the commitment would be met from
-        cashflow.
+        Back in 2017, the SNP told supporters the appeal cash was ring fenced. In October 2020,
+        treasurer Colin Beattie said £593,501 could be spent &ldquo;instantaneously&rdquo;, even
+        though the cash was sitting in the party&apos;s general income. The 2020 accounts later
+        made clear there was no separate bank pot: donor wishes were noted on paper and the pledge
+        would be met out of normal cashflow.
       </P>
       <Aside title="Everyday translation">
         <p>
-          The original cash was mixed with the party&apos;s other money. The SNP kept an internal
-          tally of what supporters wanted it used for and said it would spend an equivalent amount
-          on independence work later. That can produce an earmarked promise larger than the cash
-          physically in the bank. It also explains why donors questioned whether “ring fenced” was
-          the right ordinary language description.
+          The appeal cash went straight into the same pot as the party&apos;s other money. The SNP
+          kept a running tally of what donors wanted it spent on and promised to put that amount
+          into independence campaigning later. Done that way, you can end up with a paper promise
+          bigger than the actual cash left in the bank, which is why donors asked if &ldquo;ring
+          fenced&rdquo; was ever a fair way to put it.
         </p>
       </Aside>
 
       <H2 id="timeline">The full Operation Branchform timeline</H2>
       <P>
-        This chronology runs from Murrell taking control of the party administration to the
-        latest live inquiries. It includes political context only where it explains why money was
-        raised, why the promised campaign did not happen, or why a public milestone mattered.
+        This timeline runs from Murrell taking charge of the party&apos;s office right through to
+        the live inquiries still going on today. We only bring in wider politics where it explains
+        why money was raised, why the promised vote didn&apos;t happen, or why a key moment
+        mattered.
       </P>
       <P>
-        Use the labels as an evidence key. “Established in court” is admitted fact. “Officially
-        confirmed” is a police, court, regulator, government or filed account record. “Reported
-        at the time” is attributed contemporary reporting. “Allegation at that stage” was not yet
-        proved. “Context” must not be treated as evidence of guilt.
+        Treat the tags on each entry as a clear evidence key. &ldquo;Established in court&rdquo;
+        is admitted fact. &ldquo;Officially confirmed&rdquo; comes straight from police, courts,
+        regulators, government or filed accounts. &ldquo;Reported at the time&rdquo; is press
+        reporting with the source named. &ldquo;Allegation at that stage&rdquo; wasn&apos;t proved
+        yet, and &ldquo;Context&rdquo; is background rather than proof of wrongdoing.
       </P>
 
       <SnpMoneyTimeline events={snpMoneyTimelineEvents} sources={snpMoneyTimelineSourcesById} />
@@ -202,16 +206,16 @@ export default function Post() {
         exact="One charge of embezzlement · August 2010 to October 2022"
       />
       <P>
-        Murrell was trusted to operate the party&apos;s main account and approve spending. He used
-        that legitimate access for an illegitimate purpose. Staff whose cards were also used did
-        not know. False descriptions made purchases look like event merchandise, legal costs,
-        computer equipment, assets or other party work.
+        Murrell was trusted to run the SNP&apos;s main bank account and sign off spending. He
+        abused that access to buy things for himself. Staff whose cards were also used had no idea
+        what was going on. Fake entries made personal buys look like event kit, legal bills, IT
+        gear or normal party costs.
       </P>
 
       <EditorialImage
         src="/images/editorial/refresh-court-records.webp"
         alt="Paper receipts and closed ledger representing Operation Branchform court records"
-        caption="The agreed court narrative sets out the purchase categories and how they were recorded."
+        caption="The agreed court record lays out the spending groups and how Murrell logged them."
         className="my-8"
       />
 
@@ -232,51 +236,51 @@ export default function Post() {
       <H3>The biggest proved transactions</H3>
       <UL>
         <LI>
-          A £124,550 motorhome, paid for from the party account, hidden behind a false vehicle
-          invoice and kept at Murrell&apos;s mother&apos;s home. It was insured for Murrell&apos;s
-          private use and had four miles on the odometer when seized.
+          A £124,550 motorhome bought from the party account, hidden behind a fake vehicle invoice
+          and parked at Murrell&apos;s mother&apos;s house. It was insured for his private use and
+          had just four miles on the clock when police seized it.
         </LI>
         <LI>
-          £57,500 of party money towards a Jaguar i-Pace. When it was sold, £47,378.76 went into
-          Murrell&apos;s personal account.
+          £57,500 of party cash put towards a Jaguar i-Pace. When it was later sold, £47,378.76
+          went straight into Murrell&apos;s own bank account.
         </LI>
         <LI>
-          £16,489 towards a Volkswagen Golf that was Murrell&apos;s personal car, not an SNP
-          asset.
+          £16,489 towards a Volkswagen Golf that was Murrell&apos;s private car rather than a
+          party vehicle.
         </LI>
         <LI>
-          £18,408.91 in false expense claims, supported by fabricated or altered invoices.
+          £18,408.91 in false expense claims backed up by made up or doctored invoices.
         </LI>
         <LI>
-          Hundreds of purchases including watches, stationery, coffee equipment, cookware,
-          electronics, gardening equipment and household goods.
+          Hundreds of smaller buys including watches, stationery, coffee kit, kitchenware,
+          gadgets, garden tools and everyday home items.
         </LI>
       </UL>
       <P>
-        The detailed purchase list can make the story feel sensational. The legal centre is
-        simpler: a person in control of an organisation&apos;s money repeatedly used it without
-        authority and disguised the transactions. Lord Young called it calculated dishonesty and
-        a serious breach of trust.
+        It&apos;s easy to get distracted by the shopping list, because some of the items sound
+        wild. At heart, though, the legal case was simple: someone in charge of an
+        organisation&apos;s money kept taking it without permission and hid what he&apos;d done.
+        Lord Young called it calculated dishonesty and a serious breach of trust.
       </P>
 
       <Aside title="What was not proved">
         <p>
-          Scotland&apos;s prosecution service explicitly warned that material omitted from the agreed narrative was not proved.
-          The public record does not name people described only as receiving items “for others”.
-          It is therefore unsafe to guess who received an item, to attribute an omitted purchase
-          to Sturgeon, or to turn an investigative claim into a court finding.
+          Scotland&apos;s prosecution service warned clearly that anything left out of the agreed
+          court facts wasn&apos;t proved. The court record doesn&apos;t name anyone described only
+          as getting items &ldquo;for others&rdquo;, so guessing who got what, pinning unlisted
+          buys on Sturgeon, or treating rumour as court fact isn&apos;t safe.
         </p>
       </Aside>
 
-      <H2 id="investigation">How the investigation became a court case</H2>
+      <H2 id="investigation">How the inquiry became a court case</H2>
       <div className="not-prose my-7 space-y-3">
         {[
-          ["1", "Complaints", "Questions about referendum donations reached Police Scotland from March 2021."],
-          ["2", "Formal inquiry", "Police opened the investigation in July 2021 and followed the money beyond the original complaints."],
-          ["3", "Warrants and arrests", "A sheriff approved warrants in April 2023. Police searched addresses, seized material and arrested Murrell, Beattie and Sturgeon at different times."],
-          ["4", "Different routes", "Murrell was charged. Sturgeon and Beattie were not reported for prosecution; police instead asked prosecutors for advice about whether more inquiry was needed."],
-          ["5", "Independent prosecution review", "Prosecutors assessed 516 witness statements, tens of thousands of files and a 542 page report. A second independent senior lawyer checked the key decisions and agreed."],
-          ["6", "Plea and sentence", "Murrell pleaded guilty in May 2026. The agreed facts were read in June and he was sentenced later that month."],
+          ["1", "Complaints", "Questions over referendum donations reached Police Scotland from March 2021."],
+          ["2", "Formal inquiry", "Police opened the case in July 2021 and followed the money trail well past the first complaints."],
+          ["3", "Warrants and arrests", "A sheriff granted search warrants in April 2023. Officers searched homes, took away records and arrested Murrell, Beattie and Sturgeon at separate points."],
+          ["4", "Different paths", "Murrell was charged. Sturgeon and Beattie weren't reported for trial; instead police asked prosecutors if any more checks were needed."],
+          ["5", "Independent check", "Prosecutors went through 516 witness statements, tens of thousands of files and a 542 page report. A second senior lawyer reviewed the main calls and agreed."],
+          ["6", "Plea and sentence", "Murrell pleaded guilty in May 2026. The agreed facts were read out in June and he was jailed later that month."],
         ].map(([number, title, body]) => (
           <div
             key={number}
@@ -297,76 +301,75 @@ export default function Post() {
 
       <Aside title="Why the legal word is embezzlement, not fraud">
         <p>
-          Police did not report anyone for prosecution for fraud. Embezzlement describes a person
-          who lawfully has access to someone else&apos;s money, then dishonestly converts it for
-          an unauthorised use. Calling this a “fraud conviction” sounds close in everyday speech,
-          but it is not the offence Murrell admitted.
+          Police never reported anyone for fraud. Embezzlement is when someone already has lawful
+          access to another person&apos;s or group&apos;s cash and then uses it dishonestly for
+          themselves. People often call it &ldquo;fraud&rdquo; in everyday chat, but that
+          isn&apos;t the charge Murrell admitted.
         </p>
       </Aside>
 
       <H2 id="what-is-live">What is still live now (December 2026 update)</H2>
       <P>
-        The guilt and sentence part of Murrell&apos;s case is complete. Three connected but
-        distinct processes remain live.
+        Murrell&apos;s conviction and jail term are done and dusted, but three separate strands
+        are still playing out.
       </P>
       <UL>
         <LI>
           <strong>8 February 2027 Proceeds of Crime hearing:</strong> At the High Court in
-          Edinburgh on 7 December 2026, the Proceeds of Crime Act (POCA) confiscation hearing was
-          adjourned after both Crown and defence lawyers asked for more time to check outstanding
-          bank transactions. Murrell&apos;s counsel told the court he wanted the matter settled as
-          soon as practicable. The next hearing is scheduled for 8 February 2027.
+          Edinburgh on 7 December 2026, the Proceeds of Crime Act (POCA) hearing to claw back
+          stolen cash was put off. Both legal teams asked for more time to check bank records.
+          Murrell&apos;s lawyer told the judge he wanted it wrapped up as soon as possible. The
+          next date is set for 8 February 2027.
         </LI>
         <LI>
-          <strong>Crown Office email clarification (November 2026):</strong> In late October 2026,
-          COPFS rejected a formal Victims&apos; Right to Review request from three former SNP donors
-          into why Nicola Sturgeon was not prosecuted. After an erroneous follow-up email mentioned
-          an ongoing criminal investigation, COPFS confirmed it was an administrative mistake and
-          that Operation Branchform has not been reopened.
+          <strong>Crown Office email mix up (November 2026):</strong> In late October 2026,
+          COPFS turned down a formal Victims&apos; Right to Review bid from three former SNP
+          donors who asked why Nicola Sturgeon wasn&apos;t charged. A mistaken follow up email
+          then mentioned a live police probe. COPFS confirmed it was an office error and Operation
+          Branchform hasn&apos;t been reopened.
         </LI>
         <LI>
-          <strong>Electoral Commission:</strong> the regulator is reviewing earlier accounts,
-          declarations and disclosures after the conviction. A review is not a finding.
+          <strong>Electoral Commission:</strong> The watchdog is checking past SNP accounts and
+          filings after the conviction. A check isn&apos;t a finding of fault.
         </LI>
         <LI>
-          <strong>Yes Scotland:</strong> police are making inquiries after a separate complaint
-          about the 2014 campaign organisation&apos;s finances. Yes Scotland denies that money is
-          missing and supplied accounts. Police have not publicly named Sturgeon or anyone else as
-          a suspect in that matter.
+          <strong>Yes Scotland:</strong> Police are looking into a separate complaint over the
+          2014 campaign group&apos;s books. Yes Scotland says no cash is missing and handed over
+          its accounts. Police haven&apos;t publicly named Sturgeon or anyone else as a suspect.
         </LI>
       </UL>
       <P>
-        Parliamentary bodies are also discussing broader scrutiny of political party finance.
-        Holyrood voted for an independently led, all party review, while the Commons Scottish
-        Affairs Committee approached Holyrood committees about possible joint work. Neither
-        announcement should be described as a completed inquiry.
+        Lawmakers are also talking about tighter checks on party cash. Holyrood backed an all
+        party review with an outside chair. The Commons Scottish Affairs Committee also asked
+        Holyrood committees about working together, though neither has finished an inquiry yet.
       </P>
 
       <P>
-        Following the money in Scottish politics? We also track{" "}
+        Want to follow the rest of the money in Scottish politics? We also track{" "}
         <Link href="/mp-expenses-scotland">every Scottish MP&apos;s expenses, donations and free trips</Link>
-        , from second home council tax to London hotels, and the{" "}
-        <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link> we found.
+        , from second home council tax to London hotels, plus the{" "}
+        <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link> we
+        found.
       </P>
 
       <H2 id="updates">Bookmark this living record</H2>
       <P>
-        Bookmark this page with <strong>⌘D on a Mac</strong> or <strong>Ctrl+D on Windows</strong>,
-        or follow all site updates on the <Link href="/updates">public update log</Link> (including
-        the RSS feed).
+        You can bookmark this page with <strong>⌘D on a Mac</strong> or{" "}
+        <strong>Ctrl+D on Windows</strong>, or track all site changes on the{" "}
+        <Link href="/updates">public update log</Link> (including the RSS feed).
       </P>
 
       <H3>How updates and corrections work</H3>
       <P>
-        A new claim is not added as fact merely because it is dramatic or widely repeated. Before
-        an update, the court position, contempt restrictions and the best available primary
-        record are checked. If only reporting is available, the event is attributed and labelled
-        that way. If the public status changes, the four status cards at the top change first.
+        We don&apos;t add a claim as fact just because it&apos;s loud or doing the rounds online.
+        Before any update goes up, we check the court status, contempt rules and the best primary
+        record we can get. Where we only have press reports, we name the source and tag it that
+        way. If anyone&apos;s official status changes, those four cards at the top change first.
       </P>
       <P>
-        Material corrections are dated in the site&apos;s{" "}
-        <Link href="/corrections">corrections log</Link>. Quiet copy edits do not rewrite the
-        history: the article date records when the evidence was last checked.
+        Any proper fix goes into our dated <Link href="/corrections">corrections log</Link>. Small
+        wording tidies never rewrite the record, and the date at the top shows when the facts were
+        last checked.
       </P>
     </Prose>
   );

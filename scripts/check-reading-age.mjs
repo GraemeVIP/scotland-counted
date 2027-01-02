@@ -1,9 +1,13 @@
 #!/usr/bin/env node
 /**
  * Objective readability & squiggle checker for Scotland Counted pages.
- * Target: UK tabloid reading age of 8 to 10 (Flesch-Kincaid Grade <= 5.5,
- * Reading Age = FK Grade + 5 <= 10.5). Also flags banned internal/API jargon
- * and counts live glossary squiggle tooltips on each rendered page.
+ * Targets:
+ * - Advice pages, calculators and guides: Reading Age 8 to 10 (FK Grade <= 5.5,
+ *   Reading Age = FK Grade + 5 <= 10.5).
+ * - News and investigations: Reading Age 12 to 14 (FK Grade <= 9.0,
+ *   Reading Age <= 14.0).
+ * Also flags banned internal/API jargon and counts live glossary squiggle
+ * tooltips on each rendered page.
  *
  * Age is advisory unless --strict-age is given. Missing known explanations,
  * exposed internal jargon and unreadable responses fail the page check.
@@ -166,9 +170,39 @@ export function analyseHtml(html) {
   };
 }
 
-export function status(result) {
+const postsSource = readFileSync(new URL("../src/lib/data/posts.ts", import.meta.url), "utf8");
+const routeMapSource = readFileSync(new URL("../src/lib/routeMap.ts", import.meta.url), "utf8");
+const customPostPaths = new Map(
+  Array.from(
+    (routeMapSource.split("export const POST_PATHS")[1]?.split("};")[0] ?? "").matchAll(/"([^"]+)":\s*"([^"]+)"/g),
+    ([, slug, pathname]) => [slug, pathname],
+  ),
+);
+const INVESTIGATION_PATHS = new Set(
+  postsSource
+    .split("export const posts: Post[] = [")[1]
+    .split(/\n  \{\n    slug: /)
+    .slice(1)
+    .filter((block) => /newsArticle:\s*true|category:\s*"politics-explained"/.test(block))
+    .map((block) => block.match(/^"([^"]+)"/)?.[1])
+    .filter(Boolean)
+    .flatMap((slug) => {
+      const custom = customPostPaths.get(slug);
+      return custom ? ["/blog/" + slug, custom] : ["/blog/" + slug];
+    }),
+);
+
+export const GUIDE_MAX_AGE = 10.5;
+export const INVESTIGATION_MAX_AGE = 14.0;
+
+export function maxAgeForPath(pathname = "") {
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  return INVESTIGATION_PATHS.has(clean) ? INVESTIGATION_MAX_AGE : GUIDE_MAX_AGE;
+}
+
+export function status(result, maxAge = GUIDE_MAX_AGE) {
   if (result.missing.length || result.jargonHits.length) return "FAIL";
-  return result.age > 10.5 ? "REVIEW" : "PASS";
+  return result.age > maxAge ? "REVIEW" : "PASS";
 }
 
 export function auditBuild(folder = ".next") {
@@ -185,14 +219,16 @@ export function auditBuild(folder = ".next") {
       if (!route || /^(?:_|private[/.]|api\/|review-moderation[/.])/.test(route)) continue;
       const html = readFileSync(join(dir, file), "utf8");
       if (!/<main\b/i.test(html)) continue;
+      const pathname = "/" + route.slice(0, -5).replace(/^index$/, "");
       const report = analyseHtml(html);
-      results.push({ path: "/" + route.slice(0, -5).replace(/^index$/, ""), status: status(report), ...report });
+      const maxAge = maxAgeForPath(pathname);
+      results.push({ path: pathname, status: status(report, maxAge), maxAge, ...report });
     }
   }
   if (!results.length) throw new Error("No rendered public pages to audit.");
   writeFileSync(join(folder, "reading-age.json"), JSON.stringify(results, null, 2));
   const gaps = results.filter(r => r.status === "FAIL");
-  const high = results.filter(r => r.age > 10.5);
+  const high = results.filter(r => r.status === "REVIEW");
   console.log("Content audit: " + results.length + " pages, " + high.length + " reading age reviews, " + gaps.length + " glossary or jargon issues. See " + folder + "/reading-age.json");
   for (const row of gaps.slice(0, 20)) console.warn(row.path, [...row.missing, ...row.jargonHits].join(", "));
   return results;
@@ -227,12 +263,14 @@ async function run() {
       if (!res.ok) throw new Error("HTTP " + res.status);
       const html = await res.text();
       if (!/<main\b/i.test(html)) throw new Error("No main content found");
+      const pathname = new URL(res.url).pathname;
+      const maxAge = maxAgeForPath(pathname);
       const r = analyseHtml(html);
-      const tag = status(r);
+      const tag = status(r, maxAge);
       if (tag === "FAIL" || (strict && tag === "REVIEW")) failed = true;
       console.log(
-        tag + " | Age " + r.age + " | Grade " + r.grade + " | Avg " + r.asl + "w | >20w: " + r.over20 +
-        " | Squiggles: " + r.squiggles + " | " + new URL(res.url).pathname +
+        tag + " | Age " + r.age + " (max " + maxAge + ") | Grade " + r.grade + " | Avg " + r.asl + "w | >20w: " + r.over20 +
+        " | Squiggles: " + r.squiggles + " | " + pathname +
         (r.missing.length ? " | Missing: " + r.missing.join(", ") : "") +
         (r.jargonHits.length ? " | Jargon: " + r.jargonHits.join(", ") : ""),
       );

@@ -62,14 +62,14 @@ function FoodPricesChart() {
           />
         }
         technical={[
-          "Correlation across the 11 non Covid years from 2013-14 to 2025-26: 0.82. We shuffled the years 20,000 times; a link this strong turned up by chance about 2 times in 1,000. Dropping any single year leaves it between 0.75 and 0.88. Dropping both big crisis years (2022-23 and 2023-24) leaves 0.56.",
-          "A straight line fitted to the non Covid years up to 2023-24 gives: shoplifting growth ≈ 2% + 2 × food price growth. It predicts rises of 6.4% in 2024-25 and 10.6% in 2025-26. The recorded rises were 15.7% and 19.3%.",
+          "Correlation across the 11 non Covid years from 2013/14 to 2025/26: 0.82. We shuffled the years 20,000 times and a link this strong turned up by chance only about 2 times in 1,000. Dropping any single year leaves it between 0.75 and 0.88, and dropping both big crisis years (2022/23 and 2023/24) still leaves 0.56.",
+          "A straight line fitted to the non Covid years up to 2023/24 gives: shoplifting growth ≈ 2% + 2 × food price growth. That predicts rises of 6.4% in 2024/25 and 10.6% in 2025/26, compared to the actual recorded rises of 15.7% and 19.3%.",
         ]}
       >
         <div
           className="mt-6 space-y-4"
           role="img"
-          aria-label="Year-on-year change in UK food prices and in recorded shoplifting in Scotland, 2013-14 to 2025-26. The largest shoplifting rises, 25% in 2022-23 and 35% in 2023-24, came when food prices rose 14% and 11%. In 2024-25 and 2025-26 food prices rose 2% and 4% while shoplifting rose 16% and 19%."
+          aria-label="Year on year change in UK food prices and in recorded shoplifting in Scotland, 2013/14 to 2025/26. The largest shoplifting rises, 25% in 2022/23 and 35% in 2023/24, came when food prices rose 14% and 11%. In 2024/25 and 2025/26 food prices rose 2% and 4% while shoplifting rose 16% and 19%."
         >
           {foodPricesAndShoplifting.map((row) => (
             <div key={row.year} className={row.covid ? "opacity-60" : undefined}>
@@ -208,16 +208,16 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        Police recorded {fmt(latest.shoplifting)} shoplifting crimes in Scotland in 2025-26, the
-        most since records began in 1971. Scotland now has more shoplifting per person than England
-        and Wales, by the biggest margin in figures going back to 2002. Over the same years, the
-        number of shoplifters convicted in court has nearly halved.
+        Police recorded {fmt(latest.shoplifting)} shoplifting crimes in Scotland in 2025/26, the
+        highest total since records started in 1971. Scotland now has a higher shoplifting rate per
+        person than England and Wales by the widest gap in figures going back to 2002, and over the
+        same stretch the number of shoplifters actually convicted in court has nearly halved.
       </Lead>
 
       <P>
-        We went through 30 years of police figures, court records, food prices and data for all 32
-        councils to find out what is going on. Some of it fits the cost of living story. Some of it
-        does not.
+        We pulled 30 years of police figures, court records, food prices and local data for all 32
+        councils to see what is really driving it. Some of the numbers fit the cost of living
+        explanation cleanly, and some of them don&apos;t.
       </P>
 
       <H2 id="short-answer">Shoplifting in Scotland: four key figures</H2>
@@ -294,15 +294,17 @@ export default function Post() {
       </div>
 
       <P>
-        Before Covid, Scotland had less shoplifting per person: {ukPre.scotlandPer1000.toFixed(1)} crimes
-        per 1,000 people against {ukPre.englandWalesPer1000.toFixed(1)} in England and Wales. Both rose
-        sharply after 2022. Then they split. In 2025-26, shoplifting in England and Wales fell by 4%.
-        In Scotland it rose by 19%.
+        Before Covid, Scotland actually had less shoplifting per person than south of the border:
+        {" "}{ukPre.scotlandPer1000.toFixed(1)} crimes per 1,000 people against{" "}
+        {ukPre.englandWalesPer1000.toFixed(1)} in England and Wales. Both climbed sharply after
+        2022, and then the two lines split apart. In 2025/26, recorded shoplifting in England and
+        Wales dropped by 4%, while in Scotland it jumped another 19%.
       </P>
 
       <P>
-        England and Wales also had the “£200 rule” from 2014, which critics said made low value theft
-        a lower priority. Scotland never had it. Yet Scotland&apos;s rise has been bigger.
+        Worth bearing in mind too: England and Wales had the &ldquo;£200 rule&rdquo; from 2014,
+        which critics blamed for turning low value theft into a lower priority. Scotland never had
+        that rule, yet Scotland&apos;s rise has been bigger.
       </P>
 
       <H2 id="record">A record, and it is almost all shoplifting</H2>
@@ -335,11 +337,12 @@ export default function Post() {
       </div>
 
       <P>
-        The old high was 33,523 in 2018-19. The 2025-26 figure is 59% above it. Shoplifting now
-        makes up 45% of all theft and dishonesty crime in Scotland. In 2019-20 it was 28%.
+        The previous peak was 33,523 in 2018/19, so the 2025/26 figure sits 59% higher than that.
+        Shoplifting now accounts for 45% of all theft and dishonesty crime recorded in Scotland,
+        up from 28% in 2019/20.
       </P>
 
-      <P>Almost everything else in the same crime group went the other way:</P>
+      <P>Meanwhile, almost every other crime in the exact same group went in the opposite direction:</P>
 
       <div className="not-prose my-6 overflow-x-auto">
         <table className="min-w-full border-collapse text-[15px] tnum">
@@ -365,8 +368,9 @@ export default function Post() {
       </div>
 
       <P>
-        Add the other seven types together and they fell by 20%, from 80,721 to 64,671. Break ins
-        to homes and other buildings are at their lowest level since 1971.
+        Put the other seven categories together and they dropped by 20%, from 80,721 down to
+        64,671. Break ins to homes and other buildings are now sitting at their lowest level since
+        1971.
       </P>
 
       <div className="not-prose my-8">
@@ -406,35 +410,39 @@ export default function Post() {
       <H3 id="why-shops">Why shops, and not homes?</H3>
 
       <P>
-        Some people point to the fall in other theft as proof that hardship is not behind this. That
-        does not follow. Taking food from a big supermarket is a very different act from breaking
-        into a home. It is quick. The chance of being stopped is low. The food can be eaten the same
-        day. Breaking into a home means a victim, a real risk of violence and a long prison sentence.
-        Someone under money pressure might do the first and never the second.
+        Plenty of people point to that drop in other types of theft as proof that hardship
+        isn&apos;t behind the shoplifting surge, but that doesn&apos;t really follow. Walking out
+        of a big supermarket with food is a completely different act from breaking into
+        someone&apos;s house. It&apos;s quick, the odds of being stopped are low, and the food can
+        be eaten that night. Breaking into a home means a direct victim, a real risk of violence and
+        a serious prison sentence, so someone under financial pressure might do the first and never
+        dream of doing the second.
       </P>
 
       <P>
-        Shops have changed too. In a December 2024 report, Police Scotland listed self service tills,
-        fewer staff and shops&apos; “non confrontation” policies among the things driving retail theft.
-        Many big retailers tell staff not to tackle shoplifters, to keep them safe. Those are the
-        shops&apos; own rules. We found no government policy telling staff to let thieves walk out.
+        Shops have changed a lot as well. In a December 2024 report, Police Scotland pointed to
+        self service tills, fewer staff on the floor and retailers&apos; &ldquo;non
+        confrontation&rdquo; policies as factors behind retail theft. Many big chains tell staff
+        not to tackle shoplifters to keep them safe, which is the retailers&apos; own policy. We
+        didn&apos;t find any government rule telling shop staff to let thieves walk out.
       </P>
 
       <Aside title="What Police Scotland says is driving it">
         <p>
-          Its report to the Scottish Police Authority names six things: the cost of living crisis,
-          serious organised crime, changes in shops, the criminal justice system, peer pressure, and
-          mental health and addiction. It found 36.7% of shoplifters committed more than one
-          shoplifting in the year. And 663 thirteen year olds were named in shoplifting crimes in
-          2023-24, 61% more than in 2019-20.
+          Its report to the Scottish Police Authority lists six drivers: the cost of living crisis,
+          serious organised crime, changes inside shops, the criminal justice system, peer
+          pressure, and mental health and addiction. It also found that 36.7% of shoplifters
+          committed more than one offence in the year, and 663 thirteen year olds were named in
+          shoplifting crimes in 2023/24, up 61% on 2019/20.
         </p>
       </Aside>
 
       <H2 id="caught">Fewer shoplifters are being convicted</H2>
 
       <P>
-        Research on crime finds that the chance of being caught matters more than how harsh the
-        punishment is. On that measure, the trend in Scotland is stark.
+        Crime research consistently shows that the chance of getting caught matters more than how
+        harsh the punishment is on paper. On that front, Scotland&apos;s numbers are hard to
+        ignore.
       </P>
 
       <div className="not-prose my-8">
@@ -478,50 +486,56 @@ export default function Post() {
       </div>
 
       <P>
-        In 2019-20, {fmt(justicePre.convicted!)} people were convicted with shoplifting as their main
-        crime. In 2023-24 it was {fmt(courtLatest.convicted!)}, even though recorded shoplifting had
-        risen by a quarter. For every 100 shoplifting crimes recorded, about 18 people were convicted
-        in 2019-20. By 2023-24 it was about 7. A decade earlier, in 2014-15, it was 25.
+        In 2019/20, {fmt(justicePre.convicted!)} people were convicted with shoplifting as their
+        main offence. By 2023/24 that had fallen to {fmt(courtLatest.convicted!)}, even though
+        recorded shoplifting had jumped by a quarter over the same period. For every 100
+        shoplifting crimes recorded, roughly 18 people were convicted in 2019/20. By 2023/24 it was
+        down to about 7, and a decade earlier in 2014/15 it was 25.
       </P>
 
       <P>
-        Police solve a smaller share too: 74.6% in 2014-15, 66.3% in 2019-20, and about half every
-        year since 2022-23. In fairness, officers are solving more cases than before, roughly 27,000
-        in 2025-26 against 20,300 in 2019-20. They have not kept pace with the rise.
+        Police are solving a smaller share as well: 74.6% in 2014/15, 66.3% in 2019/20, and around
+        half every year since 2022/23. In fairness to officers, they&apos;re actually solving more
+        cases in raw numbers than they used to, roughly 27,000 in 2025/26 compared to 20,300 in
+        2019/20. They just haven&apos;t been able to keep pace with how fast the caseload has
+        grown.
       </P>
 
       <P>
-        The people who are convicted are not being let off more lightly. The share sent to prison
-        rose from {justicePre.custodyPct}% in 2019-20 to {courtLatest.custodyPct}% in 2023-24, and the
-        average prison sentence stayed at about four months. What has changed is how many people
-        are caught and convicted in the first place.
+        And the people who do end up convicted aren&apos;t being let off lightly. The share sent to
+        prison actually edged up from {justicePre.custodyPct}% in 2019/20 to{" "}
+        {courtLatest.custodyPct}% in 2023/24, with the average sentence holding steady at around
+        four months. What has shifted is how many people get caught and convicted in the first
+        place.
       </P>
 
       <H3 id="council-test">A council by council check</H3>
 
       <P>
-        If a falling chance of getting caught leads to more theft, the places where it fell most
-        should later see the biggest rises. We checked. Councils where the solved rate fell most
-        between 2019-20 and 2021-22 did go on to see bigger shoplifting rises up to 2025-26. The
-        link is moderate and unlikely to be chance. But it weakens a lot if you pick slightly
-        different years. Treat it as a hint, not proof.
+        If a lower chance of getting caught encourages more theft, then the areas where the clear
+        up rate fell furthest should later see the biggest rises. We checked whether that happened.
+        Councils where the solved rate fell most between 2019/20 and 2021/22 did go on to see
+        bigger shoplifting rises up to 2025/26, and the link is moderate and unlikely to be pure
+        chance. That being said, it weakens a fair bit if you shift the cut off years slightly, so
+        it&apos;s better treated as a clue than hard proof.
       </P>
 
       <Aside title="What changed in policing, courts and prisons">
-        <p><strong>July 2019:</strong> courts must avoid prison sentences of 12 months or less unless nothing else is suitable. The limit had been three months.</p>
-        <p><strong>2020–2022:</strong> Covid closes courts for long spells and leaves a large backlog.</p>
-        <p><strong>May–June 2024:</strong> Police Scotland rolls out its “proportionate response to crime”. Low risk crimes with no leads can be closed without investigation. Police would not say how many were shoplifting.</p>
-        <p><strong>June–July 2024:</strong> 477 prisoners released early to ease overcrowding.</p>
-        <p><strong>February 2025:</strong> short term prisoners released after 40% of their sentence instead of 50%.</p>
-        <p><strong>April 2025:</strong> a police Retail Crime Taskforce starts work, funded with £3 million a year.</p>
-        <p><strong>November 2025 to April 2026:</strong> 614 more prisoners released early.</p>
-        <p><strong>December 2025:</strong> a faster court process extended to shoplifting cases.</p>
-        <p><strong>May 2026:</strong> the release point moves to 30% of the sentence.</p>
+        <p><strong>July 2019:</strong> courts must avoid prison sentences of 12 months or less unless nothing else is suitable, up from the old three month limit.</p>
+        <p><strong>2020 to 2022:</strong> Covid shuts courts for long spells and builds up a large backlog.</p>
+        <p><strong>May and June 2024:</strong> Police Scotland rolls out its &ldquo;proportionate response to crime&rdquo;, allowing low risk crimes with no leads to be closed without investigation. Police wouldn&apos;t say how many of those were shoplifting.</p>
+        <p><strong>June and July 2024:</strong> 477 prisoners are released early to ease overcrowding.</p>
+        <p><strong>February 2025:</strong> short term prisoners move to release after 40% of their sentence instead of 50%.</p>
+        <p><strong>April 2025:</strong> a police Retail Crime Taskforce starts work with £3 million a year in funding.</p>
+        <p><strong>November 2025 to April 2026:</strong> 614 more prisoners are released early.</p>
+        <p><strong>December 2025:</strong> a faster court process is extended to cover shoplifting cases.</p>
+        <p><strong>May 2026:</strong> the release point moves down to 30% of the sentence.</p>
       </Aside>
 
       <P>
-        The early releases cover all short term prisoners. The published figures do not say how
-        many were shoplifters, so their effect on shoplifting cannot be measured yet.
+        Those early releases cover all short term prisoners, and the published figures don&apos;t
+        say how many were shoplifters, so we can&apos;t yet measure what impact they&apos;ve had on
+        retail theft.
       </P>
 
       <H2 id="councils">Shoplifting by council: Edinburgh has overtaken Glasgow</H2>
@@ -560,46 +574,54 @@ export default function Post() {
       </div>
 
       <P>
-        Edinburgh&apos;s shoplifting rose from 3,969 crimes in 2019-20 to 10,595 in 2025-26, up 167%.
-        Glasgow&apos;s rose from 4,573 to 9,722, up 113%. The two cities alone make up more than half of
-        Scotland&apos;s whole increase.
+        Edinburgh&apos;s shoplifting jumped from 3,969 crimes in 2019/20 to 10,595 in 2025/26, a
+        rise of 167%. Glasgow went from 4,573 to 9,722, up 113%. Those two cities on their own
+        account for more than half of Scotland&apos;s entire increase.
       </P>
 
       <P>
-        They also have some of the lowest solved rates. Police solved 38.4% of shoplifting in
-        Edinburgh in 2025-26, down from 53.1% in 2019-20. Only East Lothian was lower, at 33.0%. In{" "}
-        <Link href="/crime-rate-glasgow">Glasgow</Link> it was 39.3%, down from 57.0%.
+        They also sit near the bottom for solved rates. Police cleared 38.4% of shoplifting cases
+        in Edinburgh in 2025/26, down from 53.1% in 2019/20, with only East Lothian lower at
+        33.0%. In <Link href="/crime-rate-glasgow">Glasgow</Link> it stood at 39.3%, down from
+        57.0%.
       </P>
 
       <P>
-        Across the country, shoplifting rose in 29 of the 32 council areas. The typical council saw
-        a rise of 56%. Dundee has the highest rate for its size.
+        Looking across the whole country, shoplifting went up in 29 of Scotland&apos;s 32 council
+        areas, with the typical council seeing a 56% rise. Adjusted for population size, Dundee
+        has the highest rate of anywhere in Scotland.
       </P>
 
       <CouncilChart />
 
       <H3 id="poverty">Is it worst in the poorest places?</H3>
 
-      <P>If people are stealing to get by, you might expect the rise to be biggest in poorer areas. We tested that several ways.</P>
+      <P>
+        If people are stealing simply to get by, you&apos;d expect the sharpest increases to show
+        up in poorer areas. We tested that idea a few different ways:
+      </P>
 
       <UL>
         <LI>
-          <strong>Poorer areas have more shoplifting per person.</strong> That was true before the
-          price rises and it is still true. The strength of the link has barely changed.
+          <strong>Poorer areas do have more shoplifting per person.</strong> That was the case
+          before prices took off and it&apos;s still true now, with the strength of that link
+          barely moving.
         </LI>
         <LI>
-          <strong>The rise itself was not bigger in poorer areas.</strong> We split councils into
-          three groups by child poverty before the crisis. Shoplifting rose 87% in the least poor
-          group, 59% in the middle and 64% in the poorest. Edinburgh drives the least poor group.
-          Leave out the four big cities and the poorest group rose least, by 34%.
+          <strong>The surge itself wasn&apos;t biggest in poorer areas.</strong> When we split
+          councils into three groups based on child poverty before the crisis, shoplifting rose
+          87% in the least poor group, 59% in the middle and 64% in the poorest. Edinburgh pulls
+          the least poor group up, and if you leave out the four big cities, the poorest group
+          actually rose least, at 34%.
         </LI>
         <LI>
-          <strong>Where child poverty got worse, shoplifting rose more.</strong> This link is
-          moderate, but it leans on Glasgow and Edinburgh and weakens without them.
+          <strong>Where child poverty worsened, shoplifting rose more.</strong> There is a
+          moderate link there, though it leans heavily on Glasgow and Edinburgh and weakens once
+          you take them out.
         </LI>
         <LI>
           <strong>Changes in Crisis Grant applications showed no link</strong> with changes in
-          shoplifting.
+          shoplifting rates.
         </LI>
       </UL>
 
@@ -650,113 +672,122 @@ export default function Post() {
       </div>
 
       <P>
-        One big caution. Shoplifting is counted where the shop is, not where the thief lives. City
-        centres and retail parks draw people from far and wide, including organised gangs. So
-        council figures are only a rough guide to local need.
+        One big caveat here. Shoplifting is logged where the shop sits, not where the offender
+        lives. City centres and big retail parks pull in people from miles around, including
+        organised gangs, so council figures are only ever a rough guide to local hardship.
       </P>
 
       <H2 id="food-prices">Food prices explain the surge, up to a point</H2>
 
       <P>
-        UK food prices rose 39% between April 2021 and March 2026. The yearly rise peaked at 19.2%
-        in March 2023. If people are stealing because they cannot afford food, shoplifting should
-        rise fastest when prices rise fastest. That is what we tested.
+        UK food prices climbed 39% between April 2021 and March 2026, with the yearly jump peaking
+        at 19.2% in March 2023. If people are stealing because they can&apos;t afford groceries,
+        you&apos;d expect shoplifting to climb fastest in the exact years food prices spiked
+        fastest. So we tested that directly.
       </P>
 
       <FoodPricesChart />
 
       <P>
-        For most of the period, the fit is strong. The biggest jumps in shoplifting, 25% in 2022-23
-        and 35% in 2023-24, came exactly when food prices were rising fastest. Across 11 years,
-        leaving out the two Covid years, the match between the two scores 0.82 on a scale where 1 is
-        a perfect match. A match that close would happen by chance only about 2 times in 1,000.
+        For most of the run, the match is striking. The biggest leaps in shoplifting, 25% in
+        2022/23 and 35% in 2023/24, landed right when food inflation was at its worst. Across 11
+        years, leaving out the two Covid years, the match between the two scores 0.82 on a scale
+        where 1 is perfect. You&apos;d only see a match that tight by chance about 2 times in
+        1,000.
       </P>
 
       <P>
-        Then it breaks. Food price rises slowed to 2.2% in 2024-25 and 4.3% in 2025-26. Shoplifting
-        still grew by 16% and then 19%. Prices did not fall back; they just stopped rising as fast.
-        Households still pay far more than in 2021, which could keep shoplifting high. It is harder
-        to see why that alone would keep it speeding up.
+        And then the pattern breaks. Food price rises cooled right down to 2.2% in 2024/25 and
+        4.3% in 2025/26, yet shoplifting kept racing ahead by 16% and then 19%. Prices didn&apos;t
+        drop back down, of course, they just stopped climbing as fast. Households are still paying
+        far more at the checkout than they were in 2021, which could easily keep theft high, but it
+        doesn&apos;t really explain why it kept speeding up.
       </P>
 
       <BigStat
         value="About 7,900"
-        label="more shoplifting crimes in 2025-26 than food prices alone would predict"
-        exact="Predicted about 45,500 · recorded 53,369 · based on the pattern from 2013-14 to 2023-24"
+        label="more shoplifting crimes in 2025/26 than food prices alone would predict"
+        exact="Predicted about 45,500 · recorded 53,369 · based on the pattern from 2013/14 to 2023/24"
       />
 
       <P>
-        Two other signs of hardship eased over the same years.{" "}
-        <Link href="/crisis-grant-scotland">Crisis Grant</Link> applications, the
-        emergency cash councils give people with no money for essentials, peaked at{" "}
-        {fmt(cgPeak.applications)} in 2022-23. There were {fmt(cgNow.applications)} in 2025-26. Trussell
-        food banks in Scotland gave out 218,838 food parcels in 2025. That is 13% fewer than in 2024
-        and 8% fewer than in 2019. Scotland is the only part of the UK below its 2019 level. Neither
-        measure is perfect: councils ration grants, and some people now use other food aid. But
-        neither shows hardship getting worse over the last two years.
+        Two other indicators of hardship also eased off over the same period.{" "}
+        <Link href="/crisis-grant-scotland">Crisis Grant</Link> applications, the emergency cash
+        councils pay out to people with nothing left for essentials, peaked at{" "}
+        {fmt(cgPeak.applications)} in 2022/23 and came down to {fmt(cgNow.applications)} in
+        2025/26. Trussell food banks in Scotland handed out 218,838 parcels in 2025, which is 13%
+        fewer than in 2024 and 8% fewer than in 2019, making Scotland the only part of the UK below
+        its 2019 total. Neither measure is flawless, since councils ration grants and some people
+        turn to other food aid, but neither points to hardship getting worse over the past two
+        years.
       </P>
 
       <Aside title="Shoplifting was already creeping up before prices rose">
         <p>
-          Between 2013-14 and 2018-19, shoplifting grew by about 900 crimes a year. If that trend had
-          simply carried on, we would expect around 37,400 in 2025-26. The real figure is about
-          16,000 higher.
+          Between 2013/14 and 2018/19, recorded shoplifting was already edging up by around 900
+          crimes a year. If that steady drift had simply carried on, we&apos;d be looking at about
+          37,400 crimes in 2025/26, roughly 16,000 below the real figure.
         </p>
       </Aside>
 
       <H2 id="reporting">Are shops just reporting more?</H2>
 
       <P>
-        Some of the latest rise probably is more reporting. The Scottish Government funds the police
-        Retail Crime Taskforce, which started in April 2025 and works mainly in Edinburgh, Glasgow
-        and Lanarkshire. In the Scottish Grocers&apos; Federation&apos;s yearly survey, the share of shops
-        saying they were unlikely to report shoplifting fell from 48.2% to 10.9%. A Police Scotland
-        inspector said the latest increase is “perhaps not reflective of a huge increase in offences”.
+        Part of the latest jump almost certainly comes from more shops reporting incidents. The
+        Scottish Government funds the police Retail Crime Taskforce, which launched in April 2025
+        and focuses mainly on Edinburgh, Glasgow and Lanarkshire. In the Scottish Grocers&apos;
+        Federation&apos;s annual survey, the share of shops saying they were unlikely to report
+        shoplifting dropped sharply from 48.2% to 10.9%, and a Police Scotland inspector said the
+        latest rise is &ldquo;perhaps not reflective of a huge increase in offences&rdquo;.
       </P>
 
       <P>
-        But reporting cannot explain all of it. Edinburgh and Glasgow were already rising fast in
-        2024-25, before the taskforce began. In 2025-26 the rest of Scotland, outside the taskforce
-        areas, still rose 16%. And North and South Lanarkshire, both taskforce areas, barely changed.
+        Even so, extra reporting can&apos;t explain everything. Edinburgh and Glasgow were already
+        climbing steeply in 2024/25 before the taskforce even started. In 2025/26, the rest of
+        Scotland outside the taskforce areas still rose by 16%, while North and South Lanarkshire,
+        both inside the taskforce patch, barely moved at all.
       </P>
 
       <H2 id="who-is-in-charge">Who is responsible?</H2>
 
       <P>
-        Policing, courts, prisons and criminal law in Scotland are run by the Scottish Parliament and
-        the Scottish Government, not Westminster. The SNP has led the Scottish Government since 2007.
-        The early release schemes, the sentencing rules and police funding in the timeline above are
-        all Scottish decisions. The UK Labour government, elected in July 2024, runs policing in
-        England and Wales only.
+        Policing, courts, prisons and criminal law in Scotland are devolved to the Scottish
+        Parliament and the Scottish Government, not Westminster. The SNP has led the Scottish
+        Government since 2007, so the early release schemes, sentencing rules and police budgets in
+        the timeline above are all Scottish decisions. The UK Labour government, elected in July
+        2024, only runs policing in England and Wales.
       </P>
 
       <P>
-        Labour&apos;s Crime and Policing Act 2026 scraps England and Wales&apos;s £200 rule and creates a new
-        offence of assaulting a shop worker. None of it applies in Scotland, and those parts were
-        not yet in force when we checked. Scotland&apos;s own shop worker protection law dates from 2021.
-        The timing matters too: Scotland&apos;s biggest jumps, in 2022-23 and 2023-24, came before the
-        change of UK government.
+        Labour&apos;s Crime and Policing Act 2026 gets rid of England and Wales&apos;s £200 rule
+        and creates a new offence of assaulting a shop worker, but none of that applies in Scotland
+        and those sections weren&apos;t yet in force when we checked. Scotland already brought in
+        its own shop worker protection law back in 2021. And the timeline matters too:
+        Scotland&apos;s two biggest jumps, in 2022/23 and 2023/24, both happened before the UK
+        government changed hands.
       </P>
 
       <H2 id="verdict">So what is driving it?</H2>
 
-      <P>No single cause fits every fact. Our best reading of the evidence:</P>
+      <P>No single explanation fits every piece of data. Putting it all together, here is what the evidence points to:</P>
 
       <UL>
         <LI>
-          <strong>The cost of living crisis</strong> fits the timing of the biggest jumps, in
-          2022-23 and 2023-24, very closely.
+          <strong>The cost of living crisis</strong> lines up closely with the timing of the two
+          biggest spikes in 2022/23 and 2023/24.
         </LI>
         <LI>
-          <strong>A falling chance of being caught and convicted</strong> fits too. It started
-          before the price rises and carried on through them.
+          <strong>A lower chance of getting caught and convicted</strong> fits as well, and that
+          slide began before food prices took off and carried on right through them.
         </LI>
         <LI>
-          <strong>More reporting</strong> explains part of the latest increase, especially in 2025-26.
+          <strong>More shops reporting crimes</strong> explains part of the latest climb,
+          particularly in 2025/26.
         </LI>
         <LI>
-          <strong>Organised gangs and addiction</strong> are named by police and retailers. No
-          reliable figures split the rise between people stealing to eat, to sell on or to fund a habit.
+          <strong>Organised gangs and addiction</strong> are repeatedly flagged by police and
+          retailers, though there are no reliable numbers splitting the total between people
+          stealing to eat, to sell on or to fund a habit.
         </LI>
       </UL>
 
@@ -764,29 +795,30 @@ export default function Post() {
 
       <UL>
         <LI>
-          They <strong>can</strong> show that recorded shoplifting is at a record high, higher per
-          person than England and Wales, while other theft is falling.
+          They <strong>can</strong> show that recorded shoplifting is at an all time high and now
+          sits above England and Wales per person, while other forms of theft are falling.
         </LI>
         <LI>
-          They <strong>can</strong> show that the rise tracked food price rises closely until 2024,
-          and that far fewer shoplifting crimes now end in a conviction.
+          They <strong>can</strong> show that the surge tracked food price rises closely up to
+          2024, and that far fewer shoplifting crimes now result in a conviction.
         </LI>
         <LI>
-          They <strong>cannot</strong> say why any one person stole. Crime figures count crimes, not
-          reasons.
+          They <strong>can&apos;t</strong> tell you why any individual person stole, because police
+          records count crimes rather than motives.
         </LI>
         <LI>
-          They <strong>cannot</strong> fully separate a real rise from more reporting.
+          They <strong>can&apos;t</strong> cleanly separate a real jump in offences from shops
+          reporting more of what was already happening.
         </LI>
         <LI>
-          Our tests use 11 years and 32 councils. Those are small numbers, so we treat the results
-          as evidence, not proof.
+          Our statistical checks cover 11 years and 32 councils, which are small samples, so we
+          treat the results as solid evidence rather than absolute proof.
         </LI>
       </UL>
 
       <PostCTA
         title="Why food still costs so much"
-        body="Food price rises have slowed, but prices have not come back down. See what happened to the cost of a weekly shop and why."
+        body="Food price rises have slowed, but prices haven't come back down. See what happened to the cost of a weekly shop and why."
         href="/blog/why-food-prices-stay-high-when-inflation-falls"
         cta="Read why food prices stay high"
       />
@@ -796,9 +828,9 @@ export default function Post() {
         <a href="/data/scottish-shoplifting-by-council-2013-2026.csv" download>
           download our council by council table
         </a>{" "}
-        of shoplifting, other theft, break ins, Crisis Grant applications and child poverty from
-        2013-14 to 2025-26. Every figure comes from the official sources listed below. The tests and
-        predictions are our own and are labelled as such.
+        covering shoplifting, other theft, break ins, Crisis Grant applications and child poverty
+        from 2013/14 to 2025/26. Every figure comes straight from the official sources below, and
+        all tests and predictions are our own and clearly labelled.
       </P>
     </Prose>
   );

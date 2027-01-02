@@ -231,19 +231,20 @@ export default function MspExpensesScotlandInvestigation() {
   return (
     <Prose>
       <Lead>
-        Holyrood lists who got paid and what each bill was for. We read all 242,844 lines, from
-        leaflets and hotels to calendars and papers. Every party at Holyrood appears in the file.
+        Unlike Westminster, Holyrood lists who got paid and what each claim was for. We went
+        through all 242,844 expense lines, from Edinburgh flats and hotels to leaflets, calendars
+        and papers, and every party at Holyrood turns up in the file.
       </Lead>
 
       <QuickTake
         items={[
           <>
-            Leaflet money not spent by <strong>31 March</strong> is lost. The{" "}
-            <strong>Scottish Greens</strong> spent <strong>77.8%</strong> of their 2024/25 leaflet
-            budget in March alone.
+            Any leaflet budget left unspent on <strong>31 March</strong> disappears, and the{" "}
+            <strong>Scottish Greens</strong> burned through <strong>77.8%</strong> of their 2024/25
+            leaflet allowance in March alone.
           </>,
           <>
-            Labour&apos;s{" "}
+            Labour MSPs{" "}
             <Link href={msp("regions/central-scotland-and-lothians-west/mark-griffin")}>
               <strong>Mark Griffin</strong>
             </Link>{" "}
@@ -252,24 +253,24 @@ export default function MspExpensesScotlandInvestigation() {
               <strong>Michael Marra</strong>
             </Link>{" "}
             paid{" "}
-            <strong>£19,800</strong> to a firm run by their party&apos;s former boss.
+            <strong>£19,800</strong> to a consultancy run by Scottish Labour&apos;s former General Secretary.
           </>,
           <>
-            Tory{" "}
+            Conservative{" "}
             <Link href={msp("constituencies/aberdeenshire-west")}>
               <strong>Alexander Burnett</strong>
             </Link>{" "}
-            billed <strong>£39,480</strong> for calendars
-            from 2016 to 2024.
+            billed taxpayers <strong>£39,480</strong> for printing and posting calendars between
+            2016 and 2024.
           </>,
           <>
-            MSPs backed double council tax on second homes. Then they billed taxpayers{" "}
-            <strong>£161,374</strong> in council tax for their own Edinburgh flats in 2024/25.
-            Take out £16,442 of next year&apos;s tax paid early, and the bill still{" "}
-            <strong>nearly doubled</strong>.
+            MSPs backed giving councils powers to double council tax on second homes, then billed
+            taxpayers <strong>£161,374</strong> in council tax for their own Edinburgh flats in
+            2024/25 (even stripping out £16,442 of next year&apos;s tax paid early, the bill still{" "}
+            <strong>nearly doubled</strong>).
           </>,
           <>
-            Top claimer in 2024/25: Tory{" "}
+            Highest claiming sitting MSP in 2024/25: Conservative{" "}
             <Link href={msp("constituencies/ettrick-roxburgh-and-berwickshire")}>
               <strong>Rachael Hamilton</strong>
             </Link>{" "}
@@ -292,13 +293,13 @@ export default function MspExpensesScotlandInvestigation() {
         ]}
       >
         <p>
-          <strong>£19,800 to an ex Scottish Labour boss&apos;s firm.</strong> Griffin (£11,400) and
-          Marra (£8,400) paid <strong>Craigview Strategies</strong> £600 a day in 2023 and 2024. Both are regional MSPs: each speaks for a large Holyrood region,
-          not one seat.
+          <strong>£19,800 to a former Scottish Labour boss&apos;s firm.</strong> Regional MSPs Mark
+          Griffin (£11,400) and Michael Marra (£8,400) paid <strong>Craigview Strategies</strong>{" "}
+          £600 a day across 2023 and 2024 for support with parliamentary work.
         </p>
         <p>
-          Companies House shows the firm is run by Brian Roy. He was Scottish Labour&apos;s General
-          Secretary (the party&apos;s top staff job) for five years.
+          Companies House records confirm the firm is run by Brian Roy, who spent five years as
+          Scottish Labour&apos;s General Secretary, the party&apos;s senior staff post.
         </p>
       </CaseCard>
 
@@ -307,15 +308,15 @@ export default function MspExpensesScotlandInvestigation() {
         people={[{ name: "Alexander Burnett", href: msp("constituencies/aberdeenshire-west"), p: "Conservative", place: "Aberdeenshire West" }]}
       >
         <p>
-          <strong>£39,480 on calendars for a rich estate owner.</strong> Tory Alexander Burnett&apos;s
-          entry in the Register of Interests (the public list of MSPs&apos; homes, shares and other
-          jobs) shows a big estate, £2.49 million in property firm shares, a £4.7 million trust, and
-          £30,001 to £40,000 a year as a firm boss.
+          <strong>£39,480 on calendars for a wealthy estate owner.</strong> Conservative MSP
+          Alexander Burnett&apos;s entry in the Register of Interests (the public log of MSPs&apos;
+          property, shares and other jobs) lists a large estate, £2.49 million in property firm
+          shares, a £4.7 million trust and £30,001 to £40,000 a year as a firm boss.
         </p>
         <p>
-          And still, from 2016 to 2024, he billed taxpayers <strong>£39,480</strong> through Hill and
-          Hay Ltd to print and post calendars. £9,545 of it went in December 2024 alone. Two of the
-          December 2018 bills spell it &ldquo;CALANDER&rdquo;.
+          Still, between 2016 and 2024 he billed taxpayers <strong>£39,480</strong> through Hill
+          and Hay Ltd to print and mail calendars. £9,545 went out in December 2024 alone, and two
+          December 2018 bills even spell it &ldquo;CALANDER&rdquo;.
         </p>
       </CaseCard>
 
@@ -328,9 +329,9 @@ export default function MspExpensesScotlandInvestigation() {
         ]}
       >
         <p>
-          Brown billed <strong>£1,230</strong> for an &ldquo;ADVERTISING BANNER AT AYR
-          UNITED&rdquo;. McNair billed <strong>£600</strong> for a &ldquo;New Trackside Banner in
-          name of Marie McNair MSP&rdquo; at Clydebank FC.
+          Siobhian Brown billed <strong>£1,230</strong> for an &ldquo;ADVERTISING BANNER AT AYR
+          UNITED&rdquo;, while Marie McNair claimed <strong>£600</strong> for a &ldquo;New Trackside
+          Banner in name of Marie McNair MSP&rdquo; at Clydebank FC.
         </p>
       </CaseCard>
 
@@ -342,8 +343,8 @@ export default function MspExpensesScotlandInvestigation() {
         lines={[{ what: "28 Nov Arrival 2NTS; Non-refundable Cancellation fee - 27 Nov 2023", amount: "£396.00" }]}
       >
         <p>
-          He cancelled the day before and the fee couldn&apos;t be refunded. So it went on
-          expenses, and the public paid for a room nobody slept in.
+          He cancelled the day before arrival, the room fee wasn&apos;t refundable, and the £396
+          charge went straight onto expenses so taxpayers paid for a room nobody ever slept in.
         </p>
       </Spotlight>
 
@@ -378,8 +379,9 @@ export default function MspExpensesScotlandInvestigation() {
         The 10 MSPs who claimed the most in 2024/25
       </Finding>
       <P>
-        These are the claims MSPs make themselves: Edinburgh flats, offices, travel and leaflets.
-        Staff pay isn&apos;t included. For scale, an MSP&apos;s own pay is £74,507 a year.
+        These totals cover the direct claims MSPs file themselves for Edinburgh flats, local
+        offices, travel and leaflets, leaving out staff wages. For comparison, an MSP&apos;s own
+        salary is £74,507 a year.
       </P>
 
       <ChartFrame
@@ -407,8 +409,9 @@ export default function MspExpensesScotlandInvestigation() {
         The Holyrood Party Tally: every party put on blast
       </Finding>
       <P>
-        Each MSP gets a yearly pot for leaflets, mail and ads. It runs from April to March, and money
-        not spent by 31 March is lost. So a late rush sticks out a mile.
+        Every MSP gets a yearly engagement provision for leaflets, mail and local ads. It runs from
+        April to March, and any cash left unspent on 31 March is lost. So a late March spending rush
+        sticks out a mile.
       </P>
 
       <ChartFrame
@@ -456,9 +459,10 @@ export default function MspExpensesScotlandInvestigation() {
       </ChartFrame>
 
       <P>
-        <strong>All claims together</strong> (not just leaflets), the four Lib Dems top the list at
-        £41,738 per MSP. Island flights for Orkney and Shetland, for MSPs and their staff, push that up. The Greens come second
-        at £35,974, then the Tories, SNP and Labour.
+        <strong>Across all direct claims combined</strong> (not just leaflets), the four Lib Dems
+        come out highest at £41,738 per MSP, largely because of island flights for Orkney and
+        Shetland for both MSPs and their staff. The Greens come second at £35,974, ahead of the
+        Conservatives, the SNP and Labour.
       </P>
 
       <Expand summary="What stands out for each party, plus every party's figures">
@@ -468,10 +472,10 @@ export default function MspExpensesScotlandInvestigation() {
               p: "Greens",
               children: (
                 <>
-                  <strong>Scottish Greens:</strong> Second highest spend at{" "}
-                  <strong>£35,974 per MSP</strong>, ahead of Tories, SNP and Labour. They came first
-                  for leaflets at <strong>£15,412 per MSP</strong>. They spent <strong>77.8%</strong>{" "}
-                  of their year&apos;s leaflet budget in March alone.
+                  <strong>Scottish Greens:</strong> Second highest overall spend at{" "}
+                  <strong>£35,974 per MSP</strong>, ahead of the Tories, SNP and Labour, and first by
+                  a clear distance on leaflets at <strong>£15,412 per MSP</strong>, with{" "}
+                  <strong>77.8%</strong> of their yearly leaflet spend landing in March alone.
                 </>
               ),
             },
@@ -479,9 +483,10 @@ export default function MspExpensesScotlandInvestigation() {
               p: "Conservative",
               children: (
                 <>
-                  <strong>Scottish Conservatives:</strong> First for Edinburgh flats and hotels at{" "}
-                  <strong>£9,438 per MSP</strong> (£51,968 in council tax). Their MSPs and staff also
-                  drove <strong>190,128 car miles</strong> (£84,308) in one year.
+                  <strong>Scottish Conservatives:</strong> Highest spend on Edinburgh flats and
+                  hotels at <strong>£9,438 per MSP</strong> (£51,968 in council tax), alongside{" "}
+                  <strong>190,128 car miles</strong> (£84,308) claimed by MSPs and staff in a single
+                  year.
                 </>
               ),
             },
@@ -489,9 +494,10 @@ export default function MspExpensesScotlandInvestigation() {
               p: "SNP",
               children: (
                 <>
-                  <strong>SNP:</strong> Claimed <strong>£2.19 million</strong> across 62 MSPs,
-                  including <strong>£87,890</strong> in Edinburgh second home council tax after backing
-                  double tax, plus <strong>174,045 car miles</strong> (£77,888) driven by MSPs and staff.
+                  <strong>SNP:</strong> Billed <strong>£2.19 million</strong> across 62 MSPs,
+                  including <strong>£87,890</strong> in Edinburgh second home council tax after
+                  backing double rates, plus <strong>174,045 car miles</strong> (£77,888) driven by
+                  MSPs and staff.
                 </>
               ),
             },
@@ -499,9 +505,9 @@ export default function MspExpensesScotlandInvestigation() {
               p: "Labour",
               children: (
                 <>
-                  <strong>Scottish Labour:</strong> Lowest spend at £31,906 per MSP. They still
-                  spent <strong>46.3%</strong> of their leaflet budget in March and paid{" "}
-                  <strong>£19,800</strong> to an ex Scottish Labour boss&apos;s firm.
+                  <strong>Scottish Labour:</strong> Lowest overall spend per MSP at £31,906, though
+                  they still pushed <strong>46.3%</strong> of their leaflet budget through in March
+                  and paid <strong>£19,800</strong> to an ex Scottish Labour boss&apos;s firm.
                 </>
               ),
             },
@@ -509,9 +515,9 @@ export default function MspExpensesScotlandInvestigation() {
               p: "Lib Dem",
               children: (
                 <>
-                  <strong>Scottish Liberal Democrats:</strong> Top raw spend (£41,738 across four
-                  MSPs), pushed up by £34,309 in island flights for Orkney and Shetland. That
-                  includes £3,775 of flights for their staff.
+                  <strong>Scottish Liberal Democrats:</strong> Highest raw average (£41,738 across
+                  four MSPs), pushed up by £34,309 in Orkney and Shetland island flights, including
+                  £3,775 for staff travel.
                 </>
               ),
             },
@@ -544,10 +550,9 @@ export default function MspExpensesScotlandInvestigation() {
         77.8% March blitz
       </Finding>
       <P>
-        From May 2021 to June 2025, just seven Green MSPs billed taxpayers <strong>£852,287</strong>{" "}
-        (not counting staff pay). £286,756 went on leaflets, mail and ads, alongside 37,274 car
-        miles and £100,949 on hotels. Their hotels alone cost more than an MSP&apos;s £74,507
-        yearly pay.
+        Between May 2021 and June 2025, seven Green MSPs billed taxpayers <strong>£852,287</strong>{" "}
+        before staff pay. That covered £286,756 on leaflets, mail and ads, 37,274 car miles and
+        £100,949 on hotels. Their hotels alone cost more than an MSP&apos;s £74,507 annual pay.
       </P>
 
       <BigStat
@@ -567,11 +572,11 @@ export default function MspExpensesScotlandInvestigation() {
         ]}
       >
         <p>
-          Two £1,500 sessions to help a minister talk better, billed as
-          &ldquo;training&rdquo;.
+          Two £1,500 one to one speaking sessions for a sitting government minister, put through on
+          expenses as &ldquo;training&rdquo;.
         </p>
         <p>
-          In May 2025 she also billed <strong>£1,764</strong> for &ldquo;International Biodiversity
+          In May 2025 she also claimed <strong>£1,764</strong> for &ldquo;International Biodiversity
           Day 2025 - Catering and Audio Visual Costs&rdquo;.
         </p>
       </Spotlight>
@@ -587,7 +592,7 @@ export default function MspExpensesScotlandInvestigation() {
           { meta: "15 Dec 2022", what: "Replacing floor in new regional office", amount: "£1,411.20" },
         ]}
       >
-        <p>Nearly £7,000 of public money to get one office looking nice.</p>
+        <p>Almost £7,000 of public money spent kitting out and decorating a single regional office.</p>
       </Spotlight>
 
       <P>
@@ -641,11 +646,11 @@ export default function MspExpensesScotlandInvestigation() {
         MSPs backed double council tax on second homes, then sent you the bill (+99%)
       </Finding>
       <P>
-        In April 2024, councils started charging double council tax on second homes, using new
-        Holyrood powers. Once it kicked in, the bill for MSPs&apos; Edinburgh flats nearly
-        doubled. SNP minister{" "}
-        <Link href={msp("constituencies/argyll-and-bute")}>Jenni Minto</Link>&apos;s claims even
-        name it: £1,696 for a &ldquo;Second Home levy&rdquo;.
+        In April 2024, councils began charging double council tax on second homes using new powers
+        voted through at Holyrood. Once the charge landed, taxpayers&apos; council tax bill for
+        MSPs&apos; Edinburgh flats nearly doubled, with SNP minister{" "}
+        <Link href={msp("constituencies/argyll-and-bute")}>Jenni Minto</Link>&apos;s claim even
+        spelling it out as £1,696 for a &ldquo;Second Home levy&rdquo;.
       </P>
 
       <Tiles
@@ -679,12 +684,10 @@ export default function MspExpensesScotlandInvestigation() {
         The £127,627 paper bill (and Lorna Slater&apos;s double £144 claim)
       </Finding>
       <P>
-        Holyrood already pays for a free library and daily press clips. But from May 2021 to June
-        2025, MSPs still billed taxpayers <strong>£127,627</strong> for papers and mags (£35,987 in
-        2024/25).
-      </P>
-      <P>
-        Lorna Slater&apos;s papers cost £3,430 over four years. But look at July 2021:
+        Holyrood already pays for a free library and daily press clips, yet from May 2021 to June
+        2025 MSPs still billed taxpayers <strong>£127,627</strong> for papers and mags (£35,987 in
+        2024/25). Lorna Slater&apos;s papers came to £3,430 over four years, including two July 2021
+        lines that jump straight off the page:
       </P>
 
       <Receipt
@@ -727,9 +730,9 @@ export default function MspExpensesScotlandInvestigation() {
         Edinburgh flats and £10k hotels 35 to 50 miles away
       </Finding>
       <P>
-        Plenty of people travel from Glasgow, Paisley and East Kilbride to Edinburgh every day and
-        pay for it themselves. At Holyrood, MSPs from the very same towns get big flat and hotel
-        bills paid by taxpayers.
+        Thousands of ordinary commuters travel between Glasgow, Paisley, East Kilbride and Edinburgh
+        every working week out of their own pocket, yet MSPs representing the very same towns run
+        up sizeable flat and hotel bills on expenses.
       </P>
       <ChartFrame
         kicker="2024/25 · Edinburgh flats, hotels and meals"
@@ -755,10 +758,10 @@ export default function MspExpensesScotlandInvestigation() {
         19 landlords and 15 MSPs with council jobs in 2026
       </Finding>
       <P>
-        66 new MSPs arrived after the May 2026 election. Their claims aren&apos;t out yet, but their
-        2026 Register of Interests entries are. <strong>26 of the 129 MSPs</strong> list property
-        they own. And <strong>19 MSPs</strong> make money from letting: flats, houses, holiday lets,
-        shops, land, a caravan, or a letting firm.
+        The 66 newly elected MSPs from May 2026 don&apos;t have published expense claims yet, though
+        their 2026 Register of Interests entries are already online. Across all 129 MSPs,{" "}
+        <strong>26</strong> declare property they own and <strong>19</strong> earn rental income
+        from flats, houses, holiday lets, commercial units, land, a caravan or a letting business.
       </P>
 
       <PartyList
@@ -816,8 +819,9 @@ export default function MspExpensesScotlandInvestigation() {
       />
 
       <P>
-        And <strong>15 sitting MSPs</strong> still list an active local councillor job with no
-        quit date. So they draw £25,001 to £30,000 in council pay on top of £74,507+ as an MSP.
+        On top of that, <strong>15 sitting MSPs</strong> still list an active local councillor role
+        with no end date, allowing them to draw £25,001 to £30,000 in council pay alongside their
+        £74,507+ Holyrood salary.
       </P>
 
       <div className="not-prose flex flex-wrap gap-2">
@@ -852,25 +856,24 @@ export default function MspExpensesScotlandInvestigation() {
 
       <Aside title="How we checked every number">
         <p>
-          <strong>242,844 lines:</strong> every MSP expense line Holyrood has published, for all
-          MSPs past and present, April 2016 to June 2025.
+          <strong>242,844 lines:</strong> every MSP expense line Holyrood has published for all
+          MSPs past and present, from April 2016 to June 2025.
         </p>
         <p>
-          <strong>50,067 receipts:</strong> the part of that file for MSPs sitting now, May 2021 to
-          June 2025. These are in our search tool. Of today&apos;s 129 MSPs, 63 sat before May 2026
-          and have past claims.
+          <strong>50,067 receipts:</strong> the part covering MSPs sitting now, from May 2021 to
+          June 2025, all searchable in our receipt finder. Of today&apos;s 129 MSPs, 63 sat before
+          May 2026 and have past claims on file.
         </p>
         <p>
-          Holyrood&apos;s full 2024/25 bill for MSPs was £27.45 million. Most of it (£22.57 million)
-          was staff pay. This page covers the £4.58 million that shows up as individual claims in
-          the published files. The last £0.30 million of the official total is costs the
-          Parliament reports only as totals, with no claim lines behind them.
+          Holyrood&apos;s full 2024/25 spend on MSPs was £27.45 million, with £22.57 million going
+          on staff pay. This page covers the £4.58 million published as claim lines, while the last
+          £0.30 million is costs Holyrood prints only as totals with no claim lines behind them.
         </p>
       </Aside>
 
       <PostCTA
         title="Search 50,067 receipts from today's MSPs"
-        body="Covers May 2021 to June 2025. Type your postcode to find your MSPs and MP, or search any bill."
+        body="Covers May 2021 to June 2025. Enter your postcode to look up your MSPs and MP, or search every claim line."
         href="/mp-expenses-scotland/search?who=msp"
         cta="Open the MSP Receipt Finder"
       />

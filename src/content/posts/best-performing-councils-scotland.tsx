@@ -321,11 +321,16 @@ export default function Post() {
   return (
     <Prose>
       <Lead>
-        The best council in Scotland is East Renfrewshire, on our 2026 ranking of all 32 Scottish councils built from {headlineMeasureCount} official figures. It is number one for services and results and stayed first in all ten extra checks. East Lothian is second. Edinburgh is third.
+        On our 2026 ranking of all 32 Scottish councils, built from {headlineMeasureCount} official
+        figures, East Renfrewshire comes out on top. It finishes first for services and results and
+        stayed number one in all ten extra checks. East Lothian is second and Edinburgh is third.
       </Lead>
 
       <P>
-        But there is no single meaning of &quot;best&quot;. Shetland&apos;s residents rate their council highest. North Ayrshire is best for how the council is run and comes first in our separate council landlord list. Inverclyde jumps from 12th to third when it is compared with councils facing similar problems.
+        That being said, there isn&apos;t just one way to define the &quot;best&quot; council.
+        Shetland&apos;s residents rate their council higher than anywhere else in Scotland. North
+        Ayrshire finishes first for how it&apos;s run and tops our separate council landlord table.
+        And Inverclyde jumps from 12th to third when set against councils facing similar pressures.
       </P>
 
       <H2 id="answer">Best council in Scotland: the answer in four numbers</H2>
@@ -347,7 +352,10 @@ export default function Post() {
 
       <Aside title="What first place really means">
         <p>
-          East Renfrewshire did best across the official figures we checked. This is not a government award. It does not mean every service is excellent. And 68.6 is a comparison score, not 68.6% of perfect.
+          East Renfrewshire came out strongest across the official figures we checked, nothing
+          more and nothing less. This isn&apos;t a government award, it doesn&apos;t mean every
+          single local service is spotless, and 68.6 is a comparison score rather than 68.6% of
+          perfection.
         </p>
       </Aside>
 
@@ -355,10 +363,14 @@ export default function Post() {
 
       <H2 id="winner">Why East Renfrewshire comes first</H2>
       <P>
-        It does well across the board. East Renfrewshire is first for services and results. It is fourth for what residents said, second for value for money and fourth for the council&apos;s own emissions. Its weak spot is how the council is run, where it ranks only 24th.
+        It puts up strong numbers almost everywhere. East Renfrewshire is first for services and
+        results, fourth for what residents said, second for value for money and fourth for its own
+        emissions. Its one glaring weak spot is how the council is run, where it sits 24th.
       </P>
       <P>
-        That weak spot matters. Hiding it would turn a useful finding into an advert. East Renfrewshire&apos;s lead is big enough to survive it. But 24th place still tells residents where to start asking questions.
+        That weak spot is worth calling out. Glossing over it would turn an honest ranking into a
+        PR piece. East Renfrewshire&apos;s lead elsewhere is big enough to carry it, yet sitting
+        24th for council management tells residents right where to start asking questions.
       </P>
 
       <div className="not-prose my-8 rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)] p-5 sm:p-7">
@@ -392,25 +404,34 @@ export default function Post() {
 
       <H2 id="uncertainty">Does East Renfrewshire still win if we change the rules?</H2>
       <P>
-        No ranking is perfect. We had to decide how much each part should count and how to turn very different figures into one score. So we changed those choices {robustnessRunCount.toLocaleString("en-GB")} sensible ways and ran the ranking again.
+        No ranking is ever going to be flawless. You have to choose how much weight to give each
+        part and how to combine very different numbers into one score. So we tweaked those choices{" "}
+        {robustnessRunCount.toLocaleString("en-GB")} sensible ways and ran the ranking again.
       </P>
 
       <RankUncertainty />
 
       <P>
-        East Renfrewshire has the strongest claim to first place. The next four are more of a leading pack. South Ayrshire is fifth in our main list, but usually finished third and made the top five in 93.0% of the reruns. East Lothian made the top five in 91.5%.
+        East Renfrewshire has the clearest claim to number one, while the next four act more like a
+        tight pack. South Ayrshire is fifth on our main table, yet it usually finished third and
+        made the top five in 93.0% of reruns. East Lothian made the top five 91.5% of the time.
       </P>
 
       <H2 id="all-councils">Scottish council rankings: all 32 councils</H2>
       <P>
-        Choose what you want to see: all councils, councils facing similar conditions, or what residents said. Search for your council or open its full page. The usual rank range is more honest than pretending one exact place tells the whole story.
+        Switch between all councils, councils facing similar conditions, or what residents told
+        surveyors. Search for your council or open its full page. The usual rank range is far more
+        honest than pretending one exact place tells the whole story.
       </P>
 
       <CouncilPerformanceTable />
 
       <H2 id="cities">How Glasgow, Edinburgh, Aberdeen and Dundee compare</H2>
       <P>
-        Edinburgh is the only one of Scotland&apos;s four big cities in the top ten. Aberdeen is {ordinal(aberdeen.overallRank)}, Glasgow {ordinal(glasgow.overallRank)} and Dundee {dundee.overallRank === 32 ? "last" : ordinal(dundee.overallRank)}. The like for like column compares each city with councils facing similar conditions, so it is worth reading beside the main rank.
+        Edinburgh is the only one of Scotland&apos;s four big cities in the top ten. Aberdeen sits{" "}
+        {ordinal(aberdeen.overallRank)}, Glasgow {ordinal(glasgow.overallRank)} and Dundee{" "}
+        {dundee.overallRank === 32 ? "last" : ordinal(dundee.overallRank)}. The like for like
+        column compares each city with councils in similar shoes, so read it next to the main rank.
       </P>
 
       <GuideTable
@@ -440,32 +461,50 @@ export default function Post() {
 
       <H2 id="different-winners">There is more than one kind of good council</H2>
       <P>
-        Services and results count most in our main score. What residents and service users said comes next. We also count how the council is run, value for money and its own emissions. Looking at each part stops one final rank from hiding the real story.
+        Services and results carry the biggest weight in our main score, followed by what residents
+        and service users said. Council management, value for money and emissions make up the rest.
+        Breaking it out like this stops one headline rank from hiding what a council gets right or
+        wrong.
       </P>
 
       <PillarWinners />
 
       <P>
-        East Lothian wins twice: it is first for value for money and council emissions. North Ayrshire&apos;s result is just as striking. It comes first for how the council is run. That covers its staff, paying bills, planning decisions, public buildings and keeping spending close to budget. It does not reward the area for being richer.
+        East Lothian wins two areas, finishing first for value for money and council emissions.
+        North Ayrshire stands out just as much. It comes first for how the council is run, covering
+        its staff, paying bills, planning speed, council buildings and keeping close to budget.
+        That part doesn&apos;t hand out extra points just for serving a richer area.
       </P>
 
       <H2 id="peer-groups">Who does well against councils like them?</H2>
       <P>
-        Councils do not all face the same job. The like for like list compares each one with an official group facing similar poverty levels, population and rural challenges. East Renfrewshire and East Lothian stay first and second. Inverclyde jumps from 12th to third.
+        Councils don&apos;t all start from the same place. The like for like list puts each council
+        next to an official peer group with similar poverty, population and rural pressures. East
+        Renfrewshire and East Lothian stay first and second, while Inverclyde climbs from 12th to
+        third.
       </P>
 
       <PeerMovements />
 
       <P>
-        This is where easy assumptions fall apart. West Dunbartonshire and North Ayrshire also jump up the list. Perth and Kinross falls from sixth to 21st. East Dunbartonshire falls from fourth to 12th. The like for like list is not the one &quot;true&quot; answer. It shows how much the choice of comparison matters.
+        This is where lazy assumptions fall apart. West Dunbartonshire and North Ayrshire both jump
+        sharply, while Perth and Kinross drops from sixth to 21st and East Dunbartonshire slips
+        from fourth to 12th. The like for like list isn&apos;t the single &quot;true&quot; answer
+        either. It simply shows how much your choice of comparison changes the order.
       </P>
 
-      <H2 id="residents">Residents do not always agree with the figures</H2>
+      <H2 id="residents">Residents don&apos;t always agree with the figures</H2>
       <P>
-        Shetland comes first for what residents said in our main score. It also wins the separate five question survey list. Its average is 52.1% across questions about good services, value for money, action, influence and respectful treatment. Perth and Kinross is second at 45.5%.
+        Shetland finishes first for resident views in our main score. It also wins the separate
+        five question survey table with a 52.1% average across good services, value for money,
+        taking action, local influence and being treated with respect. Perth and Kinross is second
+        on 45.5%.
       </P>
       <P>
-        East Renfrewshire is only eighth in that survey list, even though it wins overall. The two lists only partly match. Official figures miss things people feel every day, such as trust, tone and how easy it is to get help. And with only a few hundred answers in each area, small gaps may be down to chance.
+        East Renfrewshire only lands eighth in that resident survey, even though it wins overall.
+        The two lists only line up partway. Official stats miss things people feel day to day, like
+        trust, tone and how easy it is to get help. And with just a few hundred replies in each
+        area, tiny gaps can easily come down to chance.
       </P>
 
       <div className="not-prose my-8 grid gap-3 sm:grid-cols-3">
@@ -483,18 +522,26 @@ export default function Post() {
         ))}
       </div>
 
-      <Aside title="Do not make too much of tiny survey gaps">
+      <Aside title="Don't make too much of tiny survey gaps">
         <p>
-          Between roughly 200 and 870 people answered in each council area. A one or two point gap may be chance. We show the published figures and the number of people who answered. We do not pretend every tiny gap is real.
+          Between roughly 200 and 870 people answered in each council area, so a one or two point
+          gap can easily be down to sampling noise. We publish the official numbers alongside how
+          many people took part, rather than pretending every tiny gap means something.
         </p>
       </Aside>
 
       <H2 id="surprises">The result that needs its own investigation</H2>
       <P>
-        North Ayrshire is first for how the council is run. It is also first among the 26 councils that still own enough homes to compare fairly. Yet only 87% of surveyed residents said their neighbourhood was a good place to live, the lowest figure in Scotland. And 33% reported loneliness, the highest.
+        North Ayrshire is first for how the council is run. It&apos;s also first among the 26
+        councils that still own enough homes to compare fairly. Yet only 87% of surveyed residents
+        called their neighbourhood a good place to live, the lowest score in Scotland, and 33%
+        reported loneliness, the highest.
       </P>
       <P>
-        Both things can be true. A council can run parts of its own operation well while people in the area still struggle. Poverty, housing, health, transport, national policy and decades of lost jobs all shape daily life. Any honest &quot;best council&quot; story has to show both sides.
+        Both things can be true at once. A council can run its own side well while local people
+        still struggle. Poverty, housing, health, transport, national policy and decades of lost
+        jobs all shape daily life. Any honest &quot;best council&quot; piece has to show both
+        sides.
       </P>
 
       <div className="not-prose my-8 rounded-[var(--r-m)] border-l-[5px] border-l-[var(--action)] bg-[var(--surface-2)] p-5 sm:p-7">
@@ -514,28 +561,41 @@ export default function Post() {
         </div>
       </div>
 
-      <H2 id="not-in-score">What we did not use to judge councils</H2>
+      <H2 id="not-in-score">What we left out of the score</H2>
       <P>
-        Child poverty, crime, drug deaths, life expectancy, loneliness, housing, budget gaps and Crisis Grant decisions all matter. But they do not all show what the council itself did. Putting them into the score would reward councils simply for serving richer or healthier areas.
+        Child poverty, crime, drug deaths, life expectancy, loneliness, housing, budget gaps and
+        Crisis Grant decisions all matter massively, but they don&apos;t all reflect what the
+        council itself did. Folding them into the score would just hand out bonus points to
+        councils that happen to cover richer or healthier areas.
       </P>
       <UL>
-        <LI><strong>Poverty and health</strong> are shown beside the result as facts about the area. They do not add or remove points.</LI>
-        <LI><strong>Budget gaps</strong> are kept out because councils count and close them in different ways.</LI>
-        <LI><strong>Crisis Grant award rates</strong> stay separate because national figures do not show who applied or why each claim was refused.</LI>
-        <LI><strong>Watchdog finding counts</strong> are kept out because councils are checked at different times and in different depth.</LI>
-        <LI><strong>Council landlord results</strong> have their own 26-council table because six councils do not own comparable housing stock.</LI>
+        <LI><strong>Poverty and health</strong> sit beside the score as background on the area, without adding or taking away points.</LI>
+        <LI><strong>Budget gaps</strong> stay out because different councils count and plug them in different ways.</LI>
+        <LI><strong>Crisis Grant award rates</strong> stay separate because national tables don&apos;t show who applied or why individual claims were turned down.</LI>
+        <LI><strong>Watchdog finding counts</strong> stay out because councils are inspected on different schedules and in different depth.</LI>
+        <LI><strong>Council landlord results</strong> sit in their own 26 council table because six authorities don&apos;t own comparable housing stock.</LI>
       </UL>
 
       <P>
-        This also protects councils serving harder places. Dundee comes last in our main ranking. That does not mean Dundee is Scotland&apos;s worst place to live. It does not mean the council caused the city&apos;s poverty or health problems. It means Dundee had the weakest overall result in the latest council figures we could compare fairly.
+        Keeping those facts outside also protects councils working in harder areas. Dundee comes
+        last in our main ranking. That doesn&apos;t mean Dundee is Scotland&apos;s worst place to
+        live, and it doesn&apos;t mean the council caused the city&apos;s poverty or health
+        issues. It just means Dundee had the weakest overall score on the latest council figures
+        we could compare fairly.
       </P>
       <P>
-        The area figures we kept out of the score are on every <Link href="/councils">council profile</Link>. For the wider story, see <Link href="/poverty-in-scotland">poverty in Scotland</Link> and the <Link href="/causes-of-poverty">causes of poverty</Link>.
+        All the local context we kept outside the score is right there on every{" "}
+        <Link href="/councils">council profile</Link>. For the bigger national picture, see{" "}
+        <Link href="/poverty-in-scotland">poverty in Scotland</Link> and the{" "}
+        <Link href="/causes-of-poverty">causes of poverty</Link>.
       </P>
 
       <H2 id="method">How we worked it out</H2>
       <P>
-        The official council data published in July 2026 has 109 measures. We used the {headlineMeasureCount} that can fairly compare performance across councils. We put similar figures into {evidenceFamilyCount} topics, then used those topics to build the five parts of the score. This stops schools or surveys taking over simply because more figures are published about them.
+        The official council data from July 2026 has 109 measures, and we used the{" "}
+        {headlineMeasureCount} that fairly compare all 32 councils. We grouped related figures into{" "}
+        {evidenceFamilyCount} topics before building the five parts of the score. That stops
+        schools or surveys taking over just because more figures get published on them.
       </P>
 
       <div className="not-prose my-8 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]">
@@ -560,17 +620,24 @@ export default function Post() {
 
       <H3>Costs never win on their own</H3>
       <P>
-        We matched every cost with a result. Cheap bin collection with poor recycling does not count as good value. Great results bought at a very high price do not either. Value for money is only 10% of the final score. Remote areas and different local needs can push costs up.
+        Every cost figure is paired with a result. Cheap bin collections with poor recycling
+        don&apos;t count as good value, and strong results at a sky high price don&apos;t either.
+        Value for money is just 10% of the score, since remote areas and local needs can push
+        costs up.
       </P>
 
-      <H3>Missing data is not failure</H3>
+      <H3>Missing data isn&apos;t treated as failure</H3>
       <P>
-        If the official source had no figure, we gave the council the middle score of 50, not zero. We also show how much data was available. East Renfrewshire had 98.2%. A total of 24 councils had every figure. Moray had the least, at 93.0%.
+        When an official source had a gap, we gave that council the middle score of 50 rather than
+        zero. We also show how much data each council had: East Renfrewshire had 98.2%, 24
+        councils had every single figure, and Moray had the fewest at 93.0%.
       </P>
 
       <H3>We show the year for every figure</H3>
       <P>
-        Most figures are for 2024/25. The latest adult care and road figures are for 2025/26. Some satisfaction figures combine more than one year of survey answers. The download shows the date beside every number.
+        Most numbers cover 2024/25, while the latest adult care and road figures cover 2025/26.
+        Some resident survey scores combine more than one year. The download puts the exact year
+        right next to each number.
       </P>
 
       <details className="not-prose my-8 overflow-hidden rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]">
@@ -591,47 +658,67 @@ export default function Post() {
         </div>
       </details>
 
-      <Aside title="Why no secret formula">
+      <Aside title="Why there's no secret formula">
         <p>
-          It would be easy to rig a ranking by changing the rules after seeing the winner. We published every rule, every weight, what we left out and what we did when a figure was missing. You can disagree with our choices without having to guess what they were.
+          It would be dead easy to rig a league table by tweaking the rules after seeing who came
+          out on top. So we&apos;ve published every rule, every weighting, everything we left out
+          and how we handled missing numbers. You can disagree with our choices in the open without
+          having to guess what we did behind the scenes.
         </p>
       </Aside>
 
       <H2 id="download">Check every number</H2>
       <P>
-        We have published far more than the final list. You can download every score, every official figure, its year, the source files and the result of all 10,000 reruns. Journalists can also download the poverty, crime, housing, budget and Crisis Grant figures that we kept out of the score.
+        We&apos;ve put out far more than just the headline table. You can download every score,
+        every official figure, its year, the source files and all 10,000 reruns. Journalists and
+        researchers can also grab the poverty, crime, housing, budget and Crisis Grant numbers we
+        kept outside the ranking.
       </P>
 
       <DownloadGrid />
 
       <P>
-        Most council service figures come from the Improvement Service. What residents said comes from the Scottish Household Survey. Housing, crime, poverty, drug deaths and Crisis Grant figures keep their own official sources, all linked below.
+        Most council service figures come from the Improvement Service, while resident views come
+        from the Scottish Household Survey. Housing, crime, poverty, drug deaths and Crisis Grant
+        numbers all keep their own official sources, linked at the bottom of the page.
       </P>
 
       <Aside title="For teachers and pupils">
         <p>
-          Because every rule and weight is published, this ranking works well for practising how to judge a source: who made it, what it counts, what it leaves out and how much the result moves when the rules change. The <Link href="/modern-studies">Modern Studies resources</Link> page links it with the rest of the site&apos;s evidence.
+          Because every rule and weight is out in the open, this ranking is handy for practising
+          how to test a source: who built it, what it counts, what it leaves out and how far the
+          order moves when you change the rules. The{" "}
+          <Link href="/modern-studies">Modern Studies resources</Link> page ties it in with the
+          rest of the site&apos;s evidence.
         </p>
       </Aside>
 
       <H2 id="questions">What councils now need to answer</H2>
       <P>
-        The list matters only if it leads to answers. Councils near the top should explain what they are doing better, not just celebrate. Councils near the bottom should say what they can fix and what they cannot control.
+        A league table only matters if it leads to proper answers. Councils near the top should
+        spell out what they&apos;re doing right instead of just celebrating. Councils near the
+        bottom should be straight about what they can fix and what sits outside their control.
       </P>
       <UL>
         <LI>Why is East Renfrewshire first for services and results but only 24th for how the council is run?</LI>
         <LI>What is Inverclyde doing that lifts it to third against similar councils?</LI>
         <LI>Why does North Ayrshire run its council and housing so well while getting Scotland&apos;s weakest neighbourhood rating?</LI>
         <LI>Why do Shetland&apos;s residents rate their council highest when it ranks 29th for value and last for council emissions?</LI>
-        <LI>Which services place Dundee at the bottom, and what changed after the latest reporting period?</LI>
+        <LI>Which services place Dundee at the bottom, and what has changed since the latest reporting period?</LI>
       </UL>
 
       <P>
-        You can put these questions to the people who answer for your council. Find them with <Link href="/who-is-my-local-councillor-by-postcode">who is my local councillor by postcode</Link>, or ask your MSP through <Link href="/who-is-my-msp">who is my MSP</Link>.
+        You can put those questions directly to the people elected to run your council. Look them
+        up with{" "}
+        <Link href="/who-is-my-local-councillor-by-postcode">who is my local councillor by postcode</Link>
+        , or contact your MSP via <Link href="/who-is-my-msp">who is my MSP</Link>.
       </P>
 
       <P>
-        Scotland Counted will publish any serious council response beside these findings. We will correct any number that does not match the official source. We may add new figures next time, but we will not quietly change the rules to get a neater headline.
+        Scotland Counted will publish any serious council response right beside these findings, and
+        we&apos;ll fix any number that doesn&apos;t match the official source. We may add fresh
+        figures next time round, but we won&apos;t quietly fiddle with the rules to chase a tidier
+        headline.
       </P>
 
       <PostCTA

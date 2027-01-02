@@ -107,20 +107,20 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         items={[
           <>
             Western Isles MP <Link href={CRICHTON.href}>Torcuil Crichton</Link> put{" "}
-            <strong>16 coaching bills</strong> on expenses: <strong>£2,400</strong> in eight
-            months.
+            <strong>16 coaching bills</strong> on expenses, coming to <strong>£2,400</strong> in
+            eight months.
           </>,
           <>
-            The coach used to work at <strong>IPSA</strong>, the very office that pays MPs&apos;
-            expenses.
+            The coach used to work at <strong>IPSA</strong>, the very body that signs off and pays
+            MPs&apos; expenses.
           </>,
           <>
-            <strong>12 MPs</strong> across the UK billed IPSA <strong>£16,800</strong> for her new firm. He is
-            the <strong>only Scottish MP</strong> on the list, and sent in more bills than anyone
-            else.
+            Across the UK, <strong>12 MPs</strong> billed IPSA <strong>£16,800</strong> for her new
+            firm, and Crichton is the <strong>only Scottish MP</strong> on the list with more bills
+            than anyone else.
           </>,
           <>
-            Every penny was waved through. <strong>£0</strong> was refused or paid back.
+            Every penny went straight through, with <strong>£0</strong> refused or paid back.
           </>,
         ]}
       />
@@ -137,8 +137,9 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         ]}
       >
         <p>
-          <strong>£875</strong> was for coaching the MP himself. The other <strong>£1,525</strong>{" "}
-          was for his staff. Six of those bills went in on the exact same Tuesday.
+          <strong>£875</strong> went on coaching the MP himself and the other{" "}
+          <strong>£1,525</strong> was for his staff, with six of those bills going in on the exact
+          same Tuesday.
         </p>
       </Spotlight>
 
@@ -147,22 +148,23 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         Six bills in one day, then £175 a session
       </Finding>
       <P>
-        Most people in the Western Isles pay for their own night classes or courses. Not at
-        Westminster.
+        Most people in the Western Isles have to pay out of their own pocket for night classes or
+        career courses, but Westminster works a bit differently.
       </P>
       <P>
         On <strong>21 October 2025</strong>, Labour MP{" "}
-        <Link href={CRICHTON.href}>Torcuil Crichton</Link>&apos;s office sent in six bills to Lara
-        Lloyd Coaching on the same day. Every one was £125, all logged as staff training.
+        <Link href={CRICHTON.href}>Torcuil Crichton</Link>&apos;s office put through six separate
+        bills to Lara Lloyd Coaching on the same day, each one for £125 and logged under staff
+        training.
       </P>
       <P>
-        Seven days later, the personal coaching started. Five bills for &ldquo;Training - MP&rdquo;
-        landed between October 2025 and June 2026, each for £175 on the nose.
+        A week later, the personal coaching kicked off. Five bills marked &ldquo;Training - MP&rdquo;
+        landed between October 2025 and June 2026, every one of them for £175 on the nose.
       </P>
       <P>
-        Check the coach&apos;s own website and the maths jumps straight out. She sells{" "}
-        <strong>six one hour sessions for £1,050</strong>, mostly online. Split £1,050 by six and
-        you get £175 a pop.
+        If you look at the coach&apos;s own website, the maths is obvious right away: she sells{" "}
+        <strong>six one hour sessions for £1,050</strong>, mostly online, which splits straight
+        down to £175 a session.
       </P>
 
       <Tiles
@@ -174,9 +176,10 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
       />
 
       <P>
-        That wasn&apos;t even the start of his training spend. Before Lara Lloyd Coaching, taxpayers
-        had already paid <strong>£1,500</strong> to HIVE SUPPORT LTD (four bills of £375) and{" "}
-        <strong>£300</strong> to ELECTED TECHNOLOGIES. All of it went down as staff training.
+        That wasn&apos;t even the start of his training spend. Before Lara Lloyd Coaching appeared
+        on the books, taxpayers had already covered <strong>£1,500</strong> to HIVE SUPPORT LTD
+        across four £375 bills, plus another <strong>£300</strong> to ELECTED TECHNOLOGIES, all
+        filed as staff training.
       </P>
 
       <Expand summary="See the proof: all 16 IPSA lines, word for word">
@@ -194,12 +197,13 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         12 MPs, £16,800, and he is the only Scot
       </Finding>
       <P>
-        We ran the firm&apos;s name through every claim from all 650 UK MPs since 2022.
+        We ran the firm&apos;s name through every claim filed by all 650 UK MPs since 2022 to see
+        how widely it was being used.
       </P>
       <P>
-        It popped up <strong>44 times</strong> across <strong>12 MPs</strong> in under ten months,
-        totalling <strong>£16,800</strong>. Crichton was the only Scottish MP on the list, and he
-        filed more than a third of the bills on his own.
+        It came up <strong>44 times</strong> across <strong>12 MPs</strong> in under ten months,
+        adding up to <strong>£16,800</strong>. Crichton was the only Scottish MP on the list, and
+        he sent in more than a third of all the bills himself.
       </P>
 
       <ChartFrame
@@ -230,14 +234,15 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
       </ChartFrame>
 
       <P>
-        MPs filed the exact same coach under different labels. One called it &ldquo;Professional &amp;
-        consultancy&rdquo;. Another logged &ldquo;session 1 of 6&rdquo; through to &ldquo;session 6
-        of 6&rdquo; at £175 each, buying the £1,050 package straight off the website with public
-        money.
+        Different MPs put the exact same coach under different labels. One filed it under
+        &ldquo;Professional &amp; consultancy&rdquo;, while another logged &ldquo;session 1 of
+        6&rdquo; through to &ldquo;session 6 of 6&rdquo; at £175 each, putting the full £1,050
+        website package straight onto public money.
       </P>
       <P>
-        In Scotland, only two of our 57 MPs claimed &ldquo;Training - MP&rdquo; in 2025/26. Crichton
-        came top with <strong>£700</strong> for four sessions, then billed a fifth in June 2026.
+        In Scotland, only two of our 57 MPs claimed &ldquo;Training - MP&rdquo; in 2025/26, and
+        Crichton came top with <strong>£700</strong> for four sessions before adding a fifth in
+        June 2026.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -245,8 +250,8 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         What else went on his £313,106 tab
       </Finding>
       <P>
-        Staff wages made up £209,561 of his <strong>£313,106</strong> total in 2025/26. Here is
-        what stood out in the rest of his file:
+        Staff wages made up £209,561 of his <strong>£313,106</strong> total in 2025/26. Look past
+        the payroll, and these were the main items that stood out in the rest of his file:
       </P>
 
       <PointList
@@ -256,15 +261,15 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
             title: "£23,608 on his own flights (2025/26)",
             children: (
               <>
-                Fair enough, you can&apos;t take a bus from Stornoway to Westminster. His staff
-                also billed £8,424 for flights and £3,691 for London hotels.
+                Fair enough, you can&apos;t exactly hop on a bus from Stornoway to Westminster,
+                though his staff also billed £8,424 for flights and £3,691 for London hotels.
               </>
             ),
           },
           {
             key: "rent",
             title: "£21,600 rent for his London flat (2025/26)",
-            children: <>£1,800 a month, plus £1,089 in council tax.</>,
+            children: <>Works out at £1,800 a month, plus £1,089 in council tax.</>,
           },
           {
             key: "adverts",
@@ -291,8 +296,8 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
             title: "Three £270 water tests in four weeks",
             children: (
               <>
-                &ldquo;Legionella testing&rdquo; went in on 12 April, 7 May and 8 May 2025. One was
-                a duplicate and he paid that £270 back.
+                &ldquo;Legionella testing&rdquo; went in on 12 April, 7 May and 8 May 2025, though
+                one turned out to be a duplicate and he paid that £270 back.
               </>
             ),
           },
@@ -301,8 +306,8 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
 
       <P>
         To his credit, he did pay back <strong>£1,749.85</strong> across four claims, mostly a
-        £1,476 software bill and that duplicate water test. His Register of Interests also notes
-        £370 of Paul Simon concert tickets from Diageo in May 2026.
+        £1,476 software bill alongside that duplicate water test. Outside expenses, his Register of
+        Interests also logs £370 of Paul Simon concert tickets from Diageo in May 2026.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -310,27 +315,28 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
         From working at IPSA to being paid by IPSA
       </Finding>
       <P>
-        Here is why this story stinks. On her own website, the coach says she worked inside the
-        House of Commons supporting MPs, and then worked at IPSA as a Stakeholder Engagement Lead.
+        Here is what really sticks out about this story. On her own website, the coach says she
+        previously worked inside the House of Commons supporting MPs, and then worked at IPSA
+        itself as a Stakeholder Engagement Lead.
       </P>
       <P>
-        Companies House shows she formed Lara Lloyd Coaching Ltd on <strong>19 March 2025</strong>.
-        Less than six months later, on <strong>16 September 2025</strong>, MPs started billing IPSA
-        to pay her new firm.
+        Companies House records show she set up Lara Lloyd Coaching Ltd on{" "}
+        <strong>19 March 2025</strong>, and less than six months later, on{" "}
+        <strong>16 September 2025</strong>, MPs started billing IPSA to pay her new company.
       </P>
       <P>
-        Form a coaching company in March 2025, invoice MPs through IPSA by September. Nothing in
-        the files says any rule was broken. That is the whole issue: IPSA&apos;s rules wave this
-        straight through.
+        Set up a coaching firm in March 2025, invoice MPs through IPSA by September. Nothing in the
+        files suggests any rule was broken, and really that&apos;s the whole problem: IPSA&apos;s
+        rules just wave this straight through.
       </P>
       <P>
-        Since 2022, Scottish MPs have paid back just 91 out of 20,879 claims. You can see the standout
-        of them in our{" "}
+        Since 2022, Scottish MPs have paid back only 91 out of 20,879 claims, and you can look
+        through the standout examples in our{" "}
         <Link href="/blog/worst-scottish-mp-expenses">Scottish MP expenses roundup</Link>.
       </P>
 
       <P>
-        For now, Western Isles voters are left with four plain questions:
+        For now, Western Isles voters are left with four straightforward questions:
       </P>
 
       <PointList
@@ -338,22 +344,22 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
           {
             key: "what",
             title: "What was he actually being coached in?",
-            children: <>IPSA only prints the firm&apos;s name. Not a word on what was taught.</>,
+            children: <>IPSA only prints the firm&apos;s name, with not a word on what was taught.</>,
           },
           {
             key: "six",
             title: "Why did six £125 bills land on the same day?",
-            children: <>All six staff coaching bills carry the same date: 21 October 2025.</>,
+            children: <>All six staff coaching bills carry the exact same date: 21 October 2025.</>,
           },
           {
             key: "check",
             title: "Did IPSA flag a former worker's new firm?",
-            children: <>12 MPs, 44 bills, £16,800 paid out, zero turned down.</>,
+            children: <>12 MPs, 44 bills, £16,800 paid out, and not a single one turned down.</>,
           },
           {
             key: "worth",
             title: "What did people in the islands get for £2,400?",
-            children: <>Nobody in the public file has to prove the coaching did a thing.</>,
+            children: <>Nothing in the public record requires anyone to show what the coaching delivered.</>,
           },
         ]}
       />
@@ -369,7 +375,7 @@ export default function TorcuilCrichtonMpCoachingExpensesWesternIsles() {
 
       <PostCTA
         title="See all 16 coaching bills (or check your own MP)"
-        body="Open our live Receipt Finder on Torcuil Crichton's coaching claims. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Torcuil Crichton's coaching claims to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=na-h-eileanan-an-iar&q=Lara%20Lloyd"
         cta="See the coaching receipts"
       />

@@ -208,32 +208,32 @@ export default function WorstScottishMpExpenses() {
   return (
     <Prose>
       <Lead>
-        A £23,437 power bill paid in one day. £3,090 to set up broadband. A Christmas lunch filed
-        as &ldquo;training&rdquo;, and four TV licences in 11 months. IPSA paid every one from public funds. Here it
-        is, claim by claim.
+        A £23,437 power bill paid in a single day. £3,090 to install home broadband, a Christmas
+        lunch filed as &ldquo;training&rdquo;, and four TV licences in 11 months. IPSA signed off
+        every single one from public funds, and here they are, claim by claim.
       </Lead>
 
       <QuickTake
         items={[
           <>
-            <Link href={mp("kilmarnock-and-loudoun")}>Lillian Jones</Link>: the biggest MP power
-            bill in the UK in five years. <strong>£23,437</strong>, paid in one day.
+            <Link href={mp("kilmarnock-and-loudoun")}>Lillian Jones</Link>: the largest MP energy
+            bill anywhere in the UK in five years, at <strong>£23,437</strong> paid on one date.
           </>,
           <>
-            <Link href={mp("dundee-central")}>Chris Law</Link>: <strong>£3,090</strong> to set up
-            broadband. A normal setup claim is £90.
+            <Link href={mp("dundee-central")}>Chris Law</Link>: <strong>£3,090</strong> for a home
+            5G broadband installation, compared with a typical MP setup claim of £90.
           </>,
           <>
-            <Link href={mp("edinburgh-west")}>Christine Jardine</Link>: a <strong>£510</strong> staff
-            Christmas lunch and team day.
+            <Link href={mp("edinburgh-west")}>Christine Jardine</Link>: a <strong>£510</strong>{" "}
+            office Christmas lunch and team building day put on expenses.
           </>,
           <>
-            <Link href={mp("na-h-eileanan-an-iar")}>Torcuil Crichton</Link>: <strong>£2,400</strong> of
-            coaching from a former IPSA worker.
+            <Link href={mp("na-h-eileanan-an-iar")}>Torcuil Crichton</Link>: <strong>£2,400</strong>{" "}
+            for coaching from a former IPSA employee.
           </>,
           <>
-            Just <strong>91 repayments out of 20,879 claims</strong>. IPSA paid the rest, and{" "}
-            <strong>we found no broken rules.</strong>
+            Out of 20,879 claims, only <strong>91 show repayments</strong>. IPSA approved the rest,
+            and <strong>we found no evidence of broken rules.</strong>
           </>,
         ]}
       />
@@ -241,20 +241,19 @@ export default function WorstScottishMpExpenses() {
       <LocalStories />
 
       <P>
-        We read all <strong>20,879 expense claims</strong> filed by Scotland&apos;s MPs from 2022/23 to
-        2026/27, one line at a time. These are the ones that made us read them twice.
-      </P>
-      <P>
-        We found no broken rules, and that&apos;s the worrying bit. IPSA, the body that runs
-        MPs&apos; expenses, looked at every one of these and paid it.
+        We worked through all <strong>20,879 expense claims</strong> submitted by Scotland&apos;s MPs
+        from 2022/23 to 2026/27, line by line, and pulled out the ones that make you read them
+        twice. We didn&apos;t find any broken rules, which is honestly the worrying part: IPSA (the
+        body that runs MPs&apos; expenses) looked over every single one of these claims and paid
+        them out.
       </P>
 
       <Aside title="How MPs' expenses work">
         <p>
-          Each MP gets set pots of public money: one for the office, one for staff, and one for a
-          second home, since they work in London and back home.
+          Every MP gets separate public budgets for their constituency office, their staff and a
+          second home, since they split their working week between London and Scotland. Wherever
+          the published files show which budget paid a bill, we note it below.
         </p>
-        <p>Where the file shows which pot paid, we say so.</p>
       </Aside>
 
       {/* ------------------------------------------------------------ 1 */}
@@ -273,8 +272,8 @@ export default function WorstScottishMpExpenses() {
         ]}
       >
         <p>
-          Two payments to one account on one day. Together they top a year of her office rent
-          by £6,587.
+          Two payments to the exact same account on the exact same date, beating a full year&apos;s
+          rent on her Kilmarnock office by £6,587.
         </p>
         <FullStory href={story("kilmarnock-mp-23437-electricity-bill")}>
           Read the full Kilmarnock story
@@ -294,8 +293,9 @@ export default function WorstScottishMpExpenses() {
         lines={[{ what: "Home 5G mobile broadband installation", amount: "£3,090.00" }]}
       >
         <p>
-          5G home broadband is a box you plug in, no fitter needed. A normal setup claim by a
-          Scottish MP is £90. The file doesn&apos;t say which home, or who got the money.
+          Standard 5G home broadband is a plug in router rather than a major engineering job, and a
+          typical Scottish MP broadband setup claim sits around £90. Nothing in the file says which
+          property this covered or who received the money.
         </p>
         <FullStory href={story("chris-law-mp-3090-broadband-expenses-dundee")}>
           Read the full Dundee story
@@ -315,9 +315,9 @@ export default function WorstScottishMpExpenses() {
         lines={[{ meta: "Filed as training for him and his staff", what: "LARA LLOYD COACHING", amount: "£2,400.00" }]}
       >
         <p>
-          And the coach used to work at IPSA, the very body that pays the bills.{" "}
-          <strong>12 MPs across the UK billed IPSA £16,800</strong> for her firm in under a year. He&apos;s
-          the only one from Scotland.
+          The coach behind the invoices previously worked for IPSA, the very watchdog paying the
+          bills. Across the UK, <strong>12 MPs billed IPSA £16,800</strong> for her firm in under a
+          year, and he is the only Scottish MP among them.
         </p>
         <FullStory href={story("torcuil-crichton-mp-coaching-expenses-western-isles")}>
           Read the full Western Isles story
@@ -339,7 +339,10 @@ export default function WorstScottishMpExpenses() {
           { meta: "27 March 2026 · second home pot", what: "Drainage professional pressure jet wash cleaning", amount: "£312.00" },
         ]}
       >
-        <p>Talking is the whole job. And the £3,000 came from the pot meant for staff who help local voters.</p>
+        <p>
+          Speaking in public is a core part of being an MP, and the £3,000 workshop came straight
+          out of the staffing budget meant for people helping local constituents.
+        </p>
         <FullStory href={story("angus-macdonald-mp-speech-coach-drains-expenses")}>
           Read the full Highlands story
         </FullStory>
@@ -361,8 +364,9 @@ export default function WorstScottishMpExpenses() {
         ]}
       >
         <p>
-          <strong>A Christmas lunch, with the word &ldquo;training&rdquo; stuck on it.</strong>{" "}
-          Most of us pay for our own Christmas do. This one went on expenses.
+          <strong>A Christmas lunch with the word &ldquo;training&rdquo; tagged onto it.</strong>{" "}
+          Most workers pay for their own Christmas night out, whereas this one went straight onto
+          parliamentary expenses.
         </p>
         <FullStory href={story("christine-jardine-mp-christmas-lunch-expenses")}>
           Read the full Edinburgh West story
@@ -376,7 +380,10 @@ export default function WorstScottishMpExpenses() {
         headline="A business dinner, hosted in his name."
         lines={[{ what: "Fife College hosted business dinner on behalf of Graeme Downie", amount: "£962.65" }]}
       >
-        <p>Nearly £1,000 of public money on one dinner. The file doesn&apos;t say who ate it.</p>
+        <p>
+          Close to £1,000 of public money spent on a single dinner, with nothing in the published
+          file naming who attended.
+        </p>
         <FullStory href={story("graeme-downie-mp-dinner-expenses-dunfermline")}>
           Read the full Dunfermline story
         </FullStory>
@@ -389,8 +396,8 @@ export default function WorstScottishMpExpenses() {
             title: <Who face name="Susan Murray" href={mp("mid-dunbartonshire")} p="Lib Dem" note="£550" />,
             children: (
               <>
-                Food and drink for local bosses: &ldquo;Hospitality event for Business owners of Mid
-                Dunbartonshire.&rdquo; 7 July 2025.
+                Catering for local business owners: &ldquo;Hospitality event for Business owners of
+                Mid Dunbartonshire&rdquo; on 7 July 2025.
               </>
             ),
           },
@@ -399,8 +406,8 @@ export default function WorstScottishMpExpenses() {
             title: <Who face name="Dave Doogan" href={mp("angus-and-perthshire-glens")} p="SNP" note="£892.80" />,
             children: (
               <>
-                A &ldquo;Newspaper Column Invoice&rdquo;, 19 June 2026. Nothing says what the piece
-                was, or why the public paid for it.
+                A &ldquo;Newspaper Column Invoice&rdquo; dated 19 June 2026, with no detail on what
+                the column covered or why taxpayers picked up the tab.
               </>
             ),
           },
@@ -424,15 +431,16 @@ export default function WorstScottishMpExpenses() {
           },
         ]}
       >
-        <p>A year of adverts for the MP, paid for by the people he serves.</p>
+        <p>A full year of billboard advertising for the local MP, billed directly to the public he represents.</p>
         <FullStory href={story("euan-stainbank-mp-billboard-expenses-falkirk")}>
           Read the full Falkirk story
         </FullStory>
       </Spotlight>
 
       <P>
-        Others paid to print and post a yearly report on their own work. IPSA allows that as long
-        as there&apos;s no party badge on it. But it still puts their face through every door.
+        Other MPs spend thousands printing and posting annual reports on their own work. IPSA
+        allows that provided there is no party badge on the leaflet, though it still puts the
+        MP&apos;s face through every door at public expense.
       </P>
 
       <Receipt
@@ -482,9 +490,10 @@ export default function WorstScottishMpExpenses() {
       </Spotlight>
 
       <P>
-        He&apos;s not the only one. 29 Scottish MPs billed <strong>£10,754</strong> for TV licences from 2022/23 to
-        2026/27. <Link href={mp("glasgow-south-west")}>Dr Zubir Ahmed</Link> billed two in nine
-        months, one online and one at a Co-op.{" "}
+        He isn&apos;t alone either. From 2022/23 to 2026/27, 29 Scottish MPs billed taxpayers{" "}
+        <strong>£10,754</strong> for TV licences.{" "}
+        <Link href={mp("glasgow-south-west")}>Dr Zubir Ahmed</Link> claimed two inside nine months,
+        one online and one at a Co-op.{" "}
         <Link href="/blog/scottish-mps-tv-licence-expenses">See all 29 Scottish MPs</Link>.
       </P>
 
@@ -503,7 +512,7 @@ export default function WorstScottishMpExpenses() {
           { meta: "12 June 2025", what: "Iphone and protection case", amount: "£1,248.00" },
         ]}
       >
-        <p>Two phones on the public purse, three years apart.</p>
+        <p>Two flagship handsets paid for out of public funds, less than three years apart.</p>
         <FullStory href={story("john-lamont-mp-iphone-expenses-borders")}>
           Read the full Borders story
         </FullStory>
@@ -514,8 +523,8 @@ export default function WorstScottishMpExpenses() {
           <strong>57 mobile phone bills, March 2022 to June 2026</strong>
         </p>
         <p>
-          About £110 a week. His biggest was £909.24 from EE in March 2026, and his total is four
-          times more than any other Scottish MP&apos;s.
+          That averages roughly £110 a week, peaking at £909.24 to EE in March 2026, and leaves his
+          mobile bill four times higher than any other Scottish MP&apos;s.
         </p>
       </CaseCard>
 
@@ -570,15 +579,18 @@ export default function WorstScottishMpExpenses() {
       <Finding n={9} of={FINDINGS} id="consultants">
         Consultants and PR firms, on top of their own staff
       </Finding>
-      <P>Every MP gets a big budget for staff. Some paid outside firms on top anyway.</P>
+      <P>
+        Every MP already receives a large budget for staff, yet several still hired external
+        consultants and PR agencies on top of their own teams.
+      </P>
 
       <CaseCard figure="£10,000" people={[person("Melanie Ward", "cowdenbeath-and-kirkcaldy", "Labour", "Cowdenbeath and Kirkcaldy")]}>
         <p>
           <strong>The biggest single consultant bill by any Scottish MP</strong>
         </p>
         <p>
-          The file doesn&apos;t say who got paid. She also billed £4,000 for PR help and £4,691 at
-          IKEA. A £7,000 local report, in a claim dated 25 April 2025, was paid back about three
+          Nothing in the file names who got paid. She also billed £4,000 for PR support and £4,691
+          at IKEA, while a separate £7,000 local report dated 25 April 2025 was repaid around three
           months later.
         </p>
       </CaseCard>
@@ -639,19 +651,17 @@ export default function WorstScottishMpExpenses() {
       />
 
       <P>
-        <strong>That&apos;s close to a full time wage.</strong> The middle UK full time worker
-        earned{" "}
+        <strong>That&apos;s close to a full time wage,</strong> since the typical UK full time
+        worker earned{" "}
         <a href={ONS_EARNINGS_2026} target="_blank" rel="noopener noreferrer">
-          £39,157 a year before tax
+          £39,157 before tax
         </a>{" "}
-        in 2025.
-      </P>
-      <P>
-        Is it allowed? Yes. MPs can book hotels instead of renting a flat, and{" "}
+        in 2025. And yes, it&apos;s within the rules. MPs can book hotels instead of leasing a
+        flat, and every stay sat under{" "}
         <a href={IPSA_ACCOMMODATION} target="_blank" rel="noopener noreferrer">
-          IPSA&apos;s London cap is £230 a night
+          IPSA&apos;s £230 a night London cap
         </a>
-        . Every stay sat below it.
+        .
       </P>
 
       <Expand summary={`Show all ${ZUBIR_NIGHTS.length} claims`}>
@@ -680,11 +690,11 @@ export default function WorstScottishMpExpenses() {
       <Expand summary="How often was he needed in London?">
         <div className="space-y-4">
           <P>
-            &ldquo;The Commons sat&rdquo; means MPs met to debate and vote, normally Monday to
-            Thursday. In 2025/26 it had {COMMONS_SITTING_DAYS} sitting days. The public paid for{" "}
-            {ZUBIR_NIGHT_COUNT} of his London nights. So that&apos;s{" "}
+            When we say &ldquo;the Commons sat&rdquo;, that means days MPs met in London to debate
+            and vote, normally Monday to Thursday. In 2025/26 it sat on {COMMONS_SITTING_DAYS} days
+            while taxpayers paid for {ZUBIR_NIGHT_COUNT} of his London nights. That&apos;s{" "}
             {ZUBIR_NIGHT_COUNT - COMMONS_SITTING_DAYS} more nights than sitting days, or{" "}
-            {gbp(ZUBIR_TOTAL / COMMONS_SITTING_DAYS, false)} for each day it sat.
+            {gbp(ZUBIR_TOTAL / COMMONS_SITTING_DAYS, false)} per sitting day.
           </P>
           <p className="ui text-[16px] font-[660] text-[var(--ink)]">Before he became a minister: April to July 2025</p>
           <div className="tile overflow-hidden">
@@ -698,26 +708,24 @@ export default function WorstScottishMpExpenses() {
             </dl>
           </div>
           <P>
-            As a backbencher then, his London job was voting, speaking and asking questions. In
-            those four months he billed twice as many nights as sitting days, and tabled no written
-            questions.
+            As a backbencher in those four months, his Westminster job was voting, speaking and
+            asking questions. He still billed twice as many London nights as sitting days, and
+            tabled zero written questions.
           </P>
           <P>
-            From 6 September 2025 to 12 May 2026 he was a health minister. A minister works in London
-            through the week, so more nights make sense. But his stays ran seven nights a week,
-            weekends included.
-          </P>
-          <P>
-            Over the full year he voted in 202 of 301 votes (67%). The average MP voted in 69%.{" "}
+            From 6 September 2025 to 12 May 2026 he served as a health minister, so more weekday
+            nights in London make sense. Even then, his stays ran seven nights a week, weekends
+            included. Over the full year he voted in 202 of 301 Commons votes (67%, against the 69%
+            MP average).{" "}
             <a href={ZUBIR_PARLIAMENT} target="_blank" rel="noopener noreferrer">
-              His record on Parliament&apos;s site
+              View his record on Parliament&apos;s site
             </a>
             .
           </P>
           <P>
-            His year of stays beat the £27,873 rent paid by the middle Scottish MP. From July 2024
-            to April 2026 it comes to 548 nights and £67,519. His first three claims for 2026/27 add 75
-            nights, at about £145 a night.
+            His year of stays still beat the £27,873 rent paid by the middle Scottish MP. From July
+            2024 to April 2026 his stays total 548 nights and £67,519. His first three claims of
+            2026/27 add 75 more nights at around £145 a night.
           </P>
         </div>
       </Expand>
@@ -726,7 +734,9 @@ export default function WorstScottishMpExpenses() {
       <Finding n={11} of={FINDINGS} id="biggest-tabs">
         The biggest tabs, one MP at a time
       </Finding>
-      <P>These are yearly totals for 2025/26. Each is the highest in Scotland for that kind of bill.</P>
+      <P>
+        Each of these 2025/26 yearly totals is the highest by any Scottish MP for that type of bill.
+      </P>
 
       <PointList
         items={BIG_TABS.map((t) => ({
@@ -737,8 +747,9 @@ export default function WorstScottishMpExpenses() {
       />
 
       <P>
-        Why second homes? MPs work in two places, so you cover a second home. They can even own
-        it and still bill you its council tax and heating.{" "}
+        Because MPs split their work between Scotland and London, taxpayers cover a second home,
+        and under the rules they can even own that property while billing you for its council tax
+        and heating.{" "}
         <Link href="/mp-expenses-scotland#why-second-homes">How second home rules work</Link>.
       </P>
 
@@ -749,8 +760,8 @@ export default function WorstScottishMpExpenses() {
 
       <H2 id="why-hidden">Why you have never seen these receipts</H2>
       <P>
-        IPSA does put every claim online, and none of it is secret. But almost nobody has time to
-        wade through it. These numbers show why.
+        None of this is secret because IPSA puts every claim online. Still, almost nobody has the
+        hours to wade through it, and three numbers show why.
       </P>
 
       <Tiles
@@ -789,7 +800,10 @@ export default function WorstScottishMpExpenses() {
       </section>
 
       <H2 id="check-your-mp">Check your own MP, and put it to them</H2>
-      <P>So we read it all for you. You can check any MP yourself in three steps.</P>
+      <P>
+        We&apos;ve done the digging so you don&apos;t have to, and you can check any Scottish
+        MP&apos;s record yourself in three quick steps.
+      </P>
       <PointList
         items={[
           {
@@ -818,7 +832,11 @@ export default function WorstScottishMpExpenses() {
         ]}
       />
 
-      <P>Any MP can tell you their bills are online. They are, in a giant file almost nobody opens. So ask them these:</P>
+      <P>
+        Any MP can point out that their claims are technically published online, tucked inside a
+        massive spreadsheet almost nobody ever opens. Here are four direct questions worth putting
+        to them:
+      </P>
       <PointList
         items={PUT_IT_TO_THEM.map((q, i) => ({
           key: `q${i}`,
@@ -845,16 +863,17 @@ export default function WorstScottishMpExpenses() {
 
       <Aside title="No broken rules found">
         <p>
-          We found no broken rules in any claim on this page. What needs answering is why IPSA&apos;s rules
-          let these claims through. For gifts, VIP tickets and paid trips, see{" "}
+          We didn&apos;t find any broken rules in the claims listed on this page; the real question
+          is why IPSA&apos;s rules wave them straight through. For gifts, VIP tickets and foreign
+          trips, read{" "}
           <Link href="/blog/scottish-mp-expenses-and-freebies-investigation">the gifts and trips MPs declared</Link>
-          . For every MP ranked, see <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
+          , or compare every MP in our <Link href="/mp-expenses-scotland">full Scottish MP rankings</Link>.
         </p>
       </Aside>
 
       <PostCTA
         title="Search every Scottish MP claim (or check your MP)"
-        body="Type your postcode. Filter by Amazon, IKEA, TV licence, speech coach or taxi. Copy any claim or email your MP."
+        body="Enter your postcode and filter by Amazon, IKEA, TV licence, speech coach or taxi, then copy any claim or email your MP direct."
         href="/mp-expenses-scotland/search"
         cta="Search all 20,879 claims"
       />

@@ -120,81 +120,81 @@ export default function ScotlandAeWaitingTimes() {
   return (
     <Prose>
       <Lead>
-        If you’d asked us where to start with Scotland’s A&amp;E waits, we’d have said get more help in place for people who are ready to go home. Then we got to the figures for Lanarkshire.
+        If you had asked us where to start with Scotland’s A&amp;E waits, we would have said straight away: put more help in place for patients ready to go home. Then we got into the Lanarkshire figures.
       </Lead>
       <P>
-        In October, people there spent <strong>1,120 fewer days</strong> in hospital after they were ready to leave than in the same month last year. And in the board’s three A&amp;Es, <strong>421 more visits</strong> lasted over 12 hours.
+        In October, patients in Lanarkshire spent <strong>1,120 fewer days</strong> in hospital after they were ready to leave than a year earlier. Yet in the same month, across the board’s three A&amp;Es, <strong>421 more visits</strong> dragged past 12 hours.
       </P>
       <P>
-        So if we gave those hospitals money for more home care, how would we know we’d bought the one thing that would have got you out of A&amp;E sooner?
+        That should make anyone stop and think. If we hand those hospitals extra cash for home care without checking what is jamming the doors, how do we know we bought the shift that gets you out of A&amp;E sooner?
       </P>
       <P>
-        We’d give five hospitals and their local care teams a share of £2.5 million to find out. We’d ask each to go back through four weeks of long stays, pick the extra shift that would have helped most and put it on the rota for six months. Then show us what happened on the days those staff were in.
+        Our proposal is simple: give five hospitals and their local care teams a share of £2.5 million to find out. Have each site walk back through four weeks of long stays, pick the extra shift that would have helped most, and put it on the rota for six months. Then publish what happened on the days those staff were in.
       </P>
 
       <H2 id="five">Where the long waits are</H2>
       <P>
-        In the week to 13 December, Scotland’s 30 major A&amp;Es recorded 27,787 visits. Of those, 16,017 ended within four hours. <strong>2,291 lasted more than 12 hours.</strong> That’s about one in 12.
+        In the week to 13 December, Scotland’s 30 major A&amp;Es logged 27,787 visits, with 16,017 ending inside four hours. Another <strong>2,291 lasted over 12 hours</strong>, which is roughly one patient in 12.
       </P>
       <P>
-        Take someone who arrives at six in the evening. They could see a nurse straight away, have tests, see a doctor and still be in A&amp;E after breakfast the next day. The figures tell us the length of the visit. They can’t tell us which bit took all night.
+        Think about what that looks like in real life. Someone arrives at six in the evening, sees a nurse promptly, gets tests and sees a doctor, yet is still in A&amp;E after breakfast next morning. The published clock tells us the length of the visit, not which step took all night.
       </P>
       <P>
-        One bad week can give you a skewed view. So we added up 13 weeks for each hospital and went back 52 weeks to do the same sums again.
+        One bad week can skew any hospital’s picture. So we added up 13 full weeks for each site and compared them with the same 13 weeks a year earlier.
       </P>
       <FiveHospitals />
       <P>
-        Look at the first two. The Royal Infirmary of Edinburgh and Glasgow’s Queen Elizabeth University Hospital had <strong>783 fewer visits between them</strong>, down from 59,344 to 58,561. Yet stays over 12 hours rose from 3,962 to 6,544. That’s an extra 2,582.
+        Look at the top two hospitals on the chart. The Royal Infirmary of Edinburgh and Glasgow’s Queen Elizabeth University Hospital had <strong>783 fewer visits between them</strong>, down from 59,344 to 58,561. Even so, stays over 12 hours jumped from 3,962 to 6,544, an extra 2,582.
       </P>
       <P>
-        Across all 30, visits rose by 4.4%. Stays over 12 hours rose by 26.9%, from 23,548 to 29,888. The five in the chart had 29.5% of visits and 48.3% of the long stays. Between them they accounted for 4,506 of the net rise of 6,340.
+        Across all 30 major units, visits rose 4.4%, while stays over 12 hours jumped 26.9% from 23,548 to 29,888. Those five sites saw 29.5% of visits yet 48.3% of long stays, driving 4,506 of the 6,340 net increase.
       </P>
       <P>
-        We’d start there because of the number of people who stand to gain. You can’t tell how ill they were, how many staff were off or how many beds were open from a count of visits.
+        We would start with those five because the biggest number of patients stand to gain. A count of visits still cannot tell you how ill people were, how many staff were off, or how many beds were open.
       </P>
 
       <H2 id="hospital">How did your hospital do?</H2>
       <P>
-        Try Ayr and then Edinburgh. Ayr had fewer than half as many long stays. But as a share of all visits, Ayr was worse. The answer depends on which question you ask.
+        Try looking up Ayr and then Edinburgh below. Ayr had fewer than half as many long waits in raw numbers, yet as a share of all visits it was worse. The answer depends on the question you ask.
       </P>
       <HospitalWaits />
       <P>
-        Children’s hospitals, island hospitals and big city units see different patients. Some can send people straight to a specialist team. We’d compare each place with its own past before drawing conclusions about the staff who work there.
+        Children’s hospitals, island units and big city departments see very different patients, and some can send people straight to specialist teams. Judge each place against its own track record rather than jumping to conclusions about the staff.
       </P>
       <P>
         <a href={file} download>Download both years for all 30 hospitals (CSV)</a>
       </P>
       <Aside title="What about the four hour target?">
-        Scotland aims to admit, transfer or discharge 95% of patients within four hours. The monthly figures include smaller units too. In October, 91,762 of 145,456 visits met it. That’s 63.1%. The weekly figures cover major departments only.
+        Scotland aims to admit, transfer or discharge 95% of patients within four hours. The monthly figures include smaller units too, and in October 91,762 of 145,456 visits met it (63.1%). Weekly figures cover major departments only.
       </Aside>
 
       <H2 id="beds">Why we’d look twice at Lanarkshire</H2>
       <P>
-        Say your mum is well enough to go home on Friday. She needs help to get out of bed and the first visit anyone can offer is on Monday. That’s three more nights in hospital for her. And someone downstairs may be waiting for a bed just like hers.
+        Say your mum is well enough to go home on Friday afternoon. She needs a carer to help her out of bed, only the first visit anyone can offer is Monday morning. That means three extra nights on a ward while someone downstairs waits for a bed just like hers.
       </P>
       <P>
-        Across Scotland, adults spent 60,789 days in hospital in October after they were ready to leave. That’s the use of about 1,961 beds each day. Some people needed a care home place. Others had more complex needs. You couldn’t empty all those beds by sending round a carer.
+        Across Scotland in October, adults spent 60,789 days in hospital after they were ready to leave, tying up about 1,961 beds every day. Some needed a care home place and others had complex needs, so sending round a home carer wouldn’t empty every bed.
       </P>
       <BoardComparison />
       <P>
-        In Lothian and Greater Glasgow and Clyde, both figures went up. In Lanarkshire they went in opposite directions. The same thing happened across Scotland as a whole. Days of delay fell from 61,410 to 60,789, while stays over 12 hours at major A&amp;Es rose from 7,463 to 9,274.
+        In Lothian and Greater Glasgow and Clyde, delayed days and long A&amp;E waits both went up. In Lanarkshire they moved in opposite directions, and Scotland as a whole showed the exact same split. Delayed days fell from 61,410 to 60,789, while 12 hour stays at major A&amp;Es rose from 7,463 to 9,274.
       </P>
       <P>
-        That doesn’t tell us how long the waits would have been without those gains. It does tell us how little we’d learn by asking a board how many beds it freed without asking <strong>which ward, which day and what time</strong>.
+        That doesn’t tell us how long waits would have been without those extra discharges. What it does show is how little you learn by asking how many beds a board freed without asking <strong>which ward, which day and what time</strong>.
       </P>
 
       <H2 id="shift">Which extra shift would you buy?</H2>
       <P>
-        The Scottish Government already wants more care at home, more people treated the same day and more help at weekends. <a href="https://www.gov.scot/publications/health-care-improving-flow-plan-2026-2031/pages/7/">You can read the plan here.</a> And Audit Scotland has asked how much the work so far has helped with the pressures patients face now.
+        The Scottish Government already backs more home care, more same day treatment and more weekend help (<a href="https://www.gov.scot/publications/health-care-improving-flow-plan-2026-2031/pages/7/">read its plan here</a>). Audit Scotland has asked how much difference the work so far has made to what patients face now.
       </P>
       <P>
-        Here’s the bit we’d add. Before a board spends a penny on extra shifts, have the ward nurse, the A&amp;E team and the people who arrange care work through last month’s rotas together. Give them paid time to do it.
+        Here is what we would add. Before any board spends a penny on extra shifts, give the ward nurse, the A&amp;E team and care planners paid time to walk through last month’s rotas together.
       </P>
       <P>
-        Take every stay over eight hours, so we catch people close to 12 as well. Mark when the patient arrived, when staff first saw them, when results came back, when the team decided what to do and when the patient actually left. Check gaps against the notes. Leave unknowns blank.
+        Pull every stay over eight hours so you catch cases close to 12 too. Mark when the patient arrived, when staff first saw them, when results came back, when the team decided what to do, and when they left. Check gaps against the notes and leave unknowns blank.
       </P>
       <P>
-        Now try putting one more person on the rota. What’s the earliest time that patient could safely have moved, with everything else as it actually was?
+        Then test adding one extra person to the rota. With everything else left exactly as it was, what is the earliest time that patient could safely have moved?
       </P>
       <EditorialImage
         src="/images/editorial/scotland-ae-home-visit.webp"
@@ -205,113 +205,113 @@ export default function ScotlandAeWaitingTimes() {
       />
       <H3>Why a Friday visit can be worth three nights or none</H3>
       <P>
-        Say the carer can now come at 6pm on Friday. Your mum has her tablets, her lift home and a plan she’s happy with. Someone will be back in the morning. She gets her weekend at home.
+        Say the carer can now come at 6pm on Friday. Your mum has her tablets, her lift home, a plan she is happy with, and someone confirmed for Saturday morning. She gets her weekend at home.
       </P>
       <P>
-        Change one thing. She needs a hoist and it won’t arrive until Monday. What did that extra Friday shift achieve for her? Absolutely nothing. You could pay for it every week and still have the exact same problem.
+        Now change one thing: she needs a hoist, and it won’t arrive until Monday. That extra Friday shift achieves nothing for her, and you could pay for it every week and still hit the exact same wall.
       </P>
       <P>
-        So price up the Friday delivery as well. Count the hours the two services could save together, once. Check when the bed could be cleaned and staffed, and whether anyone in A&amp;E needed that type of bed then. Keep the time saved for your mum separate from the time saved downstairs.
+        So price the Friday delivery alongside the care shift, and count the hours saved together once. Check when the bed can be cleaned and staffed, and whether anyone in A&amp;E needed that type of bed then. Keep your mum’s time saved separate from the time saved downstairs.
       </P>
       <P>
-        And if three people needed that carer at 6pm miles apart, put the journeys on the rota. You can’t claim all three visits. We’d pay for the safe option that could have cut the most hours of waiting per £1,000 across those four weeks. Then test it on the next four.
+        If three patients miles apart all needed that carer at 6pm, put the driving time on the rota so nobody claims all three visits. Fund the safe option that cut the most waiting hours per £1,000 over those four weeks, then test it on the next four.
       </P>
 
       <H3>What if the hold up was in A&amp;E?</H3>
       <ArrivalChart />
       <P>
-        At the Queen Elizabeth, Wishaw and Hairmyres, the busiest hour for arrivals was 11am to noon. At Monklands it was noon to 1pm. At Edinburgh it was 2pm to 3pm.
+        At the Queen Elizabeth, Wishaw and Hairmyres, arrivals peaked between 11am and noon. At Monklands it was noon to 1pm, and at Edinburgh it was 2pm to 3pm.
       </P>
       <P>
-        You might look at that chart and think you could spare a few staff at midnight. But how many of the people who came in at lunchtime are still there? We’d put the number still waiting beside the number coming in, hour by hour, before we moved a single shift.
+        That chart might tempt someone to trim midnight cover, except you have to check how many lunchtime patients are still there at midnight. Put the number still waiting beside the number coming in, hour by hour, before moving a single shift.
       </P>
       <UL>
-        <LI><strong>Waiting to be seen.</strong> If queues build before the evening shift starts, bring senior staff in earlier with paid cover for the hours they leave behind. Check the time to first assessment for the sickest patients first.</LI>
-        <LI><strong>Waiting for a result.</strong> If scans are done by 5pm but nobody can act on the report until morning, buy the evening hours of the person who reads it and the team who can act on it.</LI>
-        <LI><strong>Waiting for a bed.</strong> If a ward has empty beds and too few nurses, price a staffed shift. If every suitable bed is full even after safe moves, publish how many extra staffed beds are needed and take that cost to the board.</LI>
+        <LI><strong>Waiting to be seen:</strong> if queues build before the evening shift starts, bring senior staff in earlier with paid cover for the gap they leave behind. Check time to first care for the sickest patients first.</LI>
+        <LI><strong>Waiting for a result:</strong> if scans finish by 5pm but nobody can act until morning, buy evening hours for both the person reading the scan and the team who can act on it.</LI>
+        <LI><strong>Waiting for a bed:</strong> if a ward has empty beds and too few nurses, price a staffed shift. If every suitable bed is full even after safe moves, publish how many extra staffed beds are needed and take that cost to the board.</LI>
       </UL>
       <P>
-        For someone who can safely be seen elsewhere, we’d have the NHS 24 clinician book an actual appointment with a team that has agreed to see them. Check whether they got there and whether they ended up in A&amp;E anyway. A phone number on a slip of paper wouldn’t count.
+        Where someone can safely be seen elsewhere, have the NHS 24 clinician book a real appointment with a team that agrees to take them. Then check whether they got seen and whether they ended up in A&amp;E anyway. A phone number on a slip of paper does not count.
       </P>
 
       <H2 id="cost">How we’d spend the £2.5 million</H2>
       <P>
-        We’d ask the Scottish Government to fund a trial with new money for 26 weeks of cover. Each NHS board would name one person with the power to agree spending with local councils and care providers. Publish the name, the shift they bought and the bill.
+        We would ask the Scottish Government for new money to fund 26 weeks of cover. Each NHS board names one person with the power to agree spending with councils and care providers, and publishes their name, the shift bought, and the bill.
       </P>
       <UL>
-        <LI><strong>£2 million</strong> gives each of the five sites up to £400,000. They could share staff where it makes sense. The three Lanarkshire hospitals would need to agree one rota so they don’t all book the same nurse.</LI>
-        <LI><strong>£250,000</strong> for a separate rural trial at Caithness General. It had 301 stays over 12 hours in just 2,704 visits. Test the cost of travel and transfers over long distances before rolling out a city plan in the Highlands.</LI>
-        <LI><strong>£250,000</strong> to pay for staff to cover the reviews, bring patients and unpaid carers into them and commission an independent check of the results.</LI>
+        <LI><strong>£2 million</strong> gives each of the five sites up to £400,000, with the freedom to share staff where practical. The three Lanarkshire hospitals agree one rota so they don’t all book the same nurse.</LI>
+        <LI><strong>£250,000</strong> funds a separate rural trial at Caithness General, which logged 301 stays over 12 hours in just 2,704 visits. That tests travel and long transfers before dropping a city plan onto the Highlands.</LI>
+        <LI><strong>£250,000</strong> pays staff cover for the reviews, brings patients and unpaid carers into them, and funds an independent check of the results.</LI>
       </UL>
       <Aside title="What £400,000 could buy at one hospital">
-        <p>Two care workers for six hours each day at £40 an hour would cost £87,360 over 26 weeks.</p>
-        <p>Two extra clinical staff for eight hours each day at an average of £85 an hour would cost £247,520.</p>
-        <p><strong>That comes to £334,880 and leaves £65,120</strong> for things like equipment, transport and cover for absence. If both rates were 25% higher the staff alone would cost £418,600. You’d have to change the rota or the budget.</p>
+        <p>Two care workers for six hours a day at £40 an hour come to £87,360 over 26 weeks.</p>
+        <p>Two extra clinical staff for eight hours a day at an average of £85 an hour come to £247,520.</p>
+        <p><strong>That totals £334,880 and leaves £65,120</strong> for equipment, transport and absence cover. If both rates were 25% higher, staff alone would cost £418,600, so either the rota or budget would have to move.</p>
       </Aside>
       <P>
-        Those are our allowances for the full cost of buying cover, including travel and employer costs. The Homecare Association put its minimum for Scotland at £32.88 an hour in 2025/26. We’ve allowed more for short notice work. We’d want local quotes and named staff before signing anything.
+        Those sums allow for the full cost of cover, including travel and employer costs. The Homecare Association put its Scotland minimum at £32.88 an hour in 2025/26, and we allowed extra for short notice work. Even so, we would want local quotes and named staff before signing anything.
       </P>
       <P>
-        A shift pinched from the next ward or a care visit taken off someone already at home would rule a bid out. If nobody can fill the gap, say so. Give the board the cost and time to recruit and train people. Leave the money unspent until it can buy extra care.
+        A shift pinched from the next ward or a care visit taken off someone already at home would rule a bid out. If nobody can fill the gap, say so openly, cost the recruitment and training properly, and leave the cash unspent until it buys extra care.
       </P>
 
       <H2 id="test">What would count as success?</H2>
       <P>
-        We’d aim for a fifth fewer stays over 12 hours per 1,000 visits across the five sites. That takes them from about 132 to 105 per 1,000 on this autumn’s figures. It would still leave Scotland with more long stays than a year earlier.
+        We would aim for a fifth fewer stays over 12 hours per 1,000 visits across the five sites. On this autumn’s figures that cuts them from about 132 to 105 per 1,000, which still leaves Scotland with more long stays than a year ago.
       </P>
       <WaitScenario />
       <H3>Could the shifts actually do it?</H3>
       <P>
-        A fifth works out at about 32 fewer long stays a day between them. If each cut its own rate by a fifth, Edinburgh would need to bring about 54 visits a week back inside 12 hours, the Queen Elizabeth 46, Wishaw 45, Hairmyres 44 and Monklands 32. Those are big asks.
+        A fifth works out at about 32 fewer long stays a day across the five sites. If each cut its own rate by 20%, Edinburgh would need to bring about 54 visits a week inside 12 hours, the Queen Elizabeth 46, Wishaw 45, Hairmyres 44 and Monklands 32. Those are big asks.
       </P>
       <P>
-        If Edinburgh finds just ten cases a week where a late scan made the difference, there’s no point claiming an extra radiologist will fix all 54. Show us what held up the other 44. If nobody can come up with a safe way to reach the target for the money, we’d want to know that before the first cheque goes out.
+        If Edinburgh only finds ten cases a week where a late scan made the difference, an extra radiologist won’t fix all 54. Show what held up the other 44, because if there is no safe way to hit the target for the money, we should know before the first cheque goes out.
       </P>
       <P>
-        Even if the five managed that, we’d still have the other 25 to deal with. And you could get someone out of A&amp;E at 11 hours and 59 minutes, put them in a corridor and make that figure look great.
+        Even if all five hit the mark, the other 25 hospitals still need sorting. Worse, someone could be moved out of A&amp;E at 11 hours and 59 minutes into a corridor to make the target look good.
       </P>
       <P>
-        So we’d keep a second clock running until they actually reach a staffed bed, get home or arrive at the service taking over their care. Include time in the ambulance outside and in any holding area. Publish the hours people spend waiting after the decision to admit, per 1,000 visits. We’d want those down by at least 15% as well.
+        So run a second clock until the patient reaches a staffed bed, gets home, or reaches the team taking over their care. Include ambulance waits outside and holding bays too, and cut waiting hours after the decision to admit by at least 15% per 1,000 visits.
       </P>
       <H3>How we’d know if it worked</H3>
       <P>
-        <strong>Before the first shift,</strong> publish 13 weeks of figures for each hospital. Pick comparison hospitals with similar patients, numbers and past trends before seeing the results. Start the three boards in a random order, four weeks apart. Give each the full 26 weeks. Keep normal urgent care running everywhere.
+        <strong>Before the first shift,</strong> publish 13 weeks of baseline data for each hospital and pick comparison sites with similar patients and trends. Start the three boards in a random order, four weeks apart, giving each the full 26 weeks while normal urgent care runs everywhere.
       </P>
       <P>
-        <strong>Every week,</strong> show the shifts paid for and filled, the time to first care, the four, eight and 12 hour figures, ambulance delays and time spent in corridors. Show the waits for the slowest one in ten too. Split the results by age, area and how ill people were, grouping small numbers to keep patients private.
+        <strong>Every week,</strong> publish shifts paid for and filled, time to first care, four, eight and 12 hour waits, ambulance delays and corridor time, plus the slowest one in ten. Split results by age, area and severity, grouping small counts to protect privacy.
       </P>
       <P>
-        <strong>At 13 and 26 weeks,</strong> compare the change with similar hospitals over the same weeks. If a site cuts its rate by 20% and its neighbours do just as well without the extra spend, we wouldn’t credit the trial. Publish the range of likely effects and the cost for each hour of waiting saved.
+        <strong>At 13 and 26 weeks,</strong> compare each site against similar hospitals over the same dates. If a hospital cuts waits by 20% while neighbours do just as well with no extra cash, we don’t credit the trial. Publish the likely range of impact and the cost per waiting hour saved.
       </P>
       <P>
-        Check deaths within 30 days, returns to A&amp;E within seven days, missed home visits, cancelled operations and the hours families have had to take on. Ask patients if they felt safe going home. Any serious harm linked to a change should halt it for review. Nobody goes home until they and the team have a safe plan.
+        Check safety closely too: 30 day deaths, seven day returns to A&amp;E, missed home visits, cancelled ops and extra unpaid hours pushed onto families. Ask patients if they felt safe going home, pause any change linked to serious harm, and never discharge anyone without a safe plan.
       </P>
       <P>
-        <strong>After six months of cover,</strong> we’d only expand work that beats the comparison, meets both targets and passes the safety checks. If the results are too close to call, publish that too. Give rural sites their own review. A handful of cases can change their figures quickly.
+        <strong>After six months of cover,</strong> only expand shifts that beat comparison sites, hit both targets and pass every safety check. If results are too close to call, say so, and review rural sites on their own since a handful of cases can swing their numbers fast.
       </P>
       <H3>What happens to the rest of Scotland?</H3>
       <P>
-        We wouldn’t ask the other 25 to wait six months. From the first week, each board should use its daily bed meeting to check tonight’s gaps with the ambulance service, wards and council teams. Give the duty manager a time to call back with a fix. An unsafe wait needs action on that shift, wherever you live.
+        We would not ask the other 25 hospitals to wait six months. From week one, each board should use its daily bed meeting with ambulance staff, wards and councils to flag tonight’s gaps and give the duty manager a set time to call back with a fix. An unsafe wait needs action on that shift wherever you live.
       </P>
       <P>
-        Each month, publish the number of nights when every suitable bed was full, even with the extra help in place. If the same ward is short most nights, we’d ask the board for a permanent staffing plan. If there’s no room on the ward, put the cost of extra space beside it. No amount of changing rotas will build a ward.
+        Every month, publish how many nights every suitable bed was full even with extra help in place. Where a ward is short most nights, require a permanent staffing plan; where there is no physical room left, cost the extra space beside it. Shuffling rotas will never build a ward.
       </P>
       <P>
-        In year two we’d offer the shifts that worked to the other boards with the same gaps. At £400,000 every 26 weeks, keeping that level of spending at the five sites alone would cost £4 million a year. Fund permanent posts from a named annual budget. An empty bed on a Friday night is useful. It won’t pay a carer’s wages on Monday morning.
+        In year two, offer proven shifts to other boards facing the same gaps. At £400,000 every 26 weeks, keeping that cover at the five sites alone costs £4 million a year, so fund permanent posts from a named annual budget. An empty bed on Friday night helps, yet it won’t pay a carer’s wages on Monday morning.
       </P>
       <P>
-        And we’d go back to your mum. Did the hoist turn up? Did the carer come back on Saturday? Did you have to take a week off work to do a job someone told you was covered? We’d give those answers as much space in the report as the four hour figure.
+        Above all, go back and ask your mum. Did the hoist turn up, did the carer come back on Saturday, and did you lose a week’s work covering something someone promised was sorted? Those answers deserve just as much space in the report as the four hour figure.
       </P>
 
       <H2 id="numbers">Check the figures</H2>
       <P>
-        <a href={file} download>Download the 780 hospital and week records</a>. We used Public Health Scotland’s release of 22 December 2026. The dates run from 14 September to 13 December 2026 and 15 September to 14 December 2025. Each period starts on a Monday and ends on a Sunday.
+        <a href={file} download>Download all 780 hospital and week records</a>. Everything comes from Public Health Scotland’s 22 December 2026 release, running 14 September to 13 December 2026 against 15 September to 14 December 2025, Monday to Sunday.
       </P>
       <P>
-        We counted visits, so one person can appear more than once. We used the total for each hospital once, including new planned visits. Using only unplanned visits, long stays at the same five still rose from 9,915 to 14,383. The same five also had the highest counts over the last four and eight weeks.
+        We counted visits, so one person can appear more than once. Using each hospital’s full total once (including planned visits) gives the chart above, and using unplanned visits alone still pushes 12 hour stays at the same five sites from 9,915 to 14,383. Those same five led over the last four and eight weeks too.
       </P>
       <P>
-        We picked the five using this year’s figures. That can make a later fall look impressive if a bad spell happens to end. It’s one reason we’d want a comparison. The October chart uses separate monthly records. We can’t link one person leaving a ward to another person getting a bed.
+        Picking the five from this year’s worst numbers can make a later fall look big simply because a bad spell ends, which is another reason we want comparison sites. The October chart uses separate monthly files, and we cannot link one person leaving a ward to another getting a bed.
       </P>
       <Aside title="If you need help now">
         If life or limb is at risk, phone 999 or go straight to A&amp;E. If you think you need A&amp;E and it’s less urgent, phone NHS 24 on 111. <a href="https://www.nhs24.scot/111/">Read the NHS 24 guidance</a>.

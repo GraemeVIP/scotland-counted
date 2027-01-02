@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import test from "node:test";
 import { terms } from "../src/lib/data/glossary.ts";
-import { analyseHtml, auditBuild, blocksBuild, status } from "./check-reading-age.mjs";
+import { analyseHtml, auditBuild, blocksBuild, maxAgeForPath, status } from "./check-reading-age.mjs";
 
 const source = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const page = text => analyseHtml("<main><p>" + text + "</p></main>");
@@ -46,6 +46,9 @@ test("eligible prose needs the right definition and preserves the official spell
 
 test("plain language is a target, a missing explanation is a failure", () => {
   assert.equal(status({ missing: [], jargonHits: [], age: 10.6 }), "REVIEW");
+  assert.equal(status({ missing: [], jargonHits: [], age: 13.8 }, maxAgeForPath("/blog/glasgow-city-council-dmarc-email-spoofing")), "PASS");
+  assert.equal(status({ missing: [], jargonHits: [], age: 14.1 }, maxAgeForPath("/blog/glasgow-city-council-dmarc-email-spoofing")), "REVIEW");
+  assert.equal(maxAgeForPath("/advice/council-tax"), 10.5);
   assert.equal(status(page("AllowancesMemberTransactions")), "FAIL");
   assert.equal(status(page("Check your " + trigger("blue-badge","Blue Badge") + " letter.")), "PASS");
 });

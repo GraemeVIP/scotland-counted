@@ -49,19 +49,20 @@ export default function MeghanGallacherMspLowExpenses() {
       <QuickTake
         items={[
           <>
-            In 2024/25, Meghan Gallacher cost taxpayers <strong>£15,764</strong>. The typical MSP cost
-            £33,693.
+            In 2024/25, Meghan Gallacher billed taxpayers <strong>£15,764</strong>, less than half
+            the £33,693 typical MSP total.
           </>,
           <>
-            She has claimed <strong>nothing at all for travel</strong> since 2021. Not one train ticket.
-            Not one mile.
+            She hasn&apos;t claimed <strong>a single penny for travel</strong> since 2021, not one
+            train ticket and not one mile of driving.
           </>,
           <>
-            Her Edinburgh hotels came to <strong>£2,369</strong> across four years.
+            Across four full years of records, her Edinburgh hotel bills came to just{" "}
+            <strong>£2,369</strong> in total.
           </>,
           <>
-            <Link href={SIMPSON.href}>Graham Simpson</Link> covers the same area. In 2024/25 he cost <strong>£34,416</strong>, more than
-            twice as much.
+            <Link href={SIMPSON.href}>Graham Simpson</Link> represents the exact same region, yet in
+            2024/25 he billed <strong>£34,416</strong>, more than double her total.
           </>,
         ]}
       />
@@ -83,17 +84,18 @@ export default function MeghanGallacherMspLowExpenses() {
         </div>
         <p className="figure-num mt-5 text-[44px] leading-none text-[var(--good-text)]">£15,764</p>
         <p className="mt-3 text-[17px] leading-[1.6] text-[var(--ink-2)]">
-          Less than half what the typical MSP cost. £0 on travel. No flat.
+          Less than half what the typical MSP billed, with £0 claimed on travel and no Edinburgh flat.
         </p>
       </div>
 
       <P>
-        Most of what we write about MSP expenses is the bad stuff. Flats, hotels, leaflets, gadgets.
-        So it&apos;s only fair to show what it looks like when someone keeps the bill down.
+        Most of our MSP expenses pieces focus on eye watering bills for flats, hotels, leaflets and
+        gadgets. That&apos;s fair enough, of course, but it&apos;s only right to show what it looks
+        like when someone keeps costs down.
       </P>
       <P>
-        We checked every claim from the 63 MSPs who sat at Holyrood before 2026 and are still there
-        now. One name kept coming out near the bottom.
+        We checked every claim from the 63 MSPs who sat at Holyrood before 2026 and still sit
+        today. One name kept landing right near the bottom.
       </P>
 
       {/* ------------------------------------------------------------ 1 */}
@@ -101,9 +103,9 @@ export default function MeghanGallacherMspLowExpenses() {
         Second lowest of 63 MSPs
       </Finding>
       <P>
-        In 2024/25, only one of the 63 cost less than Meghan Gallacher. That was{" "}
-        <Link href={msp("constituencies/edinburgh-central")}>Lorna Slater</Link>, an Edinburgh MSP. MSPs from Edinburgh can&apos;t claim for hotels or a flat at all, so their
-        bills start lower.
+        Across 2024/25, only one of those 63 MSPs cost less than Meghan Gallacher, and that was{" "}
+        <Link href={msp("constituencies/edinburgh-central")}>Lorna Slater</Link>. Edinburgh MSPs
+        can&apos;t claim for hotels or a flat at all, so their bills naturally start lower.
       </P>
 
       <RankList
@@ -118,7 +120,8 @@ export default function MeghanGallacherMspLowExpenses() {
       />
 
       <P>
-        The year before was the same story. In 2023/24 she cost £15,504. The typical MSP cost £33,107.
+        It wasn&apos;t a one off either. In 2023/24 she billed £15,504 while the typical MSP came in
+        at £33,107.
       </P>
 
       {/* ------------------------------------------------------------ 2 */}
@@ -126,13 +129,14 @@ export default function MeghanGallacherMspLowExpenses() {
         Not a penny on travel in four years
       </Finding>
       <P>
-        Every MSP can claim for getting between home and Holyrood, by train or by car. Most do. The
-        typical MSP we checked billed <strong>£9,517</strong> for travel over four years, for them and
-        their staff. For their own trips alone, it was £6,710.
+        Every MSP can claim for travelling between home and Holyrood by train or car, and most do.
+        Among the 63 MSPs we checked, the typical four year travel bill was <strong>£9,517</strong>{" "}
+        including staff trips, or £6,710 for the MSP&apos;s own trips alone.
       </P>
       <P>
-        Meghan Gallacher has claimed <strong>nothing</strong>. Not in four years of records. Only three
-        of the 63 MSPs we checked have a travel bill of zero, and she&apos;s one of them.
+        Meghan Gallacher has claimed <strong>nothing at all</strong> across four years of published
+        files. Only three of the 63 MSPs we checked sit on a travel bill of zero, and she is one of
+        them.
       </P>
 
       <Tiles
@@ -144,7 +148,8 @@ export default function MeghanGallacherMspLowExpenses() {
       />
 
       <P>
-        Her office in Lanarkshire is cheap too. Rent and service charges come to about £3,400 a year.
+        She keeps her local office costs modest too, with rent and service charges in Lanarkshire
+        coming to roughly £3,400 a year.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -152,9 +157,10 @@ export default function MeghanGallacherMspLowExpenses() {
         Same region, very different bill
       </Finding>
       <P>
-        <Link href={SIMPSON.href}>Graham Simpson</Link> covers the same region. He was a Conservative,
-        like her, until he joined Reform UK in August 2025. He lives in East Kilbride. Under the rules, that
-        puts him in the group that can rent an Edinburgh flat, and he does.
+        <Link href={SIMPSON.href}>Graham Simpson</Link> covers the exact same region and sat as a
+        Conservative alongside her until he switched to Reform UK in August 2025. Because he lives
+        in East Kilbride, Holyrood&apos;s postcode rules put him in the group allowed to rent an
+        Edinburgh flat, which he does.
       </P>
 
       <Tiles
@@ -166,9 +172,10 @@ export default function MeghanGallacherMspLowExpenses() {
       />
 
       <P>
-        Same patch of Scotland. Same job. One of them cost you less than half what the other did.
-        That&apos;s why we&apos;ve <Link href="/blog/msp-edinburgh-flats-commuter-belt">looked hard at
-        the flat rules</Link>. If one MSP can keep the bill this low, the rest can do a lot better.
+        Same patch of Scotland, same job, yet one MSP cost you less than half what the other did.
+        That gap is why we&apos;ve{" "}
+        <Link href="/blog/msp-edinburgh-flats-commuter-belt">looked closely at the Edinburgh flat rules</Link>.
+        If one MSP can keep costs this low, the rest can clearly do far better.
       </P>
 
       <PointList
@@ -178,8 +185,9 @@ export default function MeghanGallacherMspLowExpenses() {
             title: "Where does her money go?",
             children: (
               <>
-                Mostly her yearly report, printed and posted to homes in her region. In March 2025 that
-                came to £8,750. It&apos;s her biggest cost by far.
+                Most of it goes on printing and posting her annual report to households across the
+                region, which came to £8,750 in March 2025 and is her largest single cost by a wide
+                margin.
               </>
             ),
           },
@@ -188,9 +196,10 @@ export default function MeghanGallacherMspLowExpenses() {
             title: "Could she have had a flat?",
             children: (
               <>
-                It depends on where an MSP lives, and we don&apos;t publish home addresses. Only homes in
-                Group 3 seats, over 90 minutes away, get a flat. All North Lanarkshire seats are Group
-                2: hotel nights only. She has never billed for a flat.
+                Eligibility depends on where an MSP lives, and we don&apos;t publish home addresses.
+                Only homes in Group 3 seats (more than 90 minutes away) qualify for a flat, whereas
+                all North Lanarkshire seats sit in Group 2 for hotel nights only, and she has never
+                claimed for a flat.
               </>
             ),
           },
@@ -199,9 +208,9 @@ export default function MeghanGallacherMspLowExpenses() {
             title: "What about staff pay?",
             children: (
               <>
-                Staff wages aren&apos;t in Holyrood&apos;s expense files, so they aren&apos;t in these
-                figures for any MSP. A few small staff costs, like train fares, are in the files, and we
-                counted them for everyone. So the comparison is fair.
+                Staff salaries aren&apos;t published in Holyrood&apos;s transaction files, so they
+                are left out for every MSP here. Smaller staff costs such as train fares do appear
+                in the files, and we included those across the board to keep the comparison fair.
               </>
             ),
           },
@@ -211,18 +220,19 @@ export default function MeghanGallacherMspLowExpenses() {
       <Expand summary="How we worked this out">
         <div className="space-y-3 text-[16px] leading-[1.6] text-[var(--ink-2)]">
           <p>
-            Every figure comes from Holyrood&apos;s own expense files. We added up all claims for each
-            MSP by year. Staff wages are not in those files. A small amount of other staff costs is,
-            and we counted it for every MSP.
+            Every figure comes from Holyrood&apos;s published expense files, adding up each
+            MSP&apos;s claims by year. Staff wages aren&apos;t in those files, though smaller staff
+            costs like train fares are, and we counted those for every MSP.
           </p>
           <p>
-            We compared the 63 MSPs who sat at Holyrood before 2026 and are still MSPs now. Most were
-            there from 2021. Tim Eagle joined in November 2023. The files run to June 2025. The
-            typical figure is the middle one of the 63, so a few very high bills don&apos;t skew it.
+            We compared the 63 MSPs who sat at Holyrood before 2026 and still sit today. Most served
+            from May 2021 (Tim Eagle joined in November 2023), and the files run to June 2025. The
+            typical figure is the median across those 63 MSPs so a few very high bills don&apos;t
+            skew it.
           </p>
           <p>
-            Travel means every claim for travel and car miles, by the MSP and their staff. The
-            £6,710 counts the MSP&apos;s own trips only. Simpson&apos;s home town comes from
+            Travel covers every claim for trips and car miles by the MSP and their staff, while the
+            £6,710 figure counts the MSP&apos;s own trips only. Simpson&apos;s home town comes from
             what he told Parliament on 11 November 2026.
           </p>
         </div>

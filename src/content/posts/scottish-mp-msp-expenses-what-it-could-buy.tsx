@@ -16,8 +16,8 @@ import {
 } from "@/components/ExpenseKit";
 
 /*
- * Written in Graeme's voice (graeme-writing skill) to UK tabloid Reading Age
- * 8 to 10 (Flesch-Kincaid Grade <= 5.5).
+ * Written in Graeme's voice (graeme-writing skill) at natural journalism
+ * Reading Age 12 to 14 (Flesch-Kincaid Grade <= 9.0).
  *
  * Every figure is verified with zero double-counting from:
  * - IPSA 2025/26 official Scottish MP claims (the 55 Scottish MPs still in Parliament
@@ -127,47 +127,48 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
   return (
     <Prose>
       <Lead>
-        In one year, 184 Scottish MPs and MSPs spent £6.64 million on second homes, hotels,
-        travel, leaflets, PR firms and papers. More than Glasgow, Edinburgh and Dundee gave out in
-        Crisis Grants all year. A Crisis Grant is emergency cash from your council when you
-        can&apos;t pay for food or heating.
+        In a single year, 184 Scottish MPs and MSPs ran up a £6.64 million bill on second homes,
+        hotels, travel, glossy leaflets, PR firms and papers. That&apos;s more than Glasgow,
+        Edinburgh and Dundee handed out in Crisis Grants all year, when councils give emergency cash
+        to homes that can&apos;t pay for food or heat.
       </Lead>
 
       <QuickTake
         items={[
           <>
-            Biggest bill on one date: <strong>£23,437 in two claims</strong> to Yu Energy, an
-            energy supplier, for Kilmarnock MP{" "}
+            Biggest bill on one date: <strong>£23,437 across two claims</strong> to energy supplier
+            Yu Energy for Kilmarnock MP{" "}
             <Link href={mp("kilmarnock-and-loudoun")}>Lillian Jones</Link>.
           </>,
           <>
-            <strong>Staff pay and local office rent are left out.</strong> This is only homes,
-            travel, leaflets, PR and papers.
+            <strong>Staff pay and local office rent are left out completely.</strong> This total
+            covers second homes, travel, leaflets, PR firms and newspapers only.
           </>,
           <>
-            Even if you take out flats and MP travel, <strong>£2.80 million a year</strong> goes
-            on leaflets, PR firms, second home council tax, taxis and papers.
+            Even if you strip out second flats and MPs&apos; own travel altogether,{" "}
+            <strong>£2.80 million a year</strong> still goes on leaflets, PR firms, second home
+            council tax, taxis and papers.
           </>,
           <>
-            The full one year total would pay <strong>207 new NHS nurses</strong> for a year.
+            That one year total would cover the starting salaries of{" "}
+            <strong>207 newly qualified NHS nurses</strong> for a full year.
           </>,
         ]}
       />
 
       <P>
-        We use the latest full year each parliament has published: <strong>2025/26</strong> for
-        the 55 Scottish MPs still in Parliament who served all of 2025/26 (from IPSA, the body that
-        pays MPs&apos; expenses), and <strong>2024/25</strong> for 129 MSPs (from Holyrood, the
-        Scottish Parliament).
+        We used the latest full year each parliament has published. That means <strong>2025/26</strong>{" "}
+        from IPSA (the body that handles Westminster expenses) for the 55 Scottish MPs still in
+        Parliament who served all year, and <strong>2024/25</strong> from Holyrood for all 129 MSPs.
       </P>
 
       {/* ------------------------------------------------------------ 1 */}
       <Finding n={1} id="the-receipts-proof">
-        The biggest bills and totals, with faces
+        The biggest bills and totals, with faces attached
       </Finding>
       <P>
-        These come from <strong>several years</strong>, not just the one year above. Each card
-        tells you if it&apos;s one bill or a total.
+        The examples below come from <strong>several years of published files</strong>, not just
+        the single year above. Each card tells you whether it&apos;s one bill or a running total.
       </P>
 
       <CaseCard
@@ -183,12 +184,13 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          <strong>Two claims to Yu Energy, an energy supplier, both dated 19 May 2026.</strong>{" "}
-          £20,385 came from the 2025/26 budget and £3,052 from 2026/27.
+          <strong>Two payouts to energy supplier Yu Energy, both dated 19 May 2026,</strong> with
+          £20,385 booked against the 2025/26 budget and £3,052 against 2026/27.
         </p>
         <p>
-          Together they equal <strong>156 Warm Home Discounts</strong> (£150 off a low income
-          home&apos;s winter power bill) in East Ayrshire, or <strong>180 Crisis Grants</strong>.{" "}
+          Put together, that&apos;s the equivalent of <strong>156 Warm Home Discounts</strong>{" "}
+          (the £150 winter electricity rebate for low income households) in East Ayrshire, or{" "}
+          <strong>180 Crisis Grants</strong>.{" "}
           <Link href="/blog/kilmarnock-mp-23437-electricity-bill">Read the full story →</Link>
         </p>
       </CaseCard>
@@ -212,8 +214,8 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          One workshop on how to give speeches. <strong>Which is a big part of the job he was
-          elected to do.</strong>
+          Three grand for a single workshop on how to deliver speeches,{" "}
+          <strong>which you would think is a fairly core part of the job he was elected to do.</strong>
         </p>
         <p>
           <Link href="/blog/angus-macdonald-mp-speech-coach-drains-expenses" className="font-[660] text-[#8bb8ff] underline underline-offset-4">
@@ -239,13 +241,13 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          35 of the 55 Scottish MPs still in Parliament claimed for partners and children in
-          2025/26. Hers was the biggest bill.
+          Across 2025/26, 35 of the 55 Scottish MPs still in Parliament put travel for partners and
+          children on expenses, and hers came out highest of the lot.
         </p>
         <p>
-          She also billed <strong>£14,000 for consultants nobody names</strong>: £10,000 for a
-          &ldquo;Policy and Office set up consultant&rdquo; (December 2024) and £4,000 for
-          &ldquo;Communications Support&rdquo; (July 2025).
+          On top of that, she billed <strong>£14,000 for unnamed consultants</strong>: £10,000 for
+          a &ldquo;Policy and Office set up consultant&rdquo; in December 2024 and £4,000 for
+          &ldquo;Communications Support&rdquo; in July 2025.
         </p>
       </Spotlight>
 
@@ -262,12 +264,12 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          <strong>Spent printing and posting calendars and fridge magnets</strong> from 2016 to
-          2024. He&apos;s the MSP for Aberdeenshire West, and a rich estate owner. £9,545 of it went
-          out in December 2024 alone.
+          <strong>Printing and posting calendars and fridge magnets</strong> from 2016 to 2024. He
+          is the MSP for Aberdeenshire West and owns a large estate, yet £9,545 of public money
+          still went out on calendars in December 2024 alone.
         </p>
         <p>
-          Enough for <strong>14,212 hot school lunches</strong> at £2.60 each.
+          At £2.60 a meal, that same money would cover <strong>14,212 hot school lunches</strong>.
         </p>
       </CaseCard>
 
@@ -283,13 +285,13 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          <strong>Paid to the PR firm Peach Partners across 13 bills</strong>, from his budget for
-          staff. The work covered speech notes, social media posts and media prep. He is MP for
-          Berwickshire, Roxburgh and Selkirk.
+          <strong>Paid to PR firm Peach Partners across 13 invoices</strong> from his staffing
+          budget, covering speech notes, social media posts and media prep for the Berwickshire,
+          Roxburgh and Selkirk MP.
         </p>
         <p>
-          Enough to pay <strong>1 new NHS nurse</strong> for a year (£32,073), with £3,719 to
-          spare.{" "}
+          That&apos;s enough to pay <strong>one newly qualified NHS nurse</strong> for a full year
+          (£32,073), with £3,719 still left over.{" "}
           <Link href="/blog/john-lamont-mp-iphone-expenses-borders">Read his full story →</Link>
         </p>
       </CaseCard>
@@ -311,14 +313,15 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          Two more bills (£4,200) took it to £11,400. Craigview Strategies is run by ex Scottish
-          Labour boss Brian Roy.
+          Two further invoices (£4,200) pushed the total to £11,400, paid to Craigview Strategies,
+          which is run by former Scottish Labour General Secretary Brian Roy.
         </p>
         <p>
           Fellow Labour MSP{" "}
           <Link href={msp("regions/north-east-scotland/michael-marra")}>Michael Marra</Link> paid
-          the same firm <strong>£8,400</strong> in 2023. Together, that <strong>£19,800</strong>{" "}
-          could fund <strong>152 Crisis Grants</strong> (£130 each) for homes with empty cupboards.
+          the same firm <strong>£8,400</strong> in 2023. Put together, that{" "}
+          <strong>£19,800</strong> would pay for <strong>152 Crisis Grants</strong> at £130 each for
+          homes with empty cupboards.
         </p>
       </Spotlight>
 
@@ -337,9 +340,9 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          Sent in three days before the year ran out, just before unspent leaflet cash vanished.
-          The same money pays for <strong>134 Crisis Grants</strong> or{" "}
-          <strong>6,692 school lunches</strong>.
+          Submitted three days before the financial year closed, right before any unspent leaflet
+          allowance disappeared. The same £17,400 would fund <strong>134 Crisis Grants</strong> or{" "}
+          <strong>6,692 hot school lunches</strong>.
         </p>
       </Spotlight>
 
@@ -355,12 +358,11 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         ]}
       >
         <p>
-          <strong>Spent on mobile phone bills over 57 claims.</strong> He is MP for Argyll, Bute
-          and South Lochaber.
+          <strong>Claimed on mobile phone bills across 57 separate entries</strong> by the MP for
+          Argyll, Bute and South Lochaber.
         </p>
         <p>
-          Enough for <strong>188 Crisis Grants</strong> at the £130 average award across
-          Scotland.
+          At the £130 Scottish average, that would cover <strong>188 Crisis Grants</strong>.
         </p>
       </CaseCard>
 
@@ -378,8 +380,8 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
           ]}
         >
           <p>
-            <strong>194 newspaper and magazine claims</strong> between them, from May 2021 to June
-            2025.
+            <strong>194 separate newspaper and magazine claims</strong> between the two of them from
+            May 2021 to June 2025, despite Holyrood already running a free parliamentary library.
           </p>
         </CaseCard>
 
@@ -388,7 +390,8 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         What one year of claims could pay for instead
       </Finding>
       <P>
-        Tap a pot below. The cards show what the same money would pay for in Scotland.
+        Pick any of the pots below to see what the same public money would cover across Scotland&apos;s
+        services.
       </P>
 
       <ExpensesWhatItBuys />
@@ -398,7 +401,8 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         Where the £6.64 million goes
       </Finding>
       <P>
-        Four kinds of claim make up the whole bill. Second homes and travel are the biggest.
+        Four main categories make up the entire bill, with second homes and travel taking the
+        lion&apos;s share before you even get to leaflets, PR firms and office extras.
       </P>
 
       <ChartFrame
@@ -429,10 +433,10 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         Side by side with Crisis Grants in Glasgow, Edinburgh and Dundee
       </Finding>
       <P>
-        Across all 32 councils, the average Crisis Grant in 2025/26 was <strong>£130</strong>. In
-        these three cities it works out at about £138. Cash strapped council teams{" "}
-        had to <strong>turn down 89,990 emergency claims</strong>. And for a home with no money for
-        food or the gas meter, a Crisis Grant is the last lifeline.
+        Across all 32 Scottish councils, the average Crisis Grant in 2025/26 was <strong>£130</strong>,
+        or about £138 across these three cities. Stretched council teams still had to{" "}
+        <strong>turn down 89,990 emergency claims</strong> that year. For a family with nothing left
+        for food or the gas meter, a Crisis Grant is the last lifeline.
       </P>
 
       <ChartFrame
@@ -477,16 +481,13 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
         Even without flats and MP travel, £2.80 million a year goes on extras
       </Finding>
       <P>
-        Politicians often say an MP or MSP from far away needs a flat, and a train or flight, to get
-        to work.
+        You can make a fair case that an MP or MSP from far away needs a flat and a train or flight
+        to get to work. So let&apos;s strip out every penny of second home rent and heating bills,
+        plus all of their own flights, trains and car mileage.
       </P>
       <P>
-        So take out all second home rent and heat bills, and all their own flights, trains and car
-        miles.
-      </P>
-      <P>
-        The bill still comes to <strong>£2,803,948 in one year</strong> on costs most workers pay
-        themselves or cannot claim. The four biggest:
+        Even with all of that gone, the bill still hits <strong>£2,803,948 in one year</strong> on
+        extras ordinary workers pay for themselves. Here are the four biggest items:
       </P>
 
       <ChartFrame
@@ -529,8 +530,9 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
             title: "The £2.80m outside core costs equals every rejected Crisis Grant in Glasgow, with £821,000 left over",
             children: (
               <>
-                Glasgow turned down <strong>15,250 claims</strong> in 2025/26. At the £130 average
-                across Scotland, those come to <strong>£1.98 million</strong>. The £2.80m would pay them all, with £821,448 left.
+                Glasgow turned down <strong>15,250 applications</strong> in 2025/26, which comes to{" "}
+                <strong>£1.98 million</strong> at the £130 Scottish average. That £2.80m pot would
+                cover every single one of them and still leave £821,448 to spare.
               </>
             ),
           },
@@ -539,9 +541,9 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
             title: "The £2.80m outside core costs equals 87 new NHS Scotland nurses each year",
             children: (
               <>
-                A newly qualified NHS Scotland nurse starts on <strong>£32,073</strong>. Cut just the
-                leaflets, PR firms, second home council tax, family flights, taxis and papers
-                (£2.21 million), and you can pay <strong>68 full time ward nurses</strong>.
+                A newly qualified NHS Scotland nurse starts on <strong>£32,073</strong>. Even if you
+                only cut leaflets, PR firms, second home council tax, family flights, taxis and
+                newspapers (£2.21 million), that would still pay for <strong>68 full time ward nurses</strong>.
               </>
             ),
           },
@@ -550,8 +552,8 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
             title: "The £2.80m outside core costs equals 1.08 million hot school lunches each year",
             children: (
               <>
-                At £2.60 a meal, it buys <strong>1,078,441 hot school lunches</strong> for older
-                kids who miss out on free meals.
+                At £2.60 a meal, that works out to <strong>1,078,441 hot school lunches</strong> for
+                older pupils who don&apos;t qualify for free meals.
               </>
             ),
           },
@@ -563,29 +565,29 @@ export default function ScottishMpMspExpensesWhatItCouldBuy() {
           <p>
             <strong className="text-[var(--ink)]">MPs.</strong> Every MP figure comes from IPSA
             (the body that pays MPs&apos; expenses) for the 55 Scottish MPs still in Parliament who
-            served all of 2025/26. Their total claims were £18.33m. We took out staff pay and their
-            local office rent and bills. We kept London homes, hotels and every travel claim (staff
-            travel too), plus leaflets, PR, papers, TV licences and dinners. That left £3,744,135.
+            served all of 2025/26. Their total claims came to £18.33m, and we took out staff pay and
+            local office rent and bills. Keeping London flats, hotels, all travel (including staff),
+            leaflets, PR, papers, TV licences and dinners leaves £3,744,135.
           </p>
           <p>
             <strong className="text-[var(--ink)]">MSPs.</strong> Every MSP figure comes from
-            Holyrood&apos;s 2024/25 files for all 129 MSPs. Their total claims were £27.45m. We took
-            out staff pay and £1.68m of local office costs. That left £2,897,181.
+            Holyrood&apos;s 2024/25 files covering all 129 MSPs. Total claims were £27.45m. Taking
+            out staff pay and £1.68m of local office costs leaves £2,897,181.
           </p>
           <p>
-            <strong className="text-[var(--ink)]">Why two different years.</strong> Each is the
-            latest full year that parliament has published.
+            <strong className="text-[var(--ink)]">Why two different years.</strong> Each figure uses
+            the latest full year published by that parliament.
           </p>
           <p>
-            <strong className="text-[var(--ink)]">Crisis Grants.</strong> From the Scottish
-            Government&apos;s 2025/26 report: 167,990 awards, 89,990 turned down, £130 average.
+            <strong className="text-[var(--ink)]">Crisis Grants.</strong> Taken from the Scottish
+            Government&apos;s 2025/26 report: 167,990 grants paid, 89,990 turned down, £130 average.
           </p>
         </div>
       </Expand>
 
       <PostCTA
         title="Check your own MP and MSPs in our 70,946 receipt finder"
-        body="Type your postcode to see every bill your MP and MSPs sent to taxpayers. Or send a ready email asking them to explain."
+        body="Enter your postcode to see every bill your MP and MSPs charged to taxpayers, or send them a ready made email asking them to explain."
         href="/mp-expenses-scotland/search"
         cta="Search all MP & MSP receipts"
       />

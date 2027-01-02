@@ -75,38 +75,46 @@ export default function Post() {
   return (
     <Prose>
       <P>
-        Been turned down and need money for food or heat now?{" "}
-        <Link href="/benefit-or-crisis-grant-rejected-scotland">Write your review letter here</Link>. It takes a few minutes.
+        If your claim has just been knocked back and you need money for food or heating right now,{" "}
+        <Link href="/benefit-or-crisis-grant-rejected-scotland">write your review letter here</Link>.
+        It only takes a few minutes.
       </P>
 
       <H2 id="ask-again">What happens when you ask again?</H2>
       <P>
-        A Crisis Grant is emergency money from your council. You don’t pay it back. In 2025/26 councils said yes to{" "}
-        {crisisGrantScotland.acceptanceRate}% of claims and no to the rest.
+        A Crisis Grant is emergency money from your council that you don&apos;t have to pay back.
+        In 2025/26, Scottish councils approved {crisisGrantScotland.acceptanceRate}% of claims and
+        turned down the rest.
       </P>
       <P>
-        If you’re told no, you can ask the council to look again. A different member of staff has to make the new decision.
-        Last year that happened {n(r.reviews)} times, and about {n(r.changed)} decisions were changed.
+        If they tell you no, you have the right to ask the council to look at it again, and a
+        different member of staff has to make that second decision. Last year people asked for a
+        review {n(r.reviews)} times across Scotland, and councils ended up overturning roughly{" "}
+        {n(r.changed)} of those decisions.
       </P>
       <Steps />
       <P>
-        This isn’t a one off. The share changed has been between 32% and 38% in every one of the last five years.
+        That isn&apos;t a fluke from one strange year either: the overturn rate has sat between
+        32% and 38% in every single one of the past five years.
       </P>
 
       <H2 id="new-information">Tell them something new</H2>
       <P>
-        We looked at why decisions were changed. In {n(r.newInformation)} cases, the council wrote down that it had been given
-        new information. That’s 54% of all the changes.
+        We dug into the reasons councils gave when they changed their mind. In{" "}
+        {n(r.newInformation)} cases, the council recorded that it had been given fresh
+        information, which works out at 54% of every overturned decision.
       </P>
       <P>
-        So don’t just say the decision was unfair. Tell them what they didn’t know. How much is in the bank today? When does the
-        meter run out? When do you next get paid? Who else is in the house?
+        So don&apos;t just write back saying the refusal feels unfair. Spell out the concrete
+        details they didn&apos;t have the first time: exactly how much is sitting in your bank
+        account today, when the meter runs dry, when your next payment lands, and who else lives
+        in the house with you.
       </P>
 
       <H2 id="councils">Does it matter where you live?</H2>
       <P>
-        Yes, a lot. Renfrewshire changed about 9 in 10 of the decisions it was asked to check. East Dunbartonshire changed fewer
-        than 1 in 10.
+        It matters massively. Renfrewshire overturned roughly 9 in 10 of the decisions it was
+        asked to look at again, whereas East Dunbartonshire overturned fewer than 1 in 10.
       </P>
       <GuideTable
         kicker="Councils with 100 or more reviews, 2025/26"
@@ -127,111 +135,142 @@ export default function Post() {
         }
       />
       <P>
-        A high figure can mean a council gets a lot wrong the first time. It can also mean it listens when people come back.
-        A low one can mean good first decisions, different kinds of cases or a different way of checking them. These
-        figures can’t tell us which.
+        A high overturn rate can mean a council gets far too many decisions wrong on the first
+        pass, or it can mean staff are willing to listen when people come back with extra details.
+        A low rate could mean accurate first decisions, different kinds of applications, or a
+        harder line on reviews, and the national figures alone can&apos;t tell us which one it is.
       </P>
       <P>
-        Midlothian is worth a look though. It turned down 48% of claims, more than any other council, and changed only about 15 of
-        the 195 decisions it checked. The Ombudsman decided 10 Midlothian cases and changed one.
+        Midlothian still stands out, though. It turned down 48% of initial claims, the highest
+        refusal rate in Scotland, and then only changed around 15 of the 195 decisions it was
+        asked to check again. On top of that, the Ombudsman decided 10 Midlothian cases and
+        overturned just one.
       </P>
 
       <H2 id="glasgow">Why is Glasgow taking so long?</H2>
       <P>
-        Councils have two working days to finish a Crisis Grant review. That’s the law, because the person waiting may have no
-        food or power.
+        By law, councils have two working days to finish a Crisis Grant review, for the obvious
+        reason that someone waiting on an answer may have no food in the cupboard or power on the
+        meter.
       </P>
       <P>
-        Glasgow was late with 1,305 of its 2,070 reviews. That’s 63%. In the other 31 councils put together, it was about 3%.
-        Nearly 9 out of 10 late reviews in Scotland were in Glasgow.
+        Glasgow missed that two working day limit on 1,305 of its 2,070 reviews, which is 63%.
+        Put the other 31 Scottish councils together and the late rate was roughly 3%, meaning
+        nearly 9 out of every 10 late reviews in the whole country happened in Glasgow.
       </P>
       <P>
-        It hadn’t been fixed by the summer. From April to June 2026 Glasgow was late with 315 out of 525, which is 60%.
+        And it still hadn&apos;t been sorted out by the summer: between April and June 2026,
+        Glasgow was late on 315 out of 525 reviews, or 60%.
       </P>
       <P>
-        The published figures don’t say why. Glasgow does deal with more reviews than anyone else, but Edinburgh had 1,655 and
-        was late with 45.
+        The official figures don&apos;t explain why it&apos;s happening. Glasgow does handle more
+        reviews than any other council, sure, but Edinburgh handled 1,655 and was only late on 45.
       </P>
 
       <H2 id="ombudsman">What if the council says no twice?</H2>
       <P>
-        You can go to the Scottish Public Services Ombudsman. It’s free, it’s separate from the council and it can overrule the
-        council. Last year it decided {r.ombudsmanDecided} Crisis Grant cases and changed {r.ombudsmanChanged} of them. That’s{" "}
-        {r.ombudsmanPct}%, or about 1 in 5.
+        You can take it to the Scottish Public Services Ombudsman. It&apos;s completely free,
+        independent of the council, and has the power to overrule them. Last year it decided{" "}
+        {r.ombudsmanDecided} Crisis Grant cases and overturned {r.ombudsmanChanged} of them, which
+        comes to {r.ombudsmanPct}%, or roughly 1 in 5.
       </P>
       <OmbudsmanTrend />
       <P>
-        Why has it dropped? A <a href="https://www.gov.scot/publications/review-scottish-welfare-fund-final-report/pages/10/">Scottish Government report</a>{" "}
-        in 2023 said councils seemed to be following the rules better. The Ombudsman said part of it was down to more people applying
-        again after they’d reached the usual limit of three grants in 12 months.
+        Why has that overturn rate come down over time? A{" "}
+        <a href="https://www.gov.scot/publications/review-scottish-welfare-fund-final-report/pages/10/">
+          Scottish Government report
+        </a>{" "}
+        in 2023 reckoned councils were applying the rules more consistently, while the Ombudsman
+        noted that more people were coming back after already hitting the usual limit of three
+        grants in 12 months.
       </P>
       <P>
-        Your council matters here too. The Ombudsman changed 27 of 84 Glasgow cases and 24 of 76 from Edinburgh. That’s 32% for both.
-        In Perth and Kinross it changed 2 out of 43.
+        Where you live still plays a huge part at this stage as well. The Ombudsman overturned 27
+        of 84 Glasgow cases and 24 of 76 from Edinburgh, which is 32% for both cities, compared
+        with just 2 out of 43 in Perth and Kinross.
       </P>
       <Aside title="Turned down by two councils while helping family">
         <p>
-          One person was staying in another area to help a seriously ill relative and ran short of money for food and bills. Their
-          own council said they didn’t live there, and said it again when asked to look twice. The other council said the same.
+          One applicant was staying in a different council area to help a seriously ill family
+          member when they ran out of money for food and bills. Their home council knocked them
+          back saying they didn&apos;t live there, and stuck to that on review, while the second
+          council told them the exact same thing.
         </p>
         <p>
-          The Ombudsman spoke to them, found they were only away for a while and told their home council to pay £141.45. It’s one of the{" "}
-          <a href="https://www.spso.org.uk/news-and-media/scottish-welfare-fund-update-october-2025">cases it published in October 2025</a>.
+          The Ombudsman spoke to them directly, confirmed they were only away temporarily, and
+          ordered their home council to pay £141.45. It&apos;s one of the{" "}
+          <a href="https://www.spso.org.uk/news-and-media/scottish-welfare-fund-update-october-2025">
+            cases it published in October 2025
+          </a>
+          .
         </p>
       </Aside>
 
       <H2 id="why">Why do so few people ask?</H2>
       <P>
-        The Scottish Government’s 2023 report asked people who’d applied. Some didn’t know they could ask for a review. Others thought
-        there was no point, didn’t want to be told no again, or had run out of time.
+        When the Scottish Government&apos;s 2023 review asked applicants directly, the reasons
+        were straightforward. Plenty of people didn&apos;t realise they were allowed to ask for a
+        review in the first place, while others figured there was no point, couldn&apos;t face
+        getting knocked back a second time, or ran out of time.
       </P>
       <P>
-        Some who’d been given part of what they asked for were scared they’d lose it. That can’t happen. The{" "}
-        <a href="https://www.gov.scot/publications/scottish-welfare-fund-statutory-guidance-2/pages/10/">rules say</a> a review
-        can’t cut or take away a grant you’ve been given.
+        Some people who&apos;d been offered a smaller grant than they asked for worried that
+        challenging it might cost them what they&apos;d already got. That can&apos;t happen: the{" "}
+        <a href="https://www.gov.scot/publications/scottish-welfare-fund-statutory-guidance-2/pages/10/">
+          statutory rules make clear
+        </a>{" "}
+        that a review can never cut or take back a grant you&apos;ve already been awarded.
       </P>
 
       <H2 id="how">How do I ask for a review?</H2>
       <UL>
-        <LI><strong>Do it soon.</strong> You have 20 working days from when you were told no. If you’re late, ask anyway and say why.</LI>
-        <LI><strong>Put it in writing if you can.</strong> An email is fine. If you can’t write, phone and ask how else you can do it.</LI>
-        <LI><strong>Say what they missed.</strong> Give the money you have, the date it runs out and what you need until then.</LI>
-        <LI><strong>Heard nothing after two working days?</strong> Phone and ask when you’ll get an answer.</LI>
-        <LI><strong>Still a no?</strong> Call the Ombudsman on <a href="tel:08000147299">0800 014 7299</a> within one month. It’s free from mobiles.</LI>
+        <LI><strong>Ask quickly.</strong> You have 20 working days from the date you were refused, though if you&apos;ve missed that window, ask anyway and explain why you were late.</LI>
+        <LI><strong>Put it in writing if you can.</strong> A straightforward email is plenty, and if writing isn&apos;t possible, phone the council and ask what other way they&apos;ll take it.</LI>
+        <LI><strong>Tell them what they missed.</strong> State exactly how much cash you have left, the date it runs out, and what you need to bridge the gap until your next income.</LI>
+        <LI><strong>Heard nothing after two working days?</strong> Get on the phone and ask when your decision is coming through.</LI>
+        <LI><strong>Still turned down?</strong> Call the Ombudsman on <a href="tel:08000147299">0800 014 7299</a> within one month. Calls are free from mobiles.</LI>
       </UL>
       <P>
-        Has something changed since you applied? If you had £20 then and you’ve nothing now, the council should treat it as a new claim.
-        Tell them that when you call.
+        And if your situation has got worse since you applied, say you had £20 left then and
+        you&apos;ve got nothing now, the council is supposed to treat that as a fresh application.
+        Make sure you tell them that when you ring.
       </P>
       <P>
-        If you’ve no food or heat tonight, don’t wait on the review.{" "}
-        <Link href="/struggling-right-now-scotland">Find help near you now</Link>.
+        If you have no food or heating tonight, don&apos;t sit waiting on a review.{" "}
+        <Link href="/struggling-right-now-scotland">Find local emergency help right now</Link>.
       </P>
 
       <H2 id="questions">What councils should tell us</H2>
       <UL>
-        <LI>Why does Glasgow miss the limit in most reviews, and when will that stop?</LI>
-        <LI>Why does East Dunbartonshire change 7% of the decisions it checks when Renfrewshire changes 91%?</LI>
-        <LI>Does every refusal letter say clearly that you can ask for a review, and how?</LI>
-        <LI>What was the new information? Could staff have asked for it the first time?</LI>
+        <LI>Why is Glasgow missing the legal two day limit on most reviews, and when is that actually going to stop?</LI>
+        <LI>Why does East Dunbartonshire overturn 7% of reviewed decisions while Renfrewshire overturns 91%?</LI>
+        <LI>Does every refusal letter spell out clearly that you can ask for a review and how to do it?</LI>
+        <LI>What was the extra information that tipped over half of changed decisions, and could staff have asked for it on the first call?</LI>
       </UL>
-      <P>We’ll publish any answer a council sends us.</P>
+      <P>We&apos;ll publish any proper response a council sends us.</P>
 
       <H2 id="data">Where the figures come from</H2>
       <P>
-        The council figures are from the Scottish Government’s{" "}
-        <a href={CRISIS_REVIEWS_SOURCE_URL}>Scottish Welfare Fund statistics</a> for April 2025 to March 2026. The Ombudsman figures are
-        from its own <a href={SPSO_STATISTICS_URL}>yearly results</a>.
+        The council numbers come from the Scottish Government&apos;s{" "}
+        <a href={CRISIS_REVIEWS_SOURCE_URL}>Scottish Welfare Fund statistics</a> covering April
+        2025 to March 2026, and the Ombudsman numbers come straight from its own{" "}
+        <a href={SPSO_STATISTICS_URL}>yearly results</a>.
       </P>
       <P>
-        The government says some councils may not have sent in every review. The table shows zero for four of them: Na h-Eileanan
-        Siar, Orkney, Shetland and Scottish Borders. The Ombudsman decided two cases from Scottish Borders, so we don’t read a nought as
-        nobody asking.
+        The Scottish Government notes that a few councils may not have sent in every review
+        return. Four councils show zero in the national table: Na h-Eileanan Siar, Orkney,
+        Shetland and Scottish Borders. Since the Ombudsman decided two cases from Scottish
+        Borders, we don&apos;t read a zero there as meaning nobody asked for a review.
       </P>
       <P>
-        We count a decision as changed unless the council recorded that it stood. The 21% is only for cases that reached the Ombudsman.
-        It isn’t your chance of getting a Crisis Grant, which was {crisisGrantScotland.acceptanceRate}% last year.{" "}
-        <Link href="/blog/crisis-grant-acceptance-rates-scotland-councils">See the yes and no rate for all 32 councils</Link>.
+        We count a decision as changed unless the council recorded that the original refusal
+        stood. Keep in mind too that the 21% figure only covers cases that went all the way to the
+        Ombudsman, not your overall odds of getting a Crisis Grant, which sat at{" "}
+        {crisisGrantScotland.acceptanceRate}% last year.{" "}
+        <Link href="/blog/crisis-grant-acceptance-rates-scotland-councils">
+          See the approval and refusal rates for all 32 councils
+        </Link>
+        .
       </P>
       <H3>Get the data</H3>
       <P>

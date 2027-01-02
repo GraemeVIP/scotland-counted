@@ -12,69 +12,69 @@ export default function ScottishGovernmentHomelessnessStatisticsError() {
   return (
     <Prose>
       <Lead>
-        For 90 days, an official Scottish file printed five years of wrong rough sleeping rates. Some were more than six times too high.
+        For 90 days, an official Scottish Government spreadsheet published five years of wrong rough sleeping percentages, some of them more than six times too high.
       </Lead>
 
       <P>
-        We spotted the fault while we checked the 2025/26 refugee housing file. Every rate in sheet RT2 failed basic sums.
+        We caught the mistake while checking the 2025/26 refugee homelessness workbook. Every single percentage in sheet RT2 failed basic division.
       </P>
       <P>
-        We emailed the Scottish Government’s housing <G t="official-statistics">statistics</G> team at 3.40am on 20 December. The next morning, they fixed the ten cells and put up a new file.
+        We emailed the Scottish Government’s homelessness <G t="official-statistics">statistics</G> team at 3.40am on 20 December. The very next morning, they fixed those ten cells and quietly uploaded a fresh file.
       </P>
       <P>
-        They did not put a note on the webpage. They did not add a note inside the <G t="spreadsheet">spreadsheet</G>. Eleven days on, the page still looked like nothing had gone wrong.
+        They didn’t put a correction notice on the webpage. They didn’t add a note inside the <G t="spreadsheet">spreadsheet</G>. Eleven days later, the page still looked as if nothing had ever gone wrong.
       </P>
       <P>
-        Nine days after that quiet swap, officials pulled eight NHS Grampian files over bad <G t="redaction">redactions</G>. Put both cases side by side. How many more Scottish figures are wrong right now?
+        And just nine days after that quiet file swap, officials pulled eight NHS Grampian files offline over botched <G t="redaction">redactions</G>. Put the two side by side and it begs an obvious question: how many other official Scottish figures are sitting out there wrong right now?
       </P>
 
       <BigStat
         value="10 of 10"
-        label="rates in the refugee rough sleeping tables were wrong for 90 days"
+        label="percentages in the refugee rough sleeping tables were wrong for 90 days"
         exact="In 2022/23 the table printed 18.5% instead of 3.0%. In 2025/26 it printed 29.3% instead of 15.7%."
       />
 
       <H2 id="the-error">Five years of bad maths on gov.scot</H2>
       <P>
-        On 22 September 2026, the Scottish Government put out its yearly homeless counts. One file covered refugees and people with leave to remain.
+        On 22 September 2026, the Scottish Government published its annual homelessness statistics, including a dedicated workbook covering refugees and people with leave to remain.
       </P>
       <P>
-        In sheet RT2, Table 2a listed 6,995 claims in 2025/26. Right below it, the table showed 1,100 cases where someone slept rough the night before.
+        In sheet RT2, Table 2a listed 6,995 applications in 2025/26. Right underneath it, the table recorded 1,100 cases where someone had slept rough the night before applying.
       </P>
       <P>
-        Divide 1,100 by 6,995 and you get 15.7%. The official table printed 29% (29.3% in the cell).
+        Divide 1,100 by 6,995 and you get 15.7%. The official table printed 29% (29.3% in the raw cell).
       </P>
       <P>
-        Older years were even worse. In 2022/23, 75 out of 2,500 is 3.0%. The table printed 18.5%. That was more than six times the true rate.
+        Earlier years were even further off. In 2022/23, 75 out of 2,500 is 3.0%, yet the table printed 18.5%. That’s more than six times the actual rate.
       </P>
       <P>
-        The same fault hit Table 2b, which tracks rough sleeping over the last three months. In 2025/26, 1,105 out of 6,995 is 15.8%. The file printed 31.3%.
+        The exact same blunder hit Table 2b, which tracks rough sleeping over the previous three months. In 2025/26, 1,105 out of 6,995 works out at 15.8%, but the file printed 31.3%.
       </P>
 
       <HomelessnessSpreadsheetDiff />
 
       <P>
-        We first flagged the gap in our{" "}
+        We first spotted the mismatch while putting together our{" "}
         <Link className={link} href="/blog/rough-sleeping-scotland-christmas">
-          December rough sleeping piece
-        </Link>. Those numbers sit at the heart of big rows at <G t="holyrood">Holyrood</G>. Yet no staff member spotted a basic maths slip for three full months.
+          December rough sleeping investigation
+        </Link>. These figures sit right at the centre of major rows at <G t="holyrood">Holyrood</G>, yet nobody inside the department caught a basic arithmetic error for three full months.
       </P>
 
       <H2 id="silent-fix">We emailed. They fixed it quietly.</H2>
       <P>
-        At 3.40am on 20 December, we wrote to the team’s inbox. We sent them the broken rates and noted there were no <G t="formula">formulas</G> in the cells.
+        At 3.40am on 20 December, we emailed the homelessness statistics inbox, laying out the broken percentages and pointing out there wasn’t a single <G t="formula">formula</G> in those cells.
       </P>
       <P>
-        We pulled the live file from <span data-verbatim="true">gov.scot</span> after they wrote back. Its hidden <G t="metadata">metadata</G> shows what took place.
+        Once they replied, we downloaded the live workbook from <span data-verbatim="true">gov.scot</span> again. Its built in <G t="metadata">metadata</G> shows exactly what happened next.
       </P>
       <P>
-        At 9.04am on Monday 21 December, staff fixed the file and put basic sums into those ten cells. Three minutes later, at 9.07am, the new file went live on <span data-verbatim="true">gov.scot</span>.
+        At 9.04am on Monday 21 December, someone opened the workbook, fixed the ten broken cells and finally put real formulas into them. Three minutes later, at 9.07am, the replacement file went live on <span data-verbatim="true">gov.scot</span>.
       </P>
       <P>
-        At 5.01pm that day, a staff member sent us two short lines. “My sincere apologies for the error. The figures have now been corrected.”
+        At 5.01pm that afternoon, a statistician sent us a two line reply: “My sincere apologies for the error. The figures have now been corrected.”
       </P>
       <P>
-        They did not say how ten rates across five years went wrong. Worse still, they did not tell the public.
+        There was no explanation of how ten percentages across five years went wrong in the first place. Worse still, they didn’t tell the public a thing.
       </P>
 
       <Aside title="What the Scottish Government’s own rules say">
@@ -86,15 +86,15 @@ export default function ScottishGovernmentHomelessnessStatisticsError() {
           >
             rulebook on fixing errors
           </a>
-          , last updated on 2 July 2026. It follows the UK{" "}
+          , last updated on 2 July 2026, based on the UK{" "}
           <G t="code-of-practice">Code of Practice for Statistics</G>.
         </p>
         <p>
-          For mid-size errors, teams must put a note on the webpage, mark fixed tables and email regular users. For big errors, they must post a bold notice fast and tell the{" "}
+          For moderate errors, teams are meant to put a notice on the webpage, flag the corrected tables and let regular users know. For major errors, they’re supposed to post a prominent notice quickly and notify the{" "}
           <G t="osr">Office for Statistics Regulation</G> (OSR).
         </p>
         <p>
-          Even small slips must be logged and sent to the Chief Statistician. On 1 January 2027, the webpage still said “Published: 22 September 2026” with no note at all.
+          Even minor mistakes have to be logged and reported to the Chief Statistician. Yet on 1 January 2027, the webpage still simply read “Published: 22 September 2026” with zero correction notice anywhere.
         </p>
       </Aside>
 
@@ -112,19 +112,19 @@ export default function ScottishGovernmentHomelessnessStatisticsError() {
 
       <H2 id="inside-the-file">Inside a shocking official spreadsheet</H2>
       <P>
-        One small slip can happen anywhere. What sits inside this file points to a much bigger flaw. The way the team builds and checks public data is poor.
+        An honest one off mistake can happen anywhere. What sits inside this workbook points to something far worse: the way the team builds and checks public data is shockingly sloppy.
       </P>
       <P>
-        In the file put out in September, none of the ten data sheets had a single <G t="formula">formula</G>. Staff had pasted every total and rate in by hand as plain text or raw numbers.
+        In the file published in September, not one of the ten data sheets contained a single <G t="formula">formula</G>. Every total and percentage had been pasted in by hand as static text or raw numbers.
       </P>
       <P>
-        When staff fixed our ten cells on 21 December, they added sums only to sheet RT2. The other nine sheets still have no formulas today.
+        When staff fixed our ten cells on 21 December, they added formulas only to sheet RT2. The other nine sheets still don’t have a single formula today.
       </P>
       <P>
-        We checked the much larger main homeless file too. Thirteen of its 65 sheets also have no formulas at all.
+        We checked the much larger main homelessness workbook too, and thirteen of its 65 sheets have zero formulas as well.
       </P>
       <P>
-        Even basic spelling and sense checks failed, and stayed wrong after the December fix. Look at what is still live on <span data-verbatim="true">gov.scot</span> on 1 January 2027:
+        Even basic spelling and sense checks were missed, and stayed broken after the December fix. Here is what was still sitting live on <span data-verbatim="true">gov.scot</span> on 1 January 2027:
       </P>
 
       <div className="my-7 overflow-x-auto rounded-[var(--r-m)] border border-[var(--rule)] bg-[var(--surface)]">
@@ -152,40 +152,40 @@ export default function ScottishGovernmentHomelessnessStatisticsError() {
       </div>
 
       <P>
-        Look closely at that last row. For 2024/25, Table 2a says 705 refugee homes slept rough the night before they sought help. Table 2b says 670 slept rough in the last three months.
+        Look closely at that last row. For 2024/25, Table 2a says 705 refugee households slept rough the night before they asked for help, while Table 2b says 670 slept rough over the previous three months.
       </P>
       <P>
-        Anyone who slept rough last night also slept rough in the last three months. Yet the file shows 35 fewer cases over 90 days than on the night before, with no note to say why.
+        Anyone who slept rough last night obviously also slept rough in the last three months. Yet the official workbook records 35 fewer cases across 90 days than on the single night before, with no footnote explaining why.
       </P>
       <P>
-        Other clashes sit in plain sight too. The main PDF puts total refugee and Ukrainian claims at 6,990. Sheets RT1 and RT2 put the count at 6,995.
+        Other clashes sit right in plain sight too. The main PDF report puts total refugee and Ukrainian applications at 6,990, whereas sheets RT1 and RT2 put the total at 6,995.
       </P>
       <P>
-        The main file’s own notes admit more council flaws. An IT change in East Dunbartonshire caused bad numbers across 31 tables in 2024/25. Orkney had open <G t="temporary-accommodation">temporary accommodation</G> files that were never shut. And counts for poor stays come with a warning to use care.
+        The main workbook’s own notes admit further council reporting flaws. An IT change in East Dunbartonshire caused wrong figures across 31 tables in 2024/25, Orkney left open <G t="temporary-accommodation">temporary accommodation</G> cases unclosed, and breach counts come with a warning to treat them with caution.
       </P>
 
-      <H2 id="pattern">First homeless stats. Then NHS Grampian.</H2>
+      <H2 id="pattern">First homelessness stats. Then NHS Grampian.</H2>
       <P>
-        Even a one-off slip needs a clear public note. This is not a one-off.
+        Even a genuine one off slip deserves a clear public correction notice. This isn’t a one off.
       </P>
       <P>
-        Just nine days after the quiet file swap, the Scottish Government pulled eight{" "}
+        Nine days after quietly swapping out the homelessness workbook, the Scottish Government had to yank eight{" "}
         <Link className={link} href="/blog/scottish-government-nhs-grampian-redaction-failure">
           NHS Grampian files
         </Link>{" "}
-        off its site.
+        off its website.
       </P>
       <P>
-        In one file, staff hid a patient’s care note twice under <G t="section-38">Section 38(1)(b)</G>. Then they printed every word in full on page 623. Their own log then cited <G t="section-28">Section 28</G>, which is about talks with UK ministers, not privacy.
+        In one file, officials blacked out a sentence about a patient’s care twice under <G t="section-38">Section 38(1)(b)</G>, then left every single word readable on page 623. Their own update log then cited <G t="section-28">Section 28</G>, which covers relations with UK ministers rather than personal privacy.
       </P>
       <P>
-        Both cases share the same bad habits. Copy and paste work, weak checks, and poor logs when things break.
+        Both cock ups come down to the exact same sloppy habits: manual copy and paste workflows, weak checking, and poor public transparency when things go wrong.
       </P>
       <P>
-        Scotland spends billions of pounds a year off the back of public tables. Councils, charities, press teams and MSPs trust <span data-verbatim="true">gov.scot</span> files each day.
+        Scotland spends billions of pounds every year off the back of official tables. Councils, charities, journalists and MSPs rely on <span data-verbatim="true">gov.scot</span> files every day assuming the basic maths has at least been checked.
       </P>
       <P>
-        We checked one short sheet by hand and found ten wrong rates fast. We checked one NHS file and found private care notes in hours. How many more Scottish figures are wrong right now just because no one checked the sums?
+        We checked one short workbook by hand and found ten broken percentages straight away. We checked one NHS release and spotted unredacted patient details within hours. So it’s a fair question: how many more official Scottish numbers are wrong right now simply because nobody bothered checking the sums?
       </P>
 
       <H2 id="questions">Five questions for ministers and the watchdog</H2>
@@ -193,34 +193,34 @@ export default function ScottishGovernmentHomelessnessStatisticsError() {
         The Chief Statistician and the <G t="osr">OSR</G> need to give straight answers to five questions:
       </P>
       <UL>
-        <LI>How did ten wrong rates get pasted into sheet RT2 with no one spotting them?</LI>
-        <LI>Why did staff swap the file on 21 December with no notice on <span data-verbatim="true">gov.scot</span>?</LI>
-        <LI>Did the team log the fault with the Chief Statistician or the <G t="osr">OSR</G>?</LI>
-        <LI>Why do 9 of the 10 data sheets still use pasted counts instead of live sums?</LI>
-        <LI>Who will now check the rest of the live housing files for bad maths?</LI>
+        <LI>How did ten wrong percentages get pasted into sheet RT2 without a single person catching them?</LI>
+        <LI>Why did officials swap the workbook on 21 December with zero correction notice on <span data-verbatim="true">gov.scot</span>?</LI>
+        <LI>Did the team log the error with the Chief Statistician or report it to the <G t="osr">OSR</G>?</LI>
+        <LI>Why do 9 of the 10 data sheets still rely on hand pasted figures instead of live formulas?</LI>
+        <LI>Who is now going to audit the rest of the live housing spreadsheets for basic maths errors?</LI>
       </UL>
 
       <PostCTA
         title="Ask your MSP to call for open error logs"
-        body="When official Scottish counts are wrong, the public should see a clear note, not a quiet swap. Ask your MSP to press ministers on data checks."
+        body="When official Scottish statistics are wrong, the public deserves a clear correction notice, not a quiet file swap. Ask your MSP to press ministers on data quality checks."
         href="/email-your-mp-and-msp"
         cta="Write to your MSP"
       />
 
       <H2 id="method">How we checked the files</H2>
       <details className={card}>
-        <summary className="cursor-pointer font-bold text-[var(--ink)]">Our cell-by-cell checks</summary>
+        <summary className="cursor-pointer font-bold text-[var(--ink)]">Our cell by cell checks</summary>
         <div className="mt-4 space-y-3 text-[16px] text-[var(--ink-2)]">
           <P>
-            We kept our first copy of{" "}
-            <span data-verbatim="true">Refugee_LtR_Ukrainian+Homelessness+in+Scotland+2025-26.xlsx</span>. We saved it from{" "}
-            <span data-verbatim="true">gov.scot</span> on 22 October 2026 (file saved 15 September 2026 at 07:58 UTC).
+            We kept our original copy of{" "}
+            <span data-verbatim="true">Refugee_LtR_Ukrainian+Homelessness+in+Scotland+2025-26.xlsx</span>, downloaded from{" "}
+            <span data-verbatim="true">gov.scot</span> on 22 October 2026 (originally saved 15 September 2026 at 07:58 UTC).
           </P>
           <P>
-            On 1 January 2027 we pulled the live file from the same link. We checked every sheet, cell, sum and file note against our saved copy.
+            On 1 January 2027 we downloaded the live workbook from the exact same URL and compared every sheet, cell, formula and file timestamp against our archived copy.
           </P>
           <P>
-            The live server log shows the new file went up on 21 December 2026 at 09:07 GMT. Excel had saved it three minutes before, at 09:04 GMT. Only ten cells changed: B9 to F9 and B15 to F15 on sheet RT2.
+            The server headers show the new file went live on 21 December 2026 at 09:07 GMT, three minutes after Excel saved it at 09:04 GMT. Only ten cells were touched: B9 to F9 and B15 to F15 on sheet RT2.
           </P>
         </div>
       </details>

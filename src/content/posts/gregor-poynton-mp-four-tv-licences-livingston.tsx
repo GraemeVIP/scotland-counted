@@ -88,21 +88,21 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
       <QuickTake
         items={[
           <>
-            A TV licence lasts a whole year. Livingston MP{" "}
-            <Link href={POYNTON.href}>Gregor Poynton</Link> claimed <strong>four in 11 months</strong>{" "}
-            (<strong>£688</strong>).
+            A TV licence covers a full year, yet Livingston MP{" "}
+            <Link href={POYNTON.href}>Gregor Poynton</Link> claimed{" "}
+            <strong>four in 11 months</strong>, totalling <strong>£688</strong>.
           </>,
           <>
-            <strong>No other MP out of all 650 in the UK</strong> has claimed four full licences in
-            a year since 2022.
+            <strong>No other MP out of all 650 in the UK</strong> has claimed four full TV licences
+            within a single year since 2022.
           </>,
           <>
-            Taxpayers also bought his <strong>office TV</strong> (£228.97), the aerial (£30) and a
-            stand (£40.79).
+            Taxpayers also picked up the bill for his <strong>office TV</strong> (£228.97), the
+            aerial (£30) and a stand (£40.79).
           </>,
           <>
-            On top of that, his <strong>£5,059 taxi bill</strong> in 2025/26 was the biggest in
-            Scotland.
+            On top of that, his <strong>£5,059 taxi bill</strong> in 2025/26 was the biggest of any
+            Scottish MP.
           </>,
         ]}
       />
@@ -120,8 +120,8 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         ]}
       >
         <p>
-          Licence two landed <strong>eight weeks</strong> after licence one. Licences three and four
-          landed <strong>22 days</strong> apart in the exact same month.
+          The second licence landed just <strong>eight weeks</strong> after the first, and licences
+          three and four went through <strong>22 days</strong> apart in the exact same month.
         </p>
       </Spotlight>
 
@@ -130,17 +130,18 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         Four licences in 11 months
       </Finding>
       <P>
-        One TV licence covers one address for 12 months. IPSA only allows a licence for an MP&apos;s
-        local office, not their flat in London or their home.
+        One TV licence covers a single address for a full 12 months, and IPSA only allows an MP to
+        claim one for their local office rather than their London flat or their own home.
       </P>
       <P>
         Labour&apos;s <Link href={POYNTON.href}>Gregor Poynton</Link> runs his Livingston office out
-        of the Craigsfarm Community Hub in Craigshill. His files show one office TV, one aerial and
-        one stand.
+        of the Craigsfarm Community Hub in Craigshill, and his expense records show one office TV,
+        one aerial and one stand.
       </P>
       <P>
-        Yet between December 2024 and November 2025, taxpayers paid for four separate licences. Not
-        one note in IPSA&apos;s file says where they were used, or why.
+        Even so, between December 2024 and November 2025, taxpayers ended up paying for four
+        separate licences, with not a single note in IPSA&apos;s file explaining which addresses
+        they covered or why four were bought.
       </P>
 
       <Tiles
@@ -164,7 +165,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             { meta: "26 Nov 2025 · part 2", what: "TVLICENSING.CO.UK [200013609-436]", amount: "£101.83" },
           ]}
           total={{ label: "Four licences · all paid · £0 repaid", amount: "£688.00" }}
-          footer="Wording as printed by IPSA. IPSA paid each November licence in two parts, one for each of its money years. Added up, each is a full £174.50 licence."
+          footer="Wording as printed by IPSA. IPSA split each November licence into two parts across its budget years, and added together each one is a full £174.50 licence."
         />
         <Receipt
           heading="IPSA records · The TV itself · 2024/25"
@@ -174,7 +175,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             { meta: "14 Feb 2025 · Stationery & printing", what: "TV Stand Purchase - Equipment", amount: "£40.79" },
           ]}
           total={{ label: "TV, aerial and stand", amount: "£299.76" }}
-          footer="Wording and spelling as printed by IPSA. The TV stand was filed under stationery, on the same day as the second licence."
+          footer="Wording and spelling as printed by IPSA. The TV stand was filed under stationery on the exact same day as the second licence."
         />
       </Expand>
 
@@ -183,11 +184,12 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         Top of all 650 MPs in the UK
       </Finding>
       <P>
-        Across five years of files for all 650 MPs, <strong>406 MPs</strong> put at least one TV
-        licence on expenses.
+        Looking across five years of claims for all 650 MPs, <strong>406 MPs</strong> have put at
+        least one TV licence on expenses.
       </P>
       <P>
-        Just 12 other MPs ever hit three full licences in 12 months. <strong>Nobody else hit four.</strong>
+        Only 12 other MPs ever reached three full licences inside a 12 month spell, and{" "}
+        <strong>nobody else hit four</strong>.
       </P>
 
       <ChartFrame
@@ -217,8 +219,8 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
       </ChartFrame>
 
       <P>
-        In Scotland alone, 29 MPs billed £10,754 for TV licences.{" "}
-        <Link href="/blog/scottish-mps-tv-licence-expenses">See the full Scottish list</Link>.
+        In Scotland alone, 29 MPs have billed taxpayers £10,754 for TV licences, and you can{" "}
+        <Link href="/blog/scottish-mps-tv-licence-expenses">see the full Scottish list here</Link>.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -226,8 +228,9 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         Scotland&apos;s biggest taxi bill, plus family flights and Pickfords
       </Finding>
       <P>
-        In 2025/26, his total cost hit <strong>£372,851</strong>, seventh highest in Scotland. The
-        TV licences are the small change.
+        In 2025/26, Poynton&apos;s overall bill reached <strong>£372,851</strong>, making him the
+        seventh most expensive MP in Scotland. Next to the rest of his file, the TV licences are
+        small change.
       </P>
 
       <Spotlight
@@ -237,8 +240,8 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         headline="Nearly £100 a week on taxis. Top in Scotland."
       >
         <p>
-          Only one MP out of all 650 in the UK spent more on taxis that year. Almost all of it
-          (£4,939) went on trips between London and Livingston.
+          Only one MP out of all 650 in the UK spent more on taxis that year, with almost the
+          entire sum (£4,939) going on journeys between London and Livingston.
         </p>
       </Spotlight>
 
@@ -249,7 +252,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             title: "£6,232 on family flights (2025/26)",
             children: (
               <>
-                Fourth highest of the 44 MPs who billed for family flights that year, up from
+                Fourth highest among the 44 MPs who claimed family flights that year, up from
                 £2,325 the year before.
               </>
             ),
@@ -259,8 +262,8 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             title: "£3,630 council tax on his IPSA funded home (2025/26)",
             children: (
               <>
-                Paid to West Lothian Council, on top of £20,800 in rent. Only one Scottish MP
-                claimed more council tax.
+                Paid to West Lothian Council on top of £20,800 in rent, with only one Scottish MP
+                claiming more in council tax.
               </>
             ),
           },
@@ -269,7 +272,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             title: "£4,223 to Pickfords, the removal firm",
             children: (
               <>
-                A claim dated 24 January 2025, and the biggest removals bill of any sitting Scottish
+                Dated 24 January 2025, making it the biggest removals bill of any sitting Scottish
                 MP since 2022.
               </>
             ),
@@ -289,10 +292,10 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
             title: "£24,291 on his own flights (2025/26)",
             children: (
               <>
-                Plus £1,525 on parking and £1,999 on hire cars. Next door in Edinburgh,{" "}
-                <Link href={mp("edinburgh-south-west")}>Scott Arthur</Link> and{" "}
-                <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> both spent under
-                £700 on flights and took the train instead.
+                That sits alongside £1,525 on parking and £1,999 on hire cars, while next door in
+                Edinburgh both <Link href={mp("edinburgh-south-west")}>Scott Arthur</Link> and{" "}
+                <Link href={mp("edinburgh-north-and-leith")}>Tracy Gilbert</Link> spent under £700
+                on flights and took the train instead.
               </>
             ),
           },
@@ -310,9 +313,9 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
       />
 
       <P>
-        He also logged £1,110 in free sport tickets on his Register of Interests: £750 at
-        Lord&apos;s cricket from a PR firm (June 2026) and £360 for four Carabao Cup final tickets
-        from the FA (March 2026).
+        Outside expenses, he also declared £1,110 worth of free sport tickets on his Register of
+        Interests: £750 at Lord&apos;s cricket from a PR firm in June 2026, and £360 for four
+        Carabao Cup final tickets from the FA in March 2026.
       </P>
 
       {/* ------------------------------------------------------------ 4 */}
@@ -320,39 +323,42 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
         How did four licences slip past IPSA?
       </Finding>
       <P>
-        Look at any single £169.50 or £174.50 receipt on its own and it looks fine. MPs are allowed
-        an office TV licence.
+        If you look at any single £169.50 or £174.50 receipt in isolation, it looks completely
+        routine because MPs are allowed a TV licence for their office.
       </P>
       <P>
-        Put all four dates side by side, though, and the pattern jumps out. Every claim was paid,
-        and not a single penny shows as repaid. Across Scotland, MPs have paid back just 91 of
-        20,879 claims since 2022.
+        Put all four dates next to each other, though, and the pattern jumps straight out. Every
+        claim was paid and not a single penny shows as repaid, which matches the wider picture
+        across Scotland where MPs have paid back just 91 of 20,879 claims since 2022.
       </P>
-      <P>Three basic questions for <Link href={POYNTON.href}>Gregor Poynton</Link>:</P>
+      <P>
+        That leaves three straightforward questions for{" "}
+        <Link href={POYNTON.href}>Gregor Poynton</Link>:
+      </P>
 
       <PointList
         items={[
           {
             key: "where",
             title: "Which buildings did four licences cover?",
-            children: <>His files show one TV bought, and no address for any of the licences.</>,
+            children: <>His records show one TV bought, with no address listed for any of the licences.</>,
           },
           {
             key: "refund",
             title: "Did TV Licensing refund any of them?",
-            children: <>If they did, the money never made it back into IPSA&apos;s public log.</>,
+            children: <>If any money was refunded, it never showed up back in IPSA&apos;s public log.</>,
           },
           {
             key: "taxis",
             title: "Why £5,059 on taxis in one year?",
-            children: <>More than every other Scottish MP, and 648 of the 650 MPs in the UK.</>,
+            children: <>That is more than every other Scottish MP, and 648 of the 650 MPs in the UK.</>,
           },
         ]}
       />
 
       <Aside title="See the rest of Scotland's claims">
         <p>
-          Four TV licences is just one slice of the file. See{" "}
+          Four TV licences is only one slice of the file. You can also see{" "}
           <Link href="/blog/scottish-mps-tv-licence-expenses">all 29 MPs claiming TV licences</Link>,{" "}
           <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link> or{" "}
           <Link href="/mp-expenses-scotland">every Scottish MP ranked</Link>.
@@ -361,7 +367,7 @@ export default function GregorPoyntonMpFourTvLicencesLivingston() {
 
       <PostCTA
         title="See all his TV claims (or check your own MP)"
-        body="Open our live Receipt Finder on Gregor Poynton's TV claims. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Gregor Poynton's TV claims to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=livingston&q=TV"
         cta="See the TV receipts"
       />

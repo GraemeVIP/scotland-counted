@@ -126,19 +126,20 @@ export default function ScottishMpsTvLicenceExpenses() {
       <QuickTake
         items={[
           <>
-            <Link href={mp("livingston")}>Gregor Poynton</Link> (Labour) billed{" "}
-            <strong>£688</strong> for four TV licences in under a year.
+            Labour MP <Link href={mp("livingston")}>Gregor Poynton</Link> billed{" "}
+            <strong>£688</strong> for four separate TV licences in less than a year.
           </>,
           <>
-            <strong>29 of Scotland&apos;s 57 MPs</strong> put a TV licence on expenses from 2022 to
-            2026.
+            Between 2022 and 2026, <strong>29 of Scotland&apos;s 57 MPs</strong> put at least one TV
+            licence onto parliamentary expenses.
           </>,
           <>
-            <strong>84 claims</strong> billed <strong>£10,754</strong>. Enough to cover 59 homes&apos;
-            licences at today&apos;s £180 fee.
+            Across <strong>84 claims</strong>, the total came to <strong>£10,754</strong>, enough to
+            cover 59 households&apos; licences at the £180 annual fee.
           </>,
           <>
-            <strong>21 of the 29</strong> are Scottish Labour, claiming <strong>£6,745.50</strong>.
+            <strong>21 of those 29 MPs</strong> sit for Scottish Labour, accounting for{" "}
+            <strong>£6,745.50</strong> of the bill.
           </>,
         ]}
       />
@@ -178,9 +179,10 @@ export default function ScottishMpsTvLicenceExpenses() {
             ))}
           </ol>
           <p className="mt-6 text-[17px] leading-[1.55] text-[var(--ink-2)]">
-            Total for the four licences: <strong>£688</strong>. IPSA, the body that pays MPs&apos;
-            expenses with public money, only pays for a TV licence at an MP&apos;s local office. Its
-            files don&apos;t say why he needed four, or which buildings they were for.
+            Those four licences totalled <strong>£688</strong>. Under IPSA&apos;s rules, public
+            money can only pay for a TV licence at an MP&apos;s constituency office, yet the
+            published records give no explanation for why he needed four or which addresses they
+            covered.
           </p>
           <p className="mt-3 text-[17px] leading-[1.55]">
             <Link href="/blog/gregor-poynton-mp-four-tv-licences-livingston" className="font-[660] text-[#8bb8ff] underline underline-offset-4">
@@ -195,18 +197,19 @@ export default function ScottishMpsTvLicenceExpenses() {
         Why on earth do taxpayers buy MPs a TV licence?
       </Finding>
       <P>
-        Under the rules of IPSA (the body that pays MPs&apos; expenses), MPs can&apos;t claim a TV
-        licence for a London second home or their own home. But they can for their local office.
-        The idea is that staff might need to watch live news or Westminster on TV.
+        Under the rules set by IPSA (the body that runs MPs&apos; expenses), MPs can&apos;t claim a
+        TV licence for their own house or a London second home. They can put one through for a local
+        office, on the basis that staff might need live news or Westminster on TV.
       </P>
       <P>
-        In 2026 that rule is well past its sell by date. You don&apos;t need a licence for BBC News
-        online, radio, YouTube clips or Parliamentlive.tv. You only need one for live TV or BBC
-        iPlayer.
+        In 2026 that rule feels well past its sell by date. You don&apos;t need a TV licence for
+        BBC News online, radio, YouTube clips or Parliamentlive.tv. You only need one for live TV
+        or BBC iPlayer.
       </P>
       <P>
-        And the other 28 Scottish MPs claimed £0 for a TV licence, so it&apos;s hardly essential.
-        The 29 who did kept claiming as the fee went from £159 to £169.50, then £174.50, and now £180.
+        The other 28 Scottish MPs managed fine while claiming £0 for a TV licence, so it&apos;s
+        hardly essential. Meanwhile the 29 who did kept billing taxpayers as the fee climbed from
+        £159 to £169.50, then £174.50 and now £180.
       </P>
 
       <Tiles
@@ -218,15 +221,18 @@ export default function ScottishMpsTvLicenceExpenses() {
       />
 
       <P>
-        It doesn&apos;t stop at licences either. <strong>12 Scottish MPs claimed £3,608 for TV sets
-        and TV kit</strong> for their offices (after one part refund).
+        It doesn&apos;t stop at licences either. <strong>12 Scottish MPs also claimed £3,608 for TV sets and kit</strong>{" "}
+        for their offices (after one part refund).
       </P>
 
       {/* ------------------------------------------------------------ 2 */}
       <Finding n={2} of={FINDINGS} id="standout-claims">
         The claims that jump straight off the page
       </Finding>
-      <P>Go through the dates and notes on each claim and four more names stand out straight away.</P>
+      <P>
+        Look past the yearly totals and check the dates and notes line by line, and four more names
+        stand out right away.
+      </P>
 
       <CaseCard
         kicker="Two licences in one year"
@@ -234,12 +240,13 @@ export default function ScottishMpsTvLicenceExpenses() {
         people={[{ name: "Dr Zubir Ahmed", href: mp("glasgow-south-west"), p: "Labour", place: "Glasgow South West" }]}
       >
         <p>
-          He claimed a <strong>£174.50</strong> licence online on 1 July 2025. On 31 March 2026 he
-          claimed a second <strong>£174.50</strong> licence, paid in a Co-op shop.
+          He put through a <strong>£174.50</strong> licence online on 1 July 2025, then claimed a
+          second <strong>£174.50</strong> licence paid at a Co-op shop on 31 March 2026.
         </p>
         <p>
-          That was the day before the fee went up to £180. Handy timing. His files show one local
-          office, and nothing says why it needed two licences.
+          That happened to be the day before the fee rose to £180, which is handy timing. His
+          records list just one constituency office, with no note explaining why it needed two
+          licences.
         </p>
       </CaseCard>
 
@@ -253,8 +260,8 @@ export default function ScottishMpsTvLicenceExpenses() {
         ]}
       >
         <p>
-          No Scottish MP put a dearer TV on expenses. Then the licences to watch it went on
-          expenses as well.
+          No other Scottish MP billed taxpayers for a pricier television set, and the licences to
+          watch it went straight onto expenses on top.
         </p>
       </Spotlight>
 
@@ -264,8 +271,8 @@ export default function ScottishMpsTvLicenceExpenses() {
         people={[{ name: "Ian Murray", href: mp("edinburgh-south"), p: "Labour", place: "Edinburgh South" }]}
       >
         <p>
-          Four licences in four years, and every time he billed £5 over the yearly fee. The extra
-          £5 is what you&apos;re charged for paying in four chunks instead of all at once.
+          Four licences across four years, and every single time he claimed £5 above the standard
+          annual fee because paying quarterly in four instalments carries a £5 surcharge.
         </p>
       </CaseCard>
 
@@ -280,7 +287,7 @@ export default function ScottishMpsTvLicenceExpenses() {
         ]}
       >
         <p>
-          And on top of the two sets, he claimed <strong>£354</strong> for TV licences.
+          On top of buying both sets, he claimed <strong>£354</strong> for TV licences.
         </p>
       </Spotlight>
 
@@ -290,17 +297,14 @@ export default function ScottishMpsTvLicenceExpenses() {
         people={[{ name: "Alistair Carmichael", href: mp("orkney-and-shetland"), p: "Lib Dem", place: "Orkney and Shetland" }]}
       >
         <p>
-          He billed taxpayers <strong>£1,080.25</strong> for TV licences at his Orkney and
-          Shetland offices.
+          He initially billed taxpayers <strong>£1,080.25</strong> for TV licences covering his
+          Orkney and Shetland offices.
         </p>
         <p>
-          He shares office space with the islands&apos; MSPs (members of the Scottish Parliament).
-          The MSPs pay half of each licence they share. So he paid IPSA back{" "}
-          <strong>£246.25</strong> when their half came in.
-        </p>
-        <p>
-          That still leaves <strong>£834</strong> of public money on his licences. But he&apos;s
-          the only one of the 29 MPs who paid any of it back.
+          Because he shares office space with the islands&apos; MSPs (members of the Scottish
+          Parliament) who split the licence cost, he repaid IPSA <strong>£246.25</strong> once their
+          share came through. That still leaves <strong>£834</strong> of public money on licences,
+          though to his credit he is the only one of the 29 MPs who repaid anything at all.
         </p>
       </CaseCard>
 
@@ -310,7 +314,8 @@ export default function ScottishMpsTvLicenceExpenses() {
         people={[{ name: "Christine Jardine", href: mp("edinburgh-west"), p: "Lib Dem", place: "Edinburgh West" }]}
       >
         <p>
-          She claimed a TV licence every single year from 2022/23 to May 2026, new £180 fee and all.
+          She put a TV licence on expenses every single year from 2022/23 right through to May 2026,
+          including the new £180 rate.
         </p>
       </CaseCard>
 
@@ -324,7 +329,7 @@ export default function ScottishMpsTvLicenceExpenses() {
           { what: "team building event", amount: "£259.31" },
         ]}
       >
-        <p>It was filed with the word &quot;training&quot; in it, and it went straight through.</p>
+        <p>With the word &quot;training&quot; attached to the description, the claim sailed straight through.</p>
         <p>
           <Link href="/blog/christine-jardine-mp-christmas-lunch-expenses" className="font-[660] text-[#8bb8ff] underline underline-offset-4">
             Read the full story →
@@ -337,9 +342,9 @@ export default function ScottishMpsTvLicenceExpenses() {
         By party: Scottish Labour makes up 63% of the bill
       </Finding>
       <P>
-        Same story as second home council tax and London hotels: Labour tops this list too. 21 of
-        Labour&apos;s 37 Scottish MPs billed a TV licence (57%). Only two of the SNP&apos;s eight
-        MPs did, and two of the six Tories.
+        Just like second home council tax and London hotels, Scottish Labour tops this list too.
+        Of Labour&apos;s 37 Scottish MPs, 21 claimed a TV licence (57%), compared with only two of
+        the SNP&apos;s eight MPs and two of the six Tories.
       </P>
 
       <ChartFrame
@@ -375,9 +380,9 @@ export default function ScottishMpsTvLicenceExpenses() {
         Every Scottish MP who billed a TV licence (2022 to 2026)
       </Finding>
       <P>
-        The top 10 are below. Tap any name to see their page. Or{" "}
+        The top 10 are listed below (tap any MP&apos;s name to view their full profile), or you can{" "}
         <Link href="/mp-expenses-scotland/search?q=TV%20licence">
-          check all 84 raw TV licence claims in our search tool
+          inspect all 84 raw TV licence claims in our search tool
         </Link>
         .
       </P>
@@ -396,15 +401,15 @@ export default function ScottishMpsTvLicenceExpenses() {
 
       <Aside title="IPSA signed off all 84">
         <p>
-          Its own rules let MPs put a TV licence for a local office on expenses, so nobody gets
-          told no. See <Link href="/mp-expenses-scotland">all 57 Scottish MPs ranked</Link> or{" "}
-          <Link href="/blog/worst-scottish-mp-expenses">the standout claims we found</Link>.
+          Because IPSA&apos;s rules explicitly permit an office TV licence, none of these claims get
+          turned down. See <Link href="/mp-expenses-scotland">all 57 Scottish MPs ranked</Link> or{" "}
+          <Link href="/blog/worst-scottish-mp-expenses">the standout claims we uncovered</Link>.
         </p>
       </Aside>
 
       <PostCTA
         title="See all 84 TV licence claims (or search 20,879 more)"
-        body="Open our live search tool on TV licences. Copy any claim for TikTok or WhatsApp, or email your MP direct."
+        body="Open our live search tool filtered to TV licences, copy any claim to share, or email your MP direct."
         href="/mp-expenses-scotland/search?q=TV%20licence"
         cta="Open the TV licence receipts"
       />

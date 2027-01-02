@@ -163,20 +163,22 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         items={[
           <>
             Dunfermline MP <Link href={DOWNIE.href}>Graeme Downie</Link> claimed{" "}
-            <strong>£963</strong> for a Fife College dinner in his name. It is the biggest single
-            food bill of all 650 UK MPs in five years.
+            <strong>£963</strong> for a Fife College dinner in his name, making it the biggest
+            single food bill of all 650 UK MPs in five years.
           </>,
           <>
-            His <strong>£410,253</strong> bill for 2025/26{" "}
-            <strong>includes staff wages</strong>, and no MP in the UK cost more. Leave the wages
-            out and he still tops the UK at <strong>£151,954</strong>.
+            His <strong>£410,253</strong> total for 2025/26 <strong>includes staff wages</strong>{" "}
+            and was the highest in the UK, and even with wages stripped out he still topped the UK
+            at <strong>£151,954</strong>.
           </>,
           <>
-            He was also UK top for his <strong>London flat and trips (£84,992)</strong> and{" "}
+            He also finished number one in the UK for his{" "}
+            <strong>London flat and trips (£84,992)</strong> and for{" "}
             <strong>staff trips (£31,098)</strong>.
           </>,
           <>
-            His office pot finished with just <strong>£119</strong> left out of £35,930.
+            By the end of the year, his office budget had just <strong>£119</strong> left out of
+            £35,930.
           </>,
         ]}
       />
@@ -195,8 +197,8 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         ]}
       >
         <p>
-          The typical MP food bill is £11.60. This one hit nearly £1,000, with no word on who ate or
-          why. £0 paid back.
+          The typical MP food bill is £11.60, yet this one came in at nearly £1,000 with nothing in
+          the record saying who ate or why, and £0 paid back.
         </p>
       </Spotlight>
 
@@ -205,13 +207,14 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         Nearly £1,000 for one meal, and no guest list
       </Finding>
       <P>
-        Line up every food and drink bill MPs have sent in since 2022, one by one. The one in the
-        middle is £11.60. His own 18 other food and drink bills came to £142.55 in all.
+        Line up every single food and drink bill MPs have submitted since 2022, and the middle
+        claim sits at £11.60. Downie&apos;s own 18 other food and drink bills came to £142.55 in
+        total.
       </P>
       <P>
         Then on <strong>13 March 2025</strong>, Labour MP{" "}
         <Link href={DOWNIE.href}>Graeme Downie</Link> billed £962.65 for a Fife College dinner in
-        his name. There is no menu, no guest list and no note of why.
+        his name, with no menu, no guest list and no explanation printed in the public log.
       </P>
 
       <Tiles
@@ -223,8 +226,8 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
       />
 
       <P>
-        Out of 3,146 food and event bills over five years, just 12 even say dinner. The next
-        dearest was £154.
+        Out of 3,146 food and event claims across five years, only 12 even mention dinner, and the
+        next dearest after his was £154.
       </P>
 
       <Expand summary="See the proof: the IPSA line, word for word">
@@ -248,8 +251,8 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         Number one in the entire UK, five times over
       </Finding>
       <P>
-        The dinner, from 2024/25, was no fluke. The next year he went further. In 2025/26, Graeme
-        Downie topped all 650 UK MPs on four more counts.
+        That 2024/25 dinner wasn&apos;t a one off, because in the following year, 2025/26, Graeme
+        Downie came top of all 650 UK MPs on four more measures.
       </P>
 
       <ChartFrame
@@ -306,20 +309,20 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
             title: "£43,805 for his London flat",
             children: (
               <>
-                £41,435 rent plus £1,695 council tax. IPSA raised his cap to £46,380 because two
-                family members live with him.
+                That covers £41,435 in rent plus £1,695 in council tax, after IPSA raised his cap
+                to £46,380 because two family members live with him.
               </>
             ),
           },
           {
             key: "travel",
             title: "£39,216 for his own travel",
-            children: <>£29,820 on flights, against £3,935 on trains and £3,308 on parking.</>,
+            children: <>£29,820 went on flights, compared with £3,935 on trains and £3,308 on parking.</>,
           },
           {
             key: "family",
             title: "£1,972 for family travel",
-            children: <>Mostly flights between Fife and London.</>,
+            children: <>Mostly covering flights between Fife and London.</>,
           },
         ]}
       />
@@ -329,8 +332,9 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         £31,098 for staff travel, and £5,900 of training in one day
       </Finding>
       <P>
-        Moving his team around cost <strong>£31,098</strong> in 2025/26, beating every other MP in
-        the UK. IPSA lumps it into yearly blocks, so you only see the big buckets:
+        Moving his team around came to <strong>£31,098</strong> in 2025/26, beating every other MP
+        in the UK. IPSA bundles staff travel into yearly blocks, so the public only sees the broad
+        totals:
       </P>
 
       <Receipt
@@ -350,11 +354,12 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
 
       <CaseCard kicker="His office pot in 2025/26" figure="£119 left" people={[DOWNIE]}>
         <p>
-          Out of a £35,930 office cap, he spent <strong>£35,811</strong> (99.7%).
+          Out of a £35,930 office cap, he spent <strong>£35,811</strong>, or 99.7% of the entire
+          pot.
         </p>
       </CaseCard>
 
-      <P>Local paper adverts were one of the big bills that year:</P>
+      <P>Local newspaper adverts accounted for one of the bigger bills that year:</P>
 
       <PointList
         items={[
@@ -363,15 +368,15 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
             title: "£2,592 for Dunfermline Press adverts (spring 2025)",
             children: (
               <>
-                The bills came to £3,792, but one £1,200 bill was a duplicate claim and was paid
-                back.
+                The initial bills came to £3,792, though one £1,200 claim turned out to be a
+                duplicate and was paid back.
               </>
             ),
           },
         ]}
       />
 
-      <P>The big kit and training bills sit in the year before, 2024/25:</P>
+      <P>The biggest kit and training bills sit in the year before, 2024/25:</P>
 
       <PointList
         items={[
@@ -380,29 +385,29 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
             title: "£5,900 for staff training in one day",
             children: (
               <>
-                Six bills on 24 March 2025, one week before the 2024/25 budget year closed, for
-                &ldquo;communications training services including written and broadcast
-                production&rdquo;. Paid from his staff budget.
+                Six bills all dated 24 March 2025, one week before the 2024/25 budget year closed,
+                for &ldquo;communications training services including written and broadcast
+                production&rdquo;, paid out of his staff budget.
               </>
             ),
           },
           {
             key: "folder",
             title: "£2,936 for a letter folding machine (January 2025)",
-            children: <>A &ldquo;Quadient machine for folding letters&rdquo;.</>,
+            children: <>Logged as a &ldquo;Quadient machine for folding letters&rdquo;.</>,
           },
           {
             key: "signs",
             title: "£2,066 for office signs (March 2025)",
-            children: <>A sign over the front and window signs, both dated 26 March 2025.</>,
+            children: <>Covering a sign over the front and window signs, both dated 26 March 2025.</>,
           },
           {
             key: "kit",
             title: "£3,014 for desks, chairs and a sofa",
             children: (
               <>
-                Four desks (£1,880) and four chairs (£633.60) in October 2024, then a £500 sofa in
-                January 2025.
+                Four desks (£1,880) and four chairs (£633.60) in October 2024, followed by a £500
+                sofa in January 2025.
               </>
             ),
           },
@@ -410,7 +415,7 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
       />
 
       <P>
-        Outside expenses, he also took three free trips abroad worth £11,882 on his Register of
+        Outside expenses, he also logged three free trips abroad worth £11,882 on his Register of
         Interests: Taiwan (£5,669), Washington (£4,077) and Madrid (£2,137).
       </P>
 
@@ -419,12 +424,13 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
         No cap on trips, and no one saying no
       </Finding>
       <P>
-        He broke no rules, and that is the real fault. Trips have no cap at all, so the more an MP
-        flies, the more you pay.
+        He didn&apos;t break any rules, and really that&apos;s the flaw in the system: travel has
+        no cap at all, so the more an MP flies, the more taxpayers end up paying.
       </P>
       <P>
-        Fife is a long way from London. Orkney is far further, yet Dunfermline&apos;s MP still cost
-        more than all 649 other MPs in the UK. Four questions stand:
+        Fife is a fair distance from London, of course, but Orkney is a lot further, yet
+        Dunfermline&apos;s MP still cost more than all 649 other MPs in the UK. Four plain
+        questions stand:
       </P>
 
       <PointList
@@ -432,41 +438,42 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
           {
             key: "guests",
             title: "Who sat at the £963 table?",
-            children: <>Fife College is named, with no word on who came or why.</>,
+            children: <>Fife College is named on the claim, without a word on who attended or why.</>,
           },
           {
             key: "staff",
             title: "Why did his team's trips beat all 649 other MPs?",
-            children: <>£31,098 in one year, up from £8,362 in his first year.</>,
+            children: <>His £31,098 bill in one year jumped sharply from £8,362 in his first year.</>,
           },
           {
             key: "training-q",
             title: "Why £5,900 of staff training in one day before 31 March?",
-            children: <>Six bills, all dated 24 March 2025.</>,
+            children: <>All six bills carry the exact same date: 24 March 2025.</>,
           },
           {
             key: "fly",
             title: "Why £29,820 on flights and just £3,935 on trains?",
-            children: <>Nearby MPs took far more trains for a lot less cash.</>,
+            children: <>Nearby MPs took far more trains for a fraction of the cost.</>,
           },
         ]}
       />
 
       <Aside title="Update (10 December 2026): Graeme Downie's reply and press figures">
         <p>
-          We first published these figures on 22 November 2026. On 7 December, Graeme Downie gave a
-          public reply to the Dunfermline Press.
+          We first published these figures on 22 November 2026, and on 7 December Graeme Downie
+          issued a public reply to the Dunfermline Press.
         </p>
         <p>
-          He said all his claims followed IPSA rules. He said the £962.65 Fife College meal was an
-          event for over 20 Fife firms and the National Wealth Fund. College students cooked and
-          served the food. He also said he bought the £2,936 letter folder outright to save money.
+          He said all of his claims followed IPSA rules, explaining that the £962.65 Fife College
+          meal was an event for over 20 Fife firms and the National Wealth Fund where college
+          students cooked and served the food, and that he bought the £2,936 letter folder
+          outright to save money over time.
         </p>
         <p>
-          Later press reports printed a higher 2025/26 total of £411,400.71. That missed a £1,200
-          refund on 21 May 2025 (claim 70008263-1). That refund was for a double Dunfermline Press
-          advert bill. Those reports also said the meal and folder sat in both years. In IPSA&apos;s
-          files, both sit only in 2024/25.
+          Later press reports printed a slightly higher 2025/26 total of £411,400.71 because they
+          missed a £1,200 refund on 21 May 2025 (claim 70008263-1) for a double Dunfermline Press
+          advert bill. Those reports also suggested the meal and letter folder sat across both
+          years, whereas in IPSA&apos;s files both sit only in 2024/25.
         </p>
       </Aside>
 
@@ -483,7 +490,7 @@ export default function GraemeDownieMpDinnerExpensesDunfermline() {
 
       <PostCTA
         title="See every bill Graeme Downie has claimed"
-        body="Open our live Receipt Finder on Graeme Downie. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on Graeme Downie to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=dunfermline-and-dollar"
         cta="See his receipts"
       />

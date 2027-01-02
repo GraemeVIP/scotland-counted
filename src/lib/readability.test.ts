@@ -145,7 +145,7 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
     }
   });
 
-  it("keeps our MP and MSP investigation articles within UK tabloid Reading Age 8 to 10 (<= 10.5)", () => {
+  it("keeps our news and investigation articles within Reading Age 12 to 14 (<= 14.0)", () => {
     const articles = [
       "src/content/posts/glasgow-city-council-dmarc-email-spoofing.tsx",
       "src/content/posts/scottish-government-homelessness-statistics-error.tsx",
@@ -170,8 +170,8 @@ describe("Scotland Counted plain English & squiggle safeguards", () => {
     for (const rel of articles) {
       const age = readingAgeFromProse(fs.readFileSync(path.join(ROOT, rel), "utf8"));
       assert.ok(
-        age <= 10.5,
-        `${rel} prose reading age is ${age.toFixed(1)} (must be <= 10.5 for Age 8 to 10 target)`,
+        age <= 14.0,
+        `${rel} prose reading age is ${age.toFixed(1)} (must be <= 14.0 for news and investigations target)`,
       );
     }
   });

@@ -140,19 +140,20 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
       <QuickTake
         items={[
           <>
-            Four months after winning Falkirk, Labour MP{" "}
+            Less than four months after winning Falkirk, Labour MP{" "}
             <Link href={STAINBANK.href}>Euan Stainbank</Link> claimed <strong>£3,300</strong>{" "}
-            for a big ad board.
+            for a year long advertising board.
           </>,
           <>
-            It is the <strong>biggest single board claim of all 650 UK MPs</strong> since 2022. The
-            next biggest was £2,160.
+            That is the <strong>biggest single board claim of all 650 UK MPs</strong> since 2022,
+            well ahead of the next biggest at £2,160.
           </>,
           <>
-            That one sign cost <strong>four months&apos; rent</strong> on his Falkirk office.
+            That one sign cost as much as <strong>four months&apos; rent</strong> on his Falkirk
+            office.
           </>,
           <>
-            The claim is dated 31 October 2024 and was paid in full. <strong>£0</strong> has come
+            The claim is dated 31 October 2024 and was paid in full, with <strong>£0</strong> paid
             back.
           </>,
         ]}
@@ -171,7 +172,10 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
           },
         ]}
       >
-        <p>You voted him in in July. By October, you were paying £275 a month to put his name on a board.</p>
+        <p>
+          Voters elected him in July, and by October taxpayers were paying £275 a month to put his
+          name up on a board.
+        </p>
       </Spotlight>
 
       {/* ------------------------------------------------------------ 1 */}
@@ -179,15 +183,16 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
         Four months&apos; office rent, spent on one sign
       </Finding>
       <P>
-        <Link href={STAINBANK.href}>Euan Stainbank</Link> won Falkirk in July 2024. He opened a
-        local office on Newmarket Street.
+        <Link href={STAINBANK.href}>Euan Stainbank</Link> won Falkirk in July 2024 and set up his
+        constituency office on Newmarket Street.
       </P>
       <P>
-        Less than four months on, he claimed £3,300 for a year of ads &ldquo;to advertise Euan as
-        local MP&rdquo;.
+        Less than four months later, he put in a £3,300 claim for a full year of advertising
+        &ldquo;to advertise Euan as local MP&rdquo;.
       </P>
       <P>
-        The file never says where the sign stood or who made it. You only see the price tag.
+        IPSA&apos;s public file never mentions where the board stood or which company got paid, so
+        all voters can see is the price tag.
       </P>
 
       <ChartFrame
@@ -226,12 +231,13 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
         The biggest advertising board of all 650 UK MPs
       </Finding>
       <P>
-        Across five years and all 650 UK seats, 63 MPs put an ad board on expenses (139 claims in
-        all).
+        Across five years of files and all 650 UK seats, 63 MPs put an advertising board on
+        expenses, adding up to 139 claims in total.
       </P>
       <P>
-        Most spent a few hundred pounds at a local football club. Stainbank&apos;s £3,300 beat
-        the next biggest in the UK, £2,160 for boards at Chasetown FC, by £1,140.
+        Most of them spent a few hundred pounds at a local football ground, whereas
+        Stainbank&apos;s £3,300 topped the next biggest in the UK (£2,160 for boards at Chasetown
+        FC) by £1,140.
       </P>
 
       <ChartFrame
@@ -255,9 +261,9 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
       </ChartFrame>
 
       <P>
-        Three of the top six are Scottish Labour MPs. Even{" "}
+        Three of the top six are Scottish Labour MPs, and even{" "}
         <Link href={mp("kilmarnock-and-loudoun")}>Lillian Jones</Link>&apos;s £1,020 board at
-        Kilmarnock FC was less than a third of Stainbank&apos;s bill.
+        Kilmarnock FC came in at less than a third of Stainbank&apos;s bill.
       </P>
 
       {/* ------------------------------------------------------------ 3 */}
@@ -265,13 +271,14 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
         £5,002 on furniture, £2,808 to a display firm, and broken heating
       </Finding>
       <P>
-        The board sits alongside several other hefty bills since July 2024:
+        That board sits alongside a handful of other hefty office bills since July 2024:
       </P>
 
       <CaseCard kicker="Office furniture, in one go" figure="£5,002" people={[STAINBANK]}>
         <p>
-          A claim dated <strong>19 September 2024</strong> shows <strong>£5,001.60</strong> paid to an
-          office furniture shop. One of the biggest single furniture bills of any Scottish MP.
+          A claim dated <strong>19 September 2024</strong> shows <strong>£5,001.60</strong> paid to
+          an office furniture shop, making it one of the biggest single furniture bills of any
+          Scottish MP.
         </p>
       </CaseCard>
 
@@ -282,9 +289,10 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
             title: "£2,380 to fix broken office heating",
             children: (
               <>
-                His office says the air conditioning units were its only heating and were broken
-                when it signed the lease. Taxpayers paid £2,006.17 for a part, £205.44 for repairs
-                and £168 for a service, a job a landlord normally sorts out.
+                His office explained that the air conditioning units were its only source of heat
+                and were already broken when it took on the lease, leaving taxpayers to cover
+                £2,006.17 for a replacement part, £205.44 for repairs and £168 for a service,
+                which is normally a job for the landlord.
               </>
             ),
           },
@@ -293,8 +301,9 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
             title: "£2,808 to a display firm, with no detail",
             children: (
               <>
-                Three bills from APB Displays Limited: £897 (November 2025), £897 (January 2026) and
-                £1,014 (March 2026). The file never says what was bought.
+                Three separate bills from APB Displays Limited (£897 in November 2025, £897 in
+                January 2026 and £1,014 in March 2026), with nothing in the file saying what was
+                actually bought.
               </>
             ),
           },
@@ -303,7 +312,7 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
             title: "£344 for two TV licences",
             children: (
               <>
-                January 2025 (£169.50) and September 2025 (£174.50). See{" "}
+                Claimed in January 2025 (£169.50) and September 2025 (£174.50). See{" "}
                 <Link href="/blog/scottish-mps-tv-licence-expenses">all 29 Scottish MPs who did it</Link>.
               </>
             ),
@@ -311,14 +320,15 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
           {
             key: "training",
             title: "£1,500 for staff training from Real Clear",
-            children: <>Two £750 bills, both in claims dated 31 January 2025.</>,
+            children: <>Two £750 bills, both appearing on claims dated 31 January 2025.</>,
           },
           {
             key: "flat",
             title: "£24,480 a year for his London flat",
             children: (
               <>
-                £2,040 a month in 2025/26, allowed under IPSA&apos;s second home rules.
+                That works out at £2,040 a month in 2025/26, which is allowed under IPSA&apos;s
+                second home rules.
               </>
             ),
           },
@@ -361,7 +371,7 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
               amount: "£1,014.00",
             },
           ]}
-          footer="Wording as printed by IPSA, including the [***] where IPSA hid part of the name. IPSA claim number for the board: 60262102-1 (2024/25). Every line is marked Paid. £0 repaid."
+          footer="Wording as printed by IPSA, including the [***] where IPSA hid part of the name. IPSA claim number for the board: 60262102-1 (2024/25). Every line is marked Paid, with £0 repaid."
         />
       </Expand>
 
@@ -370,12 +380,13 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
         How a £3,300 ad board slips past the rules
       </Finding>
       <P>
-        IPSA lets MPs pay to tell locals how to reach them, as long as there is no party badge on
-        it.
+        IPSA lets MPs spend public money telling local residents how to get in touch with them, as
+        long as there is no party logo on the advert.
       </P>
       <P>
-        Put your phone number on a huge sign and it counts as &ldquo;contact details&rdquo;. Other
-        new MPs do the same job for a few hundred pounds. Falkirk voters are owed three answers:
+        Put your phone number on a giant sign and it counts as &ldquo;contact details&rdquo;, even
+        when other new MPs do the exact same job for a few hundred pounds. That leaves Falkirk
+        voters owed three straightforward answers:
       </P>
 
       <PointList
@@ -383,24 +394,24 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
           {
             key: "where",
             title: "Where did the board stand, and who got the £3,300?",
-            children: <>IPSA names no place and no firm.</>,
+            children: <>IPSA lists neither the location nor the firm that received the money.</>,
           },
           {
             key: "why-so-much",
             title: "Why £1,140 more than any other MP in the UK?",
-            children: <>The next biggest board in the UK was £2,160, and that was a deal over several years.</>,
+            children: <>The next biggest board anywhere in the UK was £2,160, and even that was a deal spanning several years.</>,
           },
           {
             key: "worth-it",
             title: "What was the £2,808 to APB Displays for?",
-            children: <>Three more bills, with no word on what you bought.</>,
+            children: <>Three more bills went through without a single word on what taxpayers paid for.</>,
           },
         ]}
       />
 
       <Aside title="Not the only MP advertising themselves on your money">
         <p>
-          Some MPs send glossy leaflets through every door at your expense too. See{" "}
+          Some MPs also put glossy leaflets through every door at your expense. You can see{" "}
           <Link href="/blog/worst-scottish-mp-expenses">standout Scottish MP expense claims</Link>,{" "}
           <Link href="/blog/msp-expenses-scotland-investigation">Holyrood&apos;s March leaflet rush</Link>{" "}
           or compare <Link href="/mp-expenses-scotland">all 57 Scottish MPs</Link>.
@@ -409,7 +420,7 @@ export default function EuanStainbankMpBillboardExpensesFalkirk() {
 
       <PostCTA
         title="See every claim Euan Stainbank has made"
-        body="Open our live Receipt Finder on the Falkirk MP. Copy any receipt for TikTok or WhatsApp, or email him direct."
+        body="Open our live Receipt Finder on the Falkirk MP to copy any receipt for TikTok or WhatsApp, or email him direct."
         href="/mp-expenses-scotland/search?mp=falkirk"
         cta="See his receipts"
       />
